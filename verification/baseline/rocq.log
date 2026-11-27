@@ -1,0 +1,14 @@
+File "./System.v", line 2, characters 5-8:
+Warning: "From Coq" has been replaced by "From Stdlib".
+[deprecated-from-Coq,deprecated-since-9.0,deprecated,default]
+File "./Product.v", line 1, characters 5-8:
+Warning: "From Coq" has been replaced by "From Stdlib".
+[deprecated-from-Coq,deprecated-since-9.0,deprecated,default]
+File "./Countermodels.v", line 9, characters 41-55:
+Error:
+The term "example_system" has type "TS@{Set Set} Three unit"
+while it is expected to have type
+ "TS@{ExactAbstraction.u0 ExactAbstraction.u2} ?X ?L"
+(universe inconsistency: Cannot enforce Set = ExactAbstraction.u0).
+
+make: *** [Makefile:3: all] Error 1

@@ -1,0 +1,5 @@
+File "./Common.v", line 28, characters 6-17:
+Error:
+ The relation iff is not a declared reflexive relation. Maybe you need to require the Corelib.Classes.RelationClasses library
+
+make: *** [Makefile:3: all] Error 1

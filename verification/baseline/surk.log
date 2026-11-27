@@ -1,0 +1,7 @@
+File "./Reconstruction.v", line 2, characters 5-8:
+Warning: "From Coq" has been replaced by "From Stdlib".
+[deprecated-from-Coq,deprecated-since-9.0,deprecated,default]
+File "./Reconstruction.v", line 29, characters 16-26:
+Error: Tactic failure: congruence failed.
+
+make: *** [Makefile:3: all] Error 1
