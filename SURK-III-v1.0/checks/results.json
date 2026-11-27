@@ -1,0 +1,19 @@
+{
+  "T04": {
+    "cases": 2560,
+    "stable": 1336,
+    "mismatches": 0
+  },
+  "T01": {
+    "inductiveCases": 5120,
+    "violations": 0
+  },
+  "T06": {
+    "cases": 384,
+    "violations": 0
+  },
+  "T07": {
+    "cases": 200,
+    "violations": 0
+  }
+}

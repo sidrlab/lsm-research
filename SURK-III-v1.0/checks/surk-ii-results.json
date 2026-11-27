@@ -1,0 +1,11 @@
+{
+  "partitions": 76,
+  "pairs": 2960,
+  "triples": 144118,
+  "context_cases": 90347,
+  "dynamics_cases": 3984,
+  "discrepancies": 0,
+  "explicit_countermodels": 2,
+  "node": "v22.16.0",
+  "scope": "All partitions on 0..5 states, all maps on 1..4 states; not machine proofs of universal theorems."
+}

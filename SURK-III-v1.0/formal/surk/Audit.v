@@ -1,0 +1,21 @@
+From SURK Require Import Reconstruction Behavior Countermodels.
+Print Assumptions unique_reconstruction.
+Print Assumptions decoder_implies_injective.
+Print Assumptions witnessed_reconstruction.
+Print Assumptions invariant_value.
+Print Assumptions inverse_preserves_relation.
+Print Assumptions equiv_refl.
+Print Assumptions equiv_sym.
+Print Assumptions equiv_trans.
+Print Assumptions equiv_output.
+Print Assumptions equiv_step.
+Print Assumptions stable_sound.
+Print Assumptions depth_words.
+Print Assumptions depth_monotone.
+Print Assumptions equiv_all_depths.
+Print Assumptions stable_depth_exact.
+Print Assumptions hidden_all_words.
+Print Assumptions hidden_distinct.
+Print Assumptions visible_reconstruct.
+Print Assumptions delayed_same_now.
+Print Assumptions delayed_different_later.

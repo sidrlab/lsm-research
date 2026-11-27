@@ -1,0 +1,17 @@
+{
+  "node": "v22.16.0",
+  "scope": "All directed graphs with loops on 1–2 vertices for maps/formulas/composition; 1–3 vertices for surjective quotients; selected formulas only.",
+  "counts": {
+    "maps": 1124,
+    "positive_formula_checks": 12985,
+    "qf_formula_checks": 1296,
+    "iso_formula_checks": 1690,
+    "diagram_pairs": 324,
+    "composition_checks": 73032,
+    "product_checks": 324,
+    "quotient_checks": 6706,
+    "robust_context_checks": 42601,
+    "countermodels": 7
+  },
+  "discrepancies": 0
+}

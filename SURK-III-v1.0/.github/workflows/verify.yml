@@ -1,0 +1,41 @@
+name: GSF verification
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  proofs:
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    steps:
+      - name: Install compiler and build tools
+        run: apt-get update && apt-get install -y coq make git ca-certificates
+      - uses: actions/checkout@v4
+      - name: Record compiler version
+        run: coqc --version
+      - name: Reject admitted proofs
+        run: '! grep -En "^[[:space:]]*(Admitted|Axiom|Parameter)[[:space:].]" formal/rocq/*.v formal/surk/*.v formal/surk2/*.v formal/surk3/*.v'
+      - name: Compile and print assumptions
+        run: make -C formal/rocq all
+      - name: Compile SURK-I
+        run: make -C formal/surk all
+      - name: Compile SURK-II
+        run: make -C formal/surk2 all
+      - name: Compile SURK-III
+        run: make -C formal/surk3 all
+      - name: Check SURK-III library
+        run: cd formal/surk3 && coqchk -Q . SURKIII SURKIII.Audit
+      - name: Check SURK-II library
+        run: cd formal/surk2 && coqchk -Q . SURKII SURKII.Audit
+      - name: Check SURK-I library
+        run: cd formal/surk && coqchk -Q . SURK SURK.Audit
+      - name: Check compiled library
+        run: cd formal/rocq && coqchk -Q . GSF GSF.Audit
+  finite-checks:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node checks/finite.mjs
+      - run: node checks/surk-i.mjs
+      - run: node checks/surk-ii.mjs
+      - run: node checks/surk-iii.mjs

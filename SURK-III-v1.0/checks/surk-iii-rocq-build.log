@@ -1,0 +1,4 @@
+make: Entering directory '/mnt/data/SURK-III-v1.0/formal/surk3'
+Rocq/Coq compiler not installed
+make: *** [Makefile:3: all] Error 127
+make: Leaving directory '/mnt/data/SURK-III-v1.0/formal/surk3'

@@ -1,0 +1,36 @@
+{
+  "profile": "All labelled total Moore machines, n=1..3, two inputs, two outputs",
+  "results": [
+    {
+      "states": 1,
+      "machines": 2,
+      "ordered_pairs": 2,
+      "max_strict_refinements": 0,
+      "fully_distinguishable": 2
+    },
+    {
+      "states": 2,
+      "machines": 64,
+      "ordered_pairs": 256,
+      "max_strict_refinements": 0,
+      "fully_distinguishable": 32
+    },
+    {
+      "states": 3,
+      "machines": 5832,
+      "ordered_pairs": 52488,
+      "max_strict_refinements": 1,
+      "fully_distinguishable": 3024
+    }
+  ],
+  "total_machines": 5898,
+  "total_ordered_pairs": 52746,
+  "discrepancies": 0,
+  "additional_checks": [
+    "hidden",
+    "delayed",
+    "sharp bound",
+    "no-reset identification obstruction"
+  ],
+  "runtime": "v22.16.0"
+}
