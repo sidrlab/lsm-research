@@ -101,3 +101,7 @@
 | C06 | При дизъюнктивной цели каждое нулевое наблюдение допускает оба значения. Совместно они определяют ноль. |
 
 Дополнительный пример minimal_can_cost_more даёт два минимальных по включению сертификата со стоимостью 1 и 2. Авторские формулировки доступны в [математической главе](SURK-V-v1.0/FOUNDATIONS.md).
+
+
+## SURK-VI · ожидает проверки
+`left_joint`, `right_joint`, `joint_graph`, `witness_not_determines`, `joint_restrict`, `joint_decoder`, `rectangle_necessary`, `full_rectangle`, `additive_restrict`, `left_additive`, `right_additive`, `same_residual`, `additive_pullback`, `potential_walk`, `potential_closed`, `rooted_potential`. [Математическая карта](SURK-VI-v1.0/FOUNDATIONS.md).

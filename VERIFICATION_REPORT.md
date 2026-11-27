@@ -130,3 +130,7 @@ done
 ```
 
 Node v22.22.2. Во всех четырёх сценариях ноль расхождений. GSF проверил 5120 индуктивных случаев T01 и 2560 случаев T04, SURK-I — 5898 машин Мура, SURK-II — 2960 пар разбиений, SURK-III — 6706 случаев факторизации. Сценарии запускались во временной копии, поскольку часть из них перезаписывает архивные JSON.
+
+
+## SURK-VI · предварительные конечные тесты
+{"verticesPerPart":3,"weightedSupports":19683,"nonadditive":11040,"nonadditiveWithoutRectangleWitness":264,"restrictionPairs":19683,"edgeAdditions":2304,"maxBeta":4,"discrepancies":0}. Rocq не запускался. [Методика](SURK-VI-v1.0/VALIDATION.md).

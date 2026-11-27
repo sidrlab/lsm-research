@@ -25,3 +25,7 @@ done
 ```
 
 [Журнал Rocq](verification/surk-v/rocq.txt) · [GitHub Actions](https://github.com/sidrlab/lsm-research/actions/runs/46056603137)
+
+
+## SURK-VI · новая рабочая глава
+11 ручных результатов, 6 контрмоделей, 16 целей ожидают Rocq. Конечные тесты выполнены. [Передача Codex](SURK-VI-v1.0/VALIDATION.md). 199 прежних утверждений не изменены; CI универсального обнаружения не подтверждён.
