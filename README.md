@@ -38,3 +38,7 @@ LSM Research — независимый исследовательский ре�
 
 ## SURK-IV · структурные инварианты
 [Математическая глава](SURK-IV-v1.0/FOUNDATIONS.md) · [Валидация](SURK-IV-v1.0/VALIDATION.md). В Rocq проверены 56 утверждений SURK-IV и 73 утверждения предыдущих библиотек. [Журнал проверки](verification/surk-iv/rocq.txt)
+
+
+## SURK-V (рабочая редакция)
+[Математические основания](SURK-V-v1.0/FOUNDATIONS.md) · [Валидация](SURK-V-v1.0/VALIDATION.md). Новая глава ожидает Rocq.

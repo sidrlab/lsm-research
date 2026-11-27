@@ -101,3 +101,7 @@ done
 ```
 
 Node v22.22.2. Во всех четырёх сценариях ноль расхождений. GSF проверил 5120 индуктивных случаев T01 и 2560 случаев T04, SURK-I — 5898 машин Мура, SURK-II — 2960 пар разбиений, SURK-III — 6706 случаев факторизации. Сценарии запускались во временной копии, поскольку часть из них перезаписывает архивные JSON.
+
+
+## SURK-V — предварительная проверка
+{"worlds":4,"targetLabels":2,"futureLabels":2,"theoryPairs":4096,"updates":1296,"strictWorldNoTarget":412,"projectionCases":4096,"futurePairs":65536,"certCases":524288,"minimalCovers":75172,"discrepancies":0}. Выполнен конечный перебор JavaScript. Rocq ожидается. [Методика](SURK-V-v1.0/VALIDATION.md).

@@ -1,0 +1,13 @@
+{
+  "worlds": 4,
+  "targetLabels": 2,
+  "futureLabels": 2,
+  "theoryPairs": 4096,
+  "updates": 1296,
+  "strictWorldNoTarget": 412,
+  "projectionCases": 4096,
+  "futurePairs": 65536,
+  "certCases": 524288,
+  "minimalCovers": 75172,
+  "discrepancies": 0
+}
