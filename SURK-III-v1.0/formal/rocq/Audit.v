@@ -13,3 +13,9 @@ Print Assumptions T05_tag_B.
 Print Assumptions T05_tag_C.
 Print Assumptions C01_no_exact_abstraction.
 Print Assumptions C06_goal_unreachable.
+Print Assumptions C01_equal_observation.
+Print Assumptions C01_not_stable.
+Print Assumptions factor_necessary.
+Print Assumptions assoc_inverse.
+Print Assumptions sum_inverse.
+Print Assumptions reachable_sim.

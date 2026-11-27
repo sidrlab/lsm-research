@@ -1,4 +1,5 @@
 From GSF Require Import System.
+Set Universe Polymorphism.
 Section ExactAbstraction.
 Context {X Q L : Type} (S : TS X L) (q : X -> Q).
 Definition next (x : X) (a : L) (z : Q) : Prop :=
