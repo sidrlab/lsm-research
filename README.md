@@ -1,6 +1,6 @@
 # LSM Research
 
-LSM Research — независимый исследовательский репозиторий проекта Layer State Machine. Он объединяет авторские тексты SURK-III v1.0, математические формализации на Rocq и результаты их проверки.
+LSM Research — независимый исследовательский репозиторий проекта Layer State Machine. Он объединяет авторские тексты GSF и SURK-I–V, математические формализации на Rocq и результаты их проверки.
 
 Текущее состояние работы описано в [RESEARCH_STATUS.md](RESEARCH_STATUS.md). Для продолжения исследования начните с [HANDOFF.md](HANDOFF.md).
 
@@ -14,6 +14,8 @@ LSM Research — независимый исследовательский ре�
 | SURK-I | [Двойственная определимость систем](SURK-III-v1.0/docs/08_SURK_I_foundations.md) | [formal/surk](SURK-III-v1.0/formal/surk/) |
 | SURK-II | [Алгебра интерпретаций](SURK-III-v1.0/docs/11_SURK_II_foundations.md) | [formal/surk2](SURK-III-v1.0/formal/surk2/) |
 | SURK-III | [Структурное подобие и доказательный перенос](SURK-III-v1.0/docs/14_SURK_III_foundations.md) | [formal/surk3](SURK-III-v1.0/formal/surk3/) |
+| SURK-IV | [Структурные инварианты](SURK-IV-v1.0/FOUNDATIONS.md) | [formal](SURK-IV-v1.0/formal/) |
+| SURK-V | [Эпистемическое дополнение](SURK-V-v1.0/FOUNDATIONS.md) | [formal](SURK-V-v1.0/formal/) |
 
 Авторские гипотезы собраны в [реестре гипотез](SURK-III-v1.0/docs/03_hypothesis_registry.md). Для SURK-IV в архиве есть [постановка задачи о структурных инвариантах](SURK-III-v1.0/docs/16_SURK_IV_next.md).
 
@@ -31,14 +33,15 @@ LSM Research — независимый исследовательский ре�
 
 ## Материалы проверок
 
-[Архивные проверки](SURK-III-v1.0/checks/) содержат сценарии конечного перебора и результаты, переданные вместе с корпусом. [Журналы первичной сборки LSM Research](verification/baseline/) содержат вывод Rocq по четырём библиотекам. [Журнал полной проверки](verification/rocq-9.3.0/rocq.txt) содержит результаты всех четырёх библиотек. Команды воспроизведения приведены в [отчёте проверки](VERIFICATION_REPORT.md).
+[Архивные проверки](SURK-III-v1.0/checks/) содержат сценарии конечного перебора и результаты, переданные вместе с корпусом. [Журналы первичной сборки LSM Research](verification/baseline/) содержат вывод Rocq по четырём библиотекам. Последняя [проверка шести библиотек](verification/surk-v/rocq.txt) охватывает GSF и SURK-I–V. Команды воспроизведения приведены в [отчёте проверки](VERIFICATION_REPORT.md).
 
 После каждого этапа научной проверки обновляются семь документов учёта. В отчёте и HANDOFF указывается SHA проверенных исходников. Изменения фиксируются в Git и отправляются в закрытый репозиторий.
 
 
 ## SURK-IV · структурные инварианты
+
 [Математическая глава](SURK-IV-v1.0/FOUNDATIONS.md) · [Валидация](SURK-IV-v1.0/VALIDATION.md). В Rocq проверены 56 утверждений SURK-IV и 73 утверждения предыдущих библиотек. [Журнал проверки](verification/surk-iv/rocq.txt)
 
+## SURK-V · эпистемическое дополнение
 
-## SURK-V (рабочая редакция)
-[Математические основания](SURK-V-v1.0/FOUNDATIONS.md) · [Валидация](SURK-V-v1.0/VALIDATION.md). Новая глава ожидает Rocq.
+Проверены 70 утверждений об обновлении знаний, сертификатах, будущих наблюдениях и ревизии. [Математическая глава](SURK-V-v1.0/FOUNDATIONS.md) · [Валидация](SURK-V-v1.0/VALIDATION.md) · [Журнал проверки шести библиотек](verification/surk-v/rocq.txt)
