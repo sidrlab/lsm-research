@@ -1,0 +1,31 @@
+name: Research verification
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  rocq:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile proofs, audit assumptions and check all libraries
+        run: |
+          docker run --rm --volume "$GITHUB_WORKSPACE:/src:ro" \
+            rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
+            opam exec -- bash /src/verification/check-rocq.sh
+
+  finite:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run finite model checks
+        working-directory: SURK-III-v1.0/checks
+        run: |
+          for suite in finite surk-i surk-ii surk-iii; do
+            node "$suite.mjs"
+          done

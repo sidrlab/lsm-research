@@ -25,7 +25,7 @@ Proof.
     + intros x y E; apply H; apply c_left; exact E.
     + intros x y E; apply H; apply c_right; exact E.
   - intros [HR HS] x y H; induction H.
-    + reflexivity.
+    + split; trivial.
     + apply HR; assumption.
     + apply HS; assumption.
     + tauto.

@@ -26,7 +26,7 @@ Theorem witnessed_reconstruction : injective_obs ->
  obs x = projT1 w -> reconstruct w = x.
 Proof.
  intros H [o [u Hu]] x Hx. simpl in *. apply H.
- unfold indist. congruence.
+ change (obs u = obs x). exact (eq_trans Hu (eq_sym Hx)).
 Qed.
 Theorem invariant_value : invariant_property <->
  forall o, (exists x, possible o x) ->
@@ -58,6 +58,6 @@ Theorem inverse_preserves_relation :
  forall y y', Q y y' <-> R (g y) (g y').
 Proof.
  intros Hgf Hfg H y y'. specialize (H (g y) (g y')).
- rewrite !Hfg in H. symmetry. exact H.
+ rewrite !Hfg in H. split; [apply (proj2 H) | apply (proj1 H)].
 Qed.
 End Structure.

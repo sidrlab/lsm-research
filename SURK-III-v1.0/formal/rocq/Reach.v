@@ -1,4 +1,5 @@
 From GSF Require Import System.
+Set Universe Polymorphism.
 Section Reachability.
 Context {X L : Type} (S : TS X L).
 Inductive reachable : X -> Prop :=
