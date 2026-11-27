@@ -29,3 +29,8 @@ jobs:
           for suite in finite surk-i surk-ii surk-iii; do
             node "$suite.mjs"
           done
+      - name: Reproduce SURK-IV finite counts
+        working-directory: SURK-IV-v1.0/checks
+        run: |
+          node finite.mjs > "$RUNNER_TEMP/surk-iv.json"
+          diff -u results.json "$RUNNER_TEMP/surk-iv.json"

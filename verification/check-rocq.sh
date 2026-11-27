@@ -2,16 +2,17 @@
 set -euo pipefail
 export LC_ALL=C
 
-formal=$(cd "$(dirname "$0")/../SURK-III-v1.0/formal" && pwd)
+root=$(cd "$(dirname "$0")/.." && pwd)
+formal="$root/SURK-III-v1.0/formal"
 build=$(mktemp -d)
 trap 'rm -rf -- "$build"' EXIT
 rocq --version
 
 check_library() (
     local directory=$1 namespace=$2
-    mkdir "$build/$directory"
-    cd "$build/$directory"
-    cp "$formal/$directory/"*.v "$formal/$directory/Makefile" .
+    mkdir "$build/$namespace"
+    cd "$build/$namespace"
+    cp "$directory/"*.v "$directory/Makefile" .
     echo "=== $namespace ==="
 
     # Compare named proof declarations with the commands in the audit module.
@@ -41,7 +42,8 @@ check_library() (
     echo "PASS $namespace: ${#modules[@]} modules, $count closed proofs"
 )
 
-check_library rocq GSF
-check_library surk SURK
-check_library surk2 SURKII
-check_library surk3 SURKIII
+check_library "$formal/rocq" GSF
+check_library "$formal/surk" SURK
+check_library "$formal/surk2" SURKII
+check_library "$formal/surk3" SURKIII
+check_library "$root/SURK-IV-v1.0/formal" SURKIV
