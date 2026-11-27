@@ -130,3 +130,31 @@ done
 ```
 
 Node v22.22.2. Во всех четырёх сценариях ноль расхождений. GSF проверил 5120 индуктивных случаев T01 и 2560 случаев T04, SURK-I — 5898 машин Мура, SURK-II — 2960 пар разбиений, SURK-III — 6706 случаев факторизации. Сценарии запускались во временной копии, поскольку часть из них перезаписывает архивные JSON.
+
+<!-- BEGIN GENERATED VERIFICATION -->
+
+## Автоматический отчёт
+
+Rocq 9.3.0. Итог запуска — успех.
+
+Проверка ядра подтвердила отсутствие аксиом, type-in-type, небезопасной рекурсии и допущенной позитивности.
+
+| Библиотека | Модули | Доказательства | Статус |
+|---|---:|---:|---|
+| SURK-III-v1.0/formal/rocq/_CoqProject | 8 | 20 | проверено |
+| SURK-III-v1.0/formal/surk/_CoqProject | 4 | 20 | проверено |
+| SURK-III-v1.0/formal/surk2/_CoqProject | 5 | 16 | проверено |
+| SURK-III-v1.0/formal/surk3/_CoqProject | 5 | 17 | проверено |
+| SURK-IV-v1.0/formal/_CoqProject | 6 | 58 | проверено |
+| SURK-V-v1.0/formal/_CoqProject | 8 | 70 | проверено |
+
+| Конечная проверка | Эталон | Статус |
+|---|---|---|
+| SURK-III-v1.0/checks/finite.mjs | SURK-III-v1.0/checks/results.json | совпадает |
+| SURK-III-v1.0/checks/surk-i.mjs | SURK-III-v1.0/checks/surk-i-results.json | совпадает |
+| SURK-III-v1.0/checks/surk-ii.mjs | SURK-III-v1.0/checks/surk-ii-results.json | совпадает |
+| SURK-III-v1.0/checks/surk-iii.mjs | SURK-III-v1.0/checks/surk-iii-results.json | совпадает |
+| SURK-IV-v1.0/checks/finite.mjs | SURK-IV-v1.0/checks/results.json | совпадает |
+| SURK-V-v1.0/checks/finite.mjs | SURK-V-v1.0/checks/results.json | совпадает |
+
+<!-- END GENERATED VERIFICATION -->
