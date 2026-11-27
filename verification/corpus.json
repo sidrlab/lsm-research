@@ -1,0 +1,55 @@
+{
+  "SURK-III-v1.0/formal/rocq/_CoqProject": [
+    "System.v",
+    "Reach.v",
+    "Simulation.v",
+    "Observation.v",
+    "Abstraction.v",
+    "Product.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-III-v1.0/formal/surk/_CoqProject": [
+    "Reconstruction.v",
+    "Behavior.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-III-v1.0/formal/surk2/_CoqProject": [
+    "Interpretations.v",
+    "Common.v",
+    "Dynamics.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-III-v1.0/formal/surk3/_CoqProject": [
+    "Maps.v",
+    "Logic.v",
+    "Quotient.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-IV-v1.0/formal/_CoqProject": [
+    "Invariant.v",
+    "Factor.v",
+    "Families.v",
+    "Limits.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-V-v1.0/formal/_CoqProject": [
+    "Epistemic.v",
+    "Evidence.v",
+    "Knowledge.v",
+    "Certificates.v",
+    "Futures.v",
+    "Revision.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-VI-v1.0/formal/_CoqProject": [
+    "Joint.v",
+    "Additive.v",
+    "Audit.v"
+  ]
+}

@@ -6,32 +6,38 @@ permissions:
   contents: read
 
 jobs:
-  rocq:
+  verification:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - name: Compile proofs, audit assumptions and check all libraries
-        run: |
-          docker run --rm --volume "$GITHUB_WORKSPACE:/src:ro" \
-            rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
-            opam exec -- bash /src/verification/check-rocq.sh
-
-  finite:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Run finite model checks
-        working-directory: SURK-III-v1.0/checks
+      - name: Verify the corpus and run regression fixtures
+        shell: bash
         run: |
-          for suite in finite surk-i surk-ii surk-iii; do
-            node "$suite.mjs"
-          done
-      - name: Reproduce SURK-IV and SURK-V finite counts
-        run: |
-          for chapter in SURK-IV-v1.0 SURK-V-v1.0; do
-            node "$chapter/checks/finite.mjs" > "$RUNNER_TEMP/$chapter.json"
-            diff -u "$chapter/checks/results.json" "$RUNNER_TEMP/$chapter.json"
-          done
+          artifacts="$RUNNER_TEMP/verification"
+          mkdir "$artifacts"
+          # The Rocq image uses a non-root UID, independent of the runner UID.
+          chmod 0777 "$artifacts"
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE:/src:ro" \
+            --volume "$(command -v node):/usr/local/bin/node:ro" \
+            --volume "$artifacts:/artifacts" \
+            --env GITHUB_SHA \
+            rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
+            bash -c '
+              status=0
+              bash /src/verification/check-rocq.sh --output=/artifacts/corpus || status=1
+              node /src/verification/test-verification.mjs || status=1
+              exit "$status"
+            ' 2>&1 | tee "$artifacts/run.log"
+      - name: Publish verification reports
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: research-verification
+          path: ${{ runner.temp }}/verification
+          if-no-files-found: error

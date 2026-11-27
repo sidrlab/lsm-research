@@ -133,4 +133,43 @@ Node v22.22.2. Во всех четырёх сценариях ноль расх
 
 
 ## SURK-VI · предварительные конечные тесты
-{"verticesPerPart":3,"weightedSupports":19683,"nonadditive":11040,"nonadditiveWithoutRectangleWitness":264,"restrictionPairs":19683,"edgeAdditions":2304,"maxBeta":4,"discrepancies":0}. Rocq не запускался. [Методика](SURK-VI-v1.0/VALIDATION.md).
+
+До интеграции автоматизации выполнен конечный эксперимент. {"verticesPerPart":3,"weightedSupports":19683,"nonadditive":11040,"nonadditiveWithoutRectangleWitness":264,"restrictionPairs":19683,"edgeAdditions":2304,"maxBeta":4,"discrepancies":0}. [Методика](SURK-VI-v1.0/VALIDATION.md)
+
+## SURK-VI · интеграция и контроль полноты
+
+На исходниках `b5fbb91fe539d8b2489610a319519a12bfadab14` проверены все 16 целей из `SURKVI.Audit`. Вывод конечного сценария SURK-VI побайтно совпал с эталоном.
+
+Регрессионная диагностика выявила пропуск `Loose.v` в корне тестового дерева. После исправления проверка обнаруживает этот файл и незарегистрированные `.v` в каталогах. Удаление обязательного `_CoqProject`, каталога библиотеки и файла `Required/Extra.v` вместе с его записью в проекте останавливает проверку до сборки. Удаление всего каталога SURK-VI из копии рабочего дерева также остановило проверку с указанием отсутствующего проекта. Диагностика находится в `rocq.inventory` в `results.json`.
+
+<!-- BEGIN GENERATED VERIFICATION -->
+
+## Автоматический отчёт
+
+Rocq 9.3.0. Итог запуска — успех.
+
+Полнота корпуса подтверждена. Обязательных библиотек — 7, обнаруженных — 7, зарегистрированных исходников — 39.
+
+Проверка ядра подтвердила отсутствие аксиом, type-in-type, небезопасной рекурсии и допущенной позитивности.
+
+| Библиотека | Модули | Доказательства | Статус |
+|---|---:|---:|---|
+| SURK-III-v1.0/formal/rocq/_CoqProject | 8 | 20 | проверено |
+| SURK-III-v1.0/formal/surk/_CoqProject | 4 | 20 | проверено |
+| SURK-III-v1.0/formal/surk2/_CoqProject | 5 | 16 | проверено |
+| SURK-III-v1.0/formal/surk3/_CoqProject | 5 | 17 | проверено |
+| SURK-IV-v1.0/formal/_CoqProject | 6 | 58 | проверено |
+| SURK-V-v1.0/formal/_CoqProject | 8 | 70 | проверено |
+| SURK-VI-v1.0/formal/_CoqProject | 3 | 16 | проверено |
+
+| Конечная проверка | Эталон | Статус |
+|---|---|---|
+| SURK-III-v1.0/checks/finite.mjs | SURK-III-v1.0/checks/results.json | совпадает |
+| SURK-III-v1.0/checks/surk-i.mjs | SURK-III-v1.0/checks/surk-i-results.json | совпадает |
+| SURK-III-v1.0/checks/surk-ii.mjs | SURK-III-v1.0/checks/surk-ii-results.json | совпадает |
+| SURK-III-v1.0/checks/surk-iii.mjs | SURK-III-v1.0/checks/surk-iii-results.json | совпадает |
+| SURK-IV-v1.0/checks/finite.mjs | SURK-IV-v1.0/checks/results.json | совпадает |
+| SURK-V-v1.0/checks/finite.mjs | SURK-V-v1.0/checks/results.json | совпадает |
+| SURK-VI-v1.0/checks/finite.mjs | SURK-VI-v1.0/checks/results.json | совпадает |
+
+<!-- END GENERATED VERIFICATION -->
