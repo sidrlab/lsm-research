@@ -1,4 +1,9 @@
 -Q . SURKV
 Epistemic.v
 Evidence.v
+Knowledge.v
+Certificates.v
+Futures.v
+Revision.v
+Countermodels.v
 Audit.v

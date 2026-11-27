@@ -21,19 +21,19 @@ Proof. intros Hw H; apply H, Hw. Qed.
 Theorem update_monotone B C :
   theory_le t B (upd B C).
 Proof. intros P H w [HB HC]; apply H, HB. Qed.
-Theorem update_truth B C w :
+Theorem update_truth (B : W -> Prop) C w :
   B w -> C w -> upd B C w.
 Proof. intros HB HC; split; assumption. Qed.
-Theorem update_identity B C :
+Theorem update_identity (B : W -> Prop) C :
   subset B C -> same (upd B C) B.
 Proof. intros H w; split; [intros [HB HC]; exact HB|intro HB; split; auto]. Qed.
-Theorem update_comm B C D :
+Theorem update_comm (B : W -> Prop) C D :
   same (upd (upd B C) D) (upd (upd B D) C).
 Proof. intro w; unfold upd; tauto. Qed.
-Theorem update_assoc B C D :
+Theorem update_assoc (B : W -> Prop) C D :
   same (upd (upd B C) D) (upd B (upd C D)).
 Proof. intro w; unfold upd; tauto. Qed.
-Theorem update_idempotent B C :
+Theorem update_idempotent (B : W -> Prop) C :
   same (upd (upd B C) C) (upd B C).
 Proof. intro w; unfold upd; tauto. Qed.
 Theorem image_mono B D :
@@ -86,7 +86,7 @@ Theorem image_intersection_inclusion B C :
 Proof.
  intros x [w [[HB HC] E]]. split; exists w; split; assumption.
 Qed.
-Theorem nonrecovering_update B C w :
+Theorem nonrecovering_update (B : W -> Prop) C w :
   ~ B w -> ~ upd B C w.
 Proof. intros H [HB HC]; apply H, HB. Qed.
 End Main.
@@ -150,7 +150,7 @@ End Future.
 
 Section Observation.
 Context {W O T Z : Type} (o : W -> O) (t : W -> T).
-Theorem computed_observation_redundant B (f : O -> Z) k :
+Theorem computed_observation_redundant (B : W -> Prop) (f : O -> Z) k :
  (forall w, B w -> o w = k) ->
  same (upd B (fun w => f (o w) = f k)) B.
 Proof.

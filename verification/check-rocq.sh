@@ -47,3 +47,4 @@ check_library "$formal/surk" SURK
 check_library "$formal/surk2" SURKII
 check_library "$formal/surk3" SURKIII
 check_library "$root/SURK-IV-v1.0/formal" SURKIV
+check_library "$root/SURK-V-v1.0/formal" SURKV
