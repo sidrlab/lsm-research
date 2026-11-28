@@ -1,7 +1,8 @@
+SOURCES := $(filter %.v,$(shell cat _CoqProject))
+
+.PHONY: all clean
 all:
-	rocq compile -Q . SURKVI Joint.v
-	rocq compile -Q . SURKVI Additive.v
-	rocq compile -Q . SURKVI Audit.v
+	set -e; for source in $(SOURCES); do rocq compile -Q . SURKVI "$$source"; done
 
 clean:
 	rm -f *.vo *.vos *.vok *.glob .*.aux

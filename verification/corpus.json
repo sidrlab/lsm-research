@@ -50,6 +50,18 @@
   "SURK-VI-v1.0/formal/_CoqProject": [
     "Joint.v",
     "Additive.v",
+    "Walks.v",
+    "Forest.v",
+    "ForestWalk.v",
+    "Abelian.v",
+    "Coordinates.v",
+    "Basis.v",
+    "Dimension.v",
+    "Spanning.v",
+    "Restriction.v",
+    "Profiles.v",
+    "Examples.v",
+    "Information.v",
     "Audit.v"
   ]
 }
