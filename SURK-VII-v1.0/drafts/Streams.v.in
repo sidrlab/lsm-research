@@ -1,0 +1,103 @@
+(* UNVERIFIED TEMPLATE — M01, M02, M03. Finite words, tails, gap representation. *)
+From SURKVII Require Export JointApprox.
+Import ListNotations.
+Set Universe Polymorphism.
+Definition has_one (x : stream) := exists j, x j = true.
+Definition infinitely_one (x : stream) := forall k, exists j, k <= j /\ x j = true.
+Definition pointed := {x : stream | has_one x}.
+Definition read_point (w : pointed) := proj1_sig w.
+Definition first_even (w : pointed) := exists i, Nat.even i = true /\
+  read_point w i = true /\ forall j, j < i -> read_point w j = false.
+(* VII-M01-01 *)
+Theorem c01_first_gap : LocalQ read_point first_even /\ ~ FiniteQ read_point first_even.
+(* Find least index, then take the prefix through it. To refute a single
+   formula place the first 1 beyond its support at two consecutive positions. *)
+Admitted.
+(* VII-M01-02 *)
+Theorem c02_event : StableQ full has_one /\ ~ LocalQ full has_one.
+Admitted.
+(* VII-M01-03 *)
+Lemma late_zero_stage h : settles full infinitely_one h ->
+  forall u : list bool, forall t, exists n, t <= n /\
+    ev (h n) (fun i => nth i u false) = false.
+Admitted.
+(* VII-M01-04 *)
+Theorem c03_inf : DecProp -> DetQ full infinitely_one /\ ~ StableQ full infinitely_one.
+(* Freeze a late false stage on u followed by zeros up to max(length u,
+   horizon(h n)); append 1, grow the stage strictly and take the union. *)
+Admitted.
+Definition tailq (d : DecProp) : Obs stream := fun x k =>
+  if d (exists j, k <= j /\ x j = true) then true else false.
+(* VII-M01-05 *)
+Theorem c05_tails (d : DecProp) : bitcols StableQ full (tailq d) /\
+  StableQ (tagged full (tailq d)) infinitely_one /\ ~ StableQ full infinitely_one.
+Admitted.
+Definition moving : matrix := fun n k => Lit (Nat.eqb n k).
+(* VII-M01-06 *)
+Theorem c06_moving : (forall k, exists N, forall n, N <= n ->
+  ev (moving n k) (fun _ => false) = false) /\
+  ~ good (fun _ : unit => fun _ => false) (fun _ : unit => fun _ => false) moving.
+Admitted.
+(* A gap is the count of zeros before the next 1. The stream image is INF,
+   with no arbitrary enumerable oracle encoding its points. *)
+Fixpoint pos (g : nat -> nat) (k : nat) : nat :=
+  match k with 0 => g 0 | S j => S (pos g j + g (S j)) end.
+Definition gapObs : Obs (nat -> nat) := fun g i =>
+  existsb (fun k => Nat.eqb (pos g k) i) (seq 0 (S i)).
+Definition parityObs : Obs (nat -> nat) := fun g k => Nat.even (pos g k).
+Definition ones (u : list bool) := length (filter (fun b => b) u).
+(* VII-M01-07 *)
+Lemma gap_image : DecProp -> sameP (Realizes gapObs) infinitely_one.
+(* Prove pos strictly increasing and >=k, then select the successive least
+   indices of 1 for the converse. Construct gaps by differences minus one. *)
+Admitted.
+(* VII-M01-08 *)
+Lemma gap_local : bitcols LocalQ gapObs parityObs.
+(* Prefix through pos g k fixes all first k+1 occurrence positions. *)
+Admitted.
+(* VII-M01-09 *)
+Lemma local_family_stable {W} (a q : Obs W) : DecProp -> CountChoice ->
+  bitcols LocalQ a q -> agrees_level StableQ a (tagged a q).
+(* Inverse images of tagged cylinders are old open, as are arbitrary unions.
+   Pull the two closed covers in t01_stable back separately along this
+   continuous profile map. The reverse direction embeds old syntax. *)
+Admitted.
+(* VII-M01-10 *)
+Lemma cylinder_in_closed_cover (H : nat -> Pred (nat -> nat)) :
+  DecProp -> CountChoice -> (forall j, ClosedQ gapObs (H j)) ->
+  (forall g, exists j, H j g) -> exists j u,
+    (exists g, cylinder u (gapObs g)) /\
+    forall g, cylinder u (gapObs g) -> H j g.
+(* If each closed piece has empty interior, recursively choose an avoiding
+   extension and append 1. The union lies in INF and avoids every H_j.
+   Enumerate candidate words by naturals to choose extensions. *)
+Admitted.
+(* VII-M01-11 *)
+Lemma next_parity_escape (u : list bool) (p : form) : exists g h,
+  cylinder u (gapObs g) /\ cylinder u (gapObs h) /\
+  ev p (gapObs g) = ev p (gapObs h) /\
+  parityObs g (ones u) <> parityObs h (ones u).
+(* After u, pad with zeros past horizon p. Insert the next 1 at opposite
+   parities, then infinitely many 1s. ones u is the zero-based next index. *)
+Admitted.
+(* VII-M01-12 *)
+Theorem c07_preserves_no_joint : DecProp -> CountChoice ->
+  agrees_level StableQ gapObs (tagged gapObs parityObs) /\ ~ joint gapObs parityObs.
+(* Positive half: gap_local + local_family_stable. Negative: joint_cover,
+   cylinder_in_closed_cover, instantiate finite formula at k=ones u and use
+   next_parity_escape. No JR, no appeal to T09 in this counterexample. *)
+Admitted.
+(* VII-M01-13 *)
+Theorem c07_not_sigma_compact : DecProp -> CountChoice -> ~ SigmaCompact gapObs.
+(* Compact pieces are closed on the realized subspace; on each, gap_local
+   yields compact_local_table for every k. A cylinder contradicts escape. *)
+Admitted.
+
+Definition empty_tail {W} (q : Obs W) : Pred W := fun w => exists k, q w k = false.
+(* VII-M01-14 *)
+Theorem c05_open_witness (d : DecProp) :
+  OpenQ (tagged full (tailq d)) (empty_tail (tailq d)) /\
+  ~ StableQ full (empty_tail (tailq d)) /\ ~ joint full (tailq d).
+(* Empty tail is FIN, the complement of C03; StableQ is closed under Neg.
+   T07 would preserve INF, contradicting the two halves of c05_tails. *)
+Admitted.

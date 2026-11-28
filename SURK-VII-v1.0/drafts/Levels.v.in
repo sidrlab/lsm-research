@@ -1,0 +1,67 @@
+(* UNVERIFIED TEMPLATE — L02, L03. Four levels and compactness. *)
+From SURKVII Require Export Semantics.
+Import ListNotations.
+Set Universe Polymorphism.
+(* VII-L02-01 *)
+Theorem t01_finite {W} (a : Obs W) P : DecProp -> (FiniteQ a P <->
+  exists n (rows : list (list bool)), Forall (fun u => length u = n) rows /\
+    forall w, P w <-> In (prefix_word n (a w)) rows).
+Admitted.
+(* VII-L02-02 *)
+Theorem t01_local {W} (a : Obs W) P : DecProp ->
+  (LocalQ a P <-> OpenQ a P /\ OpenQ a (negP P)).
+Admitted.
+(* VII-L02-03 *)
+Lemma stable_delta {W} (a : Obs W) P : DecProp -> StableQ a P -> RDelta a whole P.
+(* For each bit use the union_N of intersections_{n>=N} of that colour.
+   For openness of the complement of a countable intersection use DecProp
+   to extract a failing index; the equivalence at a correct stage yields the bit. *)
+Admitted.
+(* VII-L02-04 *)
+Lemma delta_stable {W} (a : Obs W) P : DecProp -> RDelta a whole P -> StableQ a P.
+(* Interleave closed covers of both colours. Each finite prefix table chooses
+   first compatible j<=n with a default bit. Discard finitely many false
+   positives using relative closedness; no global code for the cover is inferred. *)
+Admitted.
+(* VII-L02-05 *)
+Theorem t01_stable {W} (a : Obs W) P : DecProp ->
+  (StableQ a P <-> RDelta a whole P).
+Admitted.
+(* VII-L02-06 *)
+Theorem t01_full {W} (a : Obs W) P : DetQ a P <->
+  exists U : Pred stream, (forall x y, eqs x y -> (U x <-> U y)) /\
+    forall w, P w <-> U (a w).
+(* Use image of true worlds; values outside the realized image are immaterial. *)
+Admitted.
+(* VII-L02-07 *)
+Theorem t01_chain {W} (a : Obs W) (P : Pred W) : DecProp ->
+  (FiniteQ a P -> LocalQ a P) /\ (LocalQ a P -> StableQ a P) /\
+  (StableQ a P -> DetQ a P).
+Admitted.
+(* VII-L02-08 *)
+Lemma compact_full_stream : DecProp -> Compact full whole.
+(* Classical binary tree proof for an arbitrary cover of cylinders without a
+   finite subcover. Recurse on a child still without a finite subcover. *)
+Admitted.
+(* VII-L02-09 *)
+Lemma compact_local_table {W} (a : Obs W) K (p : W -> bool) :
+  DecProp -> Compact a K ->
+  (forall w, K w -> exists n, forall v, K v -> pref n (a w) (a v) -> p w = p v) ->
+  exists h, forall w, K w -> ev h (a w) = p w.
+(* Compactness selects finitely many monochromatic cylinders. Maximum length
+   gives a table with arbitrary values on absent words, including the empty case. *)
+Admitted.
+(* VII-L02-10 *)
+Theorem t02_compact {W} (a : Obs W) : DecProp -> Compact a whole ->
+  forall P, LocalQ a P <-> FiniteQ a P.
+Admitted.
+(* VII-L02-11 *)
+Theorem t02_countable {W} (a : Obs W) : DecProp ->
+  (exists e : nat -> stream, forall w, exists n, eqs (e n) (a w)) ->
+  forall P, StableQ a P <-> DetQ a P.
+Admitted.
+(* VII-L02-12 *)
+Theorem t02_finite_image {W} (a : Obs W) : DecProp ->
+  (exists xs : list stream, forall w, exists x, In x xs /\ eqs x (a w)) ->
+  forall P, DetQ a P -> FiniteQ a P.
+Admitted.

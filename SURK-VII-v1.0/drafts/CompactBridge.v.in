@@ -1,0 +1,48 @@
+(* UNVERIFIED TEMPLATE — K01, K02. Uses only a LOCAL argument of type JRcompact.
+   This module must be buildable without importing ExternalJR. *)
+From SURKVII Require Export JointApprox DescriptiveSpec Extension.
+Set Universe Polymorphism.
+(* VII-K01-01 *)
+Lemma compact_closed_piece K H : DecProp -> extset K -> Compact full K ->
+  extset H -> inclP H K -> RClosed full K H ->
+  Compact full H /\ ClosedQ full H.
+(* Restrict open covers and add the complement of the closed piece; use
+   Hausdorff separation of a point from a compact set in the full cube.
+   Cover complement by cylinders, work pointwise on realized streams. *)
+Admitted.
+(* VII-K01-02 *)
+Lemma restrict_delta K L P : inclP L K -> RDelta full K P -> RDelta full L P.
+Admitted.
+Definition unionK (K L : Pred stream) : Pred stream := fun x => K x \/ L x.
+(* VII-K01-03 *)
+Lemma glue_compact_pair K L (g : stream -> stream) :
+  DecProp -> extset K -> extset L -> Compact full K -> Compact full L ->
+  cont_on K g -> cont_on L g ->
+  Compact full (unionK K L) /\ cont_on (unionK K L) g.
+(* Both pieces are closed in Cantor space. At an overlap maximize the
+   two horizons; outside the other closed piece take a disjoint cylinder. *)
+Admitted.
+(* VII-K01-04 *)
+Lemma flatten_pieces {W} (a q : Obs W) g :
+  DecProp -> CountChoice -> Lift a (tagged a q) g ->
+  (exists H : nat -> Pred stream,
+    (forall j, extset (H j) /\ Compact full (H j) /\ cont_on (H j) g) /\
+    (forall w, exists j, H j (a w))) -> FiniteCover a q.
+(* Enumerate pieces, take finite increasing unions. Each closed piece lies
+   in the ambient Hausdorff cube. Glue continuous restrictions on the finite
+   closed cover. Project newidx k, then use compact_local_table on the union.
+   Pull the increasing cover back to worlds; empty pieces are allowed. *)
+Admitted.
+(* VII-K01-05 *)
+Lemma jr_to_finite_cover {W} (a q : Obs W) : DecProp -> CountChoice ->
+  JRcompact -> SigmaCompact a -> GraphCriterion a q -> FiniteCover a q.
+(* For a relatively open test on the expanded profile use in particular
+   restrictions of ambient opens. Apply JR on each old compact L_j,
+   combine the countably chosen decompositions indexed by (j,i). *)
+Admitted.
+(* VII-K01-06 *)
+Theorem t09_conditional {W} (a q : Obs W) : DecProp -> CountChoice ->
+  JRcompact -> SigmaCompact a ->
+  (agrees_level StableQ a (tagged a q) <-> joint a q).
+(* Necessity: T05 -> previous lemma -> T08. Sufficiency: T07, with no JR. *)
+Admitted.

@@ -1,0 +1,73 @@
+(* UNVERIFIED TEMPLATE — R01. Deterministic trees, unit bit cost, cache reads. *)
+From SURKVII Require Export Substitution.
+Import ListNotations.
+Set Universe Polymorphism.
+Inductive tree := Leaf (b : bool) | Query (i : nat) (zero one : tree).
+Fixpoint answer (t : tree) (x : stream) : bool :=
+  match t with Leaf b => b | Query i z o => if x i then answer o x else answer z x end.
+Fixpoint trace (t : tree) (x : stream) : list nat :=
+  match t with Leaf _ => [] | Query i z o => i :: (if x i then trace o x else trace z x) end.
+Definition parity d (x : stream) := fold_right xorb false (prefix_word d x).
+Definition parity_test d : Obs stream := fun x _ => parity d x.
+(* VII-R01-01 *)
+Lemma tree_trace_local t x y :
+  (forall i, In i (trace t x) -> x i = y i) -> answer t x = answer t y.
+Admitted.
+(* VII-R01-02 *)
+Theorem c08_parity_queries d : 0 < d ->
+  (forall t, (forall x, answer t x = parity d x) ->
+     forall x, d <= length (trace t x)) /\
+  (exists t, forall x, answer t x = parity d x /\ length (trace t x) = d) /\
+  (exists t, forall x, answer t (tagged full (parity_test d) x) = parity d x /\
+                      length (trace t (tagged full (parity_test d) x)) = 1) /\
+  (forall t, (forall x, answer t (tagged full (parity_test d) x) = parity d x) ->
+     forall x, 1 <= length (trace t (tagged full (parity_test d) x))) /\
+  agrees_level FiniteQ full (tagged full (parity_test d)).
+(* Flip one unread bit among 0..d-1; adaptive traces agree. Querying each bit
+   once attains the bound. On extended input the new atom is read at newidx 0.
+   The all-zero world and its single-bit flip at 0 rule out zero reads. *)
+Admitted.
+Definition oldvars p := flat_map
+  (fun i => match slot i with inl j => [j] | inr _ => [] end) (vars p).
+Definition distinct (xs : list nat) := nodup Nat.eq_dec xs.
+(* VII-R01-03 *)
+Lemma support_covers (f : matrix) (h : nat -> form) m i :
+  In i (vars (simulate f h m)) -> In i (oldvars (h m)) \/
+  exists k, In k (newvars (h m)) /\ In i (vars (f (schedule m (h m)) k)).
+Admitted.
+(* VII-R01-04 *)
+Theorem t10_query_budget (f : matrix) (h : nat -> form) m :
+  length (distinct (vars (simulate f h m))) <=
+  length (distinct (oldvars (h m))) +
+  fold_right Nat.add 0 (map (fun k =>
+    length (distinct (vars (f (schedule m (h m)) k))))
+    (distinct (newvars (h m)))).
+Admitted.
+Definition far : Obs stream := fun x k => x (2*k+1).
+Definition input_bound (f : matrix) := forall n k, k <= n ->
+  forall i, In i (vars (f n k)) -> i < n.
+(* VII-R01-05 *)
+Theorem c09_budget : joint full far /\
+  ~ (exists f, good full far f /\ input_bound f).
+(* Positive f_{n,k}=Var (2*k+1). Negative: choose n beyond previous prefix,
+   complete n bits, evaluate the diagonal cell, and force its opposite at
+   2*n+1. The extending words form an infinite stream. *)
+Admitted.
+
+Definition wordWorld (d : nat) := { u : list bool | length u = d }.
+Definition wordObs d : Obs (wordWorld d) := fun w i => nth i (proj1_sig w) false.
+Definition wordParity d : Obs (wordWorld d) := fun w _ => parity d (wordObs d w).
+(* VII-R01-06 *)
+Theorem c08_finite_queries d : 0 < d ->
+  (forall t, (forall w, answer t (wordObs d w) = wordParity d w 0) ->
+       forall w, d <= length (trace t (wordObs d w))) /\
+  (exists t, forall w, answer t (wordObs d w) = wordParity d w 0 /\
+       length (trace t (wordObs d w)) = d) /\
+  (exists t, forall w, answer t (tagged (wordObs d) (wordParity d) w) = wordParity d w 0 /\
+       length (trace t (tagged (wordObs d) (wordParity d) w)) = 1) /\
+  (forall t, (forall w, answer t (tagged (wordObs d) (wordParity d) w) = wordParity d w 0) ->
+       forall w, 1 <= length (trace t (tagged (wordObs d) (wordParity d) w))) /\
+  agrees_level FiniteQ (wordObs d) (tagged (wordObs d) (wordParity d)).
+(* For the finite-model lower bound flip an unread bit in a length-d word,
+   retaining its length proof; the two padded tails stay false. *)
+Admitted.

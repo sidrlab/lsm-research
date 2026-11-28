@@ -1,0 +1,115 @@
+(* UNVERIFIED TEMPLATE — E01, E02, E03. No powerset equality or quotient axiom. *)
+From SURKVII Require Export Levels.
+Import ListNotations.
+Set Universe Polymorphism.
+Definition PullOpen {W} (a b : Obs W) :=
+  forall U : Pred W, OpenQ b U -> StableQ a U.
+Definition GraphCriterion {W} (a q : Obs W) := bitcols DetQ a q /\
+  exists g, ExtStream g /\ Lift a (tagged a q) g /\
+    forall O : Pred stream, RelOpen full (Realizes (tagged a q)) O ->
+      RDelta full (Realizes a) (fun x => O (g x)).
+(* Relative predicates may have any value outside the image. On the image an
+   open is automatically extensional, even at streams equal only pointwise. *)
+(* VII-E01-01 *)
+Lemma realized_lift {W} (a q : Obs W) : DecProp -> bitcols DetQ a q ->
+  exists g, ExtStream g /\ Lift a (tagged a q) g.
+(* For a new bit ask whether some representative has bit true. Pick no world
+   in Type. Fill unrealized inputs consistently, respecting eqs. *)
+Admitted.
+(* VII-E01-02 *)
+Lemma open_is_stable {W} (b : Obs W) U : DecProp -> OpenQ b U -> StableQ b U.
+(* Enumerate prefix words; at stage n disjoin the first n good cylinders. *)
+Admitted.
+(* VII-E01-03 *)
+Lemma pull_closed_sigma {W} (a b : Obs W) : DecProp -> PullOpen a b ->
+  forall K, ClosedQ b K -> RSigma a whole K.
+Admitted.
+(* VII-E01-04 *)
+Lemma pull_delta_delta {W} (a b : Obs W) : DecProp -> CountChoice ->
+  PullOpen a b -> forall P, RDelta b whole P -> RDelta a whole P.
+(* For each closed member obtain an old closed cover; use countable choice
+   explicitly and flatten pairs. Repeat for the second colour. *)
+Admitted.
+Definition on_image {W} (a : Obs W) (P : Pred W) : Pred stream :=
+  fun x => exists w, eqs x (a w) /\ P w.
+(* VII-E01-05 *)
+Lemma open_image_descent {W} (a : Obs W) U :
+  OpenQ a U -> RelOpen full (Realizes a) (on_image a U).
+(* The prefix witness at a representative also works for every other name. *)
+Admitted.
+(* VII-E01-06 *)
+Lemma delta_image_descent {W} (a : Obs W) U : DecProp -> CountChoice ->
+  RDelta a whole U -> RDelta full (Realizes a) (on_image a U).
+(* A relatively closed set is saturated classically. Transport the two
+   closed covers, proving image(complement) = complement(image) ON Realizes. *)
+Admitted.
+(* VII-E01-07 *)
+Lemma delta_image_pull {W} (a : Obs W) V :
+  RDelta full (Realizes a) V -> RDelta a whole (fun w => V (a w)).
+Admitted.
+(* VII-E01-08 *)
+Lemma pull_profile_equiv {W} (a q : Obs W) : DecProp -> CountChoice ->
+  (PullOpen a (tagged a q) <-> GraphCriterion a q).
+(* Transport relative opens and closed covers along the onto map W -> image.
+   Use images of saturated sets; pullback of an arbitrary relative open is
+   open. Each q_k is a tagged cylinder; (old,new) is encoded by slot. *)
+Admitted.
+(* VII-E01-09 *)
+Theorem t05_open {W} (a q : Obs W) : DecProp -> CountChoice ->
+  (agrees_level StableQ a (tagged a q) <-> PullOpen a (tagged a q)).
+Admitted.
+(* VII-E01-10 *)
+Theorem t05_graph {W} (a q : Obs W) : DecProp -> CountChoice ->
+  (agrees_level StableQ a (tagged a q) <-> GraphCriterion a q).
+Admitted.
+(* VII-E01-11 *)
+Theorem t04_finite {W} (a q : Obs W) :
+  (agrees_level FiniteQ a (tagged a q) <-> bitcols FiniteQ a q).
+Admitted.
+(* VII-E01-12 *)
+Theorem t04_local {W} (a q : Obs W) :
+  (agrees_level LocalQ a (tagged a q) <-> bitcols LocalQ a q).
+Admitted.
+(* VII-E01-13 *)
+Theorem t04_det {W} (a q : Obs W) :
+  agrees_level DetQ a (tagged a q) <-> bitcols DetQ a q.
+Admitted.
+(* VII-E01-14 *)
+Theorem t04_target {W} (a q : Obs W) P : DecProp -> (DetQ (tagged a q) P <->
+  forall w v, badpair a P w v -> exists k, q w k <> q v k).
+Admitted.
+(* VII-E01-15 *)
+Theorem t04_old_truth {W} (a q : Obs W) p w :
+  ev (subst (fun i => Var (oldidx i)) p) (tagged a q w) = ev p (a w).
+Admitted.
+Definition entails {W} (a : Obs W) (G : list form) (p : form) :=
+  forall w, (forall t, In t G -> ev t (a w) = true) -> ev p (a w) = true.
+Definition rename_old p := subst (fun i => Var (oldidx i)) p.
+(* VII-E01-16 *)
+Lemma old_consequence {W} (a q : Obs W) G p :
+  entails a G p <-> entails (tagged a q) (map rename_old G) (rename_old p).
+Admitted.
+Definition update {W} (U : Pred W) (q : W -> bool) b : Pred W :=
+  fun w => U w /\ q w = b.
+(* VII-E01-17 *)
+Lemma actual_read {W} (U : Pred W) q b w :
+  U w -> q w = b -> update U q b w /\ inclP (update U q b) U.
+Admitted.
+Definition padded {W} (q : Obs W) d : Obs W :=
+  fun w k => if Nat.ltb k d then q w k else false.
+(* VII-E01-18 *)
+Theorem t06_finite_extension {W} (a q : Obs W) d :
+  (agrees_level StableQ a (tagged a (padded q d)) <->
+   forall k, k < d -> StableQ a (atomP q k)).
+(* Pick d witnessing sequences, use the maximum of d local thresholds; d=0
+   uses only old atoms and constants. Can also invoke T07 after integration. *)
+Admitted.
+
+(* VII-E01-19 *)
+Theorem all_four {W} (a q : Obs W) : CountChoice ->
+  ((agrees_level FiniteQ a (tagged a q) /\ agrees_level LocalQ a (tagged a q) /\
+    agrees_level StableQ a (tagged a q) /\ agrees_level DetQ a (tagged a q)) <->
+   bitcols FiniteQ a q).
+(* One countable choice of exact formulas rewrites every stage at once.
+   Necessity already follows from the finite component. *)
+Admitted.

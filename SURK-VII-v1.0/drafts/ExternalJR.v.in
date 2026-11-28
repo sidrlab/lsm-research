@@ -1,0 +1,35 @@
+(* UNVERIFIED TEMPLATE — XJR. Standalone external theorem, restricted to the
+   precise compact-domain / Cantor-codomain instance used in VII-T09. *)
+From SURKVII Require Import DescriptiveSpec.
+Set Universe Polymorphism.
+Definition EventuallyZero (x : stream) := exists n, forall i, n <= i -> x i = false.
+(* VII-XJR-01 *)
+Lemma fin_not_delta : DecProp -> ~ RDelta full whole EventuallyZero.
+(* Complement is INF. Diagonal prefix construction excludes a stabilizing
+   binary learner; convert delta to learner with delta_stable. This part can
+   share a proved lower-bound module with C03, without importing T09. *)
+Admitted.
+(* VII-XJR-02 *)
+Lemma reduced_delta K (h : stream -> stream) (P : Pred stream) :
+  DecProp -> CountChoice -> (forall x, K (h x)) -> cont_on whole h ->
+  RDelta full K P -> RDelta full whole (fun x => P (h x)).
+Admitted.
+(* VII-XJR-03 *)
+Lemma jr_bad_reduction : DecProp -> CountChoice -> DepChoice ->
+  forall K g, extset K -> ExtStream g -> Compact full K ->
+  (forall U, OpenQ full U -> RSigma full K (fun x => U (g x))) ->
+  ~ Pieces K g ->
+  exists (u : Pred stream) (h : stream -> stream),
+    OpenQ full u /\ cont_on whole h /\
+    (forall x, K (h x)) /\ (forall x, EventuallyZero x <-> u (g (h x))).
+(* Hard external obligation. Use the corrected proof by Kacena, Motto Ros
+   and Semmes, Lemma 5 / metric Theorem 1. Track closed witnesses, fresh
+   open targets, irreducibility, nested neighbourhoods with vanishing
+   diameter and branch limits in compact K. Or instantiate an audited
+   library theorem with compact metrizable K and Cantor target. In either
+   route verify truth directions and FIN polarity. *)
+Admitted.
+(* VII-XJR-04 *)
+Theorem jr_compact_independent : DecProp -> CountChoice -> DepChoice -> JRcompact.
+(* A bad reduction pulls the purported delta preimage back to FIN. *)
+Admitted.
