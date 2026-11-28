@@ -47,5 +47,6 @@ LSM Research — независимый исследовательский ре�
 Проверены 70 утверждений об обновлении знаний, сертификатах, будущих наблюдениях и ревизии. [Математическая глава](SURK-V-v1.0/FOUNDATIONS.md) · [Валидация](SURK-V-v1.0/VALIDATION.md) · [Журнал проверки шести библиотек](verification/surk-v/rocq.txt)
 
 
-## SURK-VI (рабочая редакция)
-[Теория](SURK-VI-v1.0/FOUNDATIONS.md) · [Валидация](SURK-VI-v1.0/VALIDATION.md).
+## SURK-VI · структурная взаимодополняемость
+
+Проверены VI-T01–T11 и C01–C06. [Теория](SURK-VI-v1.0/FOUNDATIONS.md) · [Валидация](SURK-VI-v1.0/VALIDATION.md).
