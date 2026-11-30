@@ -83,6 +83,17 @@
     "Resources.v",
     "Semantics.v",
     "Streams.v",
-    "Substitution.v"
+    "Substitution.v",
+    "Blocks.v",
+    "Numeric.v",
+    "Search.v",
+    "Arithmetic.v",
+    "Interpreter.v",
+    "FormulaFold.v",
+    "Effective.v",
+    "Specialize.v",
+    "Limit.v",
+    "Assembly.v",
+    "C02.v"
   ]
 }
