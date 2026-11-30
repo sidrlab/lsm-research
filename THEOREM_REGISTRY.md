@@ -1,14 +1,10 @@
 # Реестр теорем
 
-## SURK-VII · второй цикл, изолированные доказательства
+## SURK-VII · зарегистрированные доказательства
 
-На SHA `defabddb0d2976b798b0127d7f528b3d4300aab4` во временной копии проверены все семь исходных типов A02, четыре типа XSH-05–08 и AS01-02. Теоремы `c02_stable_iff_lpo`, `c02_original_iff_lpo` и `c02_event_with_lpo` уточняют оставшуюся VII-M01-02. В 11 шаблонах 150 именованных доказательств. Автоматический реестр внизу страницы учитывает только 651 зарегистрированное доказательство. [Типы и доказательства по каждому ID](SURK-VII-v1.0/PROOF_PLAN_ROUND2.md) · [Команды и статус проверки](VERIFICATION_REPORT.md)
+В формальном снимке `9488d7a91e96f886df25c6a55b199f26bfeb0b9f` приняты все семь исходных типов A02, четыре типа XSH-05–08 и AS01-02. В зарегистрированном `SURKVII.C02` проверены `c02_stable_iff_lpo`, `c02_original_iff_lpo` и `c02_event_with_lpo`. Последняя теорема закрывает VII-M01-02 в авторском уточнённом профиле. Всего закрыты 116 обязательств, из них 115 с исходными типами. [Типы по ID](SURK-VII-v1.0/OBLIGATIONS.md) · [C02](SURK-VII-v1.0/formal/C02.v)
 
-## SURK-VII · проверенные профили и открытые цели
-
-По плану VII приняты 103 из 116 целей с исходными сигнатурами. В автоматическом реестре 282 новых именованных доказательства, включая вспомогательные леммы. Компактная декомпозиция Джейна — Роджерса проверена самостоятельно и используется в итоговой T09. Строгость скачка доказана для согласованной машины. Для C02 в исходной сигнатуре и эффективных частей T10–T11/C10 остаются открытые цели. [Карта авторских результатов](SURK-VII-v1.0/VALIDATION.md) · [Реестр обязательств](SURK-VII-v1.0/OBLIGATIONS.md)
-
-Авторские результаты по идентификаторам, их происхождение и сопоставление с литературой доступны в [реестре научной новизны](NOVELTY_REGISTRY.md).
+Автоматический реестр включает 432 доказательства SURK-VII, из которых 150 добавлены при интеграции второго цикла. Самостоятельные Джейна — Роджерса, Шёнфилд и строгость скачка входят в зарегистрированный корпус. Точность соответствия 12 теорем и 13 контрмоделей зафиксирована по каждому ID. [Карта главы](SURK-VII-v1.0/VALIDATION.md) · [Научная оценка](NOVELTY_REGISTRY.md)
 
 ## GSF и SURK-I–III
 
@@ -500,6 +496,47 @@ VI-T01–T11 и C01–C06 имеют доказательства в корпу�
 | `SURKVI.Walks.single_cycle_per_chord` | [SURK-VI-v1.0/formal/Walks.v:260](SURK-VI-v1.0/formal/Walks.v#L260) | проверено |
 | `SURKVI.Walks.integrate_bridge` | [SURK-VI-v1.0/formal/Walks.v:280](SURK-VI-v1.0/formal/Walks.v#L280) | проверено |
 | `SURKVI.Walks.bipartite_additive_iff_exact` | [SURK-VI-v1.0/formal/Walks.v:309](SURK-VI-v1.0/formal/Walks.v#L309) | проверено |
+| `SURKVII.Arithmetic.r_pred` | [SURK-VII-v1.0/formal/Arithmetic.v:6](SURK-VII-v1.0/formal/Arithmetic.v#L6) | проверено |
+| `SURKVII.Arithmetic.r_add` | [SURK-VII-v1.0/formal/Arithmetic.v:16](SURK-VII-v1.0/formal/Arithmetic.v#L16) | проверено |
+| `SURKVII.Arithmetic.r_sub` | [SURK-VII-v1.0/formal/Arithmetic.v:22](SURK-VII-v1.0/formal/Arithmetic.v#L22) | проверено |
+| `SURKVII.Arithmetic.r_mul` | [SURK-VII-v1.0/formal/Arithmetic.v:28](SURK-VII-v1.0/formal/Arithmetic.v#L28) | проверено |
+| `SURKVII.Arithmetic.r_tri` | [SURK-VII-v1.0/formal/Arithmetic.v:35](SURK-VII-v1.0/formal/Arithmetic.v#L35) | проверено |
+| `SURKVII.Arithmetic.r_pack` | [SURK-VII-v1.0/formal/Arithmetic.v:42](SURK-VII-v1.0/formal/Arithmetic.v#L42) | проверено |
+| `SURKVII.Arithmetic.tri_step` | [SURK-VII-v1.0/formal/Arithmetic.v:49](SURK-VII-v1.0/formal/Arithmetic.v#L49) | проверено |
+| `SURKVII.Arithmetic.tri_mono` | [SURK-VII-v1.0/formal/Arithmetic.v:51](SURK-VII-v1.0/formal/Arithmetic.v#L51) | проверено |
+| `SURKVII.Arithmetic.diag_bounds` | [SURK-VII-v1.0/formal/Arithmetic.v:53](SURK-VII-v1.0/formal/Arithmetic.v#L53) | проверено |
+| `SURKVII.Arithmetic.diagonal_pack` | [SURK-VII-v1.0/formal/Arithmetic.v:58](SURK-VII-v1.0/formal/Arithmetic.v#L58) | проверено |
+| `SURKVII.Arithmetic.left_formula` | [SURK-VII-v1.0/formal/Arithmetic.v:67](SURK-VII-v1.0/formal/Arithmetic.v#L67) | проверено |
+| `SURKVII.Arithmetic.right_formula` | [SURK-VII-v1.0/formal/Arithmetic.v:72](SURK-VII-v1.0/formal/Arithmetic.v#L72) | проверено |
+| `SURKVII.Arithmetic.r_eqcase` | [SURK-VII-v1.0/formal/Arithmetic.v:78](SURK-VII-v1.0/formal/Arithmetic.v#L78) | проверено |
+| `SURKVII.Arithmetic.r_lecase` | [SURK-VII-v1.0/formal/Arithmetic.v:85](SURK-VII-v1.0/formal/Arithmetic.v#L85) | проверено |
+| `SURKVII.Arithmetic.r_diag` | [SURK-VII-v1.0/formal/Arithmetic.v:91](SURK-VII-v1.0/formal/Arithmetic.v#L91) | проверено |
+| `SURKVII.Arithmetic.r_left` | [SURK-VII-v1.0/formal/Arithmetic.v:102](SURK-VII-v1.0/formal/Arithmetic.v#L102) | проверено |
+| `SURKVII.Arithmetic.r_right` | [SURK-VII-v1.0/formal/Arithmetic.v:104](SURK-VII-v1.0/formal/Arithmetic.v#L104) | проверено |
+| `SURKVII.Arithmetic.r_div` | [SURK-VII-v1.0/formal/Arithmetic.v:107](SURK-VII-v1.0/formal/Arithmetic.v#L107) | проверено |
+| `SURKVII.Arithmetic.r_mod` | [SURK-VII-v1.0/formal/Arithmetic.v:123](SURK-VII-v1.0/formal/Arithmetic.v#L123) | проверено |
+| `SURKVII.Arithmetic.left_pack` | [SURK-VII-v1.0/formal/Arithmetic.v:128](SURK-VII-v1.0/formal/Arithmetic.v#L128) | проверено |
+| `SURKVII.Arithmetic.right_pack` | [SURK-VII-v1.0/formal/Arithmetic.v:130](SURK-VII-v1.0/formal/Arithmetic.v#L130) | проверено |
+| `SURKVII.Assembly.c10_with_verified_jumps` | [SURK-VII-v1.0/formal/Assembly.v:6](SURK-VII-v1.0/formal/Assembly.v#L6) | проверено |
+| `SURKVII.Blocks.placed_cat` | [SURK-VII-v1.0/formal/Blocks.v:12](SURK-VII-v1.0/formal/Blocks.v#L12) | проверено |
+| `SURKVII.Blocks.assemble_placed` | [SURK-VII-v1.0/formal/Blocks.v:19](SURK-VII-v1.0/formal/Blocks.v#L19) | проверено |
+| `SURKVII.Blocks.program_placed` | [SURK-VII-v1.0/formal/Blocks.v:27](SURK-VII-v1.0/formal/Blocks.v#L27) | проверено |
+| `SURKVII.Blocks.reach_refl` | [SURK-VII-v1.0/formal/Blocks.v:34](SURK-VII-v1.0/formal/Blocks.v#L34) | проверено |
+| `SURKVII.Blocks.reach_one` | [SURK-VII-v1.0/formal/Blocks.v:36](SURK-VII-v1.0/formal/Blocks.v#L36) | проверено |
+| `SURKVII.Blocks.reach_trans` | [SURK-VII-v1.0/formal/Blocks.v:38](SURK-VII-v1.0/formal/Blocks.v#L38) | проверено |
+| `SURKVII.Blocks.steps_fuel` | [SURK-VII-v1.0/formal/Blocks.v:42](SURK-VII-v1.0/formal/Blocks.v#L42) | проверено |
+| `SURKVII.Blocks.reach_return` | [SURK-VII-v1.0/formal/Blocks.v:49](SURK-VII-v1.0/formal/Blocks.v#L49) | проверено |
+| `SURKVII.Blocks.phys_inj` | [SURK-VII-v1.0/formal/Blocks.v:57](SURK-VII-v1.0/formal/Blocks.v#L57) | проверено |
+| `SURKVII.Blocks.phys_spare` | [SURK-VII-v1.0/formal/Blocks.v:59](SURK-VII-v1.0/formal/Blocks.v#L59) | проверено |
+| `SURKVII.Blocks.write_same` | [SURK-VII-v1.0/formal/Blocks.v:62](SURK-VII-v1.0/formal/Blocks.v#L62) | проверено |
+| `SURKVII.Blocks.represents_write` | [SURK-VII-v1.0/formal/Blocks.v:64](SURK-VII-v1.0/formal/Blocks.v#L64) | проверено |
+| `SURKVII.Blocks.inc_step` | [SURK-VII-v1.0/formal/Blocks.v:101](SURK-VII-v1.0/formal/Blocks.v#L101) | проверено |
+| `SURKVII.Blocks.ask_step` | [SURK-VII-v1.0/formal/Blocks.v:107](SURK-VII-v1.0/formal/Blocks.v#L107) | проверено |
+| `SURKVII.Blocks.goto_step` | [SURK-VII-v1.0/formal/Blocks.v:113](SURK-VII-v1.0/formal/Blocks.v#L113) | проверено |
+| `SURKVII.Blocks.lower_correct` | [SURK-VII-v1.0/formal/Blocks.v:117](SURK-VII-v1.0/formal/Blocks.v#L117) | проверено |
+| `SURKVII.Blocks.after_one` | [SURK-VII-v1.0/formal/Blocks.v:166](SURK-VII-v1.0/formal/Blocks.v#L166) | проверено |
+| `SURKVII.Blocks.lower_reflect` | [SURK-VII-v1.0/formal/Blocks.v:169](SURK-VII-v1.0/formal/Blocks.v#L169) | проверено |
+| `SURKVII.Blocks.exec_unique` | [SURK-VII-v1.0/formal/Blocks.v:216](SURK-VII-v1.0/formal/Blocks.v#L216) | проверено |
 | `SURKVII.Boundaries.tail_eval` | [SURK-VII-v1.0/formal/Boundaries.v:18](SURK-VII-v1.0/formal/Boundaries.v#L18) | проверено |
 | `SURKVII.Boundaries.restrict_left` | [SURK-VII-v1.0/formal/Boundaries.v:22](SURK-VII-v1.0/formal/Boundaries.v#L22) | проверено |
 | `SURKVII.Boundaries.restrict_right` | [SURK-VII-v1.0/formal/Boundaries.v:24](SURK-VII-v1.0/formal/Boundaries.v#L24) | проверено |
@@ -517,12 +554,33 @@ VI-T01–T11 и C01–C06 имеют доказательства в корпу�
 | `SURKVII.Boundaries.t03_many_targets` | [SURK-VII-v1.0/formal/Boundaries.v:160](SURK-VII-v1.0/formal/Boundaries.v#L160) | проверено |
 | `SURKVII.Boundaries.hidden_bit_shared` | [SURK-VII-v1.0/formal/Boundaries.v:178](SURK-VII-v1.0/formal/Boundaries.v#L178) | проверено |
 | `SURKVII.Boundaries.t03_separate_pair` | [SURK-VII-v1.0/formal/Boundaries.v:186](SURK-VII-v1.0/formal/Boundaries.v#L186) | проверено |
+| `SURKVII.C02.lpo_usual` | [SURK-VII-v1.0/formal/C02.v:8](SURK-VII-v1.0/formal/C02.v#L8) | проверено |
+| `SURKVII.C02.decprop_stream_lpo` | [SURK-VII-v1.0/formal/C02.v:16](SURK-VII-v1.0/formal/C02.v#L16) | проверено |
+| `SURKVII.C02.lpo_prefix_settles` | [SURK-VII-v1.0/formal/C02.v:19](SURK-VII-v1.0/formal/C02.v#L19) | проверено |
+| `SURKVII.C02.c02_stable_iff_lpo` | [SURK-VII-v1.0/formal/C02.v:30](SURK-VII-v1.0/formal/C02.v#L30) | проверено |
+| `SURKVII.C02.c02_event_with_lpo` | [SURK-VII-v1.0/formal/C02.v:38](SURK-VII-v1.0/formal/C02.v#L38) | проверено |
+| `SURKVII.C02.c02_original_iff_lpo` | [SURK-VII-v1.0/formal/C02.v:42](SURK-VII-v1.0/formal/C02.v#L42) | проверено |
 | `SURKVII.CompactBridge.compact_closed_piece` | [SURK-VII-v1.0/formal/CompactBridge.v:7](SURK-VII-v1.0/formal/CompactBridge.v#L7) | проверено |
 | `SURKVII.CompactBridge.restrict_delta` | [SURK-VII-v1.0/formal/CompactBridge.v:34](SURK-VII-v1.0/formal/CompactBridge.v#L34) | проверено |
 | `SURKVII.CompactBridge.glue_compact_pair` | [SURK-VII-v1.0/formal/CompactBridge.v:46](SURK-VII-v1.0/formal/CompactBridge.v#L46) | проверено |
 | `SURKVII.CompactBridge.flatten_pieces` | [SURK-VII-v1.0/formal/CompactBridge.v:72](SURK-VII-v1.0/formal/CompactBridge.v#L72) | проверено |
 | `SURKVII.CompactBridge.jr_to_finite_cover` | [SURK-VII-v1.0/formal/CompactBridge.v:103](SURK-VII-v1.0/formal/CompactBridge.v#L103) | проверено |
 | `SURKVII.CompactBridge.t09_conditional` | [SURK-VII-v1.0/formal/CompactBridge.v:128](SURK-VII-v1.0/formal/CompactBridge.v#L128) | проверено |
+| `SURKVII.Effective.old_syntax_compiler` | [SURK-VII-v1.0/formal/Effective.v:9](SURK-VII-v1.0/formal/Effective.v#L9) | проверено |
+| `SURKVII.Effective.guarded_rule` | [SURK-VII-v1.0/formal/Effective.v:22](SURK-VII-v1.0/formal/Effective.v#L22) | проверено |
+| `SURKVII.Effective.replace_rules` | [SURK-VII-v1.0/formal/Effective.v:28](SURK-VII-v1.0/formal/Effective.v#L28) | проверено |
+| `SURKVII.Effective.subst_agrees` | [SURK-VII-v1.0/formal/Effective.v:37](SURK-VII-v1.0/formal/Effective.v#L37) | проверено |
+| `SURKVII.Effective.guard_on_formula` | [SURK-VII-v1.0/formal/Effective.v:45](SURK-VII-v1.0/formal/Effective.v#L45) | проверено |
+| `SURKVII.Effective.simulation_compiler` | [SURK-VII-v1.0/formal/Effective.v:53](SURK-VII-v1.0/formal/Effective.v#L53) | проверено |
+| `SURKVII.Effective.t10_effective` | [SURK-VII-v1.0/formal/Effective.v:66](SURK-VII-v1.0/formal/Effective.v#L66) | проверено |
+| `SURKVII.Effective.eval_rules` | [SURK-VII-v1.0/formal/Effective.v:80](SURK-VII-v1.0/formal/Effective.v#L80) | проверено |
+| `SURKVII.Effective.on_singleton_correct` | [SURK-VII-v1.0/formal/Effective.v:82](SURK-VII-v1.0/formal/Effective.v#L82) | проверено |
+| `SURKVII.Effective.singleton_code_exact` | [SURK-VII-v1.0/formal/Effective.v:93](SURK-VII-v1.0/formal/Effective.v#L93) | проверено |
+| `SURKVII.Effective.singleton_generator` | [SURK-VII-v1.0/formal/Effective.v:103](SURK-VII-v1.0/formal/Effective.v#L103) | проверено |
+| `SURKVII.Effective.t11_singletons` | [SURK-VII-v1.0/formal/Effective.v:118](SURK-VII-v1.0/formal/Effective.v#L118) | проверено |
+| `SURKVII.Effective.c10_conditional` | [SURK-VII-v1.0/formal/Effective.v:129](SURK-VII-v1.0/formal/Effective.v#L129) | проверено |
+| `SURKVII.Effective.t11_shoenfield_conditional` | [SURK-VII-v1.0/formal/Effective.v:140](SURK-VII-v1.0/formal/Effective.v#L140) | проверено |
+| `SURKVII.Effective.c10_no_computable_modulus` | [SURK-VII-v1.0/formal/Effective.v:143](SURK-VII-v1.0/formal/Effective.v#L143) | проверено |
 | `SURKVII.Extension.realized_lift` | [SURK-VII-v1.0/formal/Extension.v:15](SURK-VII-v1.0/formal/Extension.v#L15) | проверено |
 | `SURKVII.Extension.open_is_stable` | [SURK-VII-v1.0/formal/Extension.v:35](SURK-VII-v1.0/formal/Extension.v#L35) | проверено |
 | `SURKVII.Extension.sigma_equiv` | [SURK-VII-v1.0/formal/Extension.v:55](SURK-VII-v1.0/formal/Extension.v#L55) | проверено |
@@ -582,6 +640,51 @@ VI-T01–T11 и C01–C06 имеют доказательства в корпу�
 | `SURKVII.ExternalJR.branch_prefix` | [SURK-VII-v1.0/formal/ExternalJR.v:222](SURK-VII-v1.0/formal/ExternalJR.v#L222) | проверено |
 | `SURKVII.ExternalJR.jr_bad_reduction` | [SURK-VII-v1.0/formal/ExternalJR.v:229](SURK-VII-v1.0/formal/ExternalJR.v#L229) | проверено |
 | `SURKVII.ExternalJR.jr_compact_independent` | [SURK-VII-v1.0/formal/ExternalJR.v:302](SURK-VII-v1.0/formal/ExternalJR.v#L302) | проверено |
+| `SURKVII.FormulaFold.dis_div` | [SURK-VII-v1.0/formal/FormulaFold.v:25](SURK-VII-v1.0/formal/FormulaFold.v#L25) | проверено |
+| `SURKVII.FormulaFold.node_valid` | [SURK-VII-v1.0/formal/FormulaFold.v:30](SURK-VII-v1.0/formal/FormulaFold.v#L30) | проверено |
+| `SURKVII.FormulaFold.history_valid` | [SURK-VII-v1.0/formal/FormulaFold.v:51](SURK-VII-v1.0/formal/FormulaFold.v#L51) | проверено |
+| `SURKVII.FormulaFold.fold_code_valid` | [SURK-VII-v1.0/formal/FormulaFold.v:59](SURK-VII-v1.0/formal/FormulaFold.v#L59) | проверено |
+| `SURKVII.FormulaFold.r_lookup` | [SURK-VII-v1.0/formal/FormulaFold.v:74](SURK-VII-v1.0/formal/FormulaFold.v#L74) | проверено |
+| `SURKVII.FormulaFold.r_node` | [SURK-VII-v1.0/formal/FormulaFold.v:77](SURK-VII-v1.0/formal/FormulaFold.v#L77) | проверено |
+| `SURKVII.FormulaFold.r_fold_code` | [SURK-VII-v1.0/formal/FormulaFold.v:89](SURK-VII-v1.0/formal/FormulaFold.v#L89) | проверено |
+| `SURKVII.FormulaFold.syntax_rules` | [SURK-VII-v1.0/formal/FormulaFold.v:102](SURK-VII-v1.0/formal/FormulaFold.v#L102) | проверено |
+| `SURKVII.FormulaFold.syntax_valid` | [SURK-VII-v1.0/formal/FormulaFold.v:104](SURK-VII-v1.0/formal/FormulaFold.v#L104) | проверено |
+| `SURKVII.FormulaFold.slot_mod` | [SURK-VII-v1.0/formal/FormulaFold.v:107](SURK-VII-v1.0/formal/FormulaFold.v#L107) | проверено |
+| `SURKVII.FormulaFold.max_append` | [SURK-VII-v1.0/formal/FormulaFold.v:116](SURK-VII-v1.0/formal/FormulaFold.v#L116) | проверено |
+| `SURKVII.FormulaFold.width_valid` | [SURK-VII-v1.0/formal/FormulaFold.v:119](SURK-VII-v1.0/formal/FormulaFold.v#L119) | проверено |
+| `SURKVII.FormulaFold.r_max` | [SURK-VII-v1.0/formal/FormulaFold.v:127](SURK-VII-v1.0/formal/FormulaFold.v#L127) | проверено |
+| `SURKVII.FormulaFold.width_rules` | [SURK-VII-v1.0/formal/FormulaFold.v:132](SURK-VII-v1.0/formal/FormulaFold.v#L132) | проверено |
+| `SURKVII.Interpreter.r_iter` | [SURK-VII-v1.0/formal/Interpreter.v:7](SURK-VII-v1.0/formal/Interpreter.v#L7) | проверено |
+| `SURKVII.Interpreter.r_fetch` | [SURK-VII-v1.0/formal/Interpreter.v:16](SURK-VII-v1.0/formal/Interpreter.v#L16) | проверено |
+| `SURKVII.Interpreter.fetch_head` | [SURK-VII-v1.0/formal/Interpreter.v:20](SURK-VII-v1.0/formal/Interpreter.v#L20) | проверено |
+| `SURKVII.Interpreter.fetch_tail` | [SURK-VII-v1.0/formal/Interpreter.v:22](SURK-VII-v1.0/formal/Interpreter.v#L22) | проверено |
+| `SURKVII.Interpreter.fetch_table` | [SURK-VII-v1.0/formal/Interpreter.v:24](SURK-VII-v1.0/formal/Interpreter.v#L24) | проверено |
+| `SURKVII.Interpreter.in_loop` | [SURK-VII-v1.0/formal/Interpreter.v:31](SURK-VII-v1.0/formal/Interpreter.v#L31) | проверено |
+| `SURKVII.Interpreter.with_arg` | [SURK-VII-v1.0/formal/Interpreter.v:34](SURK-VII-v1.0/formal/Interpreter.v#L34) | проверено |
+| `SURKVII.Interpreter.r_table` | [SURK-VII-v1.0/formal/Interpreter.v:45](SURK-VII-v1.0/formal/Interpreter.v#L45) | проверено |
+| `SURKVII.Interpreter.fetch_instruction` | [SURK-VII-v1.0/formal/Interpreter.v:56](SURK-VII-v1.0/formal/Interpreter.v#L56) | проверено |
+| `SURKVII.Interpreter.r_instr` | [SURK-VII-v1.0/formal/Interpreter.v:62](SURK-VII-v1.0/formal/Interpreter.v#L62) | проверено |
+| `SURKVII.Interpreter.reg_at_make` | [SURK-VII-v1.0/formal/Interpreter.v:71](SURK-VII-v1.0/formal/Interpreter.v#L71) | проверено |
+| `SURKVII.Interpreter.set_matches` | [SURK-VII-v1.0/formal/Interpreter.v:94](SURK-VII-v1.0/formal/Interpreter.v#L94) | проверено |
+| `SURKVII.Interpreter.tick_busy` | [SURK-VII-v1.0/formal/Interpreter.v:100](SURK-VII-v1.0/formal/Interpreter.v#L100) | проверено |
+| `SURKVII.Interpreter.done_fixed` | [SURK-VII-v1.0/formal/Interpreter.v:117](SURK-VII-v1.0/formal/Interpreter.v#L117) | проверено |
+| `SURKVII.Interpreter.done_iter` | [SURK-VII-v1.0/formal/Interpreter.v:119](SURK-VII-v1.0/formal/Interpreter.v#L119) | проверено |
+| `SURKVII.Interpreter.bounded_correct` | [SURK-VII-v1.0/formal/Interpreter.v:121](SURK-VII-v1.0/formal/Interpreter.v#L121) | проверено |
+| `SURKVII.Interpreter.r_reg` | [SURK-VII-v1.0/formal/Interpreter.v:134](SURK-VII-v1.0/formal/Interpreter.v#L134) | проверено |
+| `SURKVII.Interpreter.r_set` | [SURK-VII-v1.0/formal/Interpreter.v:137](SURK-VII-v1.0/formal/Interpreter.v#L137) | проверено |
+| `SURKVII.Interpreter.r_start` | [SURK-VII-v1.0/formal/Interpreter.v:146](SURK-VII-v1.0/formal/Interpreter.v#L146) | проверено |
+| `SURKVII.Interpreter.r_busy` | [SURK-VII-v1.0/formal/Interpreter.v:151](SURK-VII-v1.0/formal/Interpreter.v#L151) | проверено |
+| `SURKVII.Interpreter.r_done` | [SURK-VII-v1.0/formal/Interpreter.v:153](SURK-VII-v1.0/formal/Interpreter.v#L153) | проверено |
+| `SURKVII.Interpreter.r_transition` | [SURK-VII-v1.0/formal/Interpreter.v:155](SURK-VII-v1.0/formal/Interpreter.v#L155) | проверено |
+| `SURKVII.Interpreter.lift_callback` | [SURK-VII-v1.0/formal/Interpreter.v:179](SURK-VII-v1.0/formal/Interpreter.v#L179) | проверено |
+| `SURKVII.Interpreter.r_bounded` | [SURK-VII-v1.0/formal/Interpreter.v:185](SURK-VII-v1.0/formal/Interpreter.v#L185) | проверено |
+| `SURKVII.Interpreter.r_call_virtual` | [SURK-VII-v1.0/formal/Interpreter.v:198](SURK-VII-v1.0/formal/Interpreter.v#L198) | проверено |
+| `SURKVII.Interpreter.r_call_empty` | [SURK-VII-v1.0/formal/Interpreter.v:217](SURK-VII-v1.0/formal/Interpreter.v#L217) | проверено |
+| `SURKVII.Interpreter.r_call_same` | [SURK-VII-v1.0/formal/Interpreter.v:220](SURK-VII-v1.0/formal/Interpreter.v#L220) | проверено |
+| `SURKVII.Interpreter.computes_compose` | [SURK-VII-v1.0/formal/Interpreter.v:223](SURK-VII-v1.0/formal/Interpreter.v#L223) | проверено |
+| `SURKVII.Interpreter.ordinary_bounded_index` | [SURK-VII-v1.0/formal/Interpreter.v:229](SURK-VII-v1.0/formal/Interpreter.v#L229) | проверено |
+| `SURKVII.Interpreter.r_z` | [SURK-VII-v1.0/formal/Interpreter.v:239](SURK-VII-v1.0/formal/Interpreter.v#L239) | проверено |
+| `SURKVII.Interpreter.packed_output` | [SURK-VII-v1.0/formal/Interpreter.v:245](SURK-VII-v1.0/formal/Interpreter.v#L245) | проверено |
 | `SURKVII.JointApprox.choice_matrix` | [SURK-VII-v1.0/formal/JointApprox.v:16](SURK-VII-v1.0/formal/JointApprox.v#L16) | проверено |
 | `SURKVII.JointApprox.increasing_mono` | [SURK-VII-v1.0/formal/JointApprox.v:23](SURK-VII-v1.0/formal/JointApprox.v#L23) | проверено |
 | `SURKVII.JointApprox.coherent_closed` | [SURK-VII-v1.0/formal/JointApprox.v:29](SURK-VII-v1.0/formal/JointApprox.v#L29) | проверено |
@@ -682,6 +785,14 @@ VI-T01–T11 и C01–C06 имеют доказательства в корпу�
 | `SURKVII.Levels.t02_countable` | [SURK-VII-v1.0/formal/Levels.v:293](SURK-VII-v1.0/formal/Levels.v#L293) | проверено |
 | `SURKVII.Levels.compact_is_closed` | [SURK-VII-v1.0/formal/Levels.v:312](SURK-VII-v1.0/formal/Levels.v#L312) | проверено |
 | `SURKVII.Levels.t02_finite_image` | [SURK-VII-v1.0/formal/Levels.v:331](SURK-VII-v1.0/formal/Levels.v#L331) | проверено |
+| `SURKVII.Limit.diff_zero` | [SURK-VII-v1.0/formal/Limit.v:9](SURK-VII-v1.0/formal/Limit.v#L9) | проверено |
+| `SURKVII.Limit.parameterized_change_search` | [SURK-VII-v1.0/formal/Limit.v:13](SURK-VII-v1.0/formal/Limit.v#L13) | проверено |
+| `SURKVII.Limit.r_kstage` | [SURK-VII-v1.0/formal/Limit.v:35](SURK-VII-v1.0/formal/Limit.v#L35) | проверено |
+| `SURKVII.Limit.r_stage` | [SURK-VII-v1.0/formal/Limit.v:43](SURK-VII-v1.0/formal/Limit.v#L43) | проверено |
+| `SURKVII.Limit.uniform_bounded_stage` | [SURK-VII-v1.0/formal/Limit.v:54](SURK-VII-v1.0/formal/Limit.v#L54) | проверено |
+| `SURKVII.Limit.halting_oracle_to_limit` | [SURK-VII-v1.0/formal/Limit.v:59](SURK-VII-v1.0/formal/Limit.v#L59) | проверено |
+| `SURKVII.Limit.limit_to_halting_oracle` | [SURK-VII-v1.0/formal/Limit.v:68](SURK-VII-v1.0/formal/Limit.v#L68) | проверено |
+| `SURKVII.Limit.shoenfield_independent` | [SURK-VII-v1.0/formal/Limit.v:96](SURK-VII-v1.0/formal/Limit.v#L96) | проверено |
 | `SURKVII.Machine.singleton_local` | [SURK-VII-v1.0/formal/Machine.v:6](SURK-VII-v1.0/formal/Machine.v#L6) | проверено |
 | `SURKVII.Machine.singleton_formula_eval` | [SURK-VII-v1.0/formal/Machine.v:16](SURK-VII-v1.0/formal/Machine.v#L16) | проверено |
 | `SURKVII.Machine.singleton_limits` | [SURK-VII-v1.0/formal/Machine.v:31](SURK-VII-v1.0/formal/Machine.v#L31) | проверено |
@@ -710,6 +821,25 @@ VI-T01–T11 и C01–C06 имеют доказательства в корпу�
 | `SURKVII.MachineTrace.one_oracle_trace` | [SURK-VII-v1.0/formal/MachineTrace.v:32](SURK-VII-v1.0/formal/MachineTrace.v#L32) | проверено |
 | `SURKVII.MachineTrace.finite_oracle_trace` | [SURK-VII-v1.0/formal/MachineTrace.v:43](SURK-VII-v1.0/formal/MachineTrace.v#L43) | проверено |
 | `SURKVII.MachineTrace.finite_halting_approx` | [SURK-VII-v1.0/formal/MachineTrace.v:59](SURK-VII-v1.0/formal/MachineTrace.v#L59) | проверено |
+| `SURKVII.Numeric.clear_ok` | [SURK-VII-v1.0/formal/Numeric.v:8](SURK-VII-v1.0/formal/Numeric.v#L8) | проверено |
+| `SURKVII.Numeric.move_ok` | [SURK-VII-v1.0/formal/Numeric.v:18](SURK-VII-v1.0/formal/Numeric.v#L18) | проверено |
+| `SURKVII.Numeric.scatter_ok` | [SURK-VII-v1.0/formal/Numeric.v:37](SURK-VII-v1.0/formal/Numeric.v#L37) | проверено |
+| `SURKVII.Numeric.duplicate_ok` | [SURK-VII-v1.0/formal/Numeric.v:55](SURK-VII-v1.0/formal/Numeric.v#L55) | проверено |
+| `SURKVII.Numeric.literal_ok` | [SURK-VII-v1.0/formal/Numeric.v:72](SURK-VII-v1.0/formal/Numeric.v#L72) | проверено |
+| `SURKVII.Numeric.r_var` | [SURK-VII-v1.0/formal/Numeric.v:93](SURK-VII-v1.0/formal/Numeric.v#L93) | проверено |
+| `SURKVII.Numeric.r_const` | [SURK-VII-v1.0/formal/Numeric.v:100](SURK-VII-v1.0/formal/Numeric.v#L100) | проверено |
+| `SURKVII.Numeric.r_succ` | [SURK-VII-v1.0/formal/Numeric.v:106](SURK-VII-v1.0/formal/Numeric.v#L106) | проверено |
+| `SURKVII.Numeric.r_ask` | [SURK-VII-v1.0/formal/Numeric.v:112](SURK-VII-v1.0/formal/Numeric.v#L112) | проверено |
+| `SURKVII.Numeric.r_if` | [SURK-VII-v1.0/formal/Numeric.v:118](SURK-VII-v1.0/formal/Numeric.v#L118) | проверено |
+| `SURKVII.Numeric.r_ext` | [SURK-VII-v1.0/formal/Numeric.v:131](SURK-VII-v1.0/formal/Numeric.v#L131) | проверено |
+| `SURKVII.Numeric.r_adapt` | [SURK-VII-v1.0/formal/Numeric.v:135](SURK-VII-v1.0/formal/Numeric.v#L135) | проверено |
+| `SURKVII.Numeric.lift_loop` | [SURK-VII-v1.0/formal/Numeric.v:146](SURK-VII-v1.0/formal/Numeric.v#L146) | проверено |
+| `SURKVII.Numeric.take_ok` | [SURK-VII-v1.0/formal/Numeric.v:151](SURK-VII-v1.0/formal/Numeric.v#L151) | проверено |
+| `SURKVII.Numeric.r_fold` | [SURK-VII-v1.0/formal/Numeric.v:161](SURK-VII-v1.0/formal/Numeric.v#L161) | проверено |
+| `SURKVII.Numeric.initial_rep` | [SURK-VII-v1.0/formal/Numeric.v:215](SURK-VII-v1.0/formal/Numeric.v#L215) | проверено |
+| `SURKVII.Numeric.assemble_length` | [SURK-VII-v1.0/formal/Numeric.v:218](SURK-VII-v1.0/formal/Numeric.v#L218) | проверено |
+| `SURKVII.Numeric.end_halts` | [SURK-VII-v1.0/formal/Numeric.v:220](SURK-VII-v1.0/formal/Numeric.v#L220) | проверено |
+| `SURKVII.Numeric.r_computes` | [SURK-VII-v1.0/formal/Numeric.v:222](SURK-VII-v1.0/formal/Numeric.v#L222) | проверено |
 | `SURKVII.Representation.t12_pullback` | [SURK-VII-v1.0/formal/Representation.v:10](SURK-VII-v1.0/formal/Representation.v#L10) | проверено |
 | `SURKVII.Representation.c11_structure` | [SURK-VII-v1.0/formal/Representation.v:47](SURK-VII-v1.0/formal/Representation.v#L47) | проверено |
 | `SURKVII.Representation.c12_future` | [SURK-VII-v1.0/formal/Representation.v:67](SURK-VII-v1.0/formal/Representation.v#L67) | проверено |
@@ -729,6 +859,22 @@ VI-T01–T11 и C01–C06 имеют доказательства в корпу�
 | `SURKVII.Resources.t10_query_budget` | [SURK-VII-v1.0/formal/Resources.v:146](SURK-VII-v1.0/formal/Resources.v#L146) | проверено |
 | `SURKVII.Resources.c09_budget` | [SURK-VII-v1.0/formal/Resources.v:171](SURK-VII-v1.0/formal/Resources.v#L171) | проверено |
 | `SURKVII.Resources.c08_finite_queries` | [SURK-VII-v1.0/formal/Resources.v:211](SURK-VII-v1.0/formal/Resources.v#L211) | проверено |
+| `SURKVII.Search.lift_one` | [SURK-VII-v1.0/formal/Search.v:9](SURK-VII-v1.0/formal/Search.v#L9) | проверено |
+| `SURKVII.Search.bind_bound` | [SURK-VII-v1.0/formal/Search.v:12](SURK-VII-v1.0/formal/Search.v#L12) | проверено |
+| `SURKVII.Search.trial` | [SURK-VII-v1.0/formal/Search.v:22](SURK-VII-v1.0/formal/Search.v#L22) | проверено |
+| `SURKVII.Search.search_forward` | [SURK-VII-v1.0/formal/Search.v:25](SURK-VII-v1.0/formal/Search.v#L25) | проверено |
+| `SURKVII.Search.search_sound` | [SURK-VII-v1.0/formal/Search.v:51](SURK-VII-v1.0/formal/Search.v#L51) | проверено |
+| `SURKVII.Search.r_until` | [SURK-VII-v1.0/formal/Search.v:75](SURK-VII-v1.0/formal/Search.v#L75) | проверено |
+| `SURKVII.Specialize.spec_sites` | [SURK-VII-v1.0/formal/Specialize.v:14](SURK-VII-v1.0/formal/Specialize.v#L14) | проверено |
+| `SURKVII.Specialize.spec_entry` | [SURK-VII-v1.0/formal/Specialize.v:23](SURK-VII-v1.0/formal/Specialize.v#L23) | проверено |
+| `SURKVII.Specialize.special_run_iff` | [SURK-VII-v1.0/formal/Specialize.v:33](SURK-VII-v1.0/formal/Specialize.v#L33) | проверено |
+| `SURKVII.Specialize.assemble_cat` | [SURK-VII-v1.0/formal/Specialize.v:48](SURK-VII-v1.0/formal/Specialize.v#L48) | проверено |
+| `SURKVII.Specialize.literal_ops` | [SURK-VII-v1.0/formal/Specialize.v:52](SURK-VII-v1.0/formal/Specialize.v#L52) | проверено |
+| `SURKVII.Specialize.spec_ops` | [SURK-VII-v1.0/formal/Specialize.v:56](SURK-VII-v1.0/formal/Specialize.v#L56) | проверено |
+| `SURKVII.Specialize.encode_append` | [SURK-VII-v1.0/formal/Specialize.v:64](SURK-VII-v1.0/formal/Specialize.v#L64) | проверено |
+| `SURKVII.Specialize.encode_repeat` | [SURK-VII-v1.0/formal/Specialize.v:66](SURK-VII-v1.0/formal/Specialize.v#L66) | проверено |
+| `SURKVII.Specialize.r_prepend` | [SURK-VII-v1.0/formal/Specialize.v:69](SURK-VII-v1.0/formal/Specialize.v#L69) | проверено |
+| `SURKVII.Specialize.r_spec` | [SURK-VII-v1.0/formal/Specialize.v:71](SURK-VII-v1.0/formal/Specialize.v#L71) | проверено |
 | `SURKVII.Streams.least_bit` | [SURK-VII-v1.0/formal/Streams.v:12](SURK-VII-v1.0/formal/Streams.v#L12) | проверено |
 | `SURKVII.Streams.first_unique` | [SURK-VII-v1.0/formal/Streams.v:19](SURK-VII-v1.0/formal/Streams.v#L19) | проверено |
 | `SURKVII.Streams.impulse_hit` | [SURK-VII-v1.0/formal/Streams.v:27](SURK-VII-v1.0/formal/Streams.v#L27) | проверено |
