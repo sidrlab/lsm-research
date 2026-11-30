@@ -1,6 +1,8 @@
 # SURK-VII · Реестр обязательств
 
-Формальные исходники проверенного снимка зафиксированы в [`e9f0190ea2281a8c3a9c943f44fdf715e93188e8`](https://github.com/sidrlab/lsm-research/commit/e9f0190ea2281a8c3a9c943f44fdf715e93188e8). Из 116 целей шаблонов 103 приняты с исходными сигнатурами, шесть остаются OPEN, семь имеют статус BLOCKED. Закрытые строки ведут к доказательству и указывают SHA исходников. [Машинный отчёт](../VERIFICATION_REPORT.md#автоматический-отчёт)
+В зарегистрированном корпусе 103 из 116 исходных целей имеют статус VERIFIED. После второго цикла 12 вычислительных целей имеют статус IMPLEMENTED с доказательствами исходных типов в изолированной сборке. Одна цель, безусловная VII-M01-02, имеет статус BLOCKED до решения автора по LPO. Для неё проверена двусторонняя эквивалентность. Формальные исходники корпуса — `e9f0190ea2281a8c3a9c943f44fdf715e93188e8`. [Типы, доказательства и команды второго цикла](PROOF_PLAN_ROUND2.md) · [Машинный отчёт корпуса](../VERIFICATION_REPORT.md#автоматический-отчёт)
+
+**Срез после первого цикла Sol.** Формальные исходники проверенного снимка зафиксированы в [`e9f0190ea2281a8c3a9c943f44fdf715e93188e8`](https://github.com/sidrlab/lsm-research/commit/e9f0190ea2281a8c3a9c943f44fdf715e93188e8). Из 116 целей шаблонов 103 приняты с исходными сигнатурами, шесть остаются OPEN, семь имеют статус BLOCKED. Закрытые строки ведут к доказательству и указывают SHA исходников. [Машинный отчёт](../VERIFICATION_REPORT.md#автоматический-отчёт)
 
 Все ID ниже указывают на строку объявления с полным типом в соответствующем шаблоне. Каждый ID также стоит перед объявлением в файле. Целевой путь после завершения — `formal/<имя модуля>.v`. Общие определения и межмодульные импорты приведены в [архитектуре](PROOF_PLAN.md). Авторские результаты сгруппированы в [VALIDATION.md](VALIDATION.md).
 
@@ -129,7 +131,7 @@
 | ID и точный тип | Задача | Доказательные зависимости | Статус | Диагностика и следующий шаг |
 |---|---|---|---|---|
 | [VII-M01-01](drafts/Streams.v.in#L12) | `c01_first_gap` | [VII-L01-04](drafts/Language.v.in#L67) | VERIFIED | [`e9f0190` · Streams.v](formal/Streams.v#L44). Rocq, аудит предпосылок и независимая проверка. |
-| [VII-M01-02](drafts/Streams.v.in#L17) | `c02_event` | [VII-L01-05](drafts/Language.v.in#L70) | BLOCKED | Точная сигнатура влечёт LPO. Отрицание локальности и классический верхний профиль проверены отдельно. См. пакет для автора ниже. |
+| [VII-M01-02](drafts/Streams.v.in#L17) | `c02_event` | `any_one_spec`, `c02_not_local` | BLOCKED | Доказаны необходимость и достаточность пропозициональной LPO. Для типа с явным аргументом нужно решение автора. [Цикл 2](drafts/round2/C02.v.in#L42). |
 | [VII-M01-03](drafts/Streams.v.in#L20) | `late_zero_stage` | — | VERIFIED | [`e9f0190` · Streams.v](formal/Streams.v#L111). Rocq, аудит предпосылок и независимая проверка. |
 | [VII-M01-04](drafts/Streams.v.in#L25) | `c03_inf` | [VII-M01-03](drafts/Streams.v.in#L20) [VII-L01-04](drafts/Language.v.in#L67) | VERIFIED | [`e9f0190` · Streams.v](formal/Streams.v#L149). Rocq, аудит предпосылок и независимая проверка. |
 | [VII-M01-05](drafts/Streams.v.in#L32) | `c05_tails` | [VII-M01-04](drafts/Streams.v.in#L25) [VII-L01-01](drafts/Language.v.in#L56) [VII-L01-05](drafts/Language.v.in#L70) | VERIFIED | [`e9f0190` · Streams.v](formal/Streams.v#L198). Rocq, аудит предпосылок и независимая проверка. |
@@ -190,13 +192,13 @@
 
 | ID и точный тип | Задача | Доказательные зависимости | Статус | Диагностика и следующий шаг |
 |---|---|---|---|---|
-| [VII-A02-01](drafts/Machine.v.in#L5) | `simulation_compiler` | [VII-A01-02](drafts/MachineModel.v.in#L33) [VII-A01-03](drafts/MachineModel.v.in#L43) [VII-L01-06](drafts/Language.v.in#L75) | OPEN | Нужна программа, которая вызывает оба генератора, декодирует формулу, строит расписание и подстановку и выдаёт код. Семантическая корректность и кодек уже доказаны. |
-| [VII-A02-02](drafts/Machine.v.in#L13) | `old_syntax_compiler` | [VII-A01-02](drafts/MachineModel.v.in#L33) [VII-A01-03](drafts/MachineModel.v.in#L43) | OPEN | Нужны замыкание вычислимости при композиции и компилятор обхода кодированного дерева с заменой i на 2i. |
-| [VII-A02-03](drafts/Machine.v.in#L17) | `t10_effective` | [VII-A02-01](drafts/Machine.v.in#L5) [VII-A02-02](drafts/Machine.v.in#L13) [VII-J01-01](drafts/Substitution.v.in#L11) | BLOCKED | Ожидает A02-01 и A02-02. Семантический перевод проверен в J01-01 и J01-02. |
-| [VII-A02-04](drafts/Machine.v.in#L21) | `t11_singletons` | [VII-A01-02](drafts/MachineModel.v.in#L33) [VII-A01-03](drafts/MachineModel.v.in#L43) | OPEN | Проверены локальность и перенос стабилизации через одноточечную таблицу. Для эквивалентности нужны программы вычисления формулы и генерации кода конечной дизъюнкции. |
-| [VII-A02-05](drafts/Machine.v.in#L27) | `c10_conditional` | [VII-A02-04](drafts/Machine.v.in#L21) [VII-A01-03](drafts/MachineModel.v.in#L43) | BLOCKED | Ожидает A02-04. Доказаны самосводимость haltset, неразрешимость haltset из JumpSeparation и несводимость jump2 к haltset из JumpSeparation. |
-| [VII-A02-06](drafts/Machine.v.in#L36) | `t11_shoenfield_conditional` | [VII-A02-04](drafts/Machine.v.in#L21) | BLOCKED | Ожидает A02-04. Импликацию из ShoenfieldLimit можно собрать после точной эффективной эквивалентности. |
-| [VII-A02-07](drafts/Machine.v.in#L40) | `c10_no_computable_modulus` | [VII-A01-03](drafts/MachineModel.v.in#L43) | OPEN | Нужна композиция программ для вычисления z(m(e), e), включая кодирование пары. Сверх этой композиции аргумент следует из строгости скачка. |
+| [VII-A02-01](drafts/Machine.v.in#L5) | `simulation_compiler` | `r_call_empty`, `r_fold_code`, `width_valid`, `guard_on_formula` | IMPLEMENTED | Получен точный код simulate, включая защиту чтений матрицы вне треугольника. [Цикл 2](drafts/round2/Effective.v.in#L53). |
+| [VII-A02-02](drafts/Machine.v.in#L13) | `old_syntax_compiler` | `r_call_empty`, `syntax_rules`, `fold_code_valid` | IMPLEMENTED | Построен индекс подстановки старых переменных. [Цикл 2](drafts/round2/Effective.v.in#L9). |
+| [VII-A02-03](drafts/Machine.v.in#L17) | `t10_effective` | A02-01, A02-02, `t07_stage`, `eval_old` | IMPLEMENTED | Оба перевода генераторов сохраняют settles. [Цикл 2](drafts/round2/Effective.v.in#L66). |
+| [VII-A02-04](drafts/Machine.v.in#L21) | `t11_singletons` | `eval_rules`, `singleton_generator`, `singleton_limits`, `singleton_local` | IMPLEMENTED | Построены индексы вычисления формулы и генерации одноточечной дизъюнкции. [Цикл 2](drafts/round2/Effective.v.in#L118). |
+| [VII-A02-05](drafts/Machine.v.in#L27) | `c10_conditional` | A02-04, `haltset_reduces_self`, `jump2_not_reduces`, `haltset_not_decidable` | IMPLEMENTED | Собраны обе границы из двух внешних контрактов исходного типа. [Цикл 2](drafts/round2/Effective.v.in#L129). |
+| [VII-A02-06](drafts/Machine.v.in#L36) | `t11_shoenfield_conditional` | A02-04, локальный аргумент `ShoenfieldLimit` | IMPLEMENTED | Составлены эквивалентности для каждого P. [Цикл 2](drafts/round2/Effective.v.in#L140). |
+| [VII-A02-07](drafts/Machine.v.in#L40) | `c10_no_computable_modulus` | `r_z`, `r_call_empty`, `haltset_not_decidable` | IMPLEMENTED | Индекс точного декодера вычисляет z(m(e),e). [Цикл 2](drafts/round2/Effective.v.in#L143). |
 
 ## XJR · Самостоятельная теорема Джейна — Роджерса в нужном профиле
 
@@ -219,10 +221,10 @@
 | [VII-XSH-02](drafts/ExternalShoenfield.v.in#L11) | `oracle_run_ext` | — | VERIFIED | [`e9f0190` · MachineTrace.v](formal/MachineTrace.v#L26). Rocq, аудит предпосылок и независимая проверка. |
 | [VII-XSH-03](drafts/ExternalShoenfield.v.in#L14) | `finite_oracle_trace` | — | VERIFIED | [`e9f0190` · MachineTrace.v](formal/MachineTrace.v#L43). Rocq, аудит предпосылок и независимая проверка. |
 | [VII-XSH-04](drafts/ExternalShoenfield.v.in#L22) | `finite_halting_approx` | [VII-XSH-01](drafts/ExternalShoenfield.v.in#L7) | VERIFIED | [`e9f0190` · MachineTrace.v](formal/MachineTrace.v#L59). Rocq, аудит предпосылок и независимая проверка. |
-| [VII-XSH-05](drafts/ExternalShoenfield.v.in#L27) | `parameterized_change_search` | [VII-A01-01](drafts/MachineModel.v.in#L13) [VII-A01-03](drafts/MachineModel.v.in#L43) | OPEN | Отсутствует доказанный генератор индекса поиска следующего изменения с параметрами s,x на данном интерпретаторе. |
-| [VII-XSH-06](drafts/ExternalShoenfield.v.in#L36) | `limit_to_halting_oracle` | [VII-XSH-05](drafts/ExternalShoenfield.v.in#L27) | BLOCKED | Ожидает XSH-05 и реализацию поиска стабильной стадии с запросами к оракулу haltset. |
-| [VII-XSH-07](drafts/ExternalShoenfield.v.in#L44) | `halting_oracle_to_limit` | [VII-XSH-04](drafts/ExternalShoenfield.v.in#L22) [VII-XSH-03](drafts/ExternalShoenfield.v.in#L14) [VII-XSH-01](drafts/ExternalShoenfield.v.in#L7) [VII-A01-03](drafts/MachineModel.v.in#L43) | OPEN | Сходимость ограниченного приближения проверена через конечный след. Нужна одна программа для этого симулятора на коде пары. Воспроизведение ниже. |
-| [VII-XSH-08](drafts/ExternalShoenfield.v.in#L52) | `shoenfield_independent` | [VII-XSH-06](drafts/ExternalShoenfield.v.in#L36) [VII-XSH-07](drafts/ExternalShoenfield.v.in#L44) | BLOCKED | Ожидает XSH-06 и XSH-07. |
+| [VII-XSH-05](drafts/ExternalShoenfield.v.in#L27) | `parameterized_change_search` | `search_forward`, `search_sound`, `r_spec`, `special_run_iff` | IMPLEMENTED | Построен генератор специализированных индексов, проверены оба направления остановки на собственном входе. [Цикл 2](drafts/round2/Limit.v.in#L13). |
+| [VII-XSH-06](drafts/ExternalShoenfield.v.in#L36) | `limit_to_halting_oracle` | XSH-05, `r_until`, `r_ask`, `r_z`, `named_haltset` | IMPLEMENTED | Первый отрицательный ответ оракула на поиск изменения даёт окончательный бит. [Цикл 2](drafts/round2/Limit.v.in#L68). |
+| [VII-XSH-07](drafts/ExternalShoenfield.v.in#L44) | `halting_oracle_to_limit` | `r_bounded`, `r_stage`, `bounded_oracle_converges` | IMPLEMENTED | Единый индекс двойной ограниченной симуляции работает для произвольных кода, стадии и входа. [Цикл 2](drafts/round2/Limit.v.in#L59). |
+| [VII-XSH-08](drafts/ExternalShoenfield.v.in#L52) | `shoenfield_independent` | XSH-06, XSH-07 | IMPLEMENTED | Оба направления самостоятельной леммы собраны. [Цикл 2](drafts/round2/Limit.v.in#L96). |
 | [VII-XSH-09](drafts/ExternalShoenfield.v.in#L55) | `diagonal_wrapper` | [VII-A01-03](drafts/MachineModel.v.in#L43) | VERIFIED | [`e9f0190` · Jump.v](formal/Jump.v#L232). Rocq, аудит предпосылок и независимая проверка. |
 | [VII-XSH-10](drafts/ExternalShoenfield.v.in#L61) | `jump_strict_independent` | [VII-XSH-09](drafts/ExternalShoenfield.v.in#L55) [VII-XSH-01](drafts/ExternalShoenfield.v.in#L7) | VERIFIED | [`e9f0190` · Jump.v](formal/Jump.v#L244). Rocq, аудит предпосылок и независимая проверка. |
 
@@ -244,16 +246,39 @@
 | ID и точный тип | Задача | Доказательные зависимости | Статус | Диагностика и следующий шаг |
 |---|---|---|---|---|
 | [VII-AS01-01](drafts/ExternalAssembly.v.in#L5) | `t09_with_verified_jr` | [VII-K01-06](drafts/CompactBridge.v.in#L44) [VII-XJR-04](drafts/ExternalJR.v.in#L33) | VERIFIED | [`e9f0190` · ExternalAssembly.v](formal/ExternalAssembly.v#L4). Rocq, аудит предпосылок и независимая проверка. |
-| [VII-AS01-02](drafts/ExternalAssembly.v.in#L12) | `c10_with_verified_jumps` | [VII-A02-05](drafts/Machine.v.in#L27) [VII-XSH-08](drafts/ExternalShoenfield.v.in#L52) [VII-XSH-10](drafts/ExternalShoenfield.v.in#L61) | BLOCKED | Ожидает XSH-08 и A02-05. Независимая строгость скачка XSH-10 доказана. |
+| [VII-AS01-02](drafts/ExternalAssembly.v.in#L12) | `c10_with_verified_jumps` | A02-05, XSH-08, `jump_strict_independent` | IMPLEMENTED | Подставлены обе самостоятельные теоремы. В типе остаётся DecProp. [Цикл 2](drafts/round2/Assembly.v.in#L6). |
 
 ## Пакет для научного руководства и Astra
 
+Передача Sol после первого цикла приведена ниже как история диагностики. Ответ Astra с текущими конструкциями и статусами дан в строках выше и в [плане второго цикла](PROOF_PLAN_ROUND2.md).
+
+<details>
+<summary>Тринадцать строк на момент передачи первого цикла, 6 OPEN и 7 BLOCKED</summary>
+
+| ID и точный тип | Задача | Зависимости первого цикла | Статус первого цикла | Диагностика Sol |
+|---|---|---|---|---|
+| [VII-M01-02](drafts/Streams.v.in#L17) | `c02_event` | [VII-L01-05](drafts/Language.v.in#L70) | BLOCKED | Точная сигнатура влечёт LPO. Отрицание локальности и классический верхний профиль проверены отдельно. См. пакет для автора ниже. |
+| [VII-A02-01](drafts/Machine.v.in#L5) | `simulation_compiler` | [VII-A01-02](drafts/MachineModel.v.in#L33) [VII-A01-03](drafts/MachineModel.v.in#L43) [VII-L01-06](drafts/Language.v.in#L75) | OPEN | Нужна программа, которая вызывает оба генератора, декодирует формулу, строит расписание и подстановку и выдаёт код. Семантическая корректность и кодек уже доказаны. |
+| [VII-A02-02](drafts/Machine.v.in#L13) | `old_syntax_compiler` | [VII-A01-02](drafts/MachineModel.v.in#L33) [VII-A01-03](drafts/MachineModel.v.in#L43) | OPEN | Нужны замыкание вычислимости при композиции и компилятор обхода кодированного дерева с заменой i на 2i. |
+| [VII-A02-03](drafts/Machine.v.in#L17) | `t10_effective` | [VII-A02-01](drafts/Machine.v.in#L5) [VII-A02-02](drafts/Machine.v.in#L13) [VII-J01-01](drafts/Substitution.v.in#L11) | BLOCKED | Ожидает A02-01 и A02-02. Семантический перевод проверен в J01-01 и J01-02. |
+| [VII-A02-04](drafts/Machine.v.in#L21) | `t11_singletons` | [VII-A01-02](drafts/MachineModel.v.in#L33) [VII-A01-03](drafts/MachineModel.v.in#L43) | OPEN | Проверены локальность и перенос стабилизации через одноточечную таблицу. Для эквивалентности нужны программы вычисления формулы и генерации кода конечной дизъюнкции. |
+| [VII-A02-05](drafts/Machine.v.in#L27) | `c10_conditional` | [VII-A02-04](drafts/Machine.v.in#L21) [VII-A01-03](drafts/MachineModel.v.in#L43) | BLOCKED | Ожидает A02-04. Доказаны самосводимость haltset, неразрешимость haltset из JumpSeparation и несводимость jump2 к haltset из JumpSeparation. |
+| [VII-A02-06](drafts/Machine.v.in#L36) | `t11_shoenfield_conditional` | [VII-A02-04](drafts/Machine.v.in#L21) | BLOCKED | Ожидает A02-04. Импликацию из ShoenfieldLimit можно собрать после точной эффективной эквивалентности. |
+| [VII-A02-07](drafts/Machine.v.in#L40) | `c10_no_computable_modulus` | [VII-A01-03](drafts/MachineModel.v.in#L43) | OPEN | Нужна композиция программ для вычисления z(m(e), e), включая кодирование пары. Сверх этой композиции аргумент следует из строгости скачка. |
+| [VII-XSH-05](drafts/ExternalShoenfield.v.in#L27) | `parameterized_change_search` | [VII-A01-01](drafts/MachineModel.v.in#L13) [VII-A01-03](drafts/MachineModel.v.in#L43) | OPEN | Отсутствует доказанный генератор индекса поиска следующего изменения с параметрами s,x на данном интерпретаторе. |
+| [VII-XSH-06](drafts/ExternalShoenfield.v.in#L36) | `limit_to_halting_oracle` | [VII-XSH-05](drafts/ExternalShoenfield.v.in#L27) | BLOCKED | Ожидает XSH-05 и реализацию поиска стабильной стадии с запросами к оракулу haltset. |
+| [VII-XSH-07](drafts/ExternalShoenfield.v.in#L44) | `halting_oracle_to_limit` | [VII-XSH-04](drafts/ExternalShoenfield.v.in#L22) [VII-XSH-03](drafts/ExternalShoenfield.v.in#L14) [VII-XSH-01](drafts/ExternalShoenfield.v.in#L7) [VII-A01-03](drafts/MachineModel.v.in#L43) | OPEN | Сходимость ограниченного приближения проверена через конечный след. Нужна одна программа для этого симулятора на коде пары. Воспроизведение ниже. |
+| [VII-XSH-08](drafts/ExternalShoenfield.v.in#L52) | `shoenfield_independent` | [VII-XSH-06](drafts/ExternalShoenfield.v.in#L36) [VII-XSH-07](drafts/ExternalShoenfield.v.in#L44) | BLOCKED | Ожидает XSH-06 и XSH-07. |
+| [VII-AS01-02](drafts/ExternalAssembly.v.in#L12) | `c10_with_verified_jumps` | [VII-A02-05](drafts/Machine.v.in#L27) [VII-XSH-08](drafts/ExternalShoenfield.v.in#L52) [VII-XSH-10](drafts/ExternalShoenfield.v.in#L61) | BLOCKED | Ожидает XSH-08 и A02-05. Независимая строгость скачка XSH-10 доказана. |
+
+</details>
+
 ### VII-M01-02 · LPO в конструктивной сигнатуре C02
 
-Точная сигнатура из шаблона:
+В обеих исторических врезках ниже восстановлен знак конъюнкции `/\` по неизменённому шаблону. Точная сигнатура из шаблона:
 
 ~~~coq
-Theorem c02_event : StableQ full has_one / ~ LocalQ full has_one.
+Theorem c02_event : StableQ full has_one /\ ~ LocalQ full has_one.
 ~~~
 
 Контекст — [Streams.v](formal/Streams.v), определения [StableQ и settles](formal/Semantics.v). Отрицательная часть конструктивно получается из нулевого потока и потока с первой единицей за предложенным горизонтом. Для положительной части конечные дизъюнкции верны после первой единицы, если она существует, и с самого начала на нулевом потоке. Сборка двух случаев использует решение о существовании единицы. Результат [c02_requires_lpo](formal/Streams.v) показывает необходимое условие непосредственно: из свидетеля стабилизации в мире `x` берётся стадия `N`, а разбор её булева ответа доказывает `has_one x \/ ~ has_one x`. Построение произвольного другого ученика сохраняло бы эту импликацию.
@@ -263,7 +288,7 @@ Theorem c02_event : StableQ full has_one / ~ LocalQ full has_one.
 ~~~coq
 (* C02Repro.v *)
 From SURKVII Require Import Streams.
-Theorem c02_event : StableQ full has_one / ~ LocalQ full has_one.
+Theorem c02_event : StableQ full has_one /\ ~ LocalQ full has_one.
 Proof.
   split; [apply c02_classical | exact c02_not_local].
   Show.
