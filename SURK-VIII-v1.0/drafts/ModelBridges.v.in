@@ -1,0 +1,124 @@
+(* UNVERIFIED remaining model signatures and direct reuse.
+   Finite graph examples use actual coefficients, not only Betti numbers. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+From SURKVII Require Import Semantics Language Levels C02 Streams.
+Require Import Core Models Choice Linear.
+Import ListNotations VIII_Linear.
+Module VIII_ModelBridges.
+(* T11 is two separations, not independence of arbitrary three orders. *)
+Theorem T11:
+ (0<1 /\ VIII_Models.determined(fun b:bool=>b)(fun b=>b) /\
+ ~VIII_Models.determined(fun _:bool=>tt)(fun b=>b)) /\
+ (~(0<0) /\ ~VIII_Models.determined(fun _:bool=>tt)(fun b=>b) /\
+ VIII_Models.determined(fun b:bool=>b)(fun b=>b)).
+Admitted.
+Theorem T27 a b c:
+ ((if a then 1 else 0)>0<->a=true) /\
+ (VIII_Models.preserve16 b c<->b=true) /\
+ (VIII_Models.determined(VIII_Models.obs16 c)snd<->c=true).
+(* C16 gives all eight flags; additionally C17 below and strict
+   epistemic gain from constant initial observation. *)
+Admitted.
+(* Canonical C06/07 direct reuse. Check qualified imports against VII. *)
+Theorem C06 (D:DecProp):
+ (exists b:stream,names haltset b) /\
+ ~exists b:stream,names haltset b /\ computes empty_oracle(fun n=>bitnum(b n)).
+Admitted.
+Theorem C07:stream_LPO->StableQ full has_one /\ ~LocalQ full has_one.
+Admitted.
+
+(* C17 square with two leaves, one quotient edge for both leaves. *)
+Inductive E17:=E00|E01|E10|E11|Leaf2|Leaf3.
+Inductive Q17:=Q00|Q01|Q10|Q11|LeafQ.
+Definition phi17 e:=match e with
+ | E00=>Q00|E01=>Q01|E10=>Q10|E11=>Q11|_=>LeafQ end.
+Definition right17 e:=match e with E01|E11=>true|_=>false end.
+Definition qright17 e:=match e with Q01|Q11=>true|_=>false end.
+Definition R17 e f:=right17 e=right17 f.
+Definition qR17 e f:=qright17 e=qright17 f.
+Theorem C17_labels:
+ (forall e,right17 e=qright17(phi17 e)) /\
+ (forall e f,R17 e f<->qR17(phi17 e)(phi17 f)) /\
+ (forall q,exists e,phi17 e=q) /\ Leaf2<>Leaf3 /\ phi17 Leaf2=phi17 Leaf3.
+Admitted.
+Section C17Field.
+Context (K:Field).
+Definition z17 (x:E17->F K):Prop:=
+ fadd K(x E00)(x E01)=f0 K /\
+ fadd K(x E10)(x E11)=f0 K /\
+ x Leaf2=f0 K /\ x Leaf3=f0 K /\
+ fadd K(fadd K(x E00)(x E10))(fadd K(x Leaf2)(x Leaf3))=f0 K /\
+ fadd K(x E01)(x E11)=f0 K.
+Definition qz17(x:Q17->F K):Prop:=
+ fadd K(x Q00)(x Q01)=f0 K /\
+ fadd K(x Q10)(x Q11)=f0 K /\
+ x LeafQ=f0 K /\
+ fadd K(fadd K(x Q00)(x Q10))(x LeafQ)=f0 K /\
+ fadd K(x Q01)(x Q11)=f0 K.
+Definition push17(x:E17->F K) q:=match q with
+ | Q00=>x E00|Q01=>x E01|Q10=>x E10|Q11=>x E11
+ | LeafQ=>fadd K(x Leaf2)(x Leaf3)end.
+Definition cycle17 (t:F K) e:=match e with
+ | E00|E11=>t|E01|E10=>fneg K t|_=>f0 K end.
+Theorem C17:
+ (forall t,z17(cycle17 t)) /\
+ (forall x,z17 x->exists t,forall e,x e=cycle17 t e) /\
+ (forall x,z17 x->qz17(push17 x)) /\
+ (forall x y,z17 x->z17 y->
+   (forall q,push17 x q=push17 y q)->forall e,x e=y e) /\
+ (forall y,qz17 y->exists x,z17 x /\ forall q,push17 x q=y q) /\
+ cycle17(f1 K)E00<>f0 K.
+(* Nonzero weight pairing on E00, phase increment and exact future
+   information-state factor still to bridge explicitly. *)
+Admitted.
+End C17Field.
+
+(* C18/19: local LPO explicit. The new has_one atom is a semantic
+   extension, not an effective decision procedure. *)
+Definition const_obs:Obs stream:=fun _ _=>false.
+Definition with_one (D:DecProp):Obs stream:=
+ fun w n=>match n with 0=>if D(has_one w)then true else false
+ | S k=>w k end.
+Theorem C18 (D:DecProp)(lpo:stream_LPO):
+ StableQ full has_one /\ ~LocalQ full has_one /\
+ FiniteQ(with_one D)has_one /\
+ (forall x y,eqs(full x)(full y)<->eqs(with_one D x)(with_one D y)).
+Admitted.
+Theorem C19 (lpo:stream_LPO):
+ ~FiniteQ const_obs has_one /\ ~FiniteQ full has_one /\
+ ~StableQ const_obs has_one /\ StableQ full has_one /\
+ ~DetQ const_obs has_one /\ DetQ full has_one.
+Admitted.
+
+(* C23 auxiliary four-cycle, explicit edge IDs. Exact forest/rank
+   interface from GraphRank must be used to derive greatest factor. *)
+Inductive P4:=P01|P12|P23|P30.
+Definition all4:=[P01;P12;P23;P30].
+Definition ends4 e:=match e with P01=>(0,1)|P12=>(1,2)|P23=>(2,3)|P30=>(3,0)end.
+Definition eq4:forall a b:P4,{a=b}+{a<>b}.
+Admitted.
+Definition forests4 (L:list P4):=NoDup L /\ (forall p,In p L->In p all4) /\ length L<=3.
+Theorem C23:
+ (forall p,In p all4->forests4(remove eq4 p all4)) /\
+ ~forests4 all4 /\
+ ~(exists L,forests4 L /\ forall M,forests4 M->forall p,In p M->In p L).
+(* Derive this forest predicate from actual connectivity of ends4 and
+   identify graph of components with four original disjoint edges. *)
+Admitted.
+(* C26 overlapping triangle: 3 distinct pair generators, same quotient
+   as two generators. On three original isolated components H=L. *)
+Definition tri_pairs:=[(0,1);(1,2);(0,2)].
+Definition tri_generators:=[(0,1);(1,2)].
+Inductive tri_conn (L:list(nat*nat)):nat->nat->Prop:=
+ | t_refl:forall x,tri_conn L x x
+ | t_edge:forall x y,In(x,y)L->tri_conn L x y
+ | t_sym:forall x y,tri_conn L x y->tri_conn L y x
+ | t_trans:forall x y z,tri_conn L x y->tri_conn L y z->tri_conn L x z.
+Theorem C26:
+ (forall x y,tri_conn tri_pairs x y<->tri_conn tri_generators x y) /\
+ (forall x y,x<3->y<3->tri_conn tri_pairs x y) /\
+ length tri_pairs=3 /\ length tri_generators=2.
+(* Actual graph with one marked same-side vertex per component;
+   derive r_H=r_L=2 and exact T35 contract, not T32 forest condition. *)
+Admitted.
+End VIII_ModelBridges.

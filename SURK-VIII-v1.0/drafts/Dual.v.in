@@ -12,7 +12,7 @@ Hypothesis maps:forall x,P x->Q(app g x).
 Hypothesis fdX:finite_dim X. Hypothesis fdY:finite_dim Y.
 (* Local classical profile, not global axiom. Can later eliminate for
    explicit finite bases/decidable coefficient systems. *)
-Variable em:forall A:Prop,A\/~A.
+Definition LocalEM:=forall A:Prop,A\/~A.
 Definition linear_on {Z:Space K}(R:subspace Z)(f:V Z->F K):Prop :=
  f(v0 Z)=f0 K /\
  (forall a b,R a->R b->f(va Z a b)=fadd K(f a)(f b)) /\
@@ -25,22 +25,22 @@ Definition pull_inj:=forall f h,linear_on Q f->linear_on Q h->
  equal_on P(pull f)(pull h)->equal_on Q f h.
 Definition onto_cycles:=forall y,Q y->exists x,P x /\ app g x=y.
 Lemma dual_separation (Z:Space K)(R S:subspace Z) x:
- finite_dim Z->closed Z R->closed Z S->inc S R->R x->~S x->
+ LocalEM->finite_dim Z->closed Z R->closed Z S->inc S R->R x->~S x->
  exists f,linear_on R f /\ (forall y,S y->f y=f0 K) /\ f x=f1 K.
 Admitted.
-Theorem T20_pull_injective:pull_inj<->onto_cycles.
+Theorem T20_pull_injective:LocalEM->(pull_inj<->onto_cycles).
 Admitted.
-Theorem T20_descent f:linear_on P f->
+Theorem T20_descent f:LocalEM->linear_on P f->
  (descends f<->forall x,P x->app g x=v0 Y->f x=f0 K).
 (* Factor on image, extend basis. Total functions outside subspace need
    an explicit extension construction; do not infer function from Prop. *)
 Admitted.
-Theorem T20_all_descend:
- (forall f,linear_on P f->descends f)<->inject_on g P.
+Theorem T20_all_descend:LocalEM->
+ ((forall f,linear_on P f->descends f)<->inject_on g P).
 Admitted.
-Theorem T20_dual_iso:
- (pull_inj /\ forall f,linear_on P f->descends f)<->
- (onto_cycles /\ inject_on g P).
+Theorem T20_dual_iso:LocalEM->
+ ((pull_inj /\ forall f,linear_on P f->descends f)<->
+ (onto_cycles /\ inject_on g P)).
 Admitted.
 Theorem T20_extensions f h h':
  linear_on Q h->linear_on Q h'->equal_on P f(pull h)->

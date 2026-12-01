@@ -103,7 +103,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-T11
 - Source: FOUNDATIONS §3 T11
-- Candidate formal interface: Models.C04/C05; C16 via T27
+- Candidate formal interface: ModelBridges.T11; Models.C04/C05
 - Dependencies (design, not established imports): T01,T04
 - Constructive profile: Constructive countermodels
 - Lemma/proof strategy: Independent functional, epistemic and structural criteria
@@ -247,7 +247,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-T27
 - Source: FOUNDATIONS §9
-- Candidate formal interface: Models.C16; general criteria bridge
+- Candidate formal interface: ModelBridges.T27; Models.C16
 - Dependencies (design, not established imports): T01,T20,T26
 - Constructive profile: Constructive finite models
 - Lemma/proof strategy: Independent triple flags and exact structural relation / epistemic property
@@ -292,12 +292,12 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-T32
 - Source: LSM-N01 T32
-- Candidate formal interface: GraphRank; ExactDynamics; ChainFactor (bridge not yet typed)
+- Candidate formal interface: GraphFactors.T32; GraphRank; ExactDynamics; ChainFactor
 - Dependencies (design, not established imports): T20,T21
 - Constructive profile: Finite graph decisions; arbitrary field local logic
 - Lemma/proof strategy: Local stability along pair-generated quotient; incidence rank; β'-β=|X|-r_L
 - Semantic acceptance / difficulty: Actual graph quotient with retained edge IDs; all semantics/invariants iff auxiliary forest under stipulated local conditions
-- State: SPEC-ONLY. All unfinished proof and bridge obligations remain OPEN.
+- State: DRAFT/BRIDGE-OPEN. All unfinished proof and bridge obligations remain OPEN.
 
 ### VIII-T33
 - Source: LSM-N01 T33
@@ -319,12 +319,12 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-T35
 - Source: LSM-N01 T35
-- Candidate formal interface: GraphRank; ChainFactor; ExactDynamics (bridge not yet typed)
+- Candidate formal interface: GraphFactors.T35/prefix/maximal/greatest/perspective/independent; GraphRank; ChainFactor; ExactDynamics
 - Dependencies (design, not established imports): T32,T33
 - Constructive profile: Finite graph and arbitrary field
 - Lemma/proof strategy: Overlapping pairs, incidence projection B_L=P B_H; r_H-r_L defect; forest generator
 - Semantic acceptance / difficulty: Exact quotient iff ranks equal, maximal/greatest quotient, hereditary zero defect; exchange only independent generators
-- State: SPEC-ONLY. All unfinished proof and bridge obligations remain OPEN.
+- State: DRAFT/BRIDGE-OPEN. All unfinished proof and bridge obligations remain OPEN.
 
 ### VIII-T36
 - Source: REFLEXIVE_TRANSITION T36
@@ -508,30 +508,30 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-C17
 - Source: COUNTERMODELS C17
-- Candidate formal interface: OPEN actual graph model
+- Candidate formal interface: ModelBridges.C17/labels
 - Dependencies (design, not established imports): T20,T21,T27,T38
 - Constructive profile: Constructive finite unless stream/explicit local LPO or countable supply
 - Lemma/proof strategy: Instantiate actual source model; prove Square plus two leaves; merge leaves and edges, H1 iso; right relation/readout and nonzero class preserve
 - Semantic acceptance / difficulty: Square plus two leaves; merge leaves and edges, H1 iso; right relation/readout and nonzero class preserve
-- State: SPEC-ONLY. All unfinished proof and bridge obligations remain OPEN.
+- State: DRAFT/BRIDGE-OPEN. All unfinished proof and bridge obligations remain OPEN.
 
 ### VIII-C18
 - Source: COUNTERMODELS C18
-- Candidate formal interface: OPEN stream instantiation
+- Candidate formal interface: ModelBridges.C18
 - Dependencies (design, not established imports): T28,T29
 - Constructive profile: Constructive finite unless stream/explicit local LPO or countable supply
 - Lemma/proof strategy: Instantiate actual source model; prove Full coordinate stream, add has_one; D equal, F/C grow, S via local LPO
 - Semantic acceptance / difficulty: Full coordinate stream, add has_one; D equal, F/C grow, S via local LPO
-- State: SPEC-ONLY. All unfinished proof and bridge obligations remain OPEN.
+- State: DRAFT/BRIDGE-OPEN. All unfinished proof and bridge obligations remain OPEN.
 
 ### VIII-C19
 - Source: COUNTERMODELS C19
-- Candidate formal interface: OPEN restricted benchmark
+- Candidate formal interface: ModelBridges.C19
 - Dependencies (design, not established imports): T24,T28
 - Constructive profile: Constructive finite unless stream/explicit local LPO or countable supply
 - Lemma/proof strategy: Instantiate actual source model; prove P={has_one}, constant vs coordinates: F both empty, S/D differ; restricted benchmark exception
 - Semantic acceptance / difficulty: P={has_one}, constant vs coordinates: F both empty, S/D differ; restricted benchmark exception
-- State: SPEC-ONLY. All unfinished proof and bridge obligations remain OPEN.
+- State: DRAFT/BRIDGE-OPEN. All unfinished proof and bridge obligations remain OPEN.
 
 ### VIII-C20
 - Source: COUNTERMODELS C20
@@ -562,12 +562,12 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-C23
 - Source: COUNTERMODELS C23
-- Candidate formal interface: OPEN four-cycle graph
+- Candidate formal interface: ModelBridges.C23
 - Dependencies (design, not established imports): T32,T33
 - Constructive profile: Constructive finite unless stream/explicit local LPO or countable supply
 - Lemma/proof strategy: Instantiate actual source model; prove Four maximal forests, no greatest; deleting one edge gives unique greatest
 - Semantic acceptance / difficulty: Four maximal forests, no greatest; deleting one edge gives unique greatest
-- State: SPEC-ONLY. All unfinished proof and bridge obligations remain OPEN.
+- State: DRAFT/BRIDGE-OPEN. All unfinished proof and bridge obligations remain OPEN.
 
 ### VIII-C24
 - Source: COUNTERMODELS C24
@@ -589,12 +589,12 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-C26
 - Source: COUNTERMODELS C26
-- Candidate formal interface: OPEN triangle graph
+- Candidate formal interface: ModelBridges.C26
 - Dependencies (design, not established imports): T35
 - Constructive profile: Constructive finite unless stream/explicit local LPO or countable supply
 - Lemma/proof strategy: Instantiate actual source model; prove Overlapping triangle r_H=r_L=2, redundant generator; exact quotient not matroid on arbitrary lists
 - Semantic acceptance / difficulty: Overlapping triangle r_H=r_L=2, redundant generator; exact quotient not matroid on arbitrary lists
-- State: SPEC-ONLY. All unfinished proof and bridge obligations remain OPEN.
+- State: DRAFT/BRIDGE-OPEN. All unfinished proof and bridge obligations remain OPEN.
 
 ### VIII-C27
 - Source: COUNTERMODELS C27
@@ -668,3 +668,6 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ## Completion gate
 All 72 rows must have source-equivalent, independently reviewed signatures, every named premise accounted for, dependency graph refined to lemma level, all CE regressions specified, no placeholders standing in for source theorem. Full proof design not yet ready for mechanization.
+
+## PD-10/11 update
+GraphFactors.v.in, EdgePackets.v.in, ReviewModels.v.in and ModelBridges.v.in add candidate T11/T27/T32/T35, edge-packet optimum, C06/07/17/18/19/23/26 and CE05-A/B/C core signatures. No isolated elaboration or proof check. All 72 IDs now have named draft statements (some are only fragments or reuse aliases); this is not full exact-signature coverage. O-ELAB must check all Section variables used only in eventual proofs: Admitted may omit them from generalized types. Make local decision, choice or basis assumptions explicit where necessary; minimize them against source. CE05-D and several exact operational/graph bridges remain open. No acceptance status changed.

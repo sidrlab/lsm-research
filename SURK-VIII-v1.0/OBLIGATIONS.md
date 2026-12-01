@@ -15,7 +15,7 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 - **O-T08** [DRAFT/BRIDGE-OPEN] Core.T08_semantic/not_effective/search — Existence ≠ computable selector; fair search only under actual effectiveness hypotheses.
 - **O-T09** [DRAFT/BRIDGE-OPEN] Core.T09/strength — No global LPO; pointwise stabilization not finite stopping.
 - **O-T10** [DRAFT/BRIDGE-OPEN] Core.T10_nodup/bound/wf — Distinguish bounded increasing real/rational sequence from well-founded order.
-- **O-T11** [DRAFT/BRIDGE-OPEN] Models.C04/C05; C16 via T27 — Dedicated general comparison signatures still needed; concrete examples cannot prove implication not stated.
+- **O-T11** [DRAFT/BRIDGE-OPEN] ModelBridges.T11; Models.C04/C05 — Dedicated general comparison signatures still needed; concrete examples cannot prove implication not stated.
 - **O-T12** [DRAFT/BRIDGE-OPEN] Core.T12_sound/complete_finite — k=0 base, all realized outcomes; history policy vs memoryless abstraction; empty action alphabet edge case.
 - **O-T13** [DRAFT/BRIDGE-OPEN] Hypergraph.T13_partition/cover/old — Exact minimum number of new symbols, not sum over old cells.
 - **O-T14** [DRAFT/BRIDGE-OPEN] Hypergraph.T14_test_cover/private/arity/strength/sharp/countable_failure/compact/realize/realize_edges — Every bound and sharpness; no selector from compactness alone; finite decision for tests.
@@ -31,15 +31,15 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 - **O-T24** [DRAFT/BRIDGE-OPEN] Choice.T24/D_kernel/finite — For restricted P require membership of tested indicators; distinguish expressive inclusion and effective realizability.
 - **O-T25** [DRAFT/BRIDGE-OPEN] Choice.T25_closed/no_D_gain — All accessible initial profile retained, no external info; D not F/C/S unless separate proof.
 - **O-T26** [DRAFT/BRIDGE-OPEN] Layers.T26_trans/bound — Common fixed Ω and benchmark; independent certificate, no existence of physical mechanism assumed.
-- **O-T27** [DRAFT/BRIDGE-OPEN] Models.C16; general criteria bridge — All eight combinations, not merely pairwise independence; C17 nontrivial combined model.
+- **O-T27** [DRAFT/BRIDGE-OPEN] ModelBridges.T27; Models.C16 — All eight combinations, not merely pairwise independence; C17 nontrivial combined model.
 - **O-T28** [DRAFT/BRIDGE-OPEN] Choice.T28_F_translate/F_atoms/order/strict/C — Complete profile order reduced to F; local C analog; restricted P countermodel; no effective translator without witness.
 - **O-T29** [DRAFT/BRIDGE-OPEN] Choice.T29_local/compact — New atoms C; preserve C/S/D, F only compact; noncompact first-one example; operational assumptions.
 - **O-T30** [DRAFT/BRIDGE-OPEN] Synthesis.T30/mono/strict_one/compile_correct — P_b for arbitrary Boolean functions monotone; linear criterion exact; new nonzero parity strict at b=1; full D unchanged.
 - **O-T31** [DRAFT/BRIDGE-OPEN] Synthesis.T31_stage/budget_nat/ablation — Exact general-price k(na+c), capacity, nonempty M, restricted alphabet injectivity, affine dimension, amortization; nat only currently.
-- **O-T32** [SPEC-ONLY] GraphRank; ExactDynamics; ChainFactor (bridge not yet typed) — Actual graph quotient with retained edge IDs; all semantics/invariants iff auxiliary forest under stipulated local conditions.
+- **O-T32** [SPEC-ONLY] GraphFactors.T32; GraphRank; ExactDynamics; ChainFactor — Actual graph quotient with retained edge IDs; all semantics/invariants iff auxiliary forest under stipulated local conditions.
 - **O-T33** [DRAFT/BRIDGE-OPEN] GraphRank.T33_exchange/maximal/greatest/greedy — Greatest iff nonloops forest; prefix realization, distinct-weight uniqueness, nonpositive weight profile; nat draft only.
 - **O-T34** [DRAFT/BRIDGE-OPEN] Games.T34_fixed/rank/T34 — Exact public/hidden state, joint constraints, all outcomes; minimal resource, ∞ and stop semantics.
-- **O-T35** [SPEC-ONLY] GraphRank; ChainFactor; ExactDynamics (bridge not yet typed) — Exact quotient iff ranks equal, maximal/greatest quotient, hereditary zero defect; exchange only independent generators.
+- **O-T35** [SPEC-ONLY] GraphFactors.T35/prefix/maximal/greatest/perspective/independent; GraphRank; ChainFactor; ExactDynamics — Exact quotient iff ranks equal, maximal/greatest quotient, hereditary zero defect; exchange only independent generators.
 - **O-T36** [DRAFT/BRIDGE-OPEN] Synthesis.T36_necessary/rank_lower/extension; LinearAccess specialization — All-prefix equality by one policy; mandatory signature path for minimax; full erasure vs transcript-only; public arbitrary L_i scheduler OPEN.
 - **O-T37** [DRAFT/BRIDGE-OPEN] LinearAccess.T37_feasible/rank_lower/exact_prefix/accumulate/budget/increment/ablation/two_lower/two_attains/two_budget/signature_factor/minimal_factor/factor_price; F2.two_stage_* — All branch quantifiers, realized path only; no future oracle; exact two-stage lower/attainment; factor operational only under access/price conditions; CE-A/B/C.
 - **O-T38** [DRAFT/BRIDGE-OPEN] ChainFactor.T38_cokernel_graph/iso_iff/defects/comp_*; ExactDynamics.T38_relation/semantic_factor/function_factor/trace/policy_trace/horizon/value — Finite dim only; actual vertex/edge chain bridge, both defects, dynamics+certs, packet selection, composition, atomic contract, CE-D.
@@ -60,16 +60,16 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 - **O-C14** [FRAGMENT] Models.C14_profiles (fragment) — Prefix activation, 2^j profiles, memory of prior bit, exact n-j horizon; not synthesis.
 - **O-C15** [FRAGMENT] Models.C15 (fragment) — Expressive target exists but no legal transition; replace trivial proposition with actual mechanism/profile.
 - **O-C16** [DRAFT/BRIDGE-OPEN] Models.C16 — Eight independent combinations, explicit functional/structural/epistemic flags.
-- **O-C17** [SPEC-ONLY] OPEN actual graph model — Square plus two leaves; merge leaves and edges, H1 iso; right relation/readout and nonzero class preserve.
-- **O-C18** [SPEC-ONLY] OPEN stream instantiation — Full coordinate stream, add has_one; D equal, F/C grow, S via local LPO.
-- **O-C19** [SPEC-ONLY] OPEN restricted benchmark — P={has_one}, constant vs coordinates: F both empty, S/D differ; restricted benchmark exception.
+- **O-C17** [SPEC-ONLY] ModelBridges.C17/labels — Square plus two leaves; merge leaves and edges, H1 iso; right relation/readout and nonzero class preserve.
+- **O-C18** [SPEC-ONLY] ModelBridges.C18 — Full coordinate stream, add has_one; D equal, F/C grow, S via local LPO.
+- **O-C19** [SPEC-ONLY] ModelBridges.C19 — P={has_one}, constant vs coordinates: F both empty, S/D differ; restricted benchmark exception.
 - **O-C20** [DRAFT/BRIDGE-OPEN] Models.C20 — 4-dim parity e1+e2 old 2, new 1; no semantic D gain.
 - **O-C21** [DRAFT/BRIDGE-OPEN] Models.C21 — 11 candidates initially, 10 next; prices 5/10 at unit costs; actual schedule bridge.
 - **O-C22** [DRAFT/BRIDGE-OPEN] Models.C22 — B4 impossible, B5 first yes second no, insufficient slots separately.
-- **O-C23** [SPEC-ONLY] OPEN four-cycle graph — Four maximal forests, no greatest; deleting one edge gives unique greatest.
+- **O-C23** [SPEC-ONLY] ModelBridges.C23 — Four maximal forests, no greatest; deleting one edge gives unique greatest.
 - **O-C24** [FRAGMENT] Models.C24 (fragment) — Collective H requiring ≥2 worlds; exact measurement creates singleton and violates H.
 - **O-C25** [DRAFT/BRIDGE-OPEN] Models.C25 — Constant observation charges executor, enables progress; exact game vs static redundancy.
-- **O-C26** [SPEC-ONLY] OPEN triangle graph — Overlapping triangle r_H=r_L=2, redundant generator; exact quotient not matroid on arbitrary lists.
+- **O-C26** [SPEC-ONLY] ModelBridges.C26 — Overlapping triangle r_H=r_L=2, redundant generator; exact quotient not matroid on arbitrary lists.
 - **O-C27** [DRAFT/BRIDGE-OPEN] Models.C27 — Ranks 2,3,3, bits 2,1,0, cost 6; all-traces erasure cost 5 measurements, journal-only insufficient.
 - **O-C28** [DRAFT/BRIDGE-OPEN] PriorityModels.C28_single_policy/channel_correct/profile_full/strict/ablation/paths — Explicit binary head, independent θ and x, 2^k profiles, old square + leaf, correct calibration ablation, same policy countably with replenishment; catalog 2^k only fixed full packages.
 - **O-C29** [DRAFT/BRIDGE-OPEN] PriorityModels.C29 — A1=e1,A2=e2,W1=0,W2=e1+e2: 2 reads rank1; variant e1: early mandatory one read despite prefix rank0.
@@ -89,13 +89,13 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 - O-COST: ordered nonnegative additive cost profile, finite extrema and witnesses, general prices (nat specializations insufficient); observed residual only cancellative or translated state.
 - O-F2: fixed length closure, rank exchange, span equivalence, double annihilator, affine replay, relative basis and two-stage joint optimum; constructive deterministic basis schedule.
 - O-LIN: arbitrary field laws, Steinitz, subspace basis under explicit logic, rank-nullity, quotient dimension, dual extension and actual graph weight/cycle pairing.
-- O-GRAPH: component rank and incidence proof; quotient on vertices retaining edges, local stability closure; T32/T35 full signatures; distinct/nonpositive weights; edge packet minimal cost.
+- O-GRAPH: component rank and incidence proof; quotient on vertices retaining edges, local stability closure; T32/T35 full semantic bridges; distinct/nonpositive weights; edge packet minimal cost.
 - O-TRACE: public information update/replay, exact quotient lift from any representative, observation-label compatibility and policy translation; no hidden actual-world parameter.
 - O-T36-SCHED: one causal policy on arbitrary public reveal, tagged disjoint circuits, exact prefix equality and price; erase all dependent artifacts for independent retraining.
 - O-T37-OPER: actual grammar and contract bridge, prefix schedules, finite termination of each stage, two-stage construction W1 basis first, quotient signatures and access-price conditions.
 - O-T38-PACKET: full vertex/edge maps, incidence commuting, exact sequence quotient graph, finite dim existence, packet basis with same kernel, exact labeled dynamics and certificate transport, atomic versus prefix obligations.
 - O-T39-STATE: exact (w,d) set and all prefix outcomes, finite plan attainment, no empty branches, observed costs, unbounded finite-branching caveat, max-plus terminal Goal and all constraints.
-- O-MODELS: upgrade fragments to full source-equivalent examples; C06/07 reuse aliases; C17/18/19/23/26 explicit construction; C28–33 bridges to canonical predicates.
+- O-MODELS: upgrade fragments to full source-equivalent examples; C06/07 reuse alias and C17/18/19/23/26 concrete model elaboration; C28–33 bridges to canonical predicates.
 - O-CE05-A: 3-stage example b,u,v; offline max2, common policy min3; independent proof with public causal schedule.
 - O-CE05-B: W=e3; A1=span(e1,e2), A2=span(e1+e3,e2+e3); U_a/U_b minimal dim2, intersection infeasible, no least factor.
 - O-CE05-C: finite-support countable θ, all finite horizons achievable, any finite initial transcript misses future coordinate; no single infinite policy.
@@ -113,3 +113,6 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 - RP05-06: Operational comparison of grammars and transaction/atomic package semantics; higher complexes. Status RESEARCH-OPEN; not a theorem obligation for acceptance of VIII 0.5.
 
 H09, LSM-N01, LSM-N04 remain OPEN. H10/H10-L unchanged and not general theorems established by special models.
+
+## PD-10/11 update
+GraphFactors.v.in, EdgePackets.v.in, ReviewModels.v.in and ModelBridges.v.in add candidate T11/T27/T32/T35, edge-packet optimum, C06/07/17/18/19/23/26 and CE05-A/B/C core signatures. No isolated elaboration or proof check. All 72 IDs now have named draft statements (some are only fragments or reuse aliases); this is not full exact-signature coverage. O-ELAB must check all Section variables used only in eventual proofs: Admitted may omit them from generalized types. Make local decision, choice or basis assumptions explicit where necessary; minimize them against source. CE05-D and several exact operational/graph bridges remain open. No acceptance status changed.

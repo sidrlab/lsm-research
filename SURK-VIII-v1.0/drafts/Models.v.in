@@ -16,7 +16,8 @@ Theorem C02:(forall w v,exists a,good2 w a /\ good2 v a) /\
  exists f:Three->bool,exists p:bool->Three,forall w,good2 w(p(f w)).
 Admitted.
 Theorem C03 {Y:Type}(h:unit->Y):
- h(tt)=h(tt) /\ (exists x y:bool,x<>y /\ (fun _=>tt)x=(fun _=>tt)y).
+ (forall x y:bool,((fun _:bool=>tt)x,h tt)=((fun _:bool=>tt)y,h tt)) /\
+ (exists x y:bool,x<>y /\ (fun _=>tt)x=(fun _=>tt)y).
 Admitted.
 Definition determined {W O T:Type}(o:W->O)(t:W->T):=
  forall x y,o x=o y->t x=t y.
@@ -89,7 +90,12 @@ Theorem C14_profiles n j:j<=n->
 Admitted.
 (* Add exact cardinal 2^j and activated state trajectory, full-memory
    selector for j>0 from previous observation, horizon n-j. *)
-Theorem C15: (exists b:bool,b=true) /\ ~(exists b:bool,False /\ b=true).
+Definition access15 (m:bool)(x:bool):option bool:=if m then Some x else None.
+Definition transition15 (_ _:bool):Prop:=False.
+Theorem C15:
+ ~determined(access15 false)(fun x=>x) /\
+ determined(access15 true)(fun x=>x) /\
+ ~(exists target,transition15 false target /\ target=true).
 Admitted.
 (* C16 retains independent flags for functionality, relation and epistemic access. *)
 Definition project16 b c (w:bool*bool):option bool*option bool:=
