@@ -1,0 +1,143 @@
+(* UNVERIFIED. T38 structural and labelled operational factor.
+   Common normalized action/certificate codes; changed formats require
+   independently checked translators, not only a name bijection. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+Require Import Cost.
+Import ListNotations VIII_Cost.
+Set Universe Polymorphism.
+Module VIII_ExactDynamics.
+Definition same {A}(P Q:A->Prop):=forall a,P a<->Q a.
+Section Relations.
+Context {W Q:Type}(f:W->Q).
+Hypothesis surj:forall q,exists w,f w=q.
+Variable R:list W->Prop.
+Definition saturated:=forall xs ys,map f xs=map f ys -> (R xs<->R ys).
+Theorem T38_relation:
+ saturated <-> exists R':list Q->Prop,forall xs,R xs<->R'(map f xs).
+(* Reuse SURKIV.Factor.tuple_exact_factor. Surjectivity needed for
+   uniqueness on all target tuples; fixed arity via length predicate. *)
+Admitted.
+Theorem T38_relation_unique R' R'':
+ (forall xs,R xs<->R'(map f xs))->
+ (forall xs,R xs<->R''(map f xs))->
+ forall ys:list Q,R' ys<->R'' ys.
+Admitted.
+End Relations.
+
+Section Dynamic.
+Context {S T Act Label Meta:Type}(q:S->T).
+Hypothesis onto:forall t,exists s,q s=t.
+Variable meta:S->Meta.
+Variable enabled:S->Act->Prop.
+Variable step:S->Act->Label->S->Prop.
+Hypothesis enabled_nonempty:forall s a,enabled s a->exists z v,step s a z v.
+Definition image_out s a z t:=exists v,step s a z v /\ q v=t.
+Definition stable:=
+ forall s u,q s=q u ->
+ meta s=meta u /\
+ (forall a,enabled s a<->enabled u a) /\
+ (forall a z t,enabled s a->(image_out s a z t<->image_out u a z t)).
+Definition enabled_q t a:=exists s,q s=t /\ enabled s a.
+Definition step_q t a z u:=exists s,q s=t /\ enabled s a /\ image_out s a z u.
+Definition meta_graph t m:=exists s,q s=t /\ meta s=m.
+Theorem T38_semantic_factor:stable<->
+ (forall t,exists! m,meta_graph t m) /\
+ (forall s a,enabled s a<->enabled_q(q s)a) /\
+ (forall s a z t,enabled s a->(image_out s a z t<->step_q(q s)a z t)).
+Admitted.
+Definition exact_factor (m':T->Meta)(e':T->Act->Prop)(N':T->Act->Label->T->Prop):=
+ (forall s,m'(q s)=meta s) /\
+ (forall s a,enabled s a<->e'(q s)a) /\
+ (forall s a z t,enabled s a->(image_out s a z t<->N'(q s)a z t)).
+Theorem T38_function_factor (sectionq:forall t,{s:S|q s=t}):
+ stable <-> exists m' e' N',exact_factor m' e' N'.
+Admitted.
+(* History retains public action-certificate pair and all normalized
+   observed labels (including observed cost/progress). *)
+Definition Hist:=list(Act*Label).
+Inductive path: S->Hist->S->Prop :=
+| p_nil:forall s,path s [] s
+| p_cons:forall s a z v h last,
+ enabled s a->step s a z v->path v h last->path s((a,z)::h)last.
+Inductive path_q:T->Hist->T->Prop :=
+| q_nil:forall t,path_q t [] t
+| q_cons:forall t a z u h last,
+ enabled_q t a->step_q t a z u->path_q u h last->path_q t((a,z)::h)last.
+Theorem T38_trace:stable->forall s h t,
+ path_q(q s)h t<->exists v,path s h v /\ q v=t.
+(* Crucial direction: each quotient transition lifts FROM THE GIVEN s;
+   not from any representative. Induct on path, preserve observed labels. *)
+Admitted.
+Definition Policy:=Hist->Act.
+Definition follows (p:Policy) (h:Hist) :=
+ forall i a z,nth_error h i=Some(a,z)->p(firstn i h)=a.
+Theorem T38_policy_trace:stable->forall p s h t,
+ (path_q(q s)h t /\ follows p h)<->
+ exists v,path s h v /\ follows p h /\ q v=t.
+Admitted.
+(* For guaranteed progress goals, H, Goal, terminal cost, reserve,
+   collective conditions, certificate status, structural signature:
+   each must be a projection of meta, not silently omitted. *)
+Variable Hm:Meta->Prop.
+Variable goodm:Meta->Act->Prop.
+Definition next s a v:=exists z,step s a z v.
+Fixpoint R (k:nat)s:Prop:=
+ match k with 0=>Hm(meta s)
+ | S i=>Hm(meta s)/\exists a,enabled s a /\ goodm(meta s)a /\
+  forall v,next s a v->R i v
+ end.
+Fixpoint Rq (m':T->Meta)(k:nat)t:Prop:=
+ match k with 0=>Hm(m' t)
+ | S i=>Hm(m' t)/\exists a,enabled_q t a /\ goodm(m' t)a /\
+  forall u,(exists z,step_q t a z u)->Rq m' i u
+ end.
+Theorem T38_horizon m' :
+ stable->(forall s,m'(q s)=meta s)->forall k s,R k s<->Rq m' k(q s).
+Admitted.
+(* T34 finite least-attractor and T18 nested fixpoints: commute their
+   operators with pullback using exact same enabled/labelled images.
+   Need finite termination and initial whole/empty invariance. *)
+End Dynamic.
+
+(* Generic finite Bellman transfer. Instantiate with the exact (w,d)
+   state from T39, not posterior alone. *)
+Section ValueTransfer.
+Context (K:Cost)(D:dec_order K){S T A Z:Type}(q:S->T).
+Variable acts:list A.
+Variable acts_all:forall a,In a acts.
+Variable goal:S->bool.
+Variable goal':T->bool.
+Variable term:S->C K.
+Variable term':T->C K.
+Variable enabled:S->A->bool.
+Variable enabled':T->A->bool.
+Variable observations:S->A->list Z.
+Variable observations':T->A->list Z.
+Variable next:S->A->Z->S.
+Variable next':T->A->Z->T.
+Fixpoint bell (n:nat)s:ECost K:=
+ if goal s then Some(term s) else
+ match n with 0=>None | S k=>
+ emin_list K D(map(fun a=>emax_list K D(map(fun z=>bell k(next s a z))(observations s a)))
+ (filter(enabled s)acts)) end.
+Fixpoint bell' (n:nat)t:ECost K:=
+ if goal' t then Some(term' t) else
+ match n with 0=>None | S k=>
+ emin_list K D(map(fun a=>emax_list K D(map(fun z=>bell' k(next' t a z))(observations' t a)))
+ (filter(enabled' t)acts)) end.
+Theorem T38_value:
+ (forall s,goal s=goal'(q s))->
+ (forall s,term s=term'(q s))->
+ (forall s a,enabled s a=enabled'(q s)a)->
+ (forall s a z,enabled s a=true->
+     (In z(observations s a)<->In z(observations'(q s)a)))->
+ (forall s a z,enabled s a=true->In z(observations s a)->
+     q(next s a z)=next'(q s)a z)->
+ forall n s,bell n s=bell' n(q s).
+(* Extensional min/max over lists, induction on n. Bridge to
+   CostGame.J after proving nonempty, public state update and
+   terminal/eligibility constraints; no generic cost preservation
+   without these premises. *)
+Admitted.
+End ValueTransfer.
+End VIII_ExactDynamics.
