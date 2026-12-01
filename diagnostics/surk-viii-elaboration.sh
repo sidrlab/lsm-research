@@ -5,9 +5,39 @@ export LC_ALL=C
 out=/artifacts
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
+trap 'rc=$?; echo "DIAGNOSTIC ERROR line=$LINENO exit=$rc command=$BASH_COMMAND" >&2' ERR
+read_order() {
+  local file=$1
+  # rocq dep -sort need not end its output with a newline.
+  read -r -a order <<< "$(tr '\n\r' '  ' < "$file")"
+}
+check_order() {
+  local src
+  local -A seen=()
+  for src in "${order[@]}"; do
+    src=$(realpath -m "$src")
+    if [[ ${seen[$src]+present} ]]; then
+      echo "Duplicate dependency entry: $src" >&2; return 1
+    fi
+    seen[$src]=1
+  done
+  if [[ ${#order[@]} -ne $# ]]; then
+    echo "Dependency count mismatch: actual=${#order[@]} expected=$#" >&2; return 1
+  fi
+  for src in "$@"; do
+    src=$(realpath -m "$src")
+    if [[ ! ${seen[$src]+present} ]]; then
+      echo "Missing dependency entry: $src" >&2; return 1
+    fi
+  done
+}
 printf '%s\n' "DIAGNOSTIC ONLY — admitted draft types are NOT verified proofs" "snapshot=${GITHUB_SHA:-unknown}" > "$out/scope.txt"
 rocq --version | tee "$out/version.txt"
 grep -Eq '9\.3\.0([[:space:]]|$)' "$out/version.txt"
+grep -Eq 'OCaml 5\.4\.1([[:space:]]|$)' "$out/version.txt"
+opam list --installed --columns=name,version --color=never > "$out/opam.txt"
+cat "$out/opam.txt"
+grep -Eq '^rocq-stdlib[[:space:]]+9\.2\.0([[:space:]]|$)' "$out/opam.txt"
 cp -R /src/. "$work/"
 cd "$work"
 loads=()
@@ -25,17 +55,22 @@ while IFS= read -r project; do
     fi
   done < "$project"
 done < <(find . -name _CoqProject -type f -not -path './.git/*' | sort)
+echo "Discovered load-path entries=${#loads[@]} sources=${#sources[@]}"
 [[ ${#loads[@]} -eq 24 && ${#sources[@]} -eq 81 ]]
-rocq dep -sort "${loads[@]}" "${sources[@]}" > "$out/baseline-order.txt" 2> "$out/baseline-dep.log"
-read -r -a order < "$out/baseline-order.txt"
-[[ ${#order[@]} -eq ${#sources[@]} ]]
+if ! rocq dep -sort "${loads[@]}" "${sources[@]}" > "$out/baseline-order.txt" 2> "$out/baseline-dep.log"; then
+  cat "$out/baseline-dep.log" >&2; exit 1
+fi
+cat "$out/baseline-dep.log"
+read_order "$out/baseline-order.txt"
+check_order "${sources[@]}"
 printf 'module\tstatus\n' > "$out/baseline.tsv"
 for src in "${order[@]}"; do
   echo "Baseline dependency: $src"
-  if rocq compile -q "${loads[@]}" "$src" >> "$out/baseline-compile.log" 2>&1; then
+  if (cd "$(dirname "$src")" && rocq compile -q "${loads[@]}" "$(basename "$src")") >> "$out/baseline-compile.log" 2>&1; then
     printf '%s\tCOMPILED\n' "$src" >> "$out/baseline.tsv"
   else
     printf '%s\tERROR\n' "$src" >> "$out/baseline.tsv"
+    tail -n 80 "$out/baseline-compile.log" >&2
     exit 1
   fi
 done
@@ -50,9 +85,12 @@ drafts=(*.v)
 loads+=(-Q "$PWD" "")
 mkdir "$out/modules"
 printf 'module\tstatus\n' > "$out/drafts.tsv"
-rocq dep -sort "${loads[@]}" "${drafts[@]}" > "$out/draft-order.txt" 2> "$out/draft-dep.log"
-read -r -a order < "$out/draft-order.txt"
-[[ ${#order[@]} -eq ${#drafts[@]} ]]
+if ! rocq dep -sort "${loads[@]}" "${drafts[@]}" > "$out/draft-order.txt" 2> "$out/draft-dep.log"; then
+  cat "$out/draft-dep.log" >&2; exit 1
+fi
+cat "$out/draft-dep.log"
+read_order "$out/draft-order.txt"
+check_order "${drafts[@]}"
 status=0
 for src in "${order[@]}"; do
   echo "Draft elaboration: $src"
@@ -60,6 +98,7 @@ for src in "${order[@]}"; do
     printf '%s\tELABORATED_WITH_HOLES\n' "$src" >> "$out/drafts.tsv"
   else
     printf '%s\tERROR_OR_BLOCKED_DEPENDENCY\n' "$src" >> "$out/drafts.tsv"
+    cat "$out/modules/${src%.v}.log" >&2
     status=1
   fi
 done
