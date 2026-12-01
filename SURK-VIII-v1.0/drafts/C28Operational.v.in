@@ -1,0 +1,212 @@
+(* PD-15. UNVERIFIED C28 operational grammar, explicit paid calibration.
+   Original PriorityModels auto-exposes the next bit: that is a semantic
+   projection, not a costed execution. This module distinguishes them. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Require Import F2 Cost PriorityModels.
+Import ListNotations VIII_F2 VIII_Cost.
+Module VIII_C28Operational.
+Definition Node:=list bool.
+Definition Theta:=Node->bool.
+Definition Eval:=Node->bool.
+Definition child (v:Node)b:=v++[b].
+Definition visit:=VIII_PriorityModels.visit.
+Definition visited:=VIII_PriorityModels.visited.
+Inductive Profile:=Independent|Dependent.
+Definition valid_theta p (theta:Theta):Prop:=
+ match p with Independent=>True|Dependent=>theta[false]=theta[] end.
+Inductive Mode:=Live|CutAfterFirst.
+Definition accessible (v:Node)(installed:list Node)(w:Node):Prop:=
+ In w installed \/ w=v.
+Definition trusted mode v installed w :=
+ accessible v installed w /\
+ match mode with Live=>True|CutAfterFirst=>w=[] end.
+(* The cut removes information about non-root contacts, not the old
+   readout, grammar, material, allowed mount codes or nominal read price.
+   An untrusted constant raw signal remains readable; it does not enter
+   the list of authenticated measurements. *)
+Definition signal mode (theta:Theta) w :=
+ match mode with Live=>theta w
+ | CutAfterFirst=>match w with []=>theta []|_=>false end end.
+Definition node_dec : forall x y:Node,{x=y}+{x<>y}.
+(* list equality with Bool.bool_dec. *) Admitted.
+Definition trustedb mode w :=
+ match mode with Live=>true
+ | CutAfterFirst=>match w with []=>true|_=>false end end.
+Definition accessibleb v installed w :=
+ if in_dec node_dec w(v::installed) then true else false.
+Inductive Evidence:=Direct|DependentRoot.
+Inductive Cmd:=Read(Node_address:Node)|Install(pin:bool)(proof_code:Evidence).
+Record Frame:=frame {
+ current:Node;
+ heads:list Node;
+ auth:list(Node*bool);
+ log:list(Cmd*option bool);
+ reads:nat
+}.
+Definition initial:=frame [] [] [] [] 0.
+Fixpoint lookup w (tr:list(Node*bool)):option bool:=
+ match tr with []=>None | (v,b)::tl=>
+ if node_dec w v then Some b else lookup w tl end.
+Definition accepts profile (f:Frame) p cert : bool:=
+ match cert with
+ | Direct=>match lookup(current f)(auth f) with
+           | Some b=>Bool.eqb b p|None=>false end
+ | DependentRoot=>match profile,current f,lookup [](auth f) with
+           | Dependent,[false],Some false=>negb p|_,_,_=>false end
+ end.
+Definition step profile mode (theta:Theta)(f:Frame)(cmd:Cmd):option Frame :=
+ match cmd with
+ | Read w =>
+   if accessibleb(current f)(heads f)w then
+     let b:=signal mode theta w in
+     Some(frame(current f)(heads f)
+      (if trustedb mode w then auth f++[(w,b)]else auth f)
+      (log f++[(cmd,Some b)])(S(reads f)))
+   else None
+ | Install p cert=>
+   if andb(accepts profile f p cert)(Bool.eqb p(theta(current f))) then
+     Some(frame(child(current f)p)(heads f++[current f])(auth f)
+        (log f++[(cmd,None)])(reads f))
+   else None
+ end.
+Definition authentic theta f:=forall v b,In(v,b)(auth f)->theta v=b.
+Lemma accept_sound profile theta f p cert:
+ valid_theta profile theta -> authentic theta f ->
+ accepts profile f p cert=true -> theta(current f)=p.
+Admitted.
+Definition policy profile f:option Cmd :=
+ match lookup(current f)(auth f) with
+ | Some b=>Some(Install b Direct)
+ | None=>match profile,current f,lookup [](auth f) with
+         | Dependent,[false],Some false=>Some(Install false DependentRoot)
+         | _,_,_=>Some(Read(current f))
+         end
+ end.
+Definition finite_policy profile k f :=
+ if Nat.leb k(length(heads f)) then None else policy profile f.
+Definition Policy:=Frame->option Cmd.
+Inductive run profile mode theta (P:Policy):Frame->Frame->Prop:=
+| run_nil:forall f,run profile mode theta P f f
+| run_more:forall f g h cmd,
+ P f=Some cmd->step profile mode theta f cmd=Some g->
+ run profile mode theta P g h->run profile mode theta P f h.
+Definition succeeds profile mode theta k P f :=
+ run profile mode theta P initial f /\ P f=None /\ length(heads f)=k.
+Definition guaranteed profile mode k P :=
+ forall theta,valid_theta profile theta ->
+ exists f,succeeds profile mode theta k P f.
+Lemma run_auth profile mode theta P f :
+ valid_theta profile theta ->
+ run profile mode theta P initial f -> authentic theta f.
+Admitted.
+Lemma run_path profile mode theta P f :
+ valid_theta profile theta ->run profile mode theta P initial f->
+ heads f=visited theta(length(heads f)) /\
+ current f=visit theta(length(heads f)).
+Admitted.
+Lemma depth_unique theta k:NoDup(visited theta k).
+Admitted.
+(* Nonanticipating policy has no θ argument. Infinite policy does not
+   stop at k; its restriction is finite_policy. Every finite prefix can
+   be related to the SAME unbounded execution. *)
+Fixpoint execute profile mode theta (P:Policy) fuel f : option Frame :=
+ match fuel with 0=>Some f | S n=>
+ match P f with None=>None|Some cmd=>
+ match step profile mode theta f cmd with
+ | None=>None|Some g=>execute profile mode theta P n g end end end.
+Theorem C28_single_infinite theta k :
+ exists f,execute Independent Live theta(policy Independent)(2*k)initial=Some f /\
+ heads f=visited theta k /\ current f=visit theta k /\ reads f=k.
+Admitted.
+Theorem C28_finite k :
+ guaranteed Independent Live k(finite_policy Independent k) /\
+ forall theta f,succeeds Independent Live theta k(finite_policy Independent k)f->
+ reads f=k.
+Admitted.
+(* Necessary number of paid reads: each fresh v must be in auth before
+   install; Direct is the only accepted certificate in Independent.
+   A separate semantic replay lemma shows this necessity even for an
+   arbitrary sound verifier without this particular certificate syntax. *)
+Theorem C28_read_lower k P theta f :
+ succeeds Independent Live theta k P f -> k<=reads f.
+Admitted.
+Definition agrees_on (theta theta':Theta)(f:Frame) :=
+ forall cmd b,In(cmd,Some b)(log f) ->
+ match cmd with Read v=>theta v=theta' v|_=>True end.
+Lemma C28_independent_toggle (theta:Theta) (v:Node)(tr:list(Node*bool)):
+ (forall b,~In(v,b)tr) ->
+ exists theta',theta' v<>theta v /\
+ forall w b,In(w,b)tr->theta' w=theta w.
+Admitted.
+Theorem C28_ablation :
+ guaranteed Independent CutAfterFirst 1(finite_policy Independent 1) /\
+ ~exists P,guaranteed Independent CutAfterFirst 2 P.
+(* Explicit witness: root θ=0 for both worlds, differ at [false].
+   Old head, root auth and all raw cut signals identical. No second
+   correct common code. Prove via replay of prefixes, not only failure
+   of Direct. In the semantic universal-contract profile the same
+   two worlds rule out every sound verifier without added information. *)
+Admitted.
+Theorem C28_dependent k theta :
+ 2<=k -> valid_theta Dependent theta ->
+ exists f,succeeds Dependent Live theta k(finite_policy Dependent k)f /\
+ reads f=if theta [] then k else k-1.
+(* Dependency θ_[0]=θ_root permits known code after root zero; still
+   builds the next head and unlocks a new evaluation coordinate. *)
+Admitted.
+Definition readout theta v p (x:Eval) :=
+ if Bool.eqb p(theta v) then x v else false.
+Theorem C28_mount_correct theta v p :
+ (forall x:Eval,readout theta v p x=x v)<->p=theta v.
+Admitted.
+Definition profile_at f x := map x(heads f).
+Theorem C28_strict theta k :
+ exists x y:Eval,map x(visited theta k)=map y(visited theta k) /\
+ map x(visited theta(S k))<>map y(visited theta(S k)).
+Admitted.
+Theorem C28_profiles theta k :
+ (forall x,length(map x(visited theta k))=k) /\
+ (forall w,length w=k->exists x:Eval,map x(visited theta k)=w).
+(* words cardinality 2^k; finite realized profile allows VII t02_finite_image
+   to identify F/C/S/D, even when Eval is infinite. Old θ knowledge is
+   a constant in fixed θ evaluation and does not refine x. *)
+Admitted.
+Theorem C28_catalog k:
+ (forall w,length w=k->exists theta:Theta,visit theta k=w) /\
+ forall L:list Node,
+ (forall theta:Theta,In(visit theta k)L)->2^k<=length L.
+(* Fully ready fixed nonbranching words only; catalog of combinable
+   or reconfigurable heads not covered. *)
+Admitted.
+
+Section Money.
+Context (K:Cost).
+Variable alpha material writing verify execute_price : C K.
+Definition fixed:=sum K[material;writing;verify;execute_price].
+Definition spent f:=ca K(times_nat K(reads f)alpha)
+ (times_nat K(length(heads f))fixed).
+Definition budget k reserve b slots :=
+ k<=slots /\ exists P,forall theta,
+ exists f,succeeds Independent Live theta k P f /\
+ cl K(ca K reserve(spent f))b.
+Theorem C28_budget k reserve b slots :
+ strict K(cz K)alpha ->
+ (budget k reserve b slots <->
+  k<=slots /\ cl K(ca K reserve(times_nat K k(ca K alpha fixed)))b).
+(* Lower count + nonnegative additivity; upper explicit finite policy.
+   Prefix cost nondecreasing, same branch execution. *)
+Admitted.
+Definition supply theta (head_supply:nat->nat)(money_supply:nat->C K) :=
+ forall k,k<=head_supply(2*k) /\
+ cl K(times_nat K k(ca K alpha fixed))(money_supply(2*k)).
+Theorem C28_replenished theta head_supply money_supply :
+ (* Require enough BEFORE each read/mount; cumulative stock by action
+    index, not only at completed installations. *)
+ (forall t f,execute Independent Live theta(policy Independent)t initial=Some f ->
+ length(heads f)<=head_supply t /\ cl K(spent f)(money_supply t)) ->
+ forall k,exists f,execute Independent Live theta(policy Independent)(2*k)initial=Some f /\
+ length(heads f)=k /\ length(heads f)<=head_supply(2*k) /\
+ cl K(spent f)(money_supply(2*k)).
+Admitted.
+End Money.
+End VIII_C28Operational.
