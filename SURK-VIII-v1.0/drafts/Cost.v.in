@@ -1,0 +1,74 @@
+(* UNVERIFIED. Shared scalar cost algebra; no global axioms.
+   Nonnegative ordered additive monoid; cancellation/residuation used
+   only for observable-cost specialization, as separate assumptions. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+Import ListNotations.
+Set Universe Polymorphism.
+Module VIII_Cost.
+Record Cost := {
+ C : Type;
+ cz : C;
+ ca : C -> C -> C;
+ cl : C -> C -> Prop;
+ cl_refl : forall x,cl x x;
+ cl_trans : forall x y z,cl x y -> cl y z -> cl x z;
+ cl_antisym : forall x y,cl x y -> cl y x -> x=y;
+ cl_total : forall x y,cl x y \/ cl y x;
+ cz_min : forall x,cl cz x;
+ ca_zero : forall x,ca cz x=x;
+ ca_comm : forall x y,ca x y=ca y x;
+ ca_assoc : forall x y z,ca (ca x y) z=ca x (ca y z);
+ ca_mono : forall x y z,cl x y -> cl (ca x z) (ca y z)
+}.
+Arguments C _ : clear implicits.
+Definition dec_order (K:Cost) :=
+ forall x y:C K,{cl K x y}+{~cl K x y}.
+Definition strict (K:Cost) x y := cl K x y /\ x<>y.
+Fixpoint times_nat (K:Cost) (n:nat) (x:C K) : C K :=
+ match n with 0=>cz K | S m=>ca K x (times_nat K m x) end.
+Definition sum (K:Cost) (xs:list(C K)) := fold_right (ca K) (cz K) xs.
+Definition max2 (K:Cost) (D:dec_order K) x y :=
+ if D x y then y else x.
+Definition min2 (K:Cost) (D:dec_order K) x y :=
+ if D x y then x else y.
+Definition maximum K D (xs:list(C K)) := fold_right (max2 K D) (cz K) xs.
+Definition ECost (K:Cost) := option(C K). (* None = +infinity *)
+Definition ele K (x y:ECost K) :=
+ match x,y with
+ | Some a,Some b=>cl K a b | _,None=>True | None,Some _=>False
+ end.
+Definition emin K D (x y:ECost K) :=
+ match x,y with
+ | Some a,Some b=>Some(min2 K D a b)
+ | None,_=>y | _,None=>x end.
+Definition emax K D (x y:ECost K) :=
+ match x,y with
+ | Some a,Some b=>Some(max2 K D a b)
+ | _,_=>None end.
+Definition emin_list K D (xs:list(ECost K)) := fold_right (emin K D) None xs.
+Definition emax_list K D (xs:list(ECost K)) := fold_right (emax K D) (Some(cz K)) xs.
+Lemma maximum_spec K D (xs:list(C K)) : xs<>[] ->
+ In (maximum K D xs) xs /\ forall x,In x xs -> cl K x (maximum K D xs).
+Admitted.
+Lemma maximum_bound K D (xs:list(C K)) b :
+ cl K (maximum K D xs) b <-> forall x,In x xs -> cl K x b.
+Admitted.
+Lemma emin_bound K D xs b : ele K (emin_list K D xs) (Some b) <->
+ exists x,In x xs /\ ele K x (Some b).
+Admitted.
+Lemma emax_bound K D xs b : ele K (emax_list K D xs) (Some b) <->
+ forall x,In x xs -> ele K x (Some b).
+Admitted.
+Lemma maximum_translate K D xs c : xs<>[] ->
+ maximum K D (map(fun x=>ca K x c) xs)=ca K (maximum K D xs) c.
+Admitted.
+Lemma times_nat_mono K n m a : n<=m -> cl K (times_nat K n a) (times_nat K m a).
+Admitted.
+Definition NatCost : Cost.
+(* prove by constructor, lia, Nat.add_assoc/comm; no assumption on reals *)
+Admitted.
+Definition nat_dec : dec_order NatCost.
+(* After NatCost transparent proof, use Nat.le_dec. Avoid opaque Admitted
+   record for computations; solve together in actual mechanization. *)
+Admitted.
+End VIII_Cost.
