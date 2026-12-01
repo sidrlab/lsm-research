@@ -117,7 +117,7 @@ Fixpoint read_tree (t:SynTree) (theta:row) : Transcript * list bool :=
  | Emit s => ([],s)
  | Query y l r =>
    let b:=dot y theta in
-   let '(tr,s):=read_tree (if b then r else l) theta in ((y,b)::tr,s)
+   let '(tr,s):=(if b then read_tree r theta else read_tree l theta) in ((y,b)::tr,s)
  end.
 Record StageTrace := observed {
  stage_L : list row;

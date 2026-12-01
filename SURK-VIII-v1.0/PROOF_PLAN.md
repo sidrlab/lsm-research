@@ -700,3 +700,6 @@ See PROOF_DESIGN_CHECKPOINT_20.md and drafts/SequentialSynthesis.v.in. T31 gener
 
 ## PD-21 — early model bridges
 EarlyModels provides C01–C05/C09–C15 actual cell/Good/R, hypergraph, static Bellman and VII language candidates. C06–C08 retain existing exact-profile candidates. See PD-21 for clause-level limits and static defects in Core.T02_common, T03_selector, Choice/Games Section premises. All open.
+
+## PD-22 — premise repair
+Core symbol-extensional policies, nontrivial selector/finite-certificate criteria, optional zero-horizon policy; Choice explicit local classical/enum/totality; Games explicit finite profiles, hereditary/exact transport and optional terminal policy, T21 common-bound nested iteration; Repair/Strategic/Layers explicit coverage. See PD-22. Static only; elaboration and equivalence open.

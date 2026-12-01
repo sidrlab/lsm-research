@@ -17,8 +17,17 @@ Definition finite {A} (B:Pred A) := exists l:list A, NoDup l /\ forall x, B x <-
 Definition Cell {W O} (B:Pred W) (o:W->O) z w := B w /\ o w=z.
 Definition realized {W O} (B:Pred W) (o:W->O) := {z:O | nonempty (Cell B o z)}.
 Definition common {W U} (Good:W->U->Prop) (B:Pred W) u := forall w, B w -> Good w u.
+Definition symbol_ext {W O U} (B:Pred W) (o:W->O)
+  (d:realized B o->U) :=
+ forall z z',proj1_sig z=proj1_sig z'->d z=d z'.
 Definition PolicyOK {W O U} (B:Pred W) (o:W->O) (Good:W->U->Prop)
-  (d:realized B o -> U) := forall z, common Good (Cell B o (proj1_sig z)) (d z).
+  (d:realized B o -> U) :=
+ symbol_ext B o d /\ forall z, common Good (Cell B o (proj1_sig z)) (d z).
+Definition observed_symbol {W O} (B:Pred W) (o:W->O) (w:W) (hw:B w)
+ : realized B o :=
+ exist _ (o w) (ex_intro _ w (conj hw eq_refl)).
+(* A policy depends on the symbol, not on the proof of its realization.
+   This avoids global proof irrelevance or a hidden choice principle. *)
 (* D02–03: Good is computed from independent fixed contract, not assumed sound by name. *)
 Record Contract (W U Q:Type) := {
   step : W -> U -> W -> Prop;
@@ -61,14 +70,27 @@ Theorem T02_determined {A:Type} (h:O->A) :
  (o w,h(o w))=(o v,h(o v)) -> t w=t v.
 Admitted.
 Theorem T02_common {A:Type} (h:O->A) z u :
- common G (Cell B o z) <->
+ common G (Cell B o z) u <->
  common G (Cell B (fun w=>(o w,h(o w))) (z,h z)) u.
 Admitted.
-(* T03. Selector over realized image; no choice hidden in equivalence. *)
+(* T03: worldwise guarantee and a genuine common-action selector. *)
 Theorem T03_selector :
- (exists d, PolicyOK B o G d) <->
- exists pick:realized B o -> U,
- forall z, common G (Cell B o (proj1_sig z)) (pick z).
+ (exists d:realized B o->U,symbol_ext B o d /\
+    forall w (hw:B w),G w (d(observed_symbol B o w hw))) <->
+ exists d,PolicyOK B o G d.
+Admitted.
+Theorem T03_necessary :
+ (exists d,PolicyOK B o G d) ->
+ forall z:realized B o,exists u,common G (Cell B o (proj1_sig z)) u.
+Admitted.
+(* Relational selector graph: exact semantics independently of extraction
+   into Type. Uniqueness is only required on realized symbols. *)
+Definition selector_graph (g:O->U->Prop) :=
+ forall z,nonempty (Cell B o z)->
+ (exists! u,g z u) /\ forall u,g z u->common G (Cell B o z) u.
+Theorem T03_graph
+ (describe:forall R:U->Prop,(exists! u,R u)->{u:U | R u}) :
+ (exists g,selector_graph g)<->exists d,PolicyOK B o G d.
 Admitted.
 (* Actual finite selection algorithm: scan finite U and decide universal
    goodness by scanning finite B. Observation equality is local. *)
@@ -81,22 +103,28 @@ Theorem T03_finite
 Admitted.
 (* Explicit externally supplied selector for nonfinite profiles, not axiom. *)
 Theorem T03_choice (pick:forall z:realized B o,
- {u:U | common G (Cell B o (proj1_sig z)) u}) :
+ {u:U | common G (Cell B o (proj1_sig z)) u})
+ (ext:forall z z',proj1_sig z=proj1_sig z' ->
+  proj1_sig (pick z)=proj1_sig (pick z')) :
  exists d, PolicyOK B o G d.
 Admitted.
 Context {P:Type} (Accept:Pred W->U->P->Prop).
 Theorem T03_certified
  (sound:forall D u p,Accept D u p -> common G D u) :
- (exists d:realized B o -> U*P,
+ (exists d:realized B o -> U*P,symbol_ext B o d /\
     forall z,Accept (Cell B o (proj1_sig z)) (fst(d z)) (snd(d z))) ->
  exists d,PolicyOK B o G d.
 Admitted.
-(* Exact selector criterion also for (U*P), not completeness of Accept. *)
-Theorem T03_certificate_selector :
- (exists d:realized B o -> U*P,
- forall z,Accept (Cell B o (proj1_sig z)) (fst(d z)) (snd(d z))) <->
- exists choose:realized B o -> U*P,
- forall z,Accept (Cell B o (proj1_sig z)) (fst(choose z)) (snd(choose z)).
+(* Exact certificate selection, finite candidate-pair profile.
+   Soundness is separate; finite scan does not imply completeness. *)
+Theorem T03_certificate_selector
+ (pairs:list(U*P)) (enum:forall a,In a pairs)
+ (decA:forall z a,{Accept (Cell B o z) (fst a) (snd a)}+
+                    {~Accept (Cell B o z) (fst a) (snd a)}) :
+ (forall z:realized B o,exists u p,Accept (Cell B o (proj1_sig z)) u p)
+ <->
+ (exists d:realized B o -> U*P,symbol_ext B o d /\
+ forall z,Accept (Cell B o (proj1_sig z)) (fst(d z)) (snd(d z))).
 Admitted.
 End Observation.
 
@@ -209,6 +237,21 @@ Theorem T12_complete_finite
  (decG:forall s u,{G s u}+{~G s u})
  (decN:forall s u v,{N s u v}+{~N s u v}) k s :
  R k s <-> exists p:policy,wins k p [] s.
+Admitted.
+(* Optional action policy avoids the empty Act type at horizon zero. *)
+Definition optional_policy := list State->option U.
+Fixpoint optional_wins (k:nat) (p:optional_policy) (hist:list State) (s:State) : Prop :=
+ match k with
+ | 0=>H s
+ | S j=>H s /\ exists u,p(hist++[s])=Some u /\ eligible s u /\
+    forall v,N s u v->optional_wins j p (hist++[s]) v
+ end.
+Theorem T12_optional_finite
+ (ss:list State) (us:list U) (allS:forall s,In s ss) (allU:forall u,In u us)
+ (decH:forall s,{H s}+{~H s})
+ (decG:forall s u,{G s u}+{~G s u})
+ (decN:forall s u v,{N s u v}+{~N s u v}) k s :
+ R k s <-> exists p:optional_policy,optional_wins k p [] s.
 Admitted.
 (* Explicit local description sufficient for semantic finite game. *)
 (* OPEN: semantic finite game without explicit decisions: provide local

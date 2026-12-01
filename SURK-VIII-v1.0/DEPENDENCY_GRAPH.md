@@ -256,3 +256,6 @@ F2 + Synthesis + Cost -> SequentialSynthesis (T31 general profile, T36 affine/re
 
 ## PD-21 dependency delta
 Core + Models + F2 + Choice + Layers + Hypergraph + Repair + Cost -> EarlyModels. Core.R instantiation for C09/C11/C12/C14; Core.Good for C04/05/09/10/11/14/15; Hypergraph for C02; Repair.J for C13; VII finite image and Choice for C14/15. No reverse dependency from generic theorem to model except explicit separation witnesses, which use the independent local model definitions. Verify import DAG when elaborating.
+
+## PD-22 dependency delta
+T03 graph -> local definite description (conditional), finite pair selection independent of soundness. T17 finite coverage + decisions -> fixedpoint; T18 explicit progress subset + finite profile; T21 exact predecessor -> common nested iteration -> finite stabilization -> Büchi transfer. T34 finite attractor -> StopPolicy and converse finite complement; no post-goal action. T23 explicit test coverage and Goal extensionality. No new module imports.

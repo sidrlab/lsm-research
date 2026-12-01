@@ -153,3 +153,10 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 - O-T02/O-ELAB: Core.T02_common omitted argument u (static source type mismatch).
 - O-T03: T03_selector is a definitional restatement, not general cellwise sufficiency; explicit choice profile must be checked.
 - O-T15/O-T19/O-T21/O-ELAB: essential Section hypotheses in Choice and Games may vanish under Admitted; explicit premise audit and repair pending. Do not confuse this with verified type error or source defect.
+
+## PD-22 delta (OPEN)
+- O-T02: missing u corrected in draft; O-ELAB pending.
+- O-T03: symbol-extensional selector/graph and finite certificate criteria drafted; prove extraction without proof irrelevance, validate all downstream calls.
+- O-T12/O-T34: optional policies permit empty action carrier at terminal; old T34 total-action countermodel recorded. Prove finite complement adversary and resource bridge.
+- O-T15/O-T16/O-T17/O-T18/O-T19/O-T21/O-T23/O-T25/O-T26/O-T29: explicit premises added in corresponding modules. T21_buchi_iter candidate common-bound transfer; stabilization bridge OPEN. Audit actual generalized types and avoid unnecessary strengthening in constructive directions.
+- O-T22: finite carrier coverage and nonempty profile explicit. Remaining strategy-area/hypergraph bounds OPEN.

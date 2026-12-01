@@ -51,3 +51,6 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 
 ## PD-21 update
 32 draft modules, C01–C05/C09–C15 bridges added. See PD-21 for static defects (Core.T02_common missing u, T03 selector tautology, Choice/Games Section premises). Resume explicit premise repairs and T01–T27 audit, then remaining models. No Rocq/CI, no accepted statement closure; STOP remains.
+
+## PD-22 update
+Static fixes in Core, Choice, Games, Repair, Strategic, Layers, SequentialSynthesis. 32 modules unchanged in count. Important: symbol-extensional PolicyOK and option-valued stop-at-goal policy; finite-profile premise records. See PD-22. No actual compilation; require O-ELAB and complete source audit. Resume remaining model/priority bridges and reuse inventory. STOP before owner gate.

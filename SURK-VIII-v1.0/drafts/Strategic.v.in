@@ -47,15 +47,19 @@ Fixpoint wins k t w:Prop:=
  | _,_=>False end.
 Definition area k t w:=wins k t w.
 Fixpoint nodes (k:nat):nat:=match k with 0=>0|S j=>1+length zs*nodes j end.
-Theorem T22_count k:NoDup(trees k) /\ length(trees k)=length us^nodes k.
+Theorem T22_count (unique_actions:NoDup us) k:NoDup(trees k) /\ length(trees k)=length us^nodes k.
 Admitted.
-Lemma update_exact D a z v:In v(update D a z)<->
+Lemma update_exact (covers:forall w,In w ws) D a z v:In v(update D a z)<->
  exists w,In w D /\ T w a z v.
 Admitted.
 Lemma no_dead_prefix k t w:In t(trees k)->wins k t w->
  match k,t with S _,Node a _=>nondead w a|_,_=>True end.
 Admitted.
-Theorem T22 k D:D<>[]->
+Theorem T22
+ (worlds_cover:forall w,In w ws) (worlds_unique:NoDup ws)
+ (actions_cover:forall a,In a us) (actions_unique:NoDup us)
+ (symbols_cover:forall z,In z zs) (symbols_unique:NoDup zs)
+ (actions_nonempty:us<>[]) (symbols_nonempty:zs<>[]) k D:D<>[]->
  (R k D <-> exists t,In t(trees k) /\ forall w,In w D->area k t w).
 (* Induction on k. For each realized z choose child tree from finite
    enumeration, impossible z use default tree. Check each reachable

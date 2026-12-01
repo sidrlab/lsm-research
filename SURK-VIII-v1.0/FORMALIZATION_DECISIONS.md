@@ -47,3 +47,6 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 
 ## PD-20 decisions (provisional)
 Affine dual coordinates use a known independent basis B of V, actual queried ambient rows retained. Reference tree depends only on completed history and current public L. General cost budget uses a residual witness in the ordered monoid, not subtraction; no strict cancellation assumed. Tag circuit and signed linear combination are mathematical semantics, not proof of physical apparatus or independent certificate checker. Fixed block dimensions may be normalized off realized histories; prove extension. See PD-20 for exact limits.
+
+## PD-22 decisions (provisional)
+Represent realized-symbol functions with explicit extensionality on projected symbols, avoiding global proof irrelevance. General relational selector requires local definite description only for function extraction. Use option-valued policy when terminal goal needs no action. Essential Section hypotheses are explicit parameters or finite-profile records; no global assumptions. Candidate corrections only; independently audit strength/minimality and actual types.

@@ -44,13 +44,17 @@ Hypothesis Goal_ext:forall B B',(forall w,In w B<->In w B')->(Goal B<->Goal B').
 Lemma split_smaller B t z:NoDup B->splits B t->In z(labels B t)->
  cell B t z<>[] /\ length(cell B t z)<length B.
 Admitted.
-Theorem T23_exact B b:NoDup B->B<>[]->
+Theorem T23_exact (covers:forall t,In t tests)
+ (positive_price:forall t,strict K(cz K)(price t))
+ (ext:forall B B',(forall w,In w B<->In w B')->(Goal B<->Goal B')) B b:NoDup B->B<>[]->
  (ele K(repair B)(Some b)<->exists n p,bounded n p B b).
 (* Need verify bounded uses one common residual rem for all branches:
    exactly the worst-case residual; choose max of finite branch bounds.
    If price is arbitrary nonnegative monoid, avoid subtraction. *)
 Admitted.
-Theorem T23_recurrence B:NoDup B->B<>[]->~Goal B->
+Theorem T23_recurrence (covers:forall t,In t tests)
+ (positive_price:forall t,strict K(cz K)(price t))
+ (ext:forall B B',(forall w,In w B<->In w B')->(Goal B<->Goal B')) B:NoDup B->B<>[]->~Goal B->
  repair B=emin_list K D(map(fun t=>plus_cost(price t)
   (emax_list K D(map(fun z=>repair(cell B t z))(labels B t))))(branch B)).
 Admitted.

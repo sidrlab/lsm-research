@@ -123,3 +123,6 @@ T31 and T36 candidate general-profile interfaces added in SequentialSynthesis; d
 
 ## PD-21 delta
 EarlyModels contains explicit candidate interfaces for C01–C05 and C09–C15; replaces prior fragment-only descriptions but not OPEN status. C06–C08 retain prior candidates. Source/model clause mapping and remaining obligations in [PD-21](PROOF_DESIGN_CHECKPOINT_21.md). No type or semantic acceptance.
+
+## PD-22 delta
+Static signature defects repaired for T02/T03/T12/T15–T19/T21–T23/T25–T26/T29/T34 as detailed in [PD-22](PROOF_DESIGN_CHECKPOINT_22.md). None accepted as exact or kernel-checked. The prior T34 total-action interface fails on an initial terminal goal with empty Act; the accepted source does not. Optional terminal policy corrects the candidate model.

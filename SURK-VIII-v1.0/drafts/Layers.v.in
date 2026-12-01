@@ -34,9 +34,10 @@ Definition rank m:=length(filter(fun lp=>if decKnow(fst lp)m(snd lp)
   then true else false)(flat_map(fun l=>map(fun p=>(l,p))ps)levels)).
 Lemma rank_bound m:rank m<=4*length ps.
 Admitted.
-Lemma rank_strict m n:ltK m n->rank m<rank n.
+Lemma rank_strict (covers:forall p,benchmark p<->In p ps) m n:ltK m n->rank m<rank n.
 Admitted.
-Theorem T26_bound (path:nat->Mechanism) k:
+Theorem T26_bound (covers:forall p,benchmark p<->In p ps)
+ (unique:NoDup ps) (path:nat->Mechanism) k:
  (forall i,i<k->ltK(path i)(path(i+1)))->
  k<=4*length ps-rank(path 0).
 Admitted.

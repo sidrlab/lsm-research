@@ -26,13 +26,13 @@ Variable code:nat->U.
 Hypothesis enumU:forall u,exists i,code i=u.
 (* Finite U: use repeated default outside the finite list; least-index
    construction needs enumeration and nonempty U, not global choice. *)
-Variable classical:DecProp.
-Theorem T15_D:Sel D<->forall w,exists u,robust w u.
+(* All semantic choice premises appear explicitly in statement binders. *)
+Theorem T15_D (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel D<->forall w,exists u,robust w u.
 Admitted.
-Theorem T15_F:Sel F<->
+Theorem T15_F (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel F<->
  exists n,forall w,exists u,forall v,pref n(a w)(a v)->Good v u.
 Admitted.
-Theorem T15_C:Sel C<->
+Theorem T15_C (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel C<->
  forall w,exists n u,forall v,pref n(a w)(a v)->Good v u.
 Admitted.
 Definition closed_cover :=
@@ -40,7 +40,7 @@ Definition closed_cover :=
  (forall i j,ClosedQ a(L i j)) /\
  (forall i j w,L i j w->robust w(code i)) /\
  forall w,exists i j,L i j w.
-Theorem T15_S:Sel S<->closed_cover.
+Theorem T15_S (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel S<->closed_cover.
 (* Enumerate labelled closed components by Cantor pairing. First
    compatible component along a growing prefix; local DecProp.
    For a non-injective enumeration, choose a least index per u;
@@ -48,15 +48,15 @@ Theorem T15_S:Sel S<->closed_cover.
    per-code F_sigma cover with explicit local CountChoice or via
    direct construction from stable tables. *)
 Admitted.
-Theorem T15_chain:(Sel F->Sel C)/\(Sel C->Sel S)/\(Sel S->Sel D).
+Theorem T15_chain (enumerates:forall u,exists i,code i=u) (D0:DecProp):(Sel F->Sel C)/\(Sel C->Sel S)/\(Sel S->Sel D).
 Admitted.
-Theorem T15_compact:Compact a whole->(Sel F<->Sel C).
+Theorem T15_compact (enumerates:forall u,exists i,code i=u) (D0:DecProp):Compact a whole->(Sel F<->Sel C).
 Admitted.
-Theorem T15_countable:
+Theorem T15_countable (enumerates:forall u,exists i,code i=u) (D0:DecProp):
  (exists enum:nat->stream,forall w,exists i,eqs(enum i)(a w))->
  (Sel S<->Sel D).
 Admitted.
-Theorem T15_finite_image:
+Theorem T15_finite_image (enumerates:forall u,exists i,code i=u) (D0:DecProp):
  (exists xs:list stream,forall w,exists x,In x xs /\ eqs x(a w))->
  (Sel D->Sel F).
 Admitted.
@@ -68,22 +68,24 @@ Variable us:list U.
 Hypothesis nonU:us<>[].
 Hypothesis allU:forall u,In u us.
 Variable eqU:forall u v:U,{u=v}+{u<>v}.
-Theorem T16_indicators l:
+Theorem T16_indicators (inhabitedU:us<>[]) (covers:forall u,In u us)
+ (equalU:forall u v:U,{u=v}+{u<>v}) (D0:DecProp) l:
  (forall w,exists u,robust w u)->
  (forall u,know l a(fun w=>robust w u))->Sel l.
 (* F combine finite tables; C max local prefixes; S finite max of
    convergence bounds; D saturation; choose first true. *)
 Admitted.
-Theorem indicators_of_selector l d:
+Theorem indicators_of_selector (equalU:forall u v:U,{u=v}+{u<>v}) l d:
  has_level l d->forall u,know l a(fun w=>d w=u).
 Admitted.
-Theorem selector_of_indicators l d:
+Theorem selector_of_indicators (inhabitedU:us<>[]) (covers:forall u,In u us)
+ (equalU:forall u v:U,{u=v}+{u<>v}) (D0:DecProp) l d:
  (forall u,know l a(fun w=>d w=u))->has_level l d.
 Admitted.
 End Indicators.
 (* Countable stable profile: uniform array of finite formulas, not
    forall i exists stream without a choice/representation argument. *)
-Theorem T16_countable_S (h:nat->nat->form):
+Theorem T16_countable_S (D0:DecProp) (h:nat->nat->form):
  (forall w,exists i,robust w(code i))->
  (forall i w,exists N,forall n,N<=n->
    (ev(h n i)(a w)=true<->robust w(code i)))->
@@ -149,10 +151,10 @@ Hypothesis init_ext:forall x y,eqs x y->init x=init y.
 Fixpoint internal n x:=match n with 0=>init x | Datatypes.S k=>advance k(internal k x)end.
 Variable output:nat->State->bool.
 Definition new_test n w:=output n(internal n(a w)).
-Theorem T25_closed:
+Theorem T25_closed (ext:forall x y,eqs x y->init x=init y):
  forall w v,eqs(a w)(a v)->forall n,new_test n w=new_test n v.
 Admitted.
-Theorem T25_no_D_gain:
+Theorem T25_no_D_gain (ext:forall x y,eqs x y->init x=init y):
  included D (tagged a (fun w n=>new_test n w)) a /\
  included D a(tagged a(fun w n=>new_test n w)).
 Admitted.
@@ -174,9 +176,10 @@ Admitted.
 Lemma finite_transcript n s x b:execute n s x=Some b->
  exists m,forall y,pref m x y->execute n s y=Some b.
 Admitted.
-Theorem T29_local:LocalQ a P.
+Theorem T29_local (terminates:forall w,exists n b,execute n start(a w)=Some b):LocalQ a P.
 Admitted.
-Theorem T29_compact(classical:DecProp):Compact a whole->FiniteQ a P.
+Theorem T29_compact(classical:DecProp)
+ (terminates:forall w,exists n b,execute n start(a w)=Some b):Compact a whole->FiniteQ a P.
 Admitted.
 End Program.
 (* Family of total programs: every added atom LocalQ, T28_C => no
