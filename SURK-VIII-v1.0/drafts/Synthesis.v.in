@@ -44,8 +44,8 @@ Inductive Circuit:=Input(nat_index:nat)|Zero|Xor(l r:Circuit).
 Fixpoint circuit_eval c x:=match c with
 | Input i=>nth i x false | Zero=>false
 | Xor l r=>xorb(circuit_eval l x)(circuit_eval r x)end.
-Definition compile_row v:=
- fold_right(fun p c=>if snd p then Xor(Input(fst p))c else c)Zero
+Definition compile_row (v:row):=
+ fold_right(fun (p:nat*bool) c=>if snd p then Xor(Input(fst p))c else c)Zero
  (combine(seq 0(length v))v).
 Lemma compile_correct n v x:valid n v->valid n x->
  circuit_eval(compile_row v)x=dot v x.

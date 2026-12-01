@@ -35,7 +35,7 @@ Record FiniteProfile : Type := {
 Definition common (D:list W)u:=forall w,In w D->G w u.
 Definition good_cell D:=exists u,common D u.
 Definition bad D:=D<>[] /\ ~good_cell D.
-Definition proper E D:=incl E D /\ ~incl D E.
+Definition proper (E D:list W):=incl E D /\ ~incl D E.
 Definition minbad D:=NoDup D /\ incl D worlds /\ bad D /\
  forall E:list W,NoDup E->E<>[]->proper E D->good_cell E.
 Lemma subsets_complete (finite:FiniteProfile) D:NoDup D->incl D worlds->

@@ -5,7 +5,7 @@ From Stdlib Require Import Lists.List Arith.PeanoNat Relations.Relation_Definiti
 From GSF Require Import Observation.
 From SURKII Require Import Interpretations.
 From SURKV Require Import Futures.
-From SURKVII Require Import C02 Machine Jump.
+From SURKVII Require Import Streams C02 Machine Jump.
 Import ListNotations.
 Set Universe Polymorphism.
 Module VIII_Core.

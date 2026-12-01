@@ -89,7 +89,7 @@ Definition policyA (f:@Frame row) : option(@Cmd row):=
                | Some z=>Some(Mount z)|None=>None end
  | _=>None
  end.
-Definition offlineA beta (f:@Frame row):option(@Cmd row):=
+Definition offlineA (beta:bool) (f:@Frame row):option(@Cmd row):=
  match sigs f with
  | []=>match lookup_row(if beta then v else u)(readings f)with
        | None=>Some(Read(if beta then v else u))|Some _=>Some(Mount false)end
