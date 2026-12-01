@@ -31,7 +31,7 @@ check_order() {
     fi
   done
 }
-printf '%s\n' "DIAGNOSTIC ONLY — admitted draft types are NOT verified proofs" "snapshot=${GITHUB_SHA:-unknown}" > "$out/scope.txt"
+printf '%s\n' "DIAGNOSTIC ONLY — admitted draft types are NOT verified proofs" "snapshot=${GITHUB_SHA:-unknown}" "design_snapshot=82badf93cb211426a54d980eff62169ec91f63cf" > "$out/scope.txt"
 rocq --version | tee "$out/version.txt"
 grep -Eq '9\.3\.0([[:space:]]|$)' "$out/version.txt"
 grep -Eq 'OCaml 5\.4\.1([[:space:]]|$)' "$out/version.txt"
@@ -63,6 +63,8 @@ fi
 cat "$out/baseline-dep.log"
 read_order "$out/baseline-order.txt"
 check_order "${sources[@]}"
+declare -A baseline_paths=()
+for src in "${sources[@]}"; do baseline_paths["$(realpath -m "$src")"]=1; done
 printf 'module\tstatus\n' > "$out/baseline.tsv"
 for src in "${order[@]}"; do
   echo "Baseline dependency: $src"
@@ -90,6 +92,25 @@ if ! rocq dep -sort "${loads[@]}" "${drafts[@]}" > "$out/draft-order.txt" 2> "$o
 fi
 cat "$out/draft-dep.log"
 read_order "$out/draft-order.txt"
+# rocq dep -sort also returns imported source files from registered libraries.
+# Only already-built registered dependencies may be omitted from draft compilation.
+declare -A draft_paths=()
+for src in "${drafts[@]}"; do draft_paths["$(realpath -m "$src")"]=1; done
+draft_order=()
+printf 'path\tkind\n' > "$out/draft-dependency-classification.tsv"
+for src in "${order[@]}"; do
+  canonical=$(realpath -m "$src")
+  if [[ ${draft_paths[$canonical]+present} ]]; then
+    draft_order+=("$src")
+    printf '%s\tDRAFT\n' "$src" >> "$out/draft-dependency-classification.tsv"
+  elif [[ ${baseline_paths[$canonical]+present} && -f "${canonical%.v}.vo" ]]; then
+    printf '%s\tREGISTERED_COMPILED\n' "$src" >> "$out/draft-dependency-classification.tsv"
+  else
+    echo "Unexpected or uncompiled dependency: $src" >&2; exit 1
+  fi
+done
+echo "Draft dependencies: total=${#order[@]} drafts=${#draft_order[@]} registered=$(("${#order[@]}"-"${#draft_order[@]}"))"
+order=("${draft_order[@]}")
 check_order "${drafts[@]}"
 status=0
 for src in "${order[@]}"; do
