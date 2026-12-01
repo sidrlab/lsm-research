@@ -2,7 +2,7 @@
    Finite graph examples use actual coefficients, not only Betti numbers. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
 From SURKVII Require Import Semantics Language Levels C02 Streams.
-Require Import Core Models Choice Linear.
+Require Import Core Models Choice Linear ExactDynamics.
 Import ListNotations VIII_Linear.
 Module VIII_ModelBridges.
 (* T11 is two separations, not independence of arbitrary three orders. *)
@@ -71,7 +71,64 @@ Theorem C17:
 (* Nonzero weight pairing on E00, phase increment and exact future
    information-state factor still to bridge explicitly. *)
 Admitted.
+(* Explicit weight pullback, pairing and cycle witness.
+   The weight descends because the two merged leaf weights are zero. *)
+Definition weight17 e:=match e with E00=>f1 K|_=>f0 K end.
+Definition qweight17 e:=match e with Q00=>f1 K|_=>f0 K end.
+Definition e17s:=[E00;E01;E10;E11;Leaf2;Leaf3].
+Definition q17s:=[Q00;Q01;Q10;Q11;LeafQ].
+Definition pairing17 (x:E17->F K):=
+ fold_right(fun e a=>fadd K(fmul K(weight17 e)(x e))a)(f0 K)e17s.
+Definition qpairing17 (x:Q17->F K):=
+ fold_right(fun e a=>fadd K(fmul K(qweight17 e)(x e))a)(f0 K)q17s.
+Theorem C17_weight :
+ (forall e,weight17 e=qweight17(phi17 e)) /\
+ (forall x,pairing17 x=qpairing17(push17 x)) /\
+ z17(cycle17(f1 K)) /\ pairing17(cycle17(f1 K))=f1 K /\
+ pairing17(cycle17(f1 K))<>f0 K.
+(* Use field zero multiplication and unit laws, no division or
+   characteristic assumption. For all cycle classes use Dual.T20. *)
+Admitted.
 End C17Field.
+
+(* T27/C17: independent public phase q and fixed edge graph.
+   The only action is increment. Observation and quality are fixed
+   functions, not rewritten metrics. *)
+Definition phase_state17:=(E17*bool)%type.
+Definition phase_target17:=(Q17*bool)%type.
+Definition phase_map17 (s:phase_state17):phase_target17:=(phi17(fst s),snd s).
+Definition phase_meta17 (s:phase_state17):bool*bool:=(snd s,right17(fst s)).
+Definition phase_enabled17 (s:phase_state17)(_:unit):Prop:=snd s=false.
+Definition phase_step17 (s:phase_state17)(_:unit)(z:bool*bool)(t:phase_state17):Prop:=
+ snd s=false /\ t=(fst s,true) /\ z=(true,right17(fst s)).
+Definition phase_meta_q17 (s:phase_target17):bool*bool:=(snd s,qright17(fst s)).
+Definition phase_enabled_q17 (s:phase_target17)(_:unit):Prop:=snd s=false.
+Definition phase_step_q17 (s:phase_target17)(_:unit)(z:bool*bool)(t:phase_target17):Prop:=
+ snd s=false /\ t=(fst s,true) /\ z=(true,qright17(fst s)).
+Theorem C17_phase :
+ (forall t,exists s,phase_map17 s=t) /\
+ (forall s,phase_meta17 s=phase_meta_q17(phase_map17 s)) /\
+ (forall s a,phase_enabled17 s a<->phase_enabled_q17(phase_map17 s)a) /\
+ (forall s a,phase_enabled17 s a->exists z v,phase_step17 s a z v) /\
+ (forall s a z t,
+ (exists v,phase_step17 s a z v /\ phase_map17 v=t) <->
+ phase_step_q17(phase_map17 s)a z t) /\
+ (forall e,phase_enabled17(e,false)tt /\ ~phase_enabled17(e,true)tt) /\
+ (forall e,phase_step17(e,false)tt(true,right17 e)(e,true)).
+(* This is the exact local premise of T21/ExactDynamics. Belief image
+   must lift from EACH representative; H=True in this simple example.
+   Hence depth is 1 before increment, 0 afterwards in both models. *)
+Admitted.
+Theorem C17_leaf_distinction_impossible :
+ ~ (exists t:Q17->bool,forall e,t(phi17 e)=
+    match e with Leaf2=>true|_=>false end).
+Admitted.
+
+Theorem T27_epistemic_expansion :
+ ~VIII_Models.determined(fun _:bool*bool=>tt)snd /\
+ VIII_Models.determined(VIII_Models.obs16 true)snd /\
+ ~VIII_Models.preserve16 false true /\ ~(0<0).
+Admitted.
 
 (* C18/19: local LPO explicit. The new has_one atom is a semantic
    extension, not an effective decision procedure. *)

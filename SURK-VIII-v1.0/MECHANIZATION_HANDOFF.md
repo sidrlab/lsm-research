@@ -63,3 +63,7 @@ Static fixes in Core, Choice, Games, Repair, Strategic, Layers, SequentialSynthe
 ## PD-24 delta (OPEN)
 - C24/C25/C27: LateModels.v.in adds actual belief successor, T39 Bellman/static split ablation, and explicit cumulative vs all-trace erasure vs readable-code profiles. See [PD-24](PROOF_DESIGN_CHECKPOINT_24.md). No typechecking or proof acceptance; mounting/D and physical contracts still OPEN.
 - Synthesis schedule recursion binder clarified; O-ELAB remains OPEN. 33 draft modules, 72 IDs. All scientific open problems and author gate unchanged.
+
+## PD-25 delta (OPEN)
+- GraphRank/GraphFactors: explicit finite connectivity and source-profile premises; T33 extension, prefix, positive distinct-weight uniqueness, signed integer optimization candidates. ExactDynamics: explicit surjectivity in relation uniqueness/semantic factor and nonempty enabled successor in horizon bridge. C17/T27: weight/cycle and two-phase exact local interface, leaf distinction ablation, separate epistemic expansion. See [PD-25](PROOF_DESIGN_CHECKPOINT_25.md).
+- O-ELAB/O-REUSE and full clause audit remain OPEN. 33 draft modules, 72 IDs; no mechanization, no author gate opened.

@@ -17,7 +17,7 @@ Theorem T38_relation:
 (* Reuse SURKIV.Factor.tuple_exact_factor. Surjectivity needed for
    uniqueness on all target tuples; fixed arity via length predicate. *)
 Admitted.
-Theorem T38_relation_unique R' R'':
+Theorem T38_relation_unique (cover:forall t,exists s,f s=t) R' R'':
  (forall xs,R xs<->R'(map f xs))->
  (forall xs,R xs<->R''(map f xs))->
  forall ys:list Q,R' ys<->R'' ys.
@@ -40,7 +40,7 @@ Definition stable:=
 Definition enabled_q t a:=exists s,q s=t /\ enabled s a.
 Definition step_q t a z u:=exists s,q s=t /\ enabled s a /\ image_out s a z u.
 Definition meta_graph t m:=exists s,q s=t /\ meta s=m.
-Theorem T38_semantic_factor:stable<->
+Theorem T38_semantic_factor (cover:forall t,exists s,q s=t):stable<->
  (forall t,exists! m,meta_graph t m) /\
  (forall s a,enabled s a<->enabled_q(q s)a) /\
  (forall s a z t,enabled s a->(image_out s a z t<->step_q(q s)a z t)).
@@ -92,6 +92,7 @@ Fixpoint Rq (m':T->Meta)(k:nat)t:Prop:=
   forall u,(exists z,step_q t a z u)->Rq m' i u
  end.
 Theorem T38_horizon m' :
+ (forall s a,enabled s a->exists z v,step s a z v)->
  stable->(forall s,m'(q s)=meta s)->forall k s,R k s<->Rq m' k(q s).
 Admitted.
 (* T34 finite least-attractor and T18 nested fixpoints: commute their

@@ -22,6 +22,18 @@ Variable side:V->bool.
 Hypothesis oriented:forall e,side(fst(ends e))=false /\ side(snd(ends e))=true.
 Hypothesis pair_valid:forall p,In p M->
  fst(pair p)<>snd(pair p) /\ side(fst(pair p))=side(snd(pair p)).
+(* Explicit source profile: the old Section hypotheses alone can be
+   generalized away by an admitted proof. *)
+Record FiniteStructure : Prop := {
+ fs_vertices_nodup:NoDup vs;
+ fs_vertices_all:forall v,In v vs;
+ fs_edges_nodup:NoDup es;
+ fs_edges_all:forall e,In e es;
+ fs_pairs_nodup:NoDup M;
+ fs_oriented:forall e,side(fst(ends e))=false /\ side(snd(ends e))=true;
+ fs_pair_valid:forall p,In p M->
+   fst(pair p)<>snd(pair p) /\ side(fst(pair p))=side(snd(pair p))
+}.
 Definition subset (X Y:list P):=forall p,In p X->In p Y.
 Definition allowed X:=NoDup X /\ subset X M.
 Inductive connected (L:list(V*V)):V->V->Prop:=
@@ -29,11 +41,13 @@ Inductive connected (L:list(V*V)):V->V->Prop:=
 | edge_c:forall x y,In(x,y)L->connected L x y
 | sym_c:forall x y,connected L x y->connected L y x
 | trans_c:forall x y z,connected L x y->connected L y z->connected L x z.
-Definition conn_dec L x y:{connected L x y}+{~connected L x y}.
+Definition conn_dec
+ (dec:forall x y:V,{x=y}+{x<>y})(enum:list V)
+ (cover:forall v,In v enum) L x y:{connected L x y}+{~connected L x y}.
 (* finite reachability; proof of termination and completeness of search *)
 Admitted.
 Definition repr L v:=
- match find(fun w=>if conn_dec L v w then true else false)vs with
+ match find(fun w=>if conn_dec eqV vs vs_all L v w then true else false)vs with
  | Some w=>w | None=>v end.
 Lemma repr_exact L u v:repr L u=repr L v<->connected L u v.
 Admitted.
@@ -49,16 +63,16 @@ Definition rL X:=length base_components-count_reps(comp_pairs X)base_components.
    on all V have no incident edges outside this carrier; prove the count
    agrees with the induced representative function on components. *)
 Definition quotient_edges X:=map(fun e=>(quotient X(fst(ends e)),quotient X(snd(ends e))))es.
-Lemma vertex_count X:allowed X->length(nodup eqV(map(quotient X)vs))+rH X=length vs.
+Lemma vertex_count (finite:FiniteStructure) X:allowed X->length(nodup eqV(map(quotient X)vs))+rH X=length vs.
 Admitted.
-Lemma component_count X:allowed X->
+Lemma component_count (finite:FiniteStructure) X:allowed X->
  count_reps(quotient_edges X)(nodup eqV(map(quotient X)vs))+rL X=length base_components.
 Admitted.
 Definition coarser X Y:=forall u v,quotient X u=quotient X v->quotient Y u=quotient Y v.
 Definition equal_factor X Y:=coarser X Y /\ coarser Y X.
 Definition disjoint M0:=forall p q,In p M0->In q M0->p<>q->
  forall v,(v=fst(pair p)\/v=snd(pair p))->v<>fst(pair q) /\ v<>snd(pair q).
-Lemma disjoint_rank X:allowed X->disjoint M->rH X=length X.
+Lemma disjoint_rank (finite:FiniteStructure) X:allowed X->disjoint M->rH X=length X.
 Admitted.
 Variable Rel:list V->Prop.
 Variable meta:V->Meta.
@@ -75,9 +89,15 @@ Definition saturated X:=forall xs ys,map(quotient X)xs=map(quotient X)ys->
  (Rel xs<->Rel ys).
 Hypothesis local_stable:forall p,In p M->stable[p].
 Hypothesis local_saturated:forall p,In p M->saturated[p].
-Lemma saturation_generated X:allowed X->saturated X.
+Record LocalStructure : Prop := {
+ ls_finite:FiniteStructure;
+ ls_nondead:forall v a,enabled v a->exists z w,step v a z w;
+ ls_stable:forall p,In p M->stable[p];
+ ls_saturated:forall p,In p M->saturated[p]
+}.
+Lemma saturation_generated (profile:LocalStructure) X:allowed X->saturated X.
 Admitted.
-Lemma stability_generated X:allowed X->stable X.
+Lemma stability_generated (profile:LocalStructure) X:allowed X->stable X.
 (* Push each singleton image through quotient X; transitive closure.
    A transition must lift from each particular representative. *)
 Admitted.
@@ -95,40 +115,40 @@ Definition cycles_exact X:=forall c,cycles(fun x=>x)c<->cycles(quotient X)c.
 Definition full_factor X:=saturated X /\ stable X /\ cycles_exact X.
 Lemma incidence_rank_field:
  (* bridge actual basis/coordinate chains; numeric Euler formula *)
- forall X,allowed X->
+ forall (finite:FiniteStructure) X,allowed X->
  rL X<=rH X.
 Admitted.
-Lemma cycle_rank_criterion X:allowed X->
+Lemma cycle_rank_criterion (finite:FiniteStructure) X:allowed X->
  (cycles_exact X<->rH X=rL X).
 (* Show boundary incidence rank v-c over arbitrary field using spanning
    forest and path boundary. Identity on edge coefficients is injective.
    Prove rank-nullity and equal-dimensional inclusion. *)
 Admitted.
-Theorem T32 X:allowed X->disjoint M->
+Theorem T32 (profile:LocalStructure) X:allowed X->disjoint M->
  (full_factor X<->rL X=length X).
 Admitted.
-Theorem T35 X:allowed X->(full_factor X<->rH X=rL X).
+Theorem T35 (profile:LocalStructure) X:allowed X->(full_factor X<->rH X=rL X).
 Admitted.
-Theorem T35_prefix X:allowed X->full_factor X->
+Theorem T35_prefix (profile:LocalStructure) X:allowed X->full_factor X->
  exists Y,NoDup Y /\ subset Y X /\ equal_factor X Y /\
  length Y=rH X /\ forall i,i<=length Y->full_factor(firstn i Y).
 Admitted.
 Definition maximal_factor X:=allowed X /\ full_factor X /\
  forall Y,allowed Y->full_factor Y->coarser X Y->coarser Y X.
-Theorem T35_maximal X:maximal_factor X->rH X=rL M.
+Theorem T35_maximal (profile:LocalStructure) X:maximal_factor X->rH X=rL M.
 Admitted.
 Definition M0:=filter(fun p=>if eqV(comp(fst(pair p)))(comp(snd(pair p)))then false else true)M.
-Theorem T35_greatest:
+Theorem T35_greatest (profile:LocalStructure):
  (exists X,allowed X /\ full_factor X /\
  forall Y,allowed Y->full_factor Y->coarser Y X)<->rH M0=rL M0.
 Admitted.
-Theorem T35_greatest_is_M0 X:allowed X->full_factor X->
+Theorem T35_greatest_is_M0 (profile:LocalStructure) X:allowed X->full_factor X->
  (forall Y,allowed Y->full_factor Y->coarser Y X)->equal_factor X M0.
 Admitted.
-Theorem T35_perspective X Y:allowed X->allowed Y->subset X Y->
+Theorem T35_perspective (finite:FiniteStructure) X Y:allowed X->allowed Y->subset X Y->
  rH X+rL Y<=rH Y+rL X.
 Admitted.
-Theorem T35_independent X:allowed X->
+Theorem T35_independent (profile:LocalStructure) X:allowed X->
  (rL X=length X<->rH X=length X /\ full_factor X).
 Admitted.
 End Finite.

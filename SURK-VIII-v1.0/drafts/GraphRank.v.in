@@ -1,6 +1,6 @@
 (* UNVERIFIED. T32, T33, T35, T38 packet selection.
    Finite undirected connectivity with oriented edge identifiers retained. *)
-From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia ZArith.ZArith.
 Import ListNotations.
 Module VIII_GraphRank.
 Section Graph.
@@ -15,31 +15,33 @@ Inductive conn (S:list E):V->V->Prop:=
 | cedge:forall e,In e S->conn S(fst(ends e))(snd(ends e))
 | csym:forall x y,conn S x y->conn S y x
 | ctrans:forall x y z,conn S x y->conn S y z->conn S x z.
-Definition connected_dec S x y:{conn S x y}+{~conn S x y}.
+Definition connected_dec
+ (dec:forall x y:V,{x=y}+{x<>y})(enum:list V)
+ (cover:forall v,In v enum) S x y:{conn S x y}+{~conn S x y}.
 (* finite closure by union-find or |V|-bounded simple paths *)
 Admitted.
 Fixpoint reps S vs:=match vs with
 | []=>[] | x::xs=>let R:=reps S xs in
- if existsb(fun y=>if connected_dec S x y then true else false)R
+ if existsb(fun y=>if connected_dec veq vertices vertices_all S x y then true else false)R
  then R else x::R end.
 Definition components S:=length(reps S vertices).
 Definition rank S:=length vertices-components S.
 Definition forest S:=NoDup S /\ rank S=length S.
-Lemma rank_add S e:
+Lemma rank_add (nd:NoDup vertices) S e:
  rank(e::S)=if connected_dec S(fst(ends e))(snd(ends e))
  then rank S else Datatypes.S(rank S).
 Admitted.
 (* No numerical graph rank assumed in premises. *)
-Lemma T33_exchange A B:
+Lemma T33_exchange (nd:NoDup vertices) A B:
  forest A->forest B->length A<length B->
  exists e,In e B /\ ~In e A /\ forest(e::A).
 Admitted.
 Definition inclE (A B:list E):=forall e,In e A->In e B.
 Definition maximal M A:=forest A /\ inclE A M /\
  forall e,In e M->~In e A->~forest(e::A).
-Theorem T33_maximal M A:maximal M A->length A=rank M.
+Theorem T33_maximal (nd:NoDup vertices) M A:NoDup M->maximal M A->length A=rank M.
 Admitted.
-Theorem T33_greatest M:NoDup M->
+Theorem T33_greatest (nd:NoDup vertices) M:NoDup M->
  (exists A,forest A /\ inclE A M /\
  forall B,forest B->inclE B M->inclE B A)<->
  forest(filter(fun e=>if veq(fst(ends e))(snd(ends e))then false else true)M).
@@ -49,14 +51,48 @@ Variable weight:E->nat.
 Definition sum_weight S:=fold_right(fun e c=>weight e+c)0 S.
 Fixpoint greedy M A:=match M with
 | []=>A
-| e::tl=>if connected_dec A(fst(ends e))(snd(ends e))
+| e::tl=>if connected_dec veq vertices vertices_all A(fst(ends e))(snd(ends e))
  then greedy tl A else greedy tl(e::A)end.
 Definition descending M:=forall i j e f,i<j->nth_error M i=Some e->
  nth_error M j=Some f->weight f<=weight e.
-Theorem T33_greedy M:
+Theorem T33_greedy (nd:NoDup vertices) M:
  NoDup M->descending M->
  forest(greedy M[]) /\ inclE(greedy M[])M /\
  forall A,forest A->inclE A M->sum_weight A<=sum_weight(greedy M[]).
+Admitted.
+(* The list of retained operations is distinct; uniqueness concerns
+   the chosen edge set, not ordering of its enumeration. *)
+Theorem T33_extension (nd:NoDup vertices) M A :
+ NoDup M -> forest A -> inclE A M ->
+ exists B,maximal M B /\ inclE A B /\ length B=rank M.
+Admitted.
+Theorem T33_prefix (nd:NoDup vertices) M A :
+ NoDup M -> forest A -> inclE A M ->
+ forall i,i<=length A -> forest(firstn i A) /\ inclE(firstn i A)M.
+Admitted.
+Theorem T33_greedy_unique (nd:NoDup vertices) M :
+ NoDup M -> descending M ->
+ (forall e,In e M -> 0<weight e) ->
+ (forall e f,In e M -> In f M -> weight e=weight f -> e=f) ->
+ forall A,forest A -> inclE A M ->
+ sum_weight A=sum_weight(greedy M[]) ->
+ inclE A (greedy M[]) /\ inclE (greedy M[]) A.
+Admitted.
+Variable signed_weight:E->Z.
+Definition signed_sum L:=fold_right(fun e s=>(signed_weight e+s)%Z)0%Z L.
+Definition signed_descending M:=forall i j e f,i<j->
+ nth_error M i=Some e->nth_error M j=Some f->
+ (signed_weight f<=signed_weight e)%Z.
+Definition positive_stock M:=filter(fun e=>Z.ltb 0 (signed_weight e))M.
+Theorem T33_signed (nd:NoDup vertices) M:
+ NoDup M->signed_descending M->
+ let A:=greedy(positive_stock M)[] in
+ forest A /\ inclE A M /\
+ (forall e,In e A->(0<signed_weight e)%Z) /\
+ (forall B,forest B->inclE B M->(signed_sum B<=signed_sum A)%Z).
+(* Skip nonpositive weights. The optimum need not be inclusion-maximal.
+   An ordered additive weight generalization needs a separate exchange
+   profile; this signed integer instance is not the full real profile. *)
 Admitted.
 End Graph.
 End VIII_GraphRank.

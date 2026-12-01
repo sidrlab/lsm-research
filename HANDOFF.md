@@ -1,5 +1,8 @@
 # Передача исследования ChatGPT
 
+**PD-25 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_25.md). Explicit graph premises and C17/T27 local coupled semantics; 33 drafts, 72 IDs. No Rocq/CI. Continue graph model and priority bridge audit; owner gate closed.
+
+
 **PD-24 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_24.md). C24/C25/C27 semantic candidates; 33 templates, 72 IDs; no Rocq or mechanization. Continue remaining model bridges and complete clause/assumption audit, O-REUSE/O-ELAB. Owner gate closed.
 
 
