@@ -1,0 +1,233 @@
+(* UNVERIFIED T37. Public transcript, finite affine F2 profile.
+   Source REFLEXIVE_TRANSITION §7. Coordinate v represents theta0+v;
+   offsets from theta0 known. No physical implementation claimed. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Require Import F2 Cost.
+Import ListNotations VIII_F2 VIII_Cost.
+Set Universe Polymorphism.
+Module VIII_LinearAccess.
+Section Profile.
+Context (n:nat) (K:Cost) (D:dec_order K) {State Cert:Type}.
+Variable root:State.
+Variable access:State->list row.
+Variable rows:State->list row.
+Variable offset:State->list bool.
+Hypothesis access_valid:forall s,valid_rows n(access s).
+Hypothesis rows_valid:forall s,valid_rows n(rows s).
+Hypothesis offset_len:forall s,length(offset s)=length(rows s).
+Definition signature s v :=
+ map(fun p=>xorb(fst p)(snd p))(combine(offset s)(map(fun a=>dot a v)(rows s))).
+Variable phi:State->list bool->State.
+Variable alpha:C K.
+Hypothesis alpha_pos:strict K(cz K)alpha.
+Variable install_cost:State->list bool->C K.
+Definition Answer := (row*bool)%type.
+Definition transcript_rows (q:list Answer) := map fst q.
+Definition consistent v (q:list Answer) := forall a b,In(a,b)q -> dot a v=b.
+Definition authentic (q:list Answer) := valid_rows n(transcript_rows q).
+Variable Accept:State->list Answer->list bool->Cert->Prop.
+Variable make_cert:State->list Answer->list bool->Cert.
+Hypothesis cert_sound:forall s q y p v,
+ valid n v -> authentic q -> consistent v q -> Accept s q y p -> y=signature s v.
+Hypothesis cert_linear:forall s q v,
+ valid n v -> authentic q -> consistent v q ->
+ sub n(rows s)(transcript_rows q) ->
+ Accept s q(signature s v)(make_cert s q(signature s v)).
+(* Physical grammar and independently fixed comparison contract.
+   Only theorem assumptions, not proved by linear algebra. Application
+   C28 must give concrete realization including old J, D growth.
+   The correct public signature determines unique mandatory transition.
+   No hidden observation/price/certificate result besides q. *)
+Variable Material:row->State->Prop.
+Variable MountSpec:row->State->list bool->State->Prop.
+Fixpoint ideal (k:nat) s v : list(State*list bool) :=
+ match k with 0=>[] | S j=>
+ let y:=signature s v in (s,y)::ideal j(phi s y)v end.
+Hypothesis grammar:forall k v s y,valid n v -> In(s,y)(ideal k root v) ->
+ Material v s /\ MountSpec v s y(phi s y).
+(* All cost/availability statements conditional on profile above and
+   resources not otherwise limiting (separate capacities). *)
+Record Snapshot := snap {
+ before:State; sig_code:list bool; knowledge:list Answer
+}.
+Inductive Cmd :=
+| Read : row->Cmd
+| Mount : list bool->Cert->Cmd.
+Record Frame := frame {
+ st:State;
+ known:list Answer;
+ completed:list Snapshot;
+ public_commands:list Cmd;
+ spent:C K
+}.
+Definition initial := frame root [] [] [] (cz K).
+Definition Policy := Frame->option Cmd.
+(* A frame contains only public information; even costs are functions of
+   public signature and uniform alpha. No actual v in policy domain. *)
+Inductive step (A:State->list row) (v:row) : Frame->Cmd->Frame->Prop :=
+| query_step : forall s q c h b a,
+ span n(A s)a ->
+ step A v(frame s q c h b)(Read a)
+   (frame s(q++[(a,dot a v)])c(h++[Read a])(ca K b alpha))
+| install_step : forall s q c h b y p,
+ Accept s q y p -> y=signature s v ->
+ step A v(frame s q c h b)(Mount y p)
+   (frame(phi s y)q(c++[snap s y q])(h++[Mount y p])
+    (ca K b(install_cost s y))).
+Inductive run (A:State->list row) (v:row) (P:Policy) : Frame->Frame->Prop :=
+| run_refl : forall f,run A v P f f
+| run_next : forall f g h cmd,
+ P f=Some cmd -> step A v f cmd g -> run A v P g h -> run A v P f h.
+Definition succeeds A k P v f :=
+ run A v P initial f /\ P f=None /\ length(completed f)=k.
+Definition guaranteed A k P := forall v,valid n v -> exists f,succeeds A k P v f.
+Definition feasible A k := exists P,guaranteed A k P.
+Definition states k v := map fst(ideal k root v).
+Definition W k v i := concat(map rows(firstn i(states k v))).
+Definition M A k v i := concat(map A(firstn i(states k v))).
+Definition row_at k v i := match nth_error(states k v)i with
+ | Some s=>rows s | None=>[] end.
+Definition access_at A k v i := match nth_error(states k v)i with
+ | Some s=>A s | None=>[] end.
+Definition prefix_feasible A k :=
+ forall v i,valid n v -> i<k ->
+ sub n(row_at k v i)(M A k v(S i)).
+Definition prefix_tight A k :=
+ forall v i,valid n v -> i<k ->
+ sub n(row_at k v i)(W k v i++access_at A k v i).
+Definition q_at f i := match nth_error(completed f)i with
+ | Some sn=>length(knowledge sn) | None=>0 end.
+Definition exact_prefixes k A P :=
+ forall v f,valid n v -> succeeds A k P v f ->
+ forall i,i<k -> q_at f i=rank n(W k v(S i)).
+Lemma run_deterministic_final A k P v f g :
+ succeeds A k P v f -> succeeds A k P v g -> f=g.
+Admitted.
+Lemma run_authentic A v P f :
+ (forall s,valid_rows n(A s)) -> valid n v ->
+ run A v P initial f -> authentic(known f) /\ consistent v(known f).
+Admitted.
+Lemma run_ideal A v P f :
+ valid n v -> run A v P initial f ->
+ map(fun sn=>(before sn,sig_code sn))(completed f)=
+ ideal(length(completed f))root v.
+Admitted.
+(* Counterfactual replay, not an assumption of observability:
+   if v' agrees with all recorded query values then the SAME public
+   run prefix is possible. Cert soundness forces every mount signature
+   to agree; proof inducts on run and uses no hidden channel. *)
+Lemma replay A P v v' f :
+ (forall s,valid_rows n(A s)) -> valid n v -> valid n v' ->
+ run A v P initial f -> consistent v'(known f) ->
+ run A v' P initial f.
+Admitted.
+Lemma snapshot_observability A k P v f i sn :
+ (forall s,valid_rows n(A s)) -> valid n v -> succeeds A k P v f ->
+ nth_error(completed f)i=Some sn ->
+ sub n(W k v(S i))(transcript_rows(knowledge sn)) /\
+ sub n(transcript_rows(knowledge sn))(M A k v(S i)).
+(* Need prefix decomposition of run through ith mount; for past W use
+   authentic observations, replay and separation; do not reason from
+   final transcript when proving earlier lower bound. *)
+Admitted.
+Theorem T37_feasible k : 0<k ->
+ feasible access k <-> prefix_feasible access k.
+(* Necessity: snapshot_observability and span monotonicity.
+   Sufficiency: query relative basis of M_i/M_(i-1) from A_i, decode
+   signature including offset, construct cert and mount; choose one
+   public policy by finite algorithm on observed frame, not a family
+   depending on hidden v. Need explicit parser/schedule in next draft. *)
+Admitted.
+Theorem T37_rank_lower k P v f i :
+ valid n v -> succeeds access k P v f -> i<k ->
+ rank n(W k v(S i))<=q_at f i.
+Admitted.
+Theorem T37_exact_prefix k : 0<k ->
+ (exists P,guaranteed access k P /\ exact_prefixes k access P) <->
+ prefix_tight access k.
+Admitted.
+Theorem T37_accumulate k :
+ (forall v i,valid n v -> S i<k ->
+  sub n(access_at access k v i)(access_at access k v(S i))) ->
+ prefix_feasible access k -> prefix_tight access k.
+Admitted.
+Definition mandatory_cost k v :=
+ sum K(map(fun sy=>install_cost(fst sy)(snd sy))(ideal k root v)).
+Definition rank_price k v :=
+ ca K(times_nat K(rank n(W k v k))alpha)(mandatory_cost k v).
+Definition max_price k := maximum K D(map(rank_price k)(words n)).
+Definition budget A k reserve b :=
+ exists P,forall v,valid n v -> exists f,succeeds A k P v f /\
+ cl K(ca K reserve(spent f))b.
+Theorem T37_budget k reserve b : 0<k -> prefix_tight access k ->
+ (budget access k reserve b <-> cl K(ca K reserve(max_price k))b).
+Admitted.
+(* Incremental rank: state with exactly U_{i-1}, relative basis cost.
+   Zero increment allowed even with strict evaluation growth. *)
+Theorem T37_increment k v i : valid n v -> i<k -> prefix_tight access k ->
+ exists L,valid_rows n L /\
+ (forall a,In a L -> span n(access_at access k v i)a) /\
+ eqspan n(W k v i++L)(W k v(S i)) /\
+ length L=rank n(W k v(S i))-rank n(W k v i).
+Admitted.
+
+(* Ablated access keeps phi, signatures, other observations, contracts.
+   Operational model with removed calibration signal must be justified
+   separately; not infer that arbitrary ablation preserves grammar. *)
+Theorem T37_ablation (Aminus:State->list row) k :
+ 0<k -> (forall s,valid_rows n(Aminus s)) ->
+ (forall s,sub n(Aminus s)(access s)) ->
+ (feasible Aminus k <-> prefix_feasible Aminus k).
+Admitted.
+
+Definition A1 := access root.
+Definition W1 := rows root.
+Definition s2 v := phi root(signature root v).
+Definition B2 v := access(s2 v).
+Definition T2 v := W1++rows(s2 v).
+Definition two_total v :=
+ rank n(T2 v)+(pi_rank n(B2 v)(T2 v)-
+ pi_rank n(B2 v)(inter n(T2 v)A1)).
+Definition two_early v :=
+ rank n W1+(pi_rank n(B2 v)(T2 v)-pi_rank n(B2 v)W1).
+Theorem T37_two_lower P v f : valid n v -> succeeds access 2 P v f ->
+ two_early v<=q_at f 0 /\ two_total v<=q_at f 1.
+Admitted.
+Theorem T37_two_attains : prefix_feasible access 2 ->
+ exists P,guaranteed access 2 P /\
+ forall v f,valid n v -> succeeds access 2 P v f ->
+ q_at f 0=two_early v /\ q_at f 1=two_total v /\
+ length(known f)=two_total v.
+(* First read basis W1, learn y1; B2,T2 computable from y1 before
+   first mount; then lift pi(T∩A), pi(T), then second stage from B.
+   No future branch selection at the start. *)
+Admitted.
+Definition two_price v := ca K(times_nat K(two_total v)alpha)(mandatory_cost 2 v).
+Theorem T37_two_budget reserve b : prefix_feasible access 2 ->
+ (budget access 2 reserve b <->
+ cl K(ca K reserve(maximum K D(map two_price(words n))))b).
+Admitted.
+
+(* Factor of structural variation V. Trace includes signatures, not just
+   final physical state. N represented by generating rows in V. *)
+Definition Ustar k := concat(map(fun v=>W k v k)(words n)).
+Definition preserves_signed k N :=
+ forall v x,valid n v -> span n N x ->
+ ideal k root v=ideal k root(xorv v x).
+Theorem T37_signature_factor k N : valid_rows n N ->
+ (preserves_signed k N <-> sub n N(ann n(Ustar k))).
+Admitted.
+Theorem T37_minimal_factor k :
+ preserves_signed k(ann n(Ustar k)) /\
+ forall N,valid_rows n N -> preserves_signed k N ->
+ n-rank n(ann n(Ustar k))<=n-rank n N.
+Admitted.
+Definition factor_access k s := inter n(access s)(Ustar k).
+Theorem T37_factor_price k reserve b : 0<k -> prefix_tight access k ->
+ (budget(factor_access k)k reserve b <-> budget access k reserve b).
+(* Only preserved physical operations, identical signatures/contract and
+   implementable retained queries. Need separate quotient-code bridge to
+   genuine V/N, not simply restricted original system. *)
+Admitted.
+End Profile.
+End VIII_LinearAccess.
