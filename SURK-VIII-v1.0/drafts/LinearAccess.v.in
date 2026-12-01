@@ -12,14 +12,10 @@ Variable root:State.
 Variable access:State->list row.
 Variable rows:State->list row.
 Variable offset:State->list bool.
-Hypothesis access_valid:forall s,valid_rows n(access s).
-Hypothesis rows_valid:forall s,valid_rows n(rows s).
-Hypothesis offset_len:forall s,length(offset s)=length(rows s).
 Definition signature s v :=
  map(fun p=>xorb(fst p)(snd p))(combine(offset s)(map(fun a=>dot a v)(rows s))).
 Variable phi:State->list bool->State.
 Variable alpha:C K.
-Hypothesis alpha_pos:strict K(cz K)alpha.
 Variable install_cost:State->list bool->C K.
 Definition Answer := (row*bool)%type.
 Definition transcript_rows (q:list Answer) := map fst q.
@@ -27,12 +23,6 @@ Definition consistent v (q:list Answer) := forall a b,In(a,b)q -> dot a v=b.
 Definition authentic (q:list Answer) := valid_rows n(transcript_rows q).
 Variable Accept:State->list Answer->list bool->Cert->Prop.
 Variable make_cert:State->list Answer->list bool->Cert.
-Hypothesis cert_sound:forall s q y p v,
- valid n v -> authentic q -> consistent v q -> Accept s q y p -> y=signature s v.
-Hypothesis cert_linear:forall s q v,
- valid n v -> authentic q -> consistent v q ->
- sub n(rows s)(transcript_rows q) ->
- Accept s q(signature s v)(make_cert s q(signature s v)).
 (* Physical grammar and independently fixed comparison contract.
    Only theorem assumptions, not proved by linear algebra. Application
    C28 must give concrete realization including old J, D growth.
@@ -43,8 +33,23 @@ Variable MountSpec:row->State->list bool->State->Prop.
 Fixpoint ideal (k:nat) s v : list(State*list bool) :=
  match k with 0=>[] | S j=>
  let y:=signature s v in (s,y)::ideal j(phi s y)v end.
-Hypothesis grammar:forall k v s y,valid n v -> In(s,y)(ideal k root v) ->
+(* Explicit theorem premises, not Section hypotheses that Admitted
+   may silently omit. Logical soundness and availability are separate. *)
+Definition WellFormed (A:State->list row) :=
+ (forall s,valid_rows n(A s)) /\
+ (forall s,valid_rows n(rows s)) /\
+ (forall s,length(offset s)=length(rows s)).
+Definition Sound :=
+ forall s q y p v, valid n v -> authentic q -> consistent v q ->
+ Accept s q y p -> y=signature s v.
+Definition CompleteLinear :=
+ forall s q v,valid n v -> authentic q -> consistent v q ->
+ sub n(rows s)(transcript_rows q) ->
+ Accept s q(signature s v)(make_cert s q(signature s v)).
+Definition Physical k :=
+ forall v s y,valid n v -> In(s,y)(ideal k root v) ->
  Material v s /\ MountSpec v s y(phi s y).
+Definition PositivePrice := strict K(cz K)alpha.
 (* All cost/availability statements conditional on profile above and
    resources not otherwise limiting (separate capacities). *)
 Record Snapshot := snap {
@@ -104,7 +109,7 @@ Lemma run_deterministic_final A k P v f g :
  succeeds A k P v f -> succeeds A k P v g -> f=g.
 Admitted.
 Lemma run_authentic A v P f :
- (forall s,valid_rows n(A s)) -> valid n v ->
+ WellFormed A -> valid n v ->
  run A v P initial f -> authentic(known f) /\ consistent v(known f).
 Admitted.
 Lemma run_ideal A v P f :
@@ -117,12 +122,12 @@ Admitted.
    run prefix is possible. Cert soundness forces every mount signature
    to agree; proof inducts on run and uses no hidden channel. *)
 Lemma replay A P v v' f :
- (forall s,valid_rows n(A s)) -> valid n v -> valid n v' ->
+ WellFormed A -> Sound -> valid n v -> valid n v' ->
  run A v P initial f -> consistent v'(known f) ->
  run A v' P initial f.
 Admitted.
 Lemma snapshot_observability A k P v f i sn :
- (forall s,valid_rows n(A s)) -> valid n v -> succeeds A k P v f ->
+ WellFormed A -> Sound -> valid n v -> succeeds A k P v f ->
  nth_error(completed f)i=Some sn ->
  sub n(W k v(S i))(transcript_rows(knowledge sn)) /\
  sub n(transcript_rows(knowledge sn))(M A k v(S i)).
@@ -130,7 +135,7 @@ Lemma snapshot_observability A k P v f i sn :
    authentic observations, replay and separation; do not reason from
    final transcript when proving earlier lower bound. *)
 Admitted.
-Theorem T37_feasible k : 0<k ->
+Theorem T37_feasible k : WellFormed access -> Sound -> CompleteLinear -> 0<k ->
  feasible access k <-> prefix_feasible access k.
 (* Necessity: snapshot_observability and span monotonicity.
    Sufficiency: query relative basis of M_i/M_(i-1) from A_i, decode
@@ -139,14 +144,14 @@ Theorem T37_feasible k : 0<k ->
    depending on hidden v. Need explicit parser/schedule in next draft. *)
 Admitted.
 Theorem T37_rank_lower k P v f i :
- valid n v -> succeeds access k P v f -> i<k ->
+ WellFormed access -> Sound -> valid n v -> succeeds access k P v f -> i<k ->
  rank n(W k v(S i))<=q_at f i.
 Admitted.
-Theorem T37_exact_prefix k : 0<k ->
+Theorem T37_exact_prefix k : WellFormed access -> Sound -> CompleteLinear -> 0<k ->
  (exists P,guaranteed access k P /\ exact_prefixes k access P) <->
  prefix_tight access k.
 Admitted.
-Theorem T37_accumulate k :
+Theorem T37_accumulate k : WellFormed access ->
  (forall v i,valid n v -> S i<k ->
   sub n(access_at access k v i)(access_at access k v(S i))) ->
  prefix_feasible access k -> prefix_tight access k.
@@ -159,12 +164,12 @@ Definition max_price k := maximum K D(map(rank_price k)(words n)).
 Definition budget A k reserve b :=
  exists P,forall v,valid n v -> exists f,succeeds A k P v f /\
  cl K(ca K reserve(spent f))b.
-Theorem T37_budget k reserve b : 0<k -> prefix_tight access k ->
+Theorem T37_budget k reserve b : WellFormed access -> Sound -> CompleteLinear -> PositivePrice -> 0<k -> prefix_tight access k ->
  (budget access k reserve b <-> cl K(ca K reserve(max_price k))b).
 Admitted.
 (* Incremental rank: state with exactly U_{i-1}, relative basis cost.
    Zero increment allowed even with strict evaluation growth. *)
-Theorem T37_increment k v i : valid n v -> i<k -> prefix_tight access k ->
+Theorem T37_increment k v i : WellFormed access -> valid n v -> i<k -> prefix_tight access k ->
  exists L,valid_rows n L /\
  (forall a,In a L -> span n(access_at access k v i)a) /\
  eqspan n(W k v i++L)(W k v(S i)) /\
@@ -175,7 +180,7 @@ Admitted.
    Operational model with removed calibration signal must be justified
    separately; not infer that arbitrary ablation preserves grammar. *)
 Theorem T37_ablation (Aminus:State->list row) k :
- 0<k -> (forall s,valid_rows n(Aminus s)) ->
+ WellFormed Aminus -> Sound -> CompleteLinear -> 0<k ->
  (forall s,sub n(Aminus s)(access s)) ->
  (feasible Aminus k <-> prefix_feasible Aminus k).
 Admitted.
@@ -190,10 +195,10 @@ Definition two_total v :=
  pi_rank n(B2 v)(inter n(T2 v)A1)).
 Definition two_early v :=
  rank n W1+(pi_rank n(B2 v)(T2 v)-pi_rank n(B2 v)W1).
-Theorem T37_two_lower P v f : valid n v -> succeeds access 2 P v f ->
+Theorem T37_two_lower P v f : WellFormed access -> Sound -> valid n v -> succeeds access 2 P v f ->
  two_early v<=q_at f 0 /\ two_total v<=q_at f 1.
 Admitted.
-Theorem T37_two_attains : prefix_feasible access 2 ->
+Theorem T37_two_attains : WellFormed access -> Sound -> CompleteLinear -> prefix_feasible access 2 ->
  exists P,guaranteed access 2 P /\
  forall v f,valid n v -> succeeds access 2 P v f ->
  q_at f 0=two_early v /\ q_at f 1=two_total v /\
@@ -203,7 +208,7 @@ Theorem T37_two_attains : prefix_feasible access 2 ->
    No future branch selection at the start. *)
 Admitted.
 Definition two_price v := ca K(times_nat K(two_total v)alpha)(mandatory_cost 2 v).
-Theorem T37_two_budget reserve b : prefix_feasible access 2 ->
+Theorem T37_two_budget reserve b : WellFormed access -> Sound -> CompleteLinear -> PositivePrice -> prefix_feasible access 2 ->
  (budget access 2 reserve b <->
  cl K(ca K reserve(maximum K D(map two_price(words n))))b).
 Admitted.
@@ -214,20 +219,189 @@ Definition Ustar k := concat(map(fun v=>W k v k)(words n)).
 Definition preserves_signed k N :=
  forall v x,valid n v -> span n N x ->
  ideal k root v=ideal k root(xorv v x).
-Theorem T37_signature_factor k N : valid_rows n N ->
+Theorem T37_signature_factor k N : WellFormed access -> valid_rows n N ->
  (preserves_signed k N <-> sub n N(ann n(Ustar k))).
 Admitted.
-Theorem T37_minimal_factor k :
+Theorem T37_minimal_factor k : WellFormed access ->
  preserves_signed k(ann n(Ustar k)) /\
  forall N,valid_rows n N -> preserves_signed k N ->
  n-rank n(ann n(Ustar k))<=n-rank n N.
 Admitted.
 Definition factor_access k s := inter n(access s)(Ustar k).
-Theorem T37_factor_price k reserve b : 0<k -> prefix_tight access k ->
+Theorem T37_factor_price k reserve b : WellFormed access -> Sound -> CompleteLinear -> PositivePrice -> 0<k -> prefix_tight access k ->
  (budget(factor_access k)k reserve b <-> budget access k reserve b).
 (* Only preserved physical operations, identical signatures/contract and
    implementable retained queries. Need separate quotient-code bridge to
    genuine V/N, not simply restricted original system. *)
 Admitted.
+
+(* PD-12: executable reference policies. All decisions inspect only the
+   public Frame; no input v and no future signature oracle. *)
+Definition qrows f := transcript_rows(known f).
+Definition past_rows f := concat(map(fun sn=>rows(before sn))(completed f)).
+Definition target_rows f := past_rows f++rows(st f).
+Definition in_span xs a := contains a(span_enum n xs).
+Definition includedb xs ys := forallb(in_span ys)xs.
+Definition fitsb q v := forallb(fun ab=>Bool.eqb(dot(fst ab)v)(snd ab))q.
+Definition representative q := find(fitsb q)(words n).
+Definition decode f : option(list bool) :=
+ match representative(known f) with
+ | None=>None
+ | Some v=>Some(signature(st f)v)
+ end.
+Lemma fitsb_spec q v : fitsb q v=true <-> consistent v q.
+Admitted.
+Lemma includedb_spec xs ys :
+ valid_rows n xs -> valid_rows n ys ->
+ includedb xs ys=true <-> sub n xs ys.
+Admitted.
+Lemma decode_correct f v : WellFormed access ->
+ valid n v -> authentic(known f) -> consistent v(known f) ->
+ sub n(rows(st f))(qrows f) ->
+ decode f=Some(signature(st f)v).
+Admitted.
+Definition mount_cmd f :=
+ match decode f with
+ | None=>None
+ | Some y=>Some(Mount y(make_cert(st f)(known f)y))
+ end.
+Definition pick A test := find test(span_enum n A).
+Definition fresh Q a := negb(in_span Q a).
+Definition cumulative_policy (A:State->list row) k f : option Cmd :=
+ if Nat.leb k(length(completed f)) then None else
+ match pick(A(st f))(fresh(qrows f)) with
+ | Some a=>Some(Read a)
+ | None=>mount_cmd f
+ end.
+Definition tight_policy k f : option Cmd :=
+ if Nat.leb k(length(completed f)) then None else
+ match pick(access(st f))(fun a=>
+ andb(in_span(target_rows f)a)(fresh(qrows f)a)) with
+ | Some a=>Some(Read a)
+ | None=>mount_cmd f
+ end.
+(* At stage 0 first read W1. The two further searches use B and T
+   computed from y1 while A1 is STILL open. Priority: lifts in T∩A,
+   then other lifts of pi_B(T). The first search is essential. *)
+Definition two_policy f : option Cmd :=
+ let Q:=qrows f in
+ match length(completed f) with
+ | 0 =>
+   if includedb W1 Q then
+     match decode f with
+     | None=>None
+     | Some y=>
+       let next:=phi root y in
+       let B:=access next in let T:=W1++rows next in
+       let lifts:=fun a=>andb(in_span(B++T)a)(fresh(B++Q)a) in
+       match pick A1(fun a=>andb(in_span T a)(lifts a)) with
+       | Some a=>Some(Read a)
+       | None=>match pick A1 lifts with
+         | Some a=>Some(Read a) | None=>mount_cmd f end
+       end
+     end
+   else match pick A1(fun a=>andb(in_span W1 a)(fresh Q a)) with
+        | Some a=>Some(Read a) | None=>None end
+ | 1 =>
+   match pick(access(st f))(fun a=>
+       andb(in_span(Q++target_rows f)a)(fresh Q a)) with
+   | Some a=>Some(Read a)
+   | None=>mount_cmd f
+   end
+ | _=>None
+ end.
+(* Quantifier/order checkpoint: total policy defined independently of v.
+   Rank measure: at read, rank Q increases; at mount, remaining stages
+   decrease. Global read count ≤ n for these no-dependent-read policies. *)
+Definition reached A P v f := run A v P initial f.
+Definition accounted k v f :=
+ spent f=ca K(times_nat K(length(known f))alpha)(mandatory_cost k v).
+Lemma run_prefix_split A P v f i sn :
+ reached A P v f -> nth_error(completed f)i=Some sn ->
+ exists g h p, reached A P v g /\
+ P g=Some(Mount(sig_code sn)p) /\
+ step A v g(Mount(sig_code sn)p)h /\
+ before sn=st g /\ knowledge sn=known g /\
+ length(completed g)=i /\ run A v P h f.
+Admitted.
+Lemma posterior_exact A P v f v' :
+ WellFormed A -> Sound -> valid n v -> valid n v' ->
+ reached A P v f ->
+ (reached A P v' f <-> consistent v'(known f)).
+Admitted.
+Lemma posterior_affine A P v f :
+ WellFormed A -> Sound -> valid n v -> reached A P v f ->
+ forall v',valid n v' ->
+ (consistent v'(known f)<->span n(ann n(qrows f))(xorv v v')).
+Admitted.
+Lemma cost_exact A P v f :
+ reached A P v f ->
+ spent f=ca K(times_nat K(length(known f))alpha)
+  (sum K(map(fun sn=>install_cost(before sn)(sig_code sn))(completed f))).
+Admitted.
+Lemma mount_preserves_physical A k P v f :
+ Physical k -> valid n v -> succeeds A k P v f ->
+ forall sn,In sn(completed f) ->
+ Material v(before sn) /\
+ MountSpec v(before sn)(sig_code sn)(phi(before sn)(sig_code sn)).
+Admitted.
+Theorem cumulative_scheduler A k :
+ WellFormed A -> Sound -> CompleteLinear -> prefix_feasible A k ->
+ guaranteed A k(cumulative_policy A k) /\
+ forall v f i,valid n v -> succeeds A k(cumulative_policy A k)v f ->
+ i<k -> q_at f i=rank n(M A k v(S i)).
+Admitted.
+Theorem tight_scheduler k :
+ WellFormed access -> Sound -> CompleteLinear -> prefix_tight access k ->
+ guaranteed access k(tight_policy k) /\
+ exact_prefixes k access(tight_policy k) /\
+ forall v f,valid n v -> succeeds access k(tight_policy k)v f ->
+ length(known f)=rank n(W k v k) /\ accounted k v f.
+Admitted.
+Theorem two_scheduler :
+ WellFormed access -> Sound -> CompleteLinear -> prefix_feasible access 2 ->
+ guaranteed access 2 two_policy /\
+ forall v f,valid n v -> succeeds access 2 two_policy v f ->
+ q_at f 0=two_early v /\ q_at f 1=two_total v /\
+ length(known f)=two_total v /\ accounted 2 v f.
+(* Proof plan: prefix W1 scan; decode; first lift scan exhausted iff
+   pi_B(T∩A)⊆pi_B(Q); second exhausted iff pi_B(T)⊆pi_B(Q).
+   All chosen lifts independent modulo B+Q. Count dimension by
+   pi_rank, and Q∩T using independence of latter lifts. After
+   mount, target T⊆Q+B; tight scan completes Q+T. *)
+Admitted.
+(* Actual semantics: this is NOT a proof of physical existence. The
+   theorem uses the independently specified Material and MountSpec. *)
+Theorem T37_physical_feasibility A k :
+ WellFormed A -> Sound -> CompleteLinear -> Physical k ->
+ (prefix_feasible A k <->
+  exists P,guaranteed A k P /\
+  forall v f,valid n v -> succeeds A k P v f ->
+  forall sn,In sn(completed f) ->
+    Material v(before sn) /\
+    MountSpec v(before sn)(sig_code sn)(phi(before sn)(sig_code sn))).
+Admitted.
+(* Quotient bridge: encode cosets by values of a basis Ustar, without
+   assuming a primitive quotient type. Keep realized codes only. *)
+Definition factor_code k v := map(fun a=>dot a v)(basis n(Ustar k)).
+Lemma factor_code_exact k v v' :
+ WellFormed access -> valid n v -> valid n v' ->
+ (factor_code k v=factor_code k v'<->
+  span n(ann n(Ustar k))(xorv v v')).
+Admitted.
+Lemma factor_code_card k :
+ WellFormed access ->
+ forall y, length y=rank n(Ustar k) ->
+ exists v,valid n v /\ factor_code k v=y.
+Admitted.
+Lemma retained_query_descends k s a :
+ WellFormed access -> span n(factor_access k s)a ->
+ forall v v',valid n v -> valid n v' ->
+ factor_code k v=factor_code k v' -> dot a v=dot a v'.
+Admitted.
+(* Remaining: explicit quotient policy run isomorphism for retained
+   queries and certificate transport. The abstract code lemma alone
+   does not assert a physical quotient. *)
+
 End Profile.
 End VIII_LinearAccess.
