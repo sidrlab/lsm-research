@@ -196,9 +196,26 @@ Theorem C28_budget k reserve b slots :
 (* Lower count + nonnegative additivity; upper explicit finite policy.
    Prefix cost nondecreasing, same branch execution. *)
 Admitted.
-Definition supply theta (head_supply:nat->nat)(money_supply:nat->C K) :=
- forall k,k<=head_supply(2*k) /\
- cl K(times_nat K k(ca K alpha fixed))(money_supply(2*k)).
+(* Cumulative supply available at each action index. Include the
+   read-only odd prefix, not just completed even prefixes. *)
+Definition supply (head_supply:nat->nat)(money_supply:nat->C K) :=
+ forall k,
+ k<=head_supply(2*k) /\
+ cl K(times_nat K k(ca K alpha fixed))(money_supply(2*k)) /\
+ k<=head_supply(2*k+1) /\
+ cl K(ca K(times_nat K(S k)alpha)(times_nat K k fixed))
+      (money_supply(2*k+1)).
+Theorem C28_odd_prefix theta k :
+ exists f,execute Independent Live theta(policy Independent)(2*k+1)initial=Some f /\
+ length(heads f)=k /\ reads f=S k.
+Admitted.
+Theorem C28_supply_explicit theta head_supply money_supply :
+ supply head_supply money_supply ->
+ forall t,exists f,execute Independent Live theta(policy Independent)t initial=Some f /\
+ length(heads f)<=head_supply t /\ cl K(spent f)(money_supply t).
+(* Split t into even and odd. Each paid action is covered by the
+   cumulative supply released before completion of that action. *)
+Admitted.
 Theorem C28_replenished theta head_supply money_supply :
  (* Require enough BEFORE each read/mount; cumulative stock by action
     index, not only at completed installations. *)

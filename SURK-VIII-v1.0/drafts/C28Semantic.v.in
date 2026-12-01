@@ -1,0 +1,59 @@
+(* PD-18. UNVERIFIED C28 semantic bridges to VII and generic access
+   histories; no extra verifier or physical assumption smuggled in. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+From SURKVII Require Import Semantics Levels.
+Require Import F2 Choice C28Operational AccessRegression.
+Import ListNotations.
+Module VIII_C28Semantic.
+Module O:=VIII_C28Operational.
+Module R:=VIII_AccessRegression.
+Definition access (h w:O.Node):Prop:=exists tail,h=w++tail.
+Definition ans mode (w:O.Node)(theta:O.Theta):bool:=O.signal mode theta w.
+Definition target (h:O.Node)(theta:O.Theta):bool:=theta h.
+Definition valid (p:O.Profile)(theta:O.Theta):Prop:=O.valid_theta p theta.
+Definition semantic_success p mode :=
+ @R.succeeds O.Theta O.Node (valid p)(ans mode)access target.
+Definition semantic_guarantee p mode :=
+ @R.guaranteed O.Theta O.Node (valid p)(ans mode)access target.
+Theorem C28_semantic_lower k P theta f :
+ semantic_success O.Independent O.Live k P theta f ->
+ k<=length(R.readings f).
+(* For each mount, use R.mount_prefix; common_code requires the bit
+   at the current address. If not read, toggle it independently while
+   preserving all earlier readings. Addresses of successive mounts
+   have distinct lengths, hence distinct necessary read events.
+   Applies to every sound certificate verifier with this information
+   profile; not dependent on Direct syntax. *)
+Admitted.
+Theorem C28_semantic_ablation :
+ ~exists P,semantic_guarantee O.Independent O.CutAfterFirst 2 P.
+(* For θ with root zero, choose θ' with same root and opposite [false]
+   bit. Every raw signal (including constant cut signals) agrees.
+   Thus same public frame, no common second signature. *)
+Admitted.
+Definition language (theta:O.Theta) (k:nat) : Obs O.Eval :=
+ fun x i=>nth i(map x(O.visited theta k))false.
+Definition word_stream(w:list bool):stream:=fun i=>nth i w false.
+Lemma C28_realized_finite theta k :
+ exists xs:list stream,forall x:O.Eval,
+ exists u,In u xs /\ eqs u(language theta k x).
+(* xs = map word_stream (VIII_F2.words k); exact finite word length. *)
+Admitted.
+Lemma C28_kernel_refines theta k :
+ forall x y:O.Eval,eqs(language theta(S k)x)(language theta(S k)y)->
+ eqs(language theta k x)(language theta k y).
+Admitted.
+Definition new_question theta k (x:O.Eval):Prop:=x(O.visit theta k)=true.
+Theorem C28_profile_growth (classical:DecProp) theta k :
+ forall l:VIII_Choice.Level,
+ (forall P:Pred O.Eval,VIII_Choice.know l(language theta k)P->
+  VIII_Choice.know l(language theta(S k))P) /\
+ VIII_Choice.know l(language theta(S k))(new_question theta k) /\
+ ~VIII_Choice.know l(language theta k)(new_question theta k).
+(* Use actual VII t02_finite_image (DetQ→FiniteQ, local DecProp)
+   and chain FiniteQ→LocalQ→StableQ→DetQ. New coordinate separates a
+   pair sharing all old coordinates, so old DetQ fails. The finite
+   realized profile lemma covers countable Ω without assuming Ω finite.
+   θ and any stored θ-dependent values are fixed constants on Ω. *)
+Admitted.
+End VIII_C28Semantic.
