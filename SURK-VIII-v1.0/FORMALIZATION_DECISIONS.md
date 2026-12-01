@@ -50,3 +50,8 @@ Affine dual coordinates use a known independent basis B of V, actual queried amb
 
 ## PD-22 decisions (provisional)
 Represent realized-symbol functions with explicit extensionality on projected symbols, avoiding global proof irrelevance. General relational selector requires local definite description only for function extraction. Use option-valued policy when terminal goal needs no action. Essential Section hypotheses are explicit parameters or finite-profile records; no global assumptions. Candidate corrections only; independently audit strength/minimality and actual types.
+
+## PD-23 delta (OPEN)
+- T04/T13/T14: explicit finite profile; attained cardinal minimum, static weighted budget/optimum, compactness and realization premises. Audit precise minimal premises and typecheck all new interfaces. Hypergraph imports Cost (Cost has no draft dependencies).
+- O-ELAB: declaration scan across all 32 draft modules found duplicate VIII_Games.R; hereditary recursion renamed R_belief. Static scan only, not a parser or compiler.
+- O-REUSE: see REUSE_AUDIT.md for 11 protected source files, exact symbols and missing adapters. No reuse obligation closed by citation alone.

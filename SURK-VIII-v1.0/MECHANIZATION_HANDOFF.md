@@ -54,3 +54,8 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 
 ## PD-22 update
 Static fixes in Core, Choice, Games, Repair, Strategic, Layers, SequentialSynthesis. 32 modules unchanged in count. Important: symbol-extensional PolicyOK and option-valued stop-at-goal policy; finite-profile premise records. See PD-22. No actual compilation; require O-ELAB and complete source audit. Resume remaining model/priority bridges and reuse inventory. STOP before owner gate.
+
+## PD-23 delta (OPEN)
+- T04/T13/T14: explicit finite profile; attained cardinal minimum, static weighted budget/optimum, compactness and realization premises. Audit precise minimal premises and typecheck all new interfaces. Hypergraph imports Cost (Cost has no draft dependencies).
+- O-ELAB: declaration scan across all 32 draft modules found duplicate VIII_Games.R; hereditary recursion renamed R_belief. Static scan only, not a parser or compiler.
+- O-REUSE: see REUSE_AUDIT.md for 11 protected source files, exact symbols and missing adapters. No reuse obligation closed by citation alone.

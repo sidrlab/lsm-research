@@ -195,10 +195,10 @@ Variable G:World->Act->Prop.
 Variable Next:Belief->Act->Belief->Prop.
 Definition common D a:=forall w,D w->G w a.
 Definition possible D a:=exists E,Next D a E.
-Fixpoint R (k:nat)(D:Belief):Prop:=
+Fixpoint R_belief (k:nat)(D:Belief):Prop:=
  match k with 0=>valid D /\ H D
  | S j=>valid D /\ H D /\ exists a,common D a /\ possible D a /\
- forall E,Next D a E->R j E end.
+ forall E,Next D a E->R_belief j E end.
 Hypothesis valid_nonempty:forall D,valid D->nonempty D.
 Hypothesis closed_under_sub:forall D E,valid D->nonempty E->incl E D->valid E.
 Hypothesis H_down:forall D E,valid D->valid E->incl E D->H D->H E.
@@ -212,7 +212,7 @@ Theorem T19_down
  (simulation:forall D E a,valid D->valid E->incl E D->common D a->possible D a->
   possible E a /\ forall E',Next E a E'->valid E' /\
   exists D',Next D a D' /\ incl E' D') k D E:
- valid E->incl E D->R k D->R k E.
+ valid E->incl E D->R_belief k D->R_belief k E.
 Admitted.
 (* Derive minbad hypergraph by finite enumeration of nonempty subsets.
    No |U| bound in general: collective H witness C11.

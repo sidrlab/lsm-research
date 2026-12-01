@@ -160,3 +160,8 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 - O-T12/O-T34: optional policies permit empty action carrier at terminal; old T34 total-action countermodel recorded. Prove finite complement adversary and resource bridge.
 - O-T15/O-T16/O-T17/O-T18/O-T19/O-T21/O-T23/O-T25/O-T26/O-T29: explicit premises added in corresponding modules. T21_buchi_iter candidate common-bound transfer; stabilization bridge OPEN. Audit actual generalized types and avoid unnecessary strengthening in constructive directions.
 - O-T22: finite carrier coverage and nonempty profile explicit. Remaining strategy-area/hypergraph bounds OPEN.
+
+## PD-23 delta (OPEN)
+- T04/T13/T14: explicit finite profile; attained cardinal minimum, static weighted budget/optimum, compactness and realization premises. Audit precise minimal premises and typecheck all new interfaces. Hypergraph imports Cost (Cost has no draft dependencies).
+- O-ELAB: declaration scan across all 32 draft modules found duplicate VIII_Games.R; hereditary recursion renamed R_belief. Static scan only, not a parser or compiler.
+- O-REUSE: see REUSE_AUDIT.md for 11 protected source files, exact symbols and missing adapters. No reuse obligation closed by citation alone.

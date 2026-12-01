@@ -259,3 +259,8 @@ Core + Models + F2 + Choice + Layers + Hypergraph + Repair + Cost -> EarlyModels
 
 ## PD-22 dependency delta
 T03 graph -> local definite description (conditional), finite pair selection independent of soundness. T17 finite coverage + decisions -> fixedpoint; T18 explicit progress subset + finite profile; T21 exact predecessor -> common nested iteration -> finite stabilization -> Büchi transfer. T34 finite attractor -> StopPolicy and converse finite complement; no post-goal action. T23 explicit test coverage and Goal extensionality. No new module imports.
+
+## PD-23 delta (OPEN)
+- T04/T13/T14: explicit finite profile; attained cardinal minimum, static weighted budget/optimum, compactness and realization premises. Audit precise minimal premises and typecheck all new interfaces. Hypergraph imports Cost (Cost has no draft dependencies).
+- O-ELAB: declaration scan across all 32 draft modules found duplicate VIII_Games.R; hereditary recursion renamed R_belief. Static scan only, not a parser or compiler.
+- O-REUSE: see REUSE_AUDIT.md for 11 protected source files, exact symbols and missing adapters. No reuse obligation closed by citation alone.

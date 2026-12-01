@@ -703,3 +703,8 @@ EarlyModels provides C01–C05/C09–C15 actual cell/Good/R, hypergraph, static 
 
 ## PD-22 — premise repair
 Core symbol-extensional policies, nontrivial selector/finite-certificate criteria, optional zero-horizon policy; Choice explicit local classical/enum/totality; Games explicit finite profiles, hereditary/exact transport and optional terminal policy, T21 common-bound nested iteration; Repair/Strategic/Layers explicit coverage. See PD-22. Static only; elaboration and equivalence open.
+
+## PD-23 delta (OPEN)
+- T04/T13/T14: explicit finite profile; attained cardinal minimum, static weighted budget/optimum, compactness and realization premises. Audit precise minimal premises and typecheck all new interfaces. Hypergraph imports Cost (Cost has no draft dependencies).
+- O-ELAB: declaration scan across all 32 draft modules found duplicate VIII_Games.R; hereditary recursion renamed R_belief. Static scan only, not a parser or compiler.
+- O-REUSE: see REUSE_AUDIT.md for 11 protected source files, exact symbols and missing adapters. No reuse obligation closed by citation alone.
