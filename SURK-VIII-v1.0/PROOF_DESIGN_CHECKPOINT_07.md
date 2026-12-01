@@ -1,0 +1,3 @@
+# PD-07 — Duality, synthesis and matroid foundations
+
+Status: partial proof design, not verification. Added Dual.v.in (T20 cycle-dual descent; weight-class bridge open), Synthesis.v.in (T30, finite calibration and natural-price T31, T36 rank/extension), GraphRank.v.in (T33 finite connectivity and greedy). T32/T35 graph-to-quotient rank bridge, T36 public scheduler, general cost T31 and T38 packet selection are still open. No theorem counted as mechanized. Constructivity: explicit local EM only for arbitrary finite-dimensional subspaces; finite F2 algorithms need no such assumption. Nat price specialization is not the general T31. Next: concrete models and overall matrix. SHA: commit introducing this file.

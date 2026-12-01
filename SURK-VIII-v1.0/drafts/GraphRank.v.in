@@ -1,0 +1,72 @@
+(* UNVERIFIED. T32, T33, T35, T38 packet selection.
+   Finite undirected connectivity with oriented edge identifiers retained. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+Import ListNotations.
+Module VIII_GraphRank.
+Section Graph.
+Context {V E:Type}.
+Variable veq:forall x y:V,{x=y}+{x<>y}.
+Variable vertices:list V.
+Hypothesis vertices_nd:NoDup vertices.
+Hypothesis vertices_all:forall x,In x vertices.
+Variable ends:E->V*V.
+Inductive conn (S:list E):V->V->Prop:=
+| crefl:forall x,conn S x x
+| cedge:forall e,In e S->conn S(fst(ends e))(snd(ends e))
+| csym:forall x y,conn S x y->conn S y x
+| ctrans:forall x y z,conn S x y->conn S y z->conn S x z.
+Definition connected_dec S x y:{conn S x y}+{~conn S x y}.
+(* finite closure by union-find or |V|-bounded simple paths *)
+Admitted.
+Fixpoint reps S vs:=match vs with
+| []=>[] | x::xs=>let R:=reps S xs in
+ if existsb(fun y=>if connected_dec S x y then true else false)R
+ then R else x::R end.
+Definition components S:=length(reps S vertices).
+Definition rank S:=length vertices-components S.
+Definition forest S:=NoDup S /\ rank S=length S.
+Lemma rank_add S e:
+ rank(e::S)=if connected_dec S(fst(ends e))(snd(ends e))
+ then rank S else Datatypes.S(rank S).
+Admitted.
+(* No numerical graph rank assumed in premises. *)
+Lemma T33_exchange A B:
+ forest A->forest B->length A<length B->
+ exists e,In e B /\ ~In e A /\ forest(e::A).
+Admitted.
+Definition inclE (A B:list E):=forall e,In e A->In e B.
+Definition maximal M A:=forest A /\ inclE A M /\
+ forall e,In e M->~In e A->~forest(e::A).
+Theorem T33_maximal M A:maximal M A->length A=rank M.
+Admitted.
+Theorem T33_greatest M:NoDup M->
+ (exists A,forest A /\ inclE A M /\
+ forall B,forest B->inclE B M->inclE B A)<->
+ forest(filter(fun e=>if veq(fst(ends e))(snd(ends e))then false else true)M).
+
+Admitted.
+Variable weight:E->nat.
+Definition sum_weight S:=fold_right(fun e c=>weight e+c)0 S.
+Fixpoint greedy M A:=match M with
+| []=>A
+| e::tl=>if connected_dec A(fst(ends e))(snd(ends e))
+ then greedy tl A else greedy tl(e::A)end.
+Definition descending M:=forall i j e f,i<j->nth_error M i=Some e->
+ nth_error M j=Some f->weight f<=weight e.
+Theorem T33_greedy M:
+ NoDup M->descending M->
+ forest(greedy M[]) /\ inclE(greedy M[])M /\
+ forall A,forest A->inclE A M->sum_weight A<=sum_weight(greedy M[]).
+Admitted.
+End Graph.
+End VIII_GraphRank.
+(* T32/T35: see PROOF_PLAN and VALIDATION. Need graph quotient construction
+   (representative lists, same-side pair generators, retained edge IDs),
+   incidence rank bridge over arbitrary K, local transition stability
+   under generated transitive closure, and exact-information quotient.
+   Only then may rank formulas be stated for actual structural factors.
+   T35: paired column maps B_L=P B_H; rank increment perspective,
+   maximal quotient and greatest quotient; independent generators only.
+   T38: columns edge differences and their boundaries, choose cheapest
+   basis in boundary image, prove exact same kernel span for exact
+   package; dynamic compatibility remains a separate condition. *)
