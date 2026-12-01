@@ -70,6 +70,18 @@ Theorem T38_defects a b c dm dp beta beta':
    for d restricted to A and E restricted to Z. Derive c<=a,b before
    nat subtraction. Balanced beta equation equals signed difference. *)
 Admitted.
+(* PD-16: existence of finite dimensions is a separate local classical
+   obligation, not a hidden inference from supplied numerical witnesses. *)
+Lemma T38_dimensions_exist :
+ (forall P:Prop,P\/~P) ->
+ finite_dim X0 -> finite_dim X1 -> finite_dim Y0 -> finite_dim Y1 ->
+ exists a b c dm dp beta beta',
+ has_dim X1 A a /\ has_dim X0 B b /\ has_dim X0 C c /\
+ has_dim X1 lost dm /\ quot_dim Y1 Z' old_image dp /\
+ has_dim X1 Z beta /\ has_dim Y1 Z' beta'.
+(* Use closed subspaces, explicit local EM, sub_dim_exists, extend
+   old_image basis to Z'. Quotient lifts from basis complement. *)
+Admitted.
 End Square.
 
 (* Bridge from actual graph support. A graph edge is not automatically
