@@ -1,0 +1,218 @@
+(* UNVERIFIED PROOF DESIGN. Rocq 9.3.0. No inclusion in corpus.
+   T04 finite part is in Hypergraph; T11 models in Models.
+   Imports audited for module names, not compiled here. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Relations.Relation_Definitions.
+From GSF Require Import Observation.
+From SURKII Require Import Interpretations.
+From SURKV Require Import Futures.
+From SURKVII Require Import C02 Machine Jump.
+Import ListNotations.
+Set Universe Polymorphism.
+Module VIII_Core.
+Definition Pred (A:Type) := A -> Prop.
+Definition inc {A} (B D:Pred A) := forall w, B w -> D w.
+Definition same {A} (B D:Pred A) := forall w, B w <-> D w.
+Definition nonempty {A} (B:Pred A) := exists w, B w.
+Definition finite {A} (B:Pred A) := exists l:list A, NoDup l /\ forall x, B x <-> In x l.
+Definition Cell {W O} (B:Pred W) (o:W->O) z w := B w /\ o w=z.
+Definition realized {W O} (B:Pred W) (o:W->O) := {z:O | nonempty (Cell B o z)}.
+Definition common {W U} (Good:W->U->Prop) (B:Pred W) u := forall w, B w -> Good w u.
+Definition PolicyOK {W O U} (B:Pred W) (o:W->O) (Good:W->U->Prop)
+  (d:realized B o -> U) := forall z, common Good (Cell B o (proj1_sig z)) (d z).
+(* D02–03: Good is computed from independent fixed contract, not assumed sound by name. *)
+Record Contract (W U Q:Type) := {
+  step : W -> U -> W -> Prop;
+  invariant : Pred W;
+  quality : W -> Q;
+  better : Q -> Q -> Prop
+}.
+Definition good {W U Q} (c:Contract W U Q) w u :=
+  (exists v, step _ _ _ c w u v) /\
+  forall v, step _ _ _ c w u v ->
+    (invariant _ _ _ c w -> invariant _ _ _ c v) /\
+    better _ _ _ c (quality _ _ _ c w) (quality _ _ _ c v).
+
+Section Observation.
+Context {W O Z U:Type} (B:Pred W) (o:W->O) (t:W->Z) (G:W->U->Prop).
+Definition factor_graph (z:realized B o) v :=
+  exists w, Cell B o (proj1_sig z) w /\ t w=v.
+Definition determined := forall w v, B w -> B v -> o w=o v -> t w=t v.
+(* T01. Restrict W to sig B, transport GSF.T03_graph via image.
+   Do not equate two sigma inhabitants by proof irrelevance. *)
+Theorem T01_graph : determined <-> forall z, exists! v, factor_graph z v.
+Admitted.
+Theorem T01_decoder
+ (describe:forall R:Z->Prop, (exists! v,R v) -> {v:Z | R v}) :
+ determined <-> exists d:realized B o->Z,
+ forall z w, Cell B o (proj1_sig z) w -> d z=t w.
+Admitted.
+Theorem T01_factive (w:W) (P:Pred W) : B w ->
+ (forall v,Cell B o (o w) v -> P v) -> P w.
+Admitted.
+(* T02. Equality of kernels, not merely inclusion; explicit cell reindexing. *)
+Theorem T02_kernel {A:Type} (h:O->A) w v :
+ (o w,h(o w))=(o v,h(o v)) <-> o w=o v.
+Admitted.
+Theorem T02_cells {A:Type} (h:O->A) z :
+ same (Cell B o z) (Cell B (fun w=>(o w,h(o w))) (z,h z)).
+Admitted.
+Theorem T02_determined {A:Type} (h:O->A) :
+ determined <-> forall w v,B w -> B v ->
+ (o w,h(o w))=(o v,h(o v)) -> t w=t v.
+Admitted.
+Theorem T02_common {A:Type} (h:O->A) z u :
+ common G (Cell B o z) <->
+ common G (Cell B (fun w=>(o w,h(o w))) (z,h z)) u.
+Admitted.
+(* T03. Selector over realized image; no choice hidden in equivalence. *)
+Theorem T03_selector :
+ (exists d, PolicyOK B o G d) <->
+ exists pick:realized B o -> U,
+ forall z, common G (Cell B o (proj1_sig z)) (pick z).
+Admitted.
+(* Actual finite selection algorithm: scan finite U and decide universal
+   goodness by scanning finite B. Observation equality is local. *)
+Theorem T03_finite
+ (ws:list W) (us:list U) (enumB:forall w,B w <-> In w ws)
+ (enumU:forall u,In u us) (eqO:forall x y:O,{x=y}+{x<>y})
+ (decG:forall w u,{G w u}+{~G w u}) :
+ (forall z:realized B o, exists u,common G (Cell B o (proj1_sig z)) u)
+ <-> exists d,PolicyOK B o G d.
+Admitted.
+(* Explicit externally supplied selector for nonfinite profiles, not axiom. *)
+Theorem T03_choice (pick:forall z:realized B o,
+ {u:U | common G (Cell B o (proj1_sig z)) u}) :
+ exists d, PolicyOK B o G d.
+Admitted.
+Context {P:Type} (Accept:Pred W->U->P->Prop).
+Theorem T03_certified
+ (sound:forall D u p,Accept D u p -> common G D u) :
+ (exists d:realized B o -> U*P,
+    forall z,Accept (Cell B o (proj1_sig z)) (fst(d z)) (snd(d z))) ->
+ exists d,PolicyOK B o G d.
+Admitted.
+(* Exact selector criterion also for (U*P), not completeness of Accept. *)
+Theorem T03_certificate_selector :
+ (exists d:realized B o -> U*P,
+ forall z,Accept (Cell B o (proj1_sig z)) (fst(d z)) (snd(d z))) <->
+ exists choose:realized B o -> U*P,
+ forall z,Accept (Cell B o (proj1_sig z)) (fst(choose z)) (snd(choose z)).
+Admitted.
+End Observation.
+
+Theorem T04_mono {W U} (G:W->U->Prop) (B D:Pred W) :
+ inc D B -> inc (common G B) (common G D).
+Admitted.
+Theorem T04_new {W U} (G:W->U->Prop) (B D:Pred W)
+ (em:forall P:Prop,P\/~P) :
+ (exists u,common G D u /\ ~common G B u) <->
+ exists u w,common G D u /\ B w /\ ~G w u.
+Admitted.
+
+Section Chain.
+Context {W Q:Type} (J:Pred W) (q:W->Q) (lt:Q->Q->Prop).
+Variable transition:W->W->Prop.
+Inductive chain:W->list W->W->Prop :=
+| chain_nil:forall w,chain w [] w
+| chain_cons:forall w v l x,transition w v -> chain v l x -> chain w (v::l) x.
+Theorem T05 (trans:forall a b c,lt a b -> lt b c -> lt a c)
+ (local:forall w v,transition w v -> (J w -> J v) /\ lt (q w) (q v))
+ w l v : chain w l v -> J w -> J v /\ (l<>[] -> lt (q w) (q v)).
+Admitted.
+(* Transition witnesses represent actual executions, not arbitrary certified code. *)
+Theorem T10_nodup (trans:forall a b c,lt a b -> lt b c -> lt a c) (irrefl:forall x,~lt x x)
+ (local:forall w v,transition w v -> lt (q w) (q v)) w l v :
+ chain w l v -> NoDup (map q (w::l)).
+Admitted.
+Theorem T10_bound (qs:list Q) (nd:NoDup qs) (all:forall x,In x qs)
+ (trans:forall a b c,lt a b -> lt b c -> lt a c) (irrefl:forall x,~lt x x)
+ (local:forall w v,transition w v -> lt (q w) (q v)) w l v :
+ chain w l v -> length l <= length qs - 1.
+Admitted.
+Theorem T10_wf (rank:W->Q) (wf:well_founded lt)
+ (decrease:forall w v,transition w v -> lt (rank v) (rank w)) :
+ ~exists path:nat->W,forall n,transition (path n) (path (S n)).
+Admitted.
+End Chain.
+
+Section Futures.
+Context {W T R:Type} (t:W->T) (r:W->R) (B D:Pred W).
+Definition joint_image E (x:T*R) := exists w,E w /\ (t w,r w)=x.
+Definition cond_image E (H:Pred R) v := exists w,E w /\ H(r w) /\ t w=v.
+(* T06. Reuse SURKV.Futures.family_joint_queries via singleton index;
+   direct proof equally constructive; no dynamics claimed. *)
+Theorem T06 : same (joint_image B) (joint_image D) <->
+ forall H:Pred R,same (cond_image B H) (cond_image D H).
+Admitted.
+End Futures.
+Section Transport.
+Context {W W' O U U':Type} (B:Pred W) (D:Pred W')
+ (f:W->W') (g:U->U') (o:W->O) (o':W'->O)
+ (G:W->U->Prop) (G':W'->U'->Prop).
+Theorem T07
+ (maps:forall w,B w -> D(f w))
+ (onto:forall v,D v -> exists w,B w /\ f w=v)
+ (obs:forall w,B w -> o'(f w)=o w)
+ (exact:forall w u,B w -> (G w u <-> G'(f w)(g u))) z u :
+ common G (Cell B o z) u <-> common G' (Cell D o' z) (g u).
+Admitted.
+(* Extension: reverse policy needs section of g on realized chosen codes;
+   reverse certificate needs sound lifting, not just surjectivity. *)
+End Transport.
+
+(* T08 reuses actual diagonal theorem; no external Shoenfield requirement. *)
+Theorem T08_semantic (D:DecProp) :
+ exists b:stream,names haltset b /\
+   forall c:stream,names haltset c -> forall n,c n=b n.
+Admitted.
+Theorem T08_not_effective :
+ ~exists b:stream,names haltset b /\ computes empty_oracle (fun n=>bitnum (b n)).
+Admitted.
+(* Search: exact termination as existence of the least accepted index
+   in an effective enumeration; executable machine compilation separate. *)
+Theorem T08_search {U P:Type} (enum:nat->U*P) (accept:U*P->bool) :
+ (exists k,accept(enum k)=true) ->
+ exists k,accept(enum k)=true /\ forall j,j<k -> accept(enum j)=false.
+Admitted.
+
+(* T09. Preserve exact constructive strength of accepted VII-C02. *)
+Theorem T09 : stream_LPO -> StableQ full has_one /\ ~LocalQ full has_one.
+Admitted.
+Theorem T09_strength : (StableQ full has_one /\ ~LocalQ full has_one) <-> stream_LPO.
+Admitted.
+
+Section Game.
+Context {State U:Type} (H:State->Prop) (G:State->U->Prop) (N:State->U->State->Prop).
+Definition eligible s u := G s u /\ nonempty (N s u).
+Fixpoint R (k:nat) (s:State) : Prop :=
+ match k with
+ | 0 => H s
+ | S k' => H s /\ exists u,eligible s u /\ forall v,N s u v -> R k' v
+ end.
+(* S is an exact sufficient code, with realized observation incorporated.
+   Distinct observed branches must be distinguishable by history. *)
+Definition policy := list State -> U.
+Fixpoint wins (k:nat) (p:policy) (hist:list State) (s:State) : Prop :=
+ match k with
+ | 0 => H s
+ | S k' => H s /\ eligible s (p(hist++[s])) /\
+   forall v,N s (p(hist++[s])) v -> wins k' p (hist++[s]) v
+ end.
+Theorem T12_sound k p hist s : wins k p hist s -> R k s.
+Admitted.
+(* Construct table from finite decidable G,N,H and nonempty U.
+   If only semantic finite set given, use explicit local DecProp or
+   finite description for choice; do not use global choice. *)
+Theorem T12_complete_finite
+ (ss:list State) (us:list U) (allS:forall s,In s ss) (allU:forall u,In u us)
+ (default:U) (decH:forall s,{H s}+{~H s})
+ (decG:forall s u,{G s u}+{~G s u})
+ (decN:forall s u v,{N s u v}+{~N s u v}) k s :
+ R k s <-> exists p:policy,wins k p [] s.
+Admitted.
+(* Explicit local description sufficient for semantic finite game. *)
+(* OPEN: semantic finite game without explicit decisions: provide local
+   finite description (or DecProp) and extract finite selector; no global
+   choice. Prove transfer for sound overapproximation with T21. *)
+End Game.
+End VIII_Core.
