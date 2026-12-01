@@ -44,3 +44,6 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 - C28 charged Read is distinct from making a contact accessible; odd/even supply constraints are explicit. Cut raw constant is not authentic evidence. Common-code lower bound is independent of the example certificate syntax.
 - T38 exactness is relational if a representative-valued function is not justified. Countable chains have finite support. C31 atomicity is an external implementation contract, not a theorem of graph composition.
 - Concrete Bellman regressions use actual J, with transparent carriers/reflectors intended; no numerical claim based on unelaborated templates.
+
+## PD-20 decisions (provisional)
+Affine dual coordinates use a known independent basis B of V, actual queried ambient rows retained. Reference tree depends only on completed history and current public L. General cost budget uses a residual witness in the ordered monoid, not subtraction; no strict cancellation assumed. Tag circuit and signed linear combination are mathematical semantics, not proof of physical apparatus or independent certificate checker. Fixed block dimensions may be normalized off realized histories; prove extension. See PD-20 for exact limits.

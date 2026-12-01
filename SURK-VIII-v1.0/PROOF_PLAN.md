@@ -694,3 +694,6 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 - T36: arbitrary publicly revealed map scheduler and general cost; T31: general scalar costs, affine/restricted query and amortization.
 - T38: exact belief transfer, certificate translation, finite fixed-point/value transfer, actual edge quotient and atomic implementation boundary. T39: finite exact resource embedding, König bridge, R4 and T31/36/37 specializations.
 - Remaining general clauses and fragment models must receive full source-equivalent statements. No promotion to formal/*.v before review and authorization.
+
+## PD-20 — general sequential synthesis
+See PROOF_DESIGN_CHECKPOINT_20.md and drafts/SequentialSynthesis.v.in. T31 general cost, posterior, restricted alphabet, affine calibration and amortization; T36 affine restriction, explicit causal reference policy, per-prefix cost, mandatory minimax, tagged circuit and certificate combination candidates. Actual operational/physical bridge, complete amortization, fixed closed threshold, full erasure and type checks remain open. No acceptance change.

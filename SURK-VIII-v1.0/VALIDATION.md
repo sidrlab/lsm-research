@@ -38,12 +38,12 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 | T28 | REFLEXIVE_TRANSITION §2 | Choice.T28_F_translate/F_atoms/order/strict/C | DRAFT/BRIDGE-OPEN | Complete profile order reduced to F; local C analog; restricted P countermodel; no effective translator without witness |
 | T29 | REFLEXIVE_TRANSITION §3 | Choice.T29_local/compact | DRAFT/BRIDGE-OPEN | New atoms C; preserve C/S/D, F only compact; noncompact first-one example; operational assumptions |
 | T30 | REFLEXIVE_TRANSITION §4 | Synthesis.T30/mono/strict_one/compile_correct | DRAFT/BRIDGE-OPEN | P_b for arbitrary Boolean functions monotone; linear criterion exact; new nonzero parity strict at b=1; full D unchanged |
-| T31 | REFLEXIVE_TRANSITION §5 | Synthesis.T31_stage/budget_nat/ablation | DRAFT/BRIDGE-OPEN | Exact general-price k(na+c), capacity, nonempty M, restricted alphabet injectivity, affine dimension, amortization; nat only currently |
+| T31 | REFLEXIVE_TRANSITION §5 | Synthesis.T31_stage/budget_nat/ablation | DRAFT/BRIDGE-OPEN | General-price, affine/restricted/price candidates in SequentialSynthesis; remaining operational and repeated-evaluation bridges |
 | T32 | LSM-N01 T32 | GraphFactors.T32; GraphRank; ExactDynamics; ChainFactor | DRAFT/BRIDGE-OPEN | Actual graph quotient with retained edge IDs; all semantics/invariants iff auxiliary forest under stipulated local conditions |
 | T33 | LSM-N01 T33 | GraphRank.T33_exchange/maximal/greatest/greedy | DRAFT/BRIDGE-OPEN | Greatest iff nonloops forest; prefix realization, distinct-weight uniqueness, nonpositive weight profile; nat draft only |
 | T34 | LSM-N04 T34 | Games.T34_fixed/rank/T34 | DRAFT/BRIDGE-OPEN | Exact public/hidden state, joint constraints, all outcomes; minimal resource, ∞ and stop semantics |
 | T35 | LSM-N01 T35 | GraphFactors.T35/prefix/maximal/greatest/perspective/independent; GraphRank; ChainFactor; ExactDynamics | DRAFT/BRIDGE-OPEN | Exact quotient iff ranks equal, maximal/greatest quotient, hereditary zero defect; exchange only independent generators |
-| T36 | REFLEXIVE_TRANSITION T36 | Synthesis.T36_necessary/rank_lower/extension; LinearAccess specialization | DRAFT/BRIDGE-OPEN | All-prefix equality by one policy; mandatory signature path for minimax; full erasure vs transcript-only; public arbitrary L_i scheduler OPEN |
+| T36 | REFLEXIVE_TRANSITION T36 | Synthesis.T36_necessary/rank_lower/extension; LinearAccess specialization | DRAFT/BRIDGE-OPEN | Causal reference and affine prefix candidates in SequentialSynthesis; mandatory minimax, actual mount/erasure and types OPEN |
 | T37 | REFLEXIVE_TRANSITION §7 T37 | LinearAccess.T37_*; cumulative_scheduler/tight_scheduler/two_scheduler; posterior_exact/affine; factor_code_exact; F2.two_stage_* | DRAFT/BRIDGE-OPEN | All branch quantifiers, realized path only; no future oracle; exact two-stage lower/attainment; factor operational only under access/price conditions; CE-A/B/C |
 | T38 | LSM-N01 T38 | ChainFactor.T38_*; GraphChainBridge.T38_joint_exact/joint_finite; graph_boundary_square; EdgePackets; ExactDynamics.T38_* | DRAFT/BRIDGE-OPEN | Finite dim only; actual vertex/edge chain bridge, both defects, dynamics+certs, packet selection, composition, atomic contract, CE-D |
 | T39 | LSM-N04 T39 | CostGame.T39_* (history_optimum/all_prefix_budget/initial_threshold/observed_residual included); explicit CompressionOK | DRAFT/BRIDGE-OPEN | Goal + all collective/admissibility ell-invariant; no branch filtering; exact public-state updates, reserve, unbounded caveats and CE-E |
@@ -117,3 +117,6 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 | CE05-E | CostModels.CE05_E_value | Equal ell, unequal Goal and J_0 |
 
 The count of 72 is ID registration only; these five review regressions are additional checks, not new author claims.
+
+## PD-20 clause audit delta
+T31 and T36 candidate general-profile interfaces added in SequentialSynthesis; detailed source clause-to-type mapping and open bridge list in [PD-20](PROOF_DESIGN_CHECKPOINT_20.md). Supersedes older nat-only / scheduler-absent descriptions, not their OPEN status. All 72 canonical IDs remain open, no full equivalence or verification claim.

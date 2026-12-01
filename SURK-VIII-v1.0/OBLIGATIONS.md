@@ -142,3 +142,8 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 - O-PD17-REPLAY: complete deterministic public prefix reasoning and nonanticipating minimax; C29/30 independent x and graph invariants.
 - O-PD18-C28: exact correspondence of public histories, syntactic vs semantic verifier, finite tree restriction, dependent-profile lower bound, actual resource accounting, VII language bridge and source-equivalence. Physical material availability remains an explicit model premise.
 - O-ELAB and O-REUSE remain OPEN. All formal proof obligations remain OPEN. RP05-01–06 remain research only.
+
+## PD-20 delta (all OPEN)
+- O-T31: SequentialSynthesis.T31_budget_general/restricted/posterior_singleton/affine/evaluation_minimum/amortization_nat; general additive budget candidate replaces nat-only gap, not a verified proof. Remaining: operational schedule/certificate/installation equivalence, repeated-evaluation and real/rational amortization, elaboration.
+- O-T36: SequentialSynthesis.affine_necessary/T36_prefix_lower/prefix_exact/price_exact/mandatory_minimax/mount_bridge/combo_sound/combo_complete; candidate reference policy over actual history. Remaining: fixed-map explicit threshold, erasure model C27, actual certificate checker and physical mount contract, normalized unreachable reveal extension, all elaboration and proof obligations.
+- O-ELAB: verify Synthesis.schedule_ok/total_bound recursive binder/structural recursion; new module requires F2, Synthesis, Cost. No Rocq installed here.

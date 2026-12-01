@@ -1,0 +1,293 @@
+(* UNVERIFIED. PD-20, T31/T36 general profiles.
+   No new logical axioms. This is a finite reference semantics, not hardware.
+   All proof holes remain outside the registered corpus. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Require Import F2 Synthesis Cost.
+Import ListNotations VIII_F2 VIII_Synthesis VIII_Cost.
+Module VIII_SequentialSynthesis.
+
+(* T31: same stage tree and adversarial target schedule, general additive cost.
+   Budget is remaining-resource feasibility, not an assumed subtraction. *)
+Fixpoint cost_bound (K:Cost) (n k:nat) (old:list row)
+ (p:Schedule) (a c b:C K) {struct k} : Prop :=
+ match k,p with
+ | 0,Done => True
+ | S j,Stage t next => forall theta,In theta(candidates n old) ->
+    exists rem:C K,
+      cl K (ca K (ca K (times_nat K (cal_cost t theta) a) c) rem) b /\
+      cost_bound K n j (theta::old) (next theta) a c rem
+ | _,_ => False
+ end.
+Theorem T31_budget_general K n k slots (a c b:C K) :
+ 0<k -> strict K (cz K) a -> 2^n-n-k>2^(n-1) ->
+ ((k<=slots /\ exists p, schedule_ok n k (units n) p /\
+   cost_bound K n k (units n) p a c b) <->
+  (k<=slots /\ cl K (times_nat K k (ca K (times_nat K n a) c)) b)).
+(* Count realized leaves. Induct on k with old distinct nonzero rows,
+   |old|=n+j. Choose a hard theta separately at each realized stage.
+   Monotonicity suffices; do not subtract in an arbitrary Cost. *)
+Admitted.
+
+Fixpoint allowed_cal (L:list row) (t:Cal) : Prop :=
+ match t with
+ | Guess _ => True
+ | Measure y l r => In y L /\ allowed_cal L l /\ allowed_cal L r
+ end.
+Definition same_answers (L:list row) (x y:row) :=
+ forall a,In a L -> dot a x=dot a y.
+Definition posterior (n:nat) (M:list row) (tr:Transcript) :=
+ filter (fun v=>forallb (fun ab=>Bool.eqb (dot (fst ab) v) (snd ab)) tr) M.
+Theorem T31_restricted n M L :
+ M<>[] -> NoDup M -> valid_rows n M -> valid_rows n L ->
+ ((exists t,calibrates n M t /\ allowed_cal L t) <->
+  (forall x y,In x M -> In y M -> same_answers L x y -> x=y)).
+(* Necessity by replay. Sufficiency: ask finite L and find the unique
+   realized candidate; default on unrealized leaves only. *)
+Admitted.
+Theorem T31_posterior_singleton n M tr theta :
+ NoDup M -> In theta M -> matches theta tr ->
+ (posterior n M tr=[theta] <->
+  forall v,In v M -> matches v tr -> v=theta).
+Admitted.
+Definition affine_worlds n (offset:row) (B:list row) :=
+ map (xorv offset) (span_enum n B).
+Theorem T31_affine n offset B :
+ valid n offset -> valid_rows n B -> independent n B ->
+ ((exists t,calibrates n (affine_worlds n offset B) t /\
+             budget_cal (affine_worlds n offset B) t (length B)) /\
+  (forall t b,calibrates n (affine_worlds n offset B) t ->
+   budget_cal (affine_worlds n offset B) t b -> length B<=b)).
+(* Independent B: 2^dim V worlds; choose rows dual to B by separation.
+   An affine offset is known, not a measured bit. *)
+Admitted.
+Definition shortest_sum n old v d :=
+ (exists L,Forall (fun a=>In a old) L /\ length L=d /\ sum_rows n L=v) /\
+ forall L,Forall (fun a=>In a old) L -> sum_rows n L=v -> d<=length L.
+Theorem T31_evaluation_minimum n old v d :
+ valid_rows n old -> valid n v -> shortest_sum n old v d ->
+ (solves n old d (dot v) /\ forall b,solves n old b (dot v) -> d<=b).
+Admitted.
+(* Price units are one external evaluation read; old and new calibration
+   identical in first equivalence. Second charges n*a only to new mode.
+   Natural units below; rational/real units use the same ordered ring law. *)
+Theorem T31_amortization_nat N d a c n : 1<d ->
+ ((N+c<N*d <-> c<N*(d-1)) /\
+  (N+n*a+c<N*d <-> n*a+c<N*(d-1))).
+Admitted.
+
+(* T36: explicit affine restriction and a single public history policy.
+   Rows of B are a basis of the fixed direction space V in ambient F2^n.
+   restrict B y represents y|V in dual coordinates. *)
+Definition restrict (B:list row) (y:row) : row :=
+ map (dot y) B.
+Definition affine_valid n offset B :=
+ valid n offset /\ valid_rows n B /\ independent n B.
+Definition affine_member n offset B theta :=
+ valid n theta /\ span n B (xorv offset theta).
+Definition restricted_span B (L:list row) :=
+ map (restrict B) L.
+Lemma restriction_valid B y : valid (length B) (restrict B y).
+Admitted.
+Lemma restriction_surjective n B : valid_rows n B -> independent n B ->
+ forall a,valid (length B) a ->
+ exists y,valid n y /\ restrict B y=a.
+Admitted.
+Lemma affine_enum_exact n offset B theta : affine_valid n offset B ->
+ (In theta (affine_worlds n offset B) <-> affine_member n offset B theta).
+Admitted.
+Lemma affine_posterior n offset B tr theta : affine_valid n offset B ->
+ affine_member n offset B theta -> valid_rows n (rows_of tr) -> matches theta tr ->
+ forall v, (affine_member n offset B v /\ matches v tr) <->
+ (affine_member n offset B v /\
+  forall q,In q (rows_of tr) -> dot q (xorv v theta)=false).
+Admitted.
+Lemma affine_necessary n offset B tr targets theta :
+ affine_valid n offset B -> affine_member n offset B theta ->
+ valid_rows n (rows_of tr) -> valid_rows n targets -> matches theta tr ->
+ (forall v,affine_member n offset B v -> matches v tr ->
+  forall a,In a targets -> dot a v=dot a theta) ->
+ sub (length B) (restricted_span B targets) (restricted_span B (rows_of tr)).
+(* Separation in V coordinates, lift the separating vector through B,
+   and translate theta. No full ambient rank substituted for rank on V. *)
+Admitted.
+
+Inductive SynTree := Emit (s:list bool) | Query (y:row) (l r:SynTree).
+Fixpoint read_tree (t:SynTree) (theta:row) : Transcript * list bool :=
+ match t with
+ | Emit s => ([],s)
+ | Query y l r =>
+   let b:=dot y theta in
+   let '(tr,s):=read_tree (if b then r else l) theta in ((y,b)::tr,s)
+ end.
+Record StageTrace := observed {
+ stage_L : list row;
+ stage_Q : Transcript;
+ stage_out : list bool
+}.
+Definition History := list StageTrace.
+Definition Reveal := History -> list row.
+Definition Policy := History -> list row -> SynTree.
+Definition signature (L:list row) (theta:row) := map (fun a=>dot a theta) L.
+Definition hqueries (h:History) : Transcript := concat (map stage_Q h).
+Definition htargets (h:History) : list row := concat (map stage_L h).
+Definition hcount h := length (hqueries h).
+Definition hrank B h := rank (length B) (restricted_span B (htargets h)).
+Definition step (R:Reveal) (P:Policy) (h:History) (theta:row) : StageTrace :=
+ let L:=R h in
+ let '(tr,s):=read_tree (P h L) theta in observed L tr s.
+Fixpoint run (k:nat) (R:Reveal) (P:Policy) (theta:row) (h:History) : History :=
+ match k with 0=>h | S j=>run j R P theta (h++[step R P h theta]) end.
+Definition trace k R P theta := run k R P theta [].
+Definition correct_stage n theta st :=
+ valid_rows n (rows_of (stage_Q st)) /\
+ matches theta (stage_Q st) /\ stage_out st=signature (stage_L st) theta.
+Definition reveal_ok n (dims:list nat) (R:Reveal) :=
+ forall h d,nth_error dims (length h)=Some d ->
+ valid_rows n (R h) /\ length (R h)=d.
+(* Fixed block sizes. R can be extended arbitrarily on unreachable
+   histories with correct dimensions; it receives no hidden theta. *)
+Definition wins n offset B dims R P :=
+ forall theta,affine_member n offset B theta ->
+ Forall (correct_stage n theta) (trace (length dims) R P theta).
+Lemma trace_replay k R P theta v :
+ matches v (hqueries (trace k R P theta)) ->
+ trace k R P v=trace k R P theta.
+(* Induct through actual stage histories and each queried answer. *)
+Admitted.
+Theorem T36_prefix_lower n offset B dims R P :
+ affine_valid n offset B -> reveal_ok n dims R -> wins n offset B dims R P ->
+ forall theta j,affine_member n offset B theta -> j<=length dims ->
+ let h:=trace j R P theta in hrank B h<=hcount h.
+Admitted.
+
+(* Causal reference scan: keep actual ambient queries, testing independence
+   in the restricted dual coordinates. No future map and no hidden theta. *)
+Fixpoint fresh (B:list row) (L acc:list row) {struct L} : list row :=
+ match L with
+ | []=>[]
+ | y::ys=>let r:=restrict B y in
+   if contains r (span_enum (length B) acc) then fresh B ys acc
+   else y::fresh B ys (acc++[r])
+ end.
+Fixpoint query_then (qs:list row) (tr:Transcript)
+ (finish:Transcript->list bool) : SynTree :=
+ match qs with
+ | []=>Emit (finish tr)
+ | y::ys=>Query y (query_then ys (tr++[(y,false)]) finish)
+                  (query_then ys (tr++[(y,true)]) finish)
+ end.
+Definition choose_signature n offset B L (tr:Transcript) :=
+ match posterior n (affine_worlds n offset B) tr with
+ | []=>repeat false (length L) (* unreachable with authentic answers *)
+ | theta::_=>signature L theta
+ end.
+Definition reference n offset B : Policy :=
+ fun h L=>query_then
+   (fresh B L (restricted_span B (rows_of (hqueries h))))
+   (hqueries h) (choose_signature n offset B L).
+Theorem T36_prefix_exact n offset B dims R :
+ affine_valid n offset B -> reveal_ok n dims R ->
+ let P:=reference n offset B in wins n offset B dims R P /\
+ forall theta j,affine_member n offset B theta -> j<=length dims ->
+ let h:=trace j R P theta in
+ hcount h=hrank B h /\
+ eqspan (length B) (restricted_span B (rows_of (hqueries h)))
+                   (restricted_span B (htargets h)).
+(* Prove fresh extends span by exactly rank increment, and leaves use
+   nonempty posterior. Induct on stage j with transcript invariant. *)
+Admitted.
+
+Definition prefix_price K (a:C K) (prices:list(C K)) h :=
+ ca K (times_nat K (hcount h) a) (sum K (firstn (length h) prices)).
+Definition rank_price K (a:C K) (prices:list(C K)) B h :=
+ ca K (times_nat K (hrank B h) a) (sum K (firstn (length h) prices)).
+Definition increment_price K (a:C K) (prices:list(C K)) B h h' j :=
+ ca K (times_nat K (hrank B h'-hrank B h) a) (nth j prices (cz K)).
+Theorem T36_price_exact K n offset B dims R (a:C K) prices :
+ affine_valid n offset B -> reveal_ok n dims R ->
+ length prices=length dims ->
+ forall theta j,affine_member n offset B theta -> j<length dims ->
+ let P:=reference n offset B in
+ let h:=trace j R P theta in let h':=trace (S j) R P theta in
+ prefix_price K a prices h=rank_price K a prices B h /\
+ prefix_price K a prices h'=rank_price K a prices B h' /\
+ prefix_price K a prices h'=ca K (prefix_price K a prices h)
+                                  (increment_price K a prices B h h' j).
+Admitted.
+
+(* Global optimum only on mandatory target-value paths. R may otherwise
+   depend on query order/extra answers; then prefix optimality remains,
+   but the following minimax theorem cannot be applied. *)
+Definition target_only (R:Reveal) :=
+ forall h g,map stage_out h=map stage_out g -> R h=R g.
+Definition fixed_reveal (Ls:list(list row)) : Reveal :=
+ fun h=>nth (length h) Ls [].
+Lemma fixed_target_only Ls : target_only (fixed_reveal Ls).
+Admitted.
+Definition worst K D n offset B dims R P (a:C K) prices :=
+ maximum K D (map (fun theta=>prefix_price K a prices
+     (trace (length dims) R P theta)) (affine_worlds n offset B)).
+Definition budget K n offset B dims R P (a reserve b:C K) prices slots :=
+ length dims<=slots /\ wins n offset B dims R P /\
+ forall theta j,affine_member n offset B theta -> j<=length dims ->
+ cl K (ca K (prefix_price K a prices (trace j R P theta)) reserve) b.
+Theorem T36_mandatory_minimax K D n offset B dims R (a reserve b:C K) prices slots :
+ affine_valid n offset B -> reveal_ok n dims R -> target_only R ->
+ length prices=length dims ->
+ ((exists P,budget K n offset B dims R P a reserve b prices slots) <->
+ (length dims<=slots /\
+  cl K (ca K (worst K D n offset B dims R (reference n offset B) a prices)
+              reserve) b)).
+(* Compare the same theta in two winning histories. Correct past signatures
+   force the same next map. Lower bound per path; max finite affine worlds.
+   All prefix costs nondecreasing. No minimax exchange on arbitrary R. *)
+Admitted.
+
+(* Actual common evaluation domain: disjoint predeclared blocks plus full
+   basis. Tags make mounted row nonzero, nonbasis, new at every stage. *)
+Definition block_size (dims:list nat) := fold_right Nat.add 0 (map (fun d=>2+d) dims).
+Definition tagged dims j (s:list bool) : row :=
+ repeat false (block_size (firstn j dims)) ++
+ [true;true] ++ s ++ repeat false (block_size (skipn (S j) dims)).
+Definition mounted dims h :=
+ map (fun p=>tagged dims (fst p) (stage_out (snd p)))
+     (combine (seq 0 (length h)) h).
+Definition instruments dims h := units (block_size dims)++mounted dims h.
+Theorem T36_mount_bridge n offset B dims R P :
+ affine_valid n offset B -> reveal_ok n dims R -> wins n offset B dims R P ->
+ forall theta j,affine_member n offset B theta -> j<length dims ->
+ let h:=trace j R P theta in
+ let st:=step R P h theta in
+ let v:=tagged dims j (stage_out st) in
+ let N:=block_size dims in let old:=instruments dims h in
+ valid_rows N old /\ valid N v /\
+ v<>zero N /\ ~In v old /\
+ (forall x,valid N x -> circuit_eval (compile_row v) x=dot v x) /\
+ (solves N (v::old) 1 (dot v) /\ ~solves N old 1 (dot v)) /\
+ (forall b f,solves N old b f -> solves N (v::old) b f).
+(* This is model circuit semantics. Physical installation and trusted
+   source authenticity are independent operational contracts, not proved
+   by equality of Boolean functions. *)
+Admitted.
+
+(* A certificate witness is a linear combination of actual logged answers.
+   It establishes the target value on the entire affine posterior, not
+   merely on the hidden theta used by the run. *)
+Definition centered (offset:row) (ab:row*bool) :=
+ xorb (snd ab) (dot (fst ab) offset).
+Definition signed_combo B offset tr a b (w:Transcript) :=
+ (forall ab,In ab w -> In ab tr) /\
+ sum_rows (length B) (restricted_span B (rows_of w))=restrict B a /\
+ b=xorb (dot a offset) (fold_right xorb false (map (centered offset) w)).
+Lemma combo_sound n offset B tr a b w :
+ affine_valid n offset B -> valid n a -> valid_rows n (rows_of tr) ->
+ signed_combo B offset tr a b w ->
+ forall theta,affine_member n offset B theta -> matches theta tr -> dot a theta=b.
+Admitted.
+Lemma combo_complete n offset B tr a theta :
+ affine_valid n offset B -> valid n a -> valid_rows n (rows_of tr) ->
+ affine_member n offset B theta -> matches theta tr ->
+ span (length B) (restricted_span B (rows_of tr)) (restrict B a) ->
+ exists w,signed_combo B offset tr a (dot a theta) w.
+Admitted.
+End VIII_SequentialSynthesis.

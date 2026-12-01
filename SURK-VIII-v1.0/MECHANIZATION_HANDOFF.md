@@ -45,3 +45,6 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 2. Complete remaining mathematical statement coverage, including T31/T36 general profiles, graph/physical/trace transfers, and incomplete C01–C27 bridges. Verify each essential premise survives Section closing; explicit local classical/choice conditions where necessary.
 3. Complete old formal-interface inventory and isolated Rocq 9.3.0 type elaboration of templates. Current session has no Rocq executable. If a necessary source theorem cannot be faithfully formalized, document countermodel/defect instead of silently weakening it.
 4. Produce independent review package for exact SHA. Stop before mechanization. Only owner approval after review opens implementation.
+
+## PD-20 update
+31 .v.in modules (added SequentialSynthesis). T31 and T36 general profiles have additional draft interfaces, but no proof/type verification and no acceptance change. Read [PD-20](PROOF_DESIGN_CHECKPOINT_20.md) for remaining clause gaps. Protected tree checked at input SHA: 102 matching blobs/modes. Continue C-model semantic bridges, then remaining canonical audit and O-REUSE/O-ELAB. STOP remains in force before independent review and author approval.

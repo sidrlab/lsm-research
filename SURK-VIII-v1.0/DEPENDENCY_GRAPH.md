@@ -250,3 +250,6 @@ graph TD
  Linear --> EdgePackets
 ```
 This graph records draft-level interfaces, not verified build order. Before integration derive actual imports from elaborated modules; none of these are registered in the active corpus.
+
+## PD-20 import/dependency delta
+F2 + Synthesis + Cost -> SequentialSynthesis (T31 general profile, T36 affine/replay/scheduler/price, tagged synthesis, certificate combinations). T30 -> tag mount bridge; F2 separation + affine basis -> posterior/necessity -> prefix lower; basis scan + finite posterior -> prefix exact -> price exact; mandatory reveal + lower + exact -> minimax. No dependency on T37 or T39 for T36; physical/operational transfer and C27 erasure remain downstream. Proposed import DAG, not compiled.
