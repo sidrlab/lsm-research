@@ -697,3 +697,6 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 
 ## PD-20 — general sequential synthesis
 See PROOF_DESIGN_CHECKPOINT_20.md and drafts/SequentialSynthesis.v.in. T31 general cost, posterior, restricted alphabet, affine calibration and amortization; T36 affine restriction, explicit causal reference policy, per-prefix cost, mandatory minimax, tagged circuit and certificate combination candidates. Actual operational/physical bridge, complete amortization, fixed closed threshold, full erasure and type checks remain open. No acceptance change.
+
+## PD-21 — early model bridges
+EarlyModels provides C01–C05/C09–C15 actual cell/Good/R, hypergraph, static Bellman and VII language candidates. C06–C08 retain existing exact-profile candidates. See PD-21 for clause-level limits and static defects in Core.T02_common, T03_selector, Choice/Games Section premises. All open.

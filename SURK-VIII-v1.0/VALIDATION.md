@@ -120,3 +120,6 @@ The count of 72 is ID registration only; these five review regressions are addit
 
 ## PD-20 clause audit delta
 T31 and T36 candidate general-profile interfaces added in SequentialSynthesis; detailed source clause-to-type mapping and open bridge list in [PD-20](PROOF_DESIGN_CHECKPOINT_20.md). Supersedes older nat-only / scheduler-absent descriptions, not their OPEN status. All 72 canonical IDs remain open, no full equivalence or verification claim.
+
+## PD-21 delta
+EarlyModels contains explicit candidate interfaces for C01–C05 and C09–C15; replaces prior fragment-only descriptions but not OPEN status. C06–C08 retain prior candidates. Source/model clause mapping and remaining obligations in [PD-21](PROOF_DESIGN_CHECKPOINT_21.md). No type or semantic acceptance.

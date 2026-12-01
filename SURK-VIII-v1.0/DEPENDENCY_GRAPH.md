@@ -253,3 +253,6 @@ This graph records draft-level interfaces, not verified build order. Before inte
 
 ## PD-20 import/dependency delta
 F2 + Synthesis + Cost -> SequentialSynthesis (T31 general profile, T36 affine/replay/scheduler/price, tagged synthesis, certificate combinations). T30 -> tag mount bridge; F2 separation + affine basis -> posterior/necessity -> prefix lower; basis scan + finite posterior -> prefix exact -> price exact; mandatory reveal + lower + exact -> minimax. No dependency on T37 or T39 for T36; physical/operational transfer and C27 erasure remain downstream. Proposed import DAG, not compiled.
+
+## PD-21 dependency delta
+Core + Models + F2 + Choice + Layers + Hypergraph + Repair + Cost -> EarlyModels. Core.R instantiation for C09/C11/C12/C14; Core.Good for C04/05/09/10/11/14/15; Hypergraph for C02; Repair.J for C13; VII finite image and Choice for C14/15. No reverse dependency from generic theorem to model except explicit separation witnesses, which use the independent local model definitions. Verify import DAG when elaborating.

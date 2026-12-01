@@ -48,3 +48,6 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 
 ## PD-20 update
 31 .v.in modules (added SequentialSynthesis). T31 and T36 general profiles have additional draft interfaces, but no proof/type verification and no acceptance change. Read [PD-20](PROOF_DESIGN_CHECKPOINT_20.md) for remaining clause gaps. Protected tree checked at input SHA: 102 matching blobs/modes. Continue C-model semantic bridges, then remaining canonical audit and O-REUSE/O-ELAB. STOP remains in force before independent review and author approval.
+
+## PD-21 update
+32 draft modules, C01–C05/C09–C15 bridges added. See PD-21 for static defects (Core.T02_common missing u, T03 selector tautology, Choice/Games Section premises). Resume explicit premise repairs and T01–T27 audit, then remaining models. No Rocq/CI, no accepted statement closure; STOP remains.

@@ -147,3 +147,9 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 - O-T31: SequentialSynthesis.T31_budget_general/restricted/posterior_singleton/affine/evaluation_minimum/amortization_nat; general additive budget candidate replaces nat-only gap, not a verified proof. Remaining: operational schedule/certificate/installation equivalence, repeated-evaluation and real/rational amortization, elaboration.
 - O-T36: SequentialSynthesis.affine_necessary/T36_prefix_lower/prefix_exact/price_exact/mandatory_minimax/mount_bridge/combo_sound/combo_complete; candidate reference policy over actual history. Remaining: fixed-map explicit threshold, erasure model C27, actual certificate checker and physical mount contract, normalized unreachable reveal extension, all elaboration and proof obligations.
 - O-ELAB: verify Synthesis.schedule_ok/total_bound recursive binder/structural recursion; new module requires F2, Synthesis, Cost. No Rocq installed here.
+
+## PD-21 delta (OPEN)
+- O-C01–C05/C09–C15: EarlyModels candidate exact interfaces, see PD-21 row map; semantic bridges and elaboration still required. C06–C08 unchanged.
+- O-T02/O-ELAB: Core.T02_common omitted argument u (static source type mismatch).
+- O-T03: T03_selector is a definitional restatement, not general cellwise sufficiency; explicit choice profile must be checked.
+- O-T15/O-T19/O-T21/O-ELAB: essential Section hypotheses in Choice and Games may vanish under Admitted; explicit premise audit and repair pending. Do not confuse this with verified type error or source defect.
