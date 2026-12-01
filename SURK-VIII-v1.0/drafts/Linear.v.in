@@ -111,7 +111,7 @@ Admitted.
 Lemma dim_unique K(X:Space K)P n m:has_dim X P n->has_dim X P m->n=m.
 Admitted.
 Lemma extend_sub_basis K(X:Space K)P Q L:
- finite_dim X -> closed X P -> closed X Q -> inc P Q ->
+ (forall A:Prop,A\/~A) -> finite_dim X -> closed X P -> closed X Q -> inc P Q ->
  is_basis X P L ->
  exists M,is_basis X Q(L++M).
 (* For arbitrary predicates over an arbitrary field, selection of a
@@ -120,7 +120,7 @@ Lemma extend_sub_basis K(X:Space K)P Q L:
    principle: audit constructive strength; do not add global axioms. *)
 Admitted.
 Lemma sub_dim_exists K(X:Space K)P:
- finite_dim X -> closed X P -> exists n,has_dim X P n.
+ (forall A:Prop,A\/~A) -> finite_dim X -> closed X P -> exists n,has_dim X P n.
 (* BLOCKED for constructive general field. Add local EM where needed;
    semantic existential proof by finite induction on ambient dimension.
    In executable finite F2 use F2.basis; decidable field alone not

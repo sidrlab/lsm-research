@@ -1,0 +1,140 @@
+(* UNVERIFIED. T32/T35 actual vertex quotient, fixed edge identifiers.
+   Relation and transition stability local on each permitted generator.
+   Explicit finite enumerations; use pointwise coefficient equality. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+Require Import Linear.
+Import ListNotations VIII_Linear.
+Module VIII_GraphFactors.
+Section Finite.
+Context {V E P Act Obs Meta:Type}.
+Variable eqV:forall x y:V,{x=y}+{x<>y}.
+Variable vs:list V.
+Hypothesis vs_nd:NoDup vs.
+Hypothesis vs_all:forall v,In v vs.
+Variable es:list E.
+Hypothesis es_nd:NoDup es.
+Hypothesis es_all:forall e,In e es.
+Variable M:list P.
+Hypothesis M_nd:NoDup M.
+Variable ends:E->V*V.
+Variable pair:P->V*V.
+Variable side:V->bool.
+Hypothesis oriented:forall e,side(fst(ends e))=false /\ side(snd(ends e))=true.
+Hypothesis pair_valid:forall p,In p M->
+ fst(pair p)<>snd(pair p) /\ side(fst(pair p))=side(snd(pair p)).
+Definition subset (X Y:list P):=forall p,In p X->In p Y.
+Definition allowed X:=NoDup X /\ subset X M.
+Inductive connected (L:list(V*V)):V->V->Prop:=
+| refl_c:forall x,connected L x x
+| edge_c:forall x y,In(x,y)L->connected L x y
+| sym_c:forall x y,connected L x y->connected L y x
+| trans_c:forall x y z,connected L x y->connected L y z->connected L x z.
+Definition conn_dec L x y:{connected L x y}+{~connected L x y}.
+(* finite reachability; proof of termination and completeness of search *)
+Admitted.
+Definition repr L v:=
+ match find(fun w=>if conn_dec L v w then true else false)vs with
+ | Some w=>w | None=>v end.
+Lemma repr_exact L u v:repr L u=repr L v<->connected L u v.
+Admitted.
+Definition original:=map ends es.
+Definition comp:=repr original.
+Definition count_reps L W:=length(nodup eqV(map(repr L)W)).
+Definition base_components:=nodup eqV(map comp vs).
+Definition quotient X:=repr(map pair X).
+Definition comp_pairs X:=map(fun p=>(comp(fst(pair p)),comp(snd(pair p))))X.
+Definition rH X:=length vs-count_reps(map pair X)vs.
+Definition rL X:=length base_components-count_reps(comp_pairs X)base_components.
+(* Representatives for L should be chosen from base_components; paths
+   on all V have no incident edges outside this carrier; prove the count
+   agrees with the induced representative function on components. *)
+Definition quotient_edges X:=map(fun e=>(quotient X(fst(ends e)),quotient X(snd(ends e))))es.
+Lemma vertex_count X:allowed X->length(nodup eqV(map(quotient X)vs))+rH X=length vs.
+Admitted.
+Lemma component_count X:allowed X->
+ count_reps(quotient_edges X)(nodup eqV(map(quotient X)vs))+rL X=length base_components.
+Admitted.
+Definition coarser X Y:=forall u v,quotient X u=quotient X v->quotient Y u=quotient Y v.
+Definition equal_factor X Y:=coarser X Y /\ coarser Y X.
+Definition disjoint M0:=forall p q,In p M0->In q M0->p<>q->
+ forall v,(v=fst(pair p)\/v=snd(pair p))->v<>fst(pair q) /\ v<>snd(pair q).
+Lemma disjoint_rank X:allowed X->disjoint M->rH X=length X.
+Admitted.
+Variable Rel:list V->Prop.
+Variable meta:V->Meta.
+Variable enabled:V->Act->Prop.
+Variable step:V->Act->Obs->V->Prop.
+Hypothesis nondead:forall v a,enabled v a->exists z w,step v a z w.
+Definition same_image X v w a z t:=
+ ((exists y,step v a z y /\ quotient X y=t)<->
+  (exists y,step w a z y /\ quotient X y=t)).
+Definition stable X:=forall v w,quotient X v=quotient X w->
+ meta v=meta w /\ (forall a,enabled v a<->enabled w a) /\
+ forall a z t,same_image X v w a z t.
+Definition saturated X:=forall xs ys,map(quotient X)xs=map(quotient X)ys->
+ (Rel xs<->Rel ys).
+Hypothesis local_stable:forall p,In p M->stable[p].
+Hypothesis local_saturated:forall p,In p M->saturated[p].
+Lemma saturation_generated X:allowed X->saturated X.
+Admitted.
+Lemma stability_generated X:allowed X->stable X.
+(* Push each singleton image through quotient X; transitive closure.
+   A transition must lift from each particular representative. *)
+Admitted.
+(* Use actual coefficient vectors on retained edge IDs. *)
+Context (K:Field).
+Definition coeff:=E->F K.
+Definition total (L:list E)(c:coeff):=fold_right(fun e s=>fadd K(c e)s)(f0 K)L.
+Definition boundary (f:V->V)(c:coeff)(v:V):=
+ fadd K(total(filter(fun e=>if eqV(f(snd(ends e)))v then true else false)es)c)
+ (fneg K(total(filter(fun e=>if eqV(f(fst(ends e)))v then true else false)es)c)).
+Definition cycles f c:=forall v,boundary f c v=f0 K.
+Definition cycles_exact X:=forall c,cycles(fun x=>x)c<->cycles(quotient X)c.
+(* Actual continuation and belief transfer to be proved from stable and
+   saturated using ExactDynamics/T21, not assumed in the full contract. *)
+Definition full_factor X:=saturated X /\ stable X /\ cycles_exact X.
+Lemma incidence_rank_field:
+ (* bridge actual basis/coordinate chains; numeric Euler formula *)
+ forall X,allowed X->
+ rL X<=rH X.
+Admitted.
+Lemma cycle_rank_criterion X:allowed X->
+ (cycles_exact X<->rH X=rL X).
+(* Show boundary incidence rank v-c over arbitrary field using spanning
+   forest and path boundary. Identity on edge coefficients is injective.
+   Prove rank-nullity and equal-dimensional inclusion. *)
+Admitted.
+Theorem T32 X:allowed X->disjoint M->
+ (full_factor X<->rL X=length X).
+Admitted.
+Theorem T35 X:allowed X->(full_factor X<->rH X=rL X).
+Admitted.
+Theorem T35_prefix X:allowed X->full_factor X->
+ exists Y,NoDup Y /\ subset Y X /\ equal_factor X Y /\
+ length Y=rH X /\ forall i,i<=length Y->full_factor(firstn i Y).
+Admitted.
+Definition maximal_factor X:=allowed X /\ full_factor X /\
+ forall Y,allowed Y->full_factor Y->coarser X Y->coarser Y X.
+Theorem T35_maximal X:maximal_factor X->rH X=rL M.
+Admitted.
+Definition M0:=filter(fun p=>if eqV(comp(fst(pair p)))(comp(snd(pair p)))then false else true)M.
+Theorem T35_greatest:
+ (exists X,allowed X /\ full_factor X /\
+ forall Y,allowed Y->full_factor Y->coarser Y X)<->rH M0=rL M0.
+Admitted.
+Theorem T35_greatest_is_M0 X:allowed X->full_factor X->
+ (forall Y,allowed Y->full_factor Y->coarser Y X)->equal_factor X M0.
+Admitted.
+Theorem T35_perspective X Y:allowed X->allowed Y->subset X Y->
+ rH X+rL Y<=rH Y+rL X.
+Admitted.
+Theorem T35_independent X:allowed X->
+ (rL X=length X<->rH X=length X /\ full_factor X).
+Admitted.
+End Finite.
+End VIII_GraphFactors.
+(* Still required: construct exact observation/terminal/Good/h/progress
+   quotient, prove actual belief image equals exact successor, transfer
+   all protocols and Büchi; instantiate full_factor with entire contract
+   not just relation+stable+cycles predicate. Prove VI weight classes
+   correspond by Dual, not identify cohomology and cycles by fiat. *)

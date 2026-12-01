@@ -1,0 +1,3 @@
+# PD-10 — graph and review boundaries
+
+Added GraphFactors.v.in with actual vertex quotient representatives, retained edge coefficients, local stability and saturation, T32/T35 rank criteria, maximality, greatest factor and perspective. Added EdgePackets.v.in T38 basis selection and nonnegative cost, ReviewModels.v.in CE05-A/B/C core finite/support signatures. Fixed explicit local EM in generic subspace existence signatures and preliminary import/constructor issues. Still OPEN: proof that full factor includes exact belief/trace/Büchi and VI duality, graph incidence rank derivation, complete physical/scheduler and countable regressions, CE05-D actual direct sum, source equivalence and all elaboration. No theorem verified. SHA: commit introducing this file.

@@ -1,5 +1,6 @@
 (* UNVERIFIED T26, based on fixed benchmark and actual transitions. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+From SURKVII Require Import Semantics.
 Require Import Choice Core.
 Import ListNotations VIII_Choice VIII_Core.
 Set Universe Polymorphism.
