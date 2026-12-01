@@ -281,7 +281,7 @@ Variable observed_cost : Public->Act->Obs->C K.
 Definition CostsObserved :=
  forall s w d a z v c,In(z,(v,c))(out s w d a)->
  c=observed_cost s a z.
-Definition uniform I d := forall w e,In(w,e)I->e=d.
+Definition uniform (I:Info) (d:C K) := forall w e,In(w,e)I->e=d.
 Definition add_extended c (v:ECost K) :=
  match v with None=>None|Some x=>Some(ca K c x) end.
 Fixpoint residual (n:nat)s I : ECost K :=

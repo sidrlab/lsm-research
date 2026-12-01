@@ -83,12 +83,12 @@ Variable goodm:Meta->Act->Prop.
 Definition next s a v:=exists z,step s a z v.
 Fixpoint R (k:nat)s:Prop:=
  match k with 0=>Hm(meta s)
- | S i=>Hm(meta s)/\exists a,enabled s a /\ goodm(meta s)a /\
+ | Datatypes.S i=>Hm(meta s)/\exists a,enabled s a /\ goodm(meta s)a /\
   forall v,next s a v->R i v
  end.
 Fixpoint Rq (m':T->Meta)(k:nat)t:Prop:=
  match k with 0=>Hm(m' t)
- | S i=>Hm(m' t)/\exists a,enabled_q t a /\ goodm(m' t)a /\
+ | Datatypes.S i=>Hm(m' t)/\exists a,enabled_q t a /\ goodm(m' t)a /\
   forall u,(exists z,step_q t a z u)->Rq m' i u
  end.
 Theorem T38_horizon m' :
@@ -118,12 +118,12 @@ Variable next:S->A->Z->S.
 Variable next':T->A->Z->T.
 Fixpoint bell (n:nat)s:ECost K:=
  if goal s then Some(term s) else
- match n with 0=>None | S k=>
+ match n with 0=>None | Datatypes.S k=>
  emin_list K D(map(fun a=>emax_list K D(map(fun z=>bell k(next s a z))(observations s a)))
  (filter(enabled s)acts)) end.
 Fixpoint bell' (n:nat)t:ECost K:=
  if goal' t then Some(term' t) else
- match n with 0=>None | S k=>
+ match n with 0=>None | Datatypes.S k=>
  emin_list K D(map(fun a=>emax_list K D(map(fun z=>bell' k(next' t a z))(observations' t a)))
  (filter(enabled' t)acts)) end.
 Theorem T38_value:

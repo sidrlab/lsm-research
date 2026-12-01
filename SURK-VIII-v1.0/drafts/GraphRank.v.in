@@ -28,7 +28,7 @@ Definition components S:=length(reps S vertices).
 Definition rank S:=length vertices-components S.
 Definition forest S:=NoDup S /\ rank S=length S.
 Lemma rank_add (nd:NoDup vertices) S e:
- rank(e::S)=if connected_dec S(fst(ends e))(snd(ends e))
+ rank(e::S)=if connected_dec veq vertices vertices_all S(fst(ends e))(snd(ends e))
  then rank S else Datatypes.S(rank S).
 Admitted.
 (* No numerical graph rank assumed in premises. *)

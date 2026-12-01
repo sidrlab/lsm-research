@@ -89,10 +89,10 @@ Definition guaranteed A k P := forall v,valid n v -> exists f,succeeds A k P v f
 Definition feasible A k := exists P,guaranteed A k P.
 Definition states k v := map fst(ideal k root v).
 Definition W k v i := concat(map rows(firstn i(states k v))).
-Definition M A k v i := concat(map A(firstn i(states k v))).
+Definition M (A:State->list row) k v i := concat(map A(firstn i(states k v))).
 Definition row_at k v i := match nth_error(states k v)i with
  | Some s=>rows s | None=>[] end.
-Definition access_at A k v i := match nth_error(states k v)i with
+Definition access_at (A:State->list row) k v i := match nth_error(states k v)i with
  | Some s=>A s | None=>[] end.
 Definition prefix_feasible A k :=
  forall v i,valid n v -> i<k ->
