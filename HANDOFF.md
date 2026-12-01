@@ -1,5 +1,8 @@
 # Передача исследования ChatGPT
 
+**PD-24 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_24.md). C24/C25/C27 semantic candidates; 33 templates, 72 IDs; no Rocq or mechanization. Continue remaining model bridges and complete clause/assumption audit, O-REUSE/O-ELAB. Owner gate closed.
+
+
 ## SURK-VIII · редакция 0.5 · 01.12.2026
 
 Ветка `research-surk-viii-0.5` создана непосредственно от редакции 0.4, `3056526176080661cf85d4d42ff815842a0f7633`. Математический текст 0.5 зафиксирован в `d4ea1bf917225231d38071fbf8bef6ebacad0b8e`. Экспертиза 0.4, `c69b1812656a854a4e62b62c080a5722c1fc0880`, имела вердикт MAJOR REVISION REQUIRED. [Пакет экспертизы](https://github.com/sidrlab/lsm-research/tree/c69b1812656a854a4e62b62c080a5722c1fc0880/SURK-VIII-v1.0/review-0.4) · [Ответ на R04-01–08](SURK-VIII-v1.0/REVIEW_RESPONSE.md)

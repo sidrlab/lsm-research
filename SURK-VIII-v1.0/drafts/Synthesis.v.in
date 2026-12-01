@@ -79,16 +79,16 @@ Admitted.
 (* Independent targets picked after the public prefix. Strategy may depend
    on earlier chosen interfaces; no hidden target before calibration. *)
 Inductive Schedule:=Done|Stage(Cal)(row->Schedule).
-Fixpoint schedule_ok n k S p:=match k,p with
+Fixpoint schedule_ok n k old p {struct k}:=match k,p with
 | 0,Done=>True
-| S j,Stage c next=>candidates n S<>[] /\ calibrates n(candidates n S)c /\
- forall theta,In theta(candidates n S)->schedule_ok n j(theta::S)(next theta)
+| S j,Stage c next=>candidates n old<>[] /\ calibrates n(candidates n old)c /\
+ forall theta,In theta(candidates n old)->schedule_ok n j(theta::old)(next theta)
 | _,_=>False end.
-Fixpoint total_bound n k S p a c b:=match k,p with
+Fixpoint total_bound n k old p a c b {struct k}:=match k,p with
 | 0,Done=>True
-| S j,Stage t next=>forall theta,In theta(candidates n S)->
+| S j,Stage t next=>forall theta,In theta(candidates n old)->
  exists rem, a*cal_cost t theta+c+rem<=b /\
- total_bound n j(theta::S)(next theta)a c rem
+ total_bound n j(theta::old)(next theta)a c rem
 | _,_=>False end.
 Theorem T31_budget_nat n k a c b slots:
  4<=n->0<k->0<a->2^n-n-k>2^(n-1)->

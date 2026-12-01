@@ -131,3 +131,7 @@ Static signature defects repaired for T02/T03/T12/T15–T19/T21–T23/T25–T26/
 - T04/T13/T14: explicit finite profile; attained cardinal minimum, static weighted budget/optimum, compactness and realization premises. Audit precise minimal premises and typecheck all new interfaces. Hypergraph imports Cost (Cost has no draft dependencies).
 - O-ELAB: declaration scan across all 32 draft modules found duplicate VIII_Games.R; hereditary recursion renamed R_belief. Static scan only, not a parser or compiler.
 - O-REUSE: see REUSE_AUDIT.md for 11 protected source files, exact symbols and missing adapters. No reuse obligation closed by citation alone.
+
+## PD-24 delta (OPEN)
+- C24/C25/C27: LateModels.v.in adds actual belief successor, T39 Bellman/static split ablation, and explicit cumulative vs all-trace erasure vs readable-code profiles. See [PD-24](PROOF_DESIGN_CHECKPOINT_24.md). No typechecking or proof acceptance; mounting/D and physical contracts still OPEN.
+- Synthesis schedule recursion binder clarified; O-ELAB remains OPEN. 33 draft modules, 72 IDs. All scientific open problems and author gate unchanged.
