@@ -1,0 +1,71 @@
+(* UNVERIFIED. T22 full finite strategy trees and local contracts. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+Import ListNotations.
+Set Universe Polymorphism.
+Module VIII_Strategic.
+Section Local.
+Context {World Act Obs:Type}(ws:list World)(us:list Act)(zs:list Obs).
+Hypothesis ndW:NoDup ws.
+Hypothesis ndU:NoDup us.
+Hypothesis ndZ:NoDup zs.
+Hypothesis allW:forall w,In w ws.
+Hypothesis allU:forall a,In a us.
+Hypothesis allZ:forall z,In z zs.
+Hypothesis nonU:us<>[].
+Hypothesis nonZ:zs<>[].
+Variable eqZ:forall x y:Obs,{x=y}+{x<>y}.
+Variable h:World->Prop.
+Variable G:World->Act->Prop.
+Variable T:World->Act->Obs->World->Prop.
+Variable decT:forall w a z v,{T w a z v}+{~T w a z v}.
+Variable decH:forall w,{h w}+{~h w}.
+Variable decG:forall w a,{G w a}+{~G w a}.
+Definition Belief:=list World.
+Definition update (D:Belief) a z:=
+ filter(fun v=>existsb(fun w=>if decT w a z v then true else false)D)ws.
+Definition nondead w a:=exists z v,T w a z v.
+Fixpoint R k (D:Belief):Prop:=
+ D<>[] /\ (forall w,In w D->h w) /\
+ match k with 0=>True | S j=>
+ exists a,(forall w,In w D->G w a /\ nondead w a) /\
+ forall z,update D a z<>[]->R j(update D a z)
+ end.
+Inductive Tree:=Leaf|Node(a:Act)(children:list Tree).
+Fixpoint tuples {A}(n:nat)(xs:list A):list(list A):=
+ match n with 0=>[[]]|S k=>flat_map(fun x=>map(cons x)(tuples k xs))xs end.
+Fixpoint trees k:list Tree:=
+ match k with 0=>[Leaf]|S j=>
+ flat_map(fun a=>map(Node a)(tuples(length zs)(trees j)))us end.
+Fixpoint index z (ls:list Obs):nat:=
+ match ls with []=>0|x::tl=>if eqZ z x then 0 else S(index z tl)end.
+Definition child cs z:=nth(index z zs)cs Leaf.
+Fixpoint wins k t w:Prop:=
+ h w /\ match k,t with
+ | 0,Leaf=>True
+ | S j,Node a cs=>length cs=length zs /\ G w a /\ nondead w a /\
+ forall z v,T w a z v->wins j(child cs z)v
+ | _,_=>False end.
+Definition area k t w:=wins k t w.
+Fixpoint nodes (k:nat):nat:=match k with 0=>0|S j=>1+length zs*nodes j end.
+Theorem T22_count k:NoDup(trees k) /\ length(trees k)=length us^nodes k.
+Admitted.
+Lemma update_exact D a z v:In v(update D a z)<->
+ exists w,In w D /\ T w a z v.
+Admitted.
+Lemma no_dead_prefix k t w:In t(trees k)->wins k t w->
+ match k,t with S _,Node a _=>nondead w a|_,_=>True end.
+Admitted.
+Theorem T22 k D:D<>[]->
+ (R k D <-> exists t,In t(trees k) /\ forall w,In w D->area k t w).
+(* Induction on k. For each realized z choose child tree from finite
+   enumeration, impossible z use default tree. Check each reachable
+   prefix, not just all length-k paths. Union property uses local h/G,
+   exact updates and history-only choice. *)
+Admitted.
+(* Apply Hypergraph T13/T14 to action universe trees k (finite subtype
+   In trees k) and G' = area. Arity bound number of distinct maximal
+   nonempty areas; if singleton impossible, handle separately.
+   Must prove pruning duplicates/included areas does not alter cover.
+   No bound |U| for k>=2 (C12). *)
+End Local.
+End VIII_Strategic.

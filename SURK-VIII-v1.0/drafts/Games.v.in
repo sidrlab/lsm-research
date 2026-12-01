@@ -1,0 +1,194 @@
+(* UNVERIFIED. T17/T18/T19/T21/T22/T34. Exact finite games.
+   All enabled actions have a nonempty set of realized successors. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+Import ListNotations.
+Set Universe Polymorphism.
+Module VIII_Games.
+Definition Pred (A:Type):=A->Prop.
+Definition incl {A}(P Q:Pred A):=forall a,P a->Q a.
+Definition same {A}(P Q:Pred A):=forall a,P a<->Q a.
+Definition union {A}(P Q:Pred A):Pred A:=fun a=>P a\/Q a.
+Fixpoint iter {A}(n:nat)(f:Pred A->Pred A)(P:Pred A):Pred A:=
+ match n with 0=>P | S k=>f(iter k f P) end.
+Section Finite.
+Context {State Act:Type}(ss:list State)(us:list Act).
+Hypothesis allS:forall s,In s ss.
+Hypothesis ndS:NoDup ss.
+Hypothesis allU:forall u,In u us.
+Variable eqS:forall s t:State,{s=t}+{s<>t}.
+Variable eqU:forall a b:Act,{a=b}+{a<>b}.
+Variable H:Pred State.
+Variable safe progress:State->Act->Prop.
+Hypothesis progress_safe:forall s a,progress s a->safe s a.
+Variable N:State->Act->State->Prop.
+Variable decH:forall s,{H s}+{~H s}.
+Variable decSafe:forall s a,{safe s a}+{~safe s a}.
+Variable decProgress:forall s a,{progress s a}+{~progress s a}.
+Variable decN:forall s a t,{N s a t}+{~N s a t}.
+Definition enabled (A:State->Act->Prop)s a:=
+ A s a /\ exists t,N s a t.
+Definition Pre A (P:Pred State):Pred State:=fun s=>
+ H s /\ exists a,enabled A s a /\ forall t,N s a t->P t.
+Definition R k:=iter k(Pre progress)H.
+Lemma pre_mono A P Q:incl P Q->incl(Pre A P)(Pre A Q).
+Admitted.
+Lemma pre_ext A P Q:same P Q->same(Pre A P)(Pre A Q).
+Admitted.
+Theorem T17_decreasing k:incl(R(S k))(R k).
+Admitted.
+Definition hcount:=length(filter(fun s=>if decH s then true else false)ss).
+Theorem T17_stabilizes:exists k,k<=hcount /\ same(R k)(R(S k)).
+Admitted.
+Theorem T17_stable_at_bound:same(R hcount)(R(S hcount)).
+Admitted.
+Definition finite_depth s d:=R d s /\ ~R(S d)s.
+Definition infinite_depth s:=forall k,R k s.
+Theorem T17_depth s d:0<d->finite_depth s d->
+ exists a,enabled progress s a /\
+ (forall t,N s a t->R(d-1)t) /\
+ (exists t,N s a t /\ ~R d t) /\
+ forall b,enabled progress s b->exists t,N s b t /\ ~R d t.
+(* This is exactly max of worst remaining depth, finite positive case. *)
+Admitted.
+(* A history policy sees all prior sufficient states. Actual public
+   branches with same state can be encoded separately if observable. *)
+Definition Policy:=list State->Act.
+Inductive reachable (p:Policy)(s:State):list State->Prop:=
+| reach_start:reachable p s [s]
+| reach_more:forall h t v,reachable p s h->
+ last h s=t->N t(p h)v->reachable p s(h++[v]).
+Definition safe_every_prefix p s:=
+ forall h,reachable p s h->H(last h s)/\enabled safe(last h s)(p h).
+Definition follows p s (f:nat->State):=
+ f 0=s /\ forall i,N(f i)(p(map f(seq 0(S i))))(f(S i)).
+Definition recurrent p (f:nat->State):=
+ forall n,exists i,n<=i /\ progress(f i)(p(map f(seq 0(S i)))).
+Definition buchi_win s:=exists p,safe_every_prefix p s /\
+ forall f,follows p s f->recurrent p f.
+Definition inner Z:=iter(length ss)(fun Y=>union(Pre progress Z)(Pre safe Y))(fun _=>False).
+Definition W:=iter(length ss)inner(fun _=>True).
+Theorem T18_inner_fixed Z:same(inner Z)(union(Pre progress Z)(Pre safe(inner Z))).
+Admitted.
+Theorem T18_outer_fixed:same W(inner W).
+Admitted.
+Theorem T18:forall s,W s<->buchi_win s.
+(* Sufficiency: rank of entry in inner W. Necessity: finite
+   stabilized complement, adversary keeps out of inner target until
+   no progress; nested greatest fixed point. Avoid global Koenig/choice
+   by selecting from finite ss, using local decisions. Every reachable
+   prefix checked; an empty outcome never counts as win. *)
+Admitted.
+(* No infinite actual strict chain: lift every abstract move from
+   EVERY compatible actual world, not just some member of belief. *)
+Section Actual.
+Context {World Q:Type}(contains:State->World->Prop)(q:World->Q)(lt:Q->Q->Prop).
+Variable real_step:World->Act->World->Prop.
+Hypothesis realized:forall s,H s->exists w,contains s w.
+Hypothesis lift:forall s a w,contains s w->enabled progress s a->
+ exists t v,N s a t /\ contains t v /\ real_step w a v.
+Hypothesis strict_step:forall w a v,real_step w a v->lt(q w)(q v).
+Variable ws:list World.
+Hypothesis allW:forall w,In w ws.
+Variable decContains:forall s w,{contains s w}+{~contains s w}.
+Variable decReal:forall w a v,{real_step w a v}+{~real_step w a v}.
+Theorem T17_no_infinite:
+ (~exists f:nat->World,forall i,lt(q(f i))(q(f(S i))))->
+ forall s,~R hcount s.
+Admitted.
+(* T18 with bounded quality: separate finite rank measure for safe
+   (nondecreasing) and progress (strict), not necessarily every safe move. *)
+Variable rank:State->nat.
+Variable bound:nat.
+Hypothesis rank_bounded:forall s,H s->rank s<=bound.
+Hypothesis safe_mono:forall s a t,safe s a->N s a t->rank s<=rank t.
+Hypothesis progress_strict:forall s a t,progress s a->N s a t->rank s<rank t.
+Theorem T18_bounded:forall s,~W s.
+Admitted.
+End Actual.
+
+(* T34. Goal is separate from nonterminal safe nodes; H/resources
+   included independently in goal and permitted predecessors. *)
+Variable Goal:Pred State.
+Variable step_allowed:State->Act->Prop.
+Variable decGoal:forall s,{Goal s}+{~Goal s}.
+Variable decAllowed:forall s a,{step_allowed s a}+{~step_allowed s a}.
+Definition A34 n:=iter n(fun X=>union Goal(Pre step_allowed X))(fun _=>False).
+Definition attractor:=A34(length ss).
+Theorem T34_fixed:same attractor(union Goal(Pre step_allowed attractor)).
+Admitted.
+Fixpoint reach_goal (n:nat)s:Prop:=
+ Goal s \/ match n with 0=>False | S k=>Pre step_allowed(reach_goal k)s end.
+Theorem T34_rank n:forall s,A34(S n)s<->reach_goal n s.
+Admitted.
+Definition reaches_finitely p s:=
+ (forall h,reachable p s h->
+  ~Goal(last h s)->H(last h s)/\enabled step_allowed(last h s)(p h)) /\
+ (forall f,follows p s f->exists i,Goal(f i)).
+(* Need stop-at-goal histories: reachable above can continue after Goal;
+   use separate reachable_before_goal for the actual T34 target. *)
+Inductive pre_goal_path(p:Policy)(s:State):list State->Prop:=
+| pg_start:pre_goal_path p s [s]
+| pg_more:forall h t v,pre_goal_path p s h->last h s=t->
+ ~Goal t->N t(p h)v->pre_goal_path p s(h++[v]).
+Definition win34 s:=exists p,
+ (forall h,pre_goal_path p s h->~Goal(last h s)->
+ H(last h s)/\enabled step_allowed(last h s)(p h)) /\
+ forall f,follows p s f->exists i,Goal(f i).
+Theorem T34:forall s,attractor s<->win34 s.
+(* Goal finite terminal: extend paths only until Goal. For infinite
+   adversarial complement use explicit finite choice; no dead end
+   vacuity. Rank layer i reaches Goal in <=i-1. *)
+Admitted.
+End Finite.
+
+Section Hereditary.
+Context {World Act:Type}.
+Definition Belief:=World->Prop.
+Definition nonempty (D:Belief):=exists w,D w.
+Variable valid:Belief->Prop.
+Variable H:Belief->Prop.
+Variable G:World->Act->Prop.
+Variable Next:Belief->Act->Belief->Prop.
+Definition common D a:=forall w,D w->G w a.
+Definition possible D a:=exists E,Next D a E.
+Fixpoint R (k:nat)(D:Belief):Prop:=
+ match k with 0=>valid D /\ H D
+ | S j=>valid D /\ H D /\ exists a,common D a /\ possible D a /\
+ forall E,Next D a E->R j E end.
+Hypothesis valid_nonempty:forall D,valid D->nonempty D.
+Hypothesis closed_under_sub:forall D E,valid D->nonempty E->incl E D->valid E.
+Hypothesis H_down:forall D E,valid D->valid E->incl E D->H D->H E.
+Hypothesis next_down:forall D E a,valid D->valid E->incl E D->common D a->possible D a->
+ possible E a /\ forall E',Next E a E'->valid E' /\
+ exists D',Next D a D' /\ incl E' D'.
+Theorem T19_down k D E:valid E->incl E D->R k D->R k E.
+Admitted.
+(* Derive minbad hypergraph by finite enumeration of nonempty subsets.
+   No |U| bound in general: collective H witness C11.
+   At fixed action bad = H or local Good or continuation failure,
+   monotonicity only under the same closure/simulation assumptions. *)
+End Hereditary.
+
+Section Transfer.
+Context {S1 S2 U1 U2:Type}(q:S1->S2)(g:U1->U2).
+Hypothesis qonto:forall v,exists s,q s=v.
+Hypothesis gonto:forall v,exists u,g u=v.
+Hypothesis ginj:forall u v,g u=g v->u=v.
+Variables H1:S1->Prop. Variables H2:S2->Prop.
+Variables G1:S1->U1->Prop. Variables G2:S2->U2->Prop.
+Variables N1:S1->U1->S1->Prop. Variables N2:S2->U2->S2->Prop.
+Hypothesis exactH:forall s,H1 s<->H2(q s).
+Hypothesis exactG:forall s u,G1 s u<->G2(q s)(g u).
+Hypothesis exactN:forall s u v,N2(q s)(g u)v<->
+ exists t,N1 s u t /\ q t=v.
+Fixpoint R1 k s:=match k with 0=>H1 s | S j=>H1 s /\
+ exists u,G1 s u /\ (exists t,N1 s u t) /\ forall t,N1 s u t->R1 j t end.
+Fixpoint R2 k s:=match k with 0=>H2 s | S j=>H2 s /\
+ exists u,G2 s u /\ (exists t,N2 s u t) /\ forall t,N2 s u t->R2 j t end.
+Theorem T21_horizon k s:R1 k s<->R2 k(q s).
+Admitted.
+(* T21_Buchi: instantiate same exact predecessor for safe/progress,
+   commute finite inner/outer fixed points by inverse image. Need
+   stabilize at common bound max(|S1|,|S2|); no hidden resources. *)
+End Transfer.
+End VIII_Games.
