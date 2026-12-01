@@ -12,7 +12,7 @@ Variable eqW : forall x y:World,{x=y}+{x<>y}.
 Definition Info := list(World*C K).
 Definition same_info (I J:Info) := forall x,In x I <-> In x J.
 Variable actions : list Act.
-Hypothesis all_actions : forall a,In a actions.
+Definition ActionComplete := forall a,In a actions.
 Variable out : Public->World->C K->Act->list(Obs*(World*C K)).
 (* out is the entire exact finite outcome relation; no probability.
    Hidden costs d are not observed unless included in z.
@@ -20,8 +20,9 @@ Variable out : Public->World->C K->Act->list(Obs*(World*C K)).
 Variable nxt : Public->Act->Obs->Public.
 Variable Accept : Public->Info->Act->Prop.
 Variable Goal : Public->Info->Prop.
-Hypothesis accept_ext : forall s I J a,same_info I J -> (Accept s I a <-> Accept s J a).
-Hypothesis goal_ext : forall s I J,same_info I J -> (Goal s I <-> Goal s J).
+Definition SetExtensional :=
+ (forall s I J a,same_info I J -> (Accept s I a <-> Accept s J a)) /\
+ (forall s I J,same_info I J -> (Goal s I <-> Goal s J)).
 Variable reserve : C K.
 Definition admissible s (I:Info) a :=
  Accept s I a /\ I<>[] /\
@@ -62,7 +63,7 @@ Theorem T39_history s I h wd :
  In wd (snd(info_after s I h)) <->
  exists start,In start I /\ realizes s start h wd.
 Admitted.
-Definition terminal s I := ca K reserve (maximum K D (map snd I)).
+Definition terminal (s:Public) (I:Info) := ca K reserve (maximum K D (map snd I)).
 Fixpoint J (n:nat) s I : ECost K :=
  if dec_goal s I then Some(terminal s I) else
  match n with
@@ -77,7 +78,7 @@ Fixpoint J (n:nat) s I : ECost K :=
 Inductive Plan : Type :=
 | Stop : Plan
 | Do : Act->(Obs->Plan)->Plan.
-Fixpoint bounded (n:nat) (p:Plan) s I b : Prop :=
+Fixpoint bounded (n:nat) (p:Plan) s I b {struct n} : Prop :=
  match p with
  | Stop=>Goal s I /\ cl K (terminal s I) b
  | Do a cont=>~Goal s I /\ admissible s I a /\
@@ -87,7 +88,7 @@ Fixpoint bounded (n:nat) (p:Plan) s I b : Prop :=
               bounded k (cont z) (nxt s a z) (update s I a z) b
     end
  end.
-Fixpoint terminal_costs (n:nat) (p:Plan) s I : list(C K) :=
+Fixpoint terminal_costs (n:nat) (p:Plan) s I {struct n} : list(C K) :=
  match p with
  | Stop=>map(fun wd=>ca K reserve(snd wd))I
  | Do a cont=>match n with
@@ -103,7 +104,7 @@ Lemma choose_branches (zs:list Obs) (P:Obs->Plan->Prop) :
  (forall z,In z zs -> exists p,P z p) ->
  exists f:Obs->Plan,forall z,In z zs -> P z(f z).
 Admitted.
-Theorem T39_exact n s I b : I<>[] ->
+Theorem T39_exact n s I b : ActionComplete -> I<>[] ->
  (ele K (J n s I)(Some b) <-> exists p,bounded n p s I b).
 (* Induct n, use exact nonempty obs, emin_bound/emax_bound, finite
    choice; base Goal mandatory even if horizon exhausted. *)
@@ -115,11 +116,11 @@ Admitted.
 Lemma bounded_tight n p s I b : I<>[] -> bounded n p s I b ->
  bounded n p s I (maximum K D (terminal_costs n p s I)).
 Admitted.
-Theorem T39_attains n s I b : I<>[] -> J n s I=Some b ->
+Theorem T39_attains n s I b : ActionComplete -> I<>[] -> J n s I=Some b ->
  exists p,bounded n p s I b /\ In b (terminal_costs n p s I) /\
  forall b', (exists p',bounded n p' s I b') -> cl K b b'.
 Admitted.
-Theorem T39_infinity n s I : I<>[] ->
+Theorem T39_infinity n s I : ActionComplete -> I<>[] ->
  J n s I=None <-> ~exists b p,bounded n p s I b.
 Admitted.
 (* Any prefix of a valid bounded plan fits initial budget, since all
@@ -160,11 +161,11 @@ Admitted.
    admissibility, not just transitions. Universal upper bounds are
    checks on all worlds/trajectories, never a filter of hidden branches. *)
 Variable out0 : Public->World->Act->list(Obs*(World*C K)).
-Hypothesis cost_indep : forall s w d a,out s w d a=out0 s w a.
-Hypothesis admissible_ell : forall s I J a,ell_eq I J ->
- (admissible s I a <-> admissible s J a).
-Hypothesis goal_ell : forall s I J,ell_eq I J ->
- (Goal s I <-> Goal s J).
+Definition CostIndependent := forall s w d a,out s w d a=out0 s w a.
+Definition CompressionOK :=
+ CostIndependent /\
+ (forall s I J a,ell_eq I J -> (admissible s I a <-> admissible s J a)) /\
+ (forall s I J,ell_eq I J -> (Goal s I <-> Goal s J)).
 Definition maxplus_candidates s I a z w' : list(C K) :=
  flat_map (fun w=>
     match ell I w with
@@ -174,13 +175,13 @@ Definition maxplus_candidates s I a z w' : list(C K) :=
           if eqW(fst(snd q))w' then true else false else false)
        (out0 s w a))
     end) (map fst I).
-Theorem T39_maxplus s I a z w' :
+Theorem T39_maxplus s I a z w' : CostIndependent ->
  ell(update s I a z)w'=omax(maxplus_candidates s I a z w').
 Admitted.
-Theorem T39_ell_step s I I' a z : ell_eq I I' ->
+Theorem T39_ell_step s I I' a z : CostIndependent -> ell_eq I I' ->
  ell_eq(update s I a z)(update s I' a z).
 Admitted.
-Theorem T39_ell_value n s I I' : I<>[] -> I'<>[] -> ell_eq I I' ->
+Theorem T39_ell_value n s I I' : CompressionOK -> I<>[] -> I'<>[] -> ell_eq I I' ->
  J n s I=J n s I'.
 (* Induction; action sets coincide by admissible_ell, possible observed
    labels coincide by ell support, successors by maxplus, goal explicitly
@@ -191,5 +192,140 @@ Admitted.
    admissibility translated to d+delta. Need not add real axioms.
    Unbounded horizon: separate finite attractor T34 and local finite
    branching/Koenig lemma; no attainment from mere infimum. *)
+
+(* PD-13. History-level policy semantics, not merely a recursive
+   equality whose definition already contains Bellman. *)
+Definition Policy := Hist->option Act.
+Definition public_at s I h := fst(info_after s I h).
+Definition info_at s I h := snd(info_after s I h).
+Inductive reachable (s:Public)(I:Info)(p:Policy) : Hist->Prop :=
+| reach_empty : I<>[] -> reachable s I p []
+| reach_append : forall h a z,
+ reachable s I p h ->
+ ~Goal(public_at s I h)(info_at s I h) ->
+ p h=Some a ->
+ admissible(public_at s I h)(info_at s I h)a ->
+ In z(observations(public_at s I h)(info_at s I h)a) ->
+ reachable s I p(h++[(a,z)]).
+Definition wins_history n s I (p:Policy) b :=
+ I<>[] /\
+ forall h,reachable s I p h ->
+ length h<=n /\
+ (if dec_goal(public_at s I h)(info_at s I h)
+  then p h=None /\ cl K(terminal(public_at s I h)(info_at s I h))b
+  else length h<n /\ exists a,p h=Some a /\
+      admissible(public_at s I h)(info_at s I h)a).
+Fixpoint plan_at (p:Plan)(h:Hist) : Plan :=
+ match h with
+ | []=>p
+ | (_,z)::tl=>match p with Stop=>Stop|Do a cont=>plan_at(cont z)tl end
+ end.
+Definition plan_policy p : Policy :=
+ fun h=>match plan_at p h with Stop=>None|Do a _=>Some a end.
+Lemma info_append s I h a z :
+ info_after s I(h++[(a,z)])=
+ (nxt(public_at s I h)a z,
+  update(public_at s I h)(info_at s I h)a z).
+Admitted.
+Lemma reachable_nonempty s I p h :
+ reachable s I p h -> info_at s I h<>[].
+Admitted.
+Lemma reached_path_exact s I p h wd :
+ reachable s I p h ->
+ (In wd(info_at s I h)<->
+  exists start,In start I /\ realizes s start h wd).
+Admitted.
+Lemma plan_to_policy n s I p b : I<>[] -> bounded n p s I b ->
+ wins_history n s I(plan_policy p)b.
+Admitted.
+Lemma policy_to_plan n s I p b :
+ wins_history n s I p b ->
+ exists t,bounded n t s I b.
+(* Unroll the public policy on each realized label, depth n; arbitrary
+   impossible branches stop. No choice of hidden world is needed. *)
+Admitted.
+Theorem T39_history_optimum n s I b :
+ ActionComplete -> I<>[] ->
+ (ele K(J n s I)(Some b)<->exists p,wins_history n s I p b).
+Admitted.
+Lemma reached_can_finish n s I p b h :
+ wins_history n s I p b -> reachable s I p h ->
+ forall wd,In wd(info_at s I h) ->
+ exists tail last,
+  reachable s I p(h++tail) /\
+  Goal(public_at s I(h++tail))(info_at s I(h++tail)) /\
+  realizes(public_at s I h)wd tail last.
+(* Induct on n-length h. Nondead admissibility is per pair, not
+   merely per belief; extend the SAME actual trajectory. *)
+Admitted.
+Theorem T39_all_prefix_budget n s I p b h wd :
+ wins_history n s I p b -> reachable s I p h ->
+ In wd(info_at s I h) -> cl K(ca K reserve(snd wd))b.
+Admitted.
+Theorem T39_initial_threshold n s I b :
+ ActionComplete -> I<>[] -> (forall w d,In(w,d)I->d=cz K) ->
+ (ele K(J n s I)(Some b)<->
+ exists p,wins_history n s I p b /\
+  forall h wd,reachable s I p h -> In wd(info_at s I h) ->
+  cl K(ca K reserve(snd wd))b).
+Admitted.
+(* Explicit extensional semantics: decision procedures can depend on list
+   presentation computationally, but their truth values cannot. *)
+Lemma value_ext n s I I' :
+ SetExtensional -> same_info I I' -> J n s I=J n s I'.
+Admitted.
+(* Observable cumulative costs. Retain full state for permissions even
+   when d is public; subtract only from the objective. For a compressed
+   state (s,B) require an additional exact transfer of permissions/Goal. *)
+Variable observed_cost : Public->Act->Obs->C K.
+Definition CostsObserved :=
+ forall s w d a z v c,In(z,(v,c))(out s w d a)->
+ c=observed_cost s a z.
+Definition uniform I d := forall w e,In(w,e)I->e=d.
+Definition add_extended c (v:ECost K) :=
+ match v with None=>None|Some x=>Some(ca K c x) end.
+Fixpoint residual (n:nat)s I : ECost K :=
+ if dec_goal s I then Some reserve else
+ match n with 0=>None | S k=>
+  emin_list K D(map(fun a=>emax_list K D
+    (map(fun z=>add_extended(observed_cost s a z)
+      (residual k(nxt s a z)(update s I a z)))
+     (observations s I a)))(valid_actions s I))
+ end.
+Lemma observed_update s I a z d :
+ CostsObserved -> uniform I d ->
+ uniform(update s I a z)(ca K d(observed_cost s a z)).
+Admitted.
+Theorem T39_observed_residual n s I d :
+ CostsObserved -> I<>[] -> uniform I d ->
+ J n s I=add_extended d(residual n s I).
+(* Induct on n and use translation of nonempty extrema; infinity
+   remains infinity. No cancellation or subtraction required. *)
+Admitted.
+(* Removing the action bound. Express finite-branching König as a
+   separate conditional bridge, not a global axiom or automatic
+   conclusion of finite individual outcome sets. *)
+Definition all_terminate s I p :=
+ I<>[] /\
+ (forall h,reachable s I p h ->
+  if dec_goal(public_at s I h)(info_at s I h) then p h=None
+  else exists a,p h=Some a /\
+   admissible(public_at s I h)(info_at s I h)a) /\
+ ~exists stream:nat->Act*Obs,
+  forall n,reachable s I p(map stream(seq 0 n)).
+Definition FiniteBranchCompact :=
+ forall s I p,all_terminate s I p ->
+ exists n,forall h,reachable s I p h -> length h<=n.
+(* Classical finitely branching tree argument is separate obligation:
+   if prefixes arbitrarily long, select a child with unbounded depth
+   at each step. Record local decision/choice strength explicitly. *)
+Theorem T39_unbounded_conditional s I p b :
+ FiniteBranchCompact -> all_terminate s I p ->
+ (forall h,reachable s I p h ->
+  Goal(public_at s I h)(info_at s I h) ->
+  cl K(terminal(public_at s I h)(info_at s I h))b) ->
+ exists n,wins_history n s I p b.
+Admitted.
+
 End Model.
 End VIII_CostGame.
