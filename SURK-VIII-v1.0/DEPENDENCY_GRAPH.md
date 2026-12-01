@@ -224,3 +224,29 @@ Adjacency list:
 - C31 ← T38
 - C32 ← T39
 - C33 ← T39
+
+## Draft-module DAG refinement (PD-12–18, candidate imports)
+```mermaid
+graph TD
+ F2 --> LinearAccess
+ Cost --> LinearAccess
+ Cost --> CostGame
+ CostGame --> CostModels
+ PriorityModels --> CostModels
+ F2 --> ReviewModels
+ ReviewModels --> AccessRegression
+ F2 --> C28Operational
+ Cost --> C28Operational
+ PriorityModels --> C28Operational
+ AccessRegression --> C28Semantic
+ C28Operational --> C28Semantic
+ Choice --> C28Semantic
+ SURKVII_Levels --> C28Semantic
+ Linear --> FiniteSupport
+ FiniteSupport --> C31Graph
+ Linear --> ChainFactor
+ ChainFactor --> GraphChainBridge
+ ExactDynamics --> GraphChainBridge
+ Linear --> EdgePackets
+```
+This graph records draft-level interfaces, not verified build order. Before integration derive actual imports from elaborated modules; none of these are registered in the active corpus.

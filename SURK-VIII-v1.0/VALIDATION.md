@@ -44,9 +44,9 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 | T34 | LSM-N04 T34 | Games.T34_fixed/rank/T34 | DRAFT/BRIDGE-OPEN | Exact public/hidden state, joint constraints, all outcomes; minimal resource, ∞ and stop semantics |
 | T35 | LSM-N01 T35 | GraphFactors.T35/prefix/maximal/greatest/perspective/independent; GraphRank; ChainFactor; ExactDynamics | DRAFT/BRIDGE-OPEN | Exact quotient iff ranks equal, maximal/greatest quotient, hereditary zero defect; exchange only independent generators |
 | T36 | REFLEXIVE_TRANSITION T36 | Synthesis.T36_necessary/rank_lower/extension; LinearAccess specialization | DRAFT/BRIDGE-OPEN | All-prefix equality by one policy; mandatory signature path for minimax; full erasure vs transcript-only; public arbitrary L_i scheduler OPEN |
-| T37 | REFLEXIVE_TRANSITION §7 T37 | LinearAccess.T37_feasible/rank_lower/exact_prefix/accumulate/budget/increment/ablation/two_lower/two_attains/two_budget/signature_factor/minimal_factor/factor_price; F2.two_stage_* | DRAFT/BRIDGE-OPEN | All branch quantifiers, realized path only; no future oracle; exact two-stage lower/attainment; factor operational only under access/price conditions; CE-A/B/C |
-| T38 | LSM-N01 T38 | ChainFactor.T38_cokernel_graph/iso_iff/defects/comp_*; ExactDynamics.T38_relation/semantic_factor/function_factor/trace/policy_trace/horizon/value | DRAFT/BRIDGE-OPEN | Finite dim only; actual vertex/edge chain bridge, both defects, dynamics+certs, packet selection, composition, atomic contract, CE-D |
-| T39 | LSM-N04 T39 | CostGame.T39_history/exact/attains/infinity/prefix_budget/maxplus/ell_step/ell_value | DRAFT/BRIDGE-OPEN | Goal + all collective/admissibility ell-invariant; no branch filtering; exact public-state updates, reserve, unbounded caveats and CE-E |
+| T37 | REFLEXIVE_TRANSITION §7 T37 | LinearAccess.T37_*; cumulative_scheduler/tight_scheduler/two_scheduler; posterior_exact/affine; factor_code_exact; F2.two_stage_* | DRAFT/BRIDGE-OPEN | All branch quantifiers, realized path only; no future oracle; exact two-stage lower/attainment; factor operational only under access/price conditions; CE-A/B/C |
+| T38 | LSM-N01 T38 | ChainFactor.T38_*; GraphChainBridge.T38_joint_exact/joint_finite; graph_boundary_square; EdgePackets; ExactDynamics.T38_* | DRAFT/BRIDGE-OPEN | Finite dim only; actual vertex/edge chain bridge, both defects, dynamics+certs, packet selection, composition, atomic contract, CE-D |
+| T39 | LSM-N04 T39 | CostGame.T39_* (history_optimum/all_prefix_budget/initial_threshold/observed_residual included); explicit CompressionOK | DRAFT/BRIDGE-OPEN | Goal + all collective/admissibility ell-invariant; no branch filtering; exact public-state updates, reserve, unbounded caveats and CE-E |
 | C01 | COUNTERMODELS C01 | Models.C01 | DRAFT/BRIDGE-OPEN | Two worlds incompatible actions, distinct observation repairs; bridge realized cell |
 | C02 | COUNTERMODELS C02 | Models.C02 | DRAFT/BRIDGE-OPEN | Three pairwise compatible domains but triple conflict; minimum two colors, no singleton/pair edge |
 | C03 | COUNTERMODELS C03 | Models.C03 (fragment) | FRAGMENT | Constant observation and arbitrary postprocessing cannot split two worlds; replace trivial equality with full kernel statement |
@@ -74,19 +74,46 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 | C25 | COUNTERMODELS C25 | Models.C25 | DRAFT/BRIDGE-OPEN | Constant observation charges executor, enables progress; exact game vs static redundancy |
 | C26 | COUNTERMODELS C26 | ModelBridges.C26 | DRAFT/BRIDGE-OPEN | Overlapping triangle r_H=r_L=2, redundant generator; exact quotient not matroid on arbitrary lists |
 | C27 | COUNTERMODELS C27 | Models.C27 | DRAFT/BRIDGE-OPEN | Ranks 2,3,3, bits 2,1,0, cost 6; all-traces erasure cost 5 measurements, journal-only insufficient |
-| C28 | COUNTERMODELS C28 + REFLEXIVE_TRANSITION §7 | PriorityModels.C28_single_policy/channel_correct/profile_full/strict/ablation/paths | DRAFT/BRIDGE-OPEN | Explicit binary head, independent θ and x, 2^k profiles, old square + leaf, correct calibration ablation, same policy countably with replenishment; catalog 2^k only fixed full packages |
-| C29 | COUNTERMODELS C29 | PriorityModels.C29 | DRAFT/BRIDGE-OPEN | A1=e1,A2=e2,W1=0,W2=e1+e2: 2 reads rank1; variant e1: early mandatory one read despite prefix rank0 |
-| C30 | COUNTERMODELS C30 | PriorityModels.C30 | DRAFT/BRIDGE-OPEN | Only u of (u,v) needed, unique p=u; no u impossible; both codes good permits zero reads; x independent |
-| C31 | COUNTERMODELS C31 | PriorityModels.C31 | DRAFT/BRIDGE-OPEN | Disjoint edges + square → parallel edges + square → single edge + square; defects +1/−1, composite exact, intermediate not; same H1 but dynamics ablation separately |
-| C32 | COUNTERMODELS C32 | PriorityModels.C32/cheap_dead | DRAFT/BRIDGE-OPEN | Cheap x1 no future info, expensive x1 plus θ read; goal one growth min1, two min4; exact Bellman bridge |
-| C33 | COUNTERMODELS C33 | PriorityModels.C33 | DRAFT/BRIDGE-OPEN | Same posterior and global max2, opposite correlation; future (0,2), maxima 2 vs4; exact trajectory bridge |
+| C28 | COUNTERMODELS C28 + REFLEXIVE_TRANSITION §7 | C28Operational.C28_*; C28Semantic.C28_*; VIII_C28Graph.C28_H1 (FiniteSupport); PriorityModels semantic projection | DRAFT/BRIDGE-OPEN | Explicit binary head, independent θ and x, 2^k profiles, old square + leaf, correct calibration ablation, same policy countably with replenishment; catalog 2^k only fixed full packages |
+| C29 | COUNTERMODELS C29 | AccessRegression.Finite.C29_*; PriorityModels.C29 | DRAFT/BRIDGE-OPEN | A1=e1,A2=e2,W1=0,W2=e1+e2: 2 reads rank1; variant e1: early mandatory one read despite prefix rank0 |
+| C30 | COUNTERMODELS C30 | AccessRegression.Finite.C30_*; PriorityModels.C30 | DRAFT/BRIDGE-OPEN | Only u of (u,v) needed, unique p=u; no u impossible; both codes good permits zero reads; x independent |
+| C31 | COUNTERMODELS C31 | C31Graph.C31_*; PriorityModels.C31 | DRAFT/BRIDGE-OPEN | Disjoint edges + square → parallel edges + square → single edge + square; defects +1/−1, composite exact, intermediate not; same H1 but dynamics ablation separately |
+| C32 | COUNTERMODELS C32 | CostModels.C32_*; PriorityModels.C32/cheap_dead | DRAFT/BRIDGE-OPEN | Cheap x1 no future info, expensive x1 plus θ read; goal one growth min1, two min4; exact Bellman bridge |
+| C33 | COUNTERMODELS C33 | CostModels.C33_*; PriorityModels.C33 | DRAFT/BRIDGE-OPEN | Same posterior and global max2, opposite correlation; future (0,2), maxima 2 vs4; exact trajectory bridge |
 
 ## Review fences
 R05-01: T38 requires finite chain dimensions for numeric subtraction, but exact sequence arbitrary dimension. R05-02: T39 Goal and all admissibility/collective/cert conditions must be invariant under per-world max; upper bounds not hidden filters. R05-03: C28 mathematical grammar and fixed-package catalog only. R05-04: diagnostics not reproduced here. R05-05: log historical attribution van Ditmarsch–Kooi, cs/0610093; no frozen-source edit. R05-06: no multi-stage extrapolation, no least operational factor, no infinite policy from separate finite horizons.
 
-CE05-A/B/C have candidate core signatures in ReviewModels.v.in; CE05-D remains source-level specification; CE05-E has candidate finite model in PriorityModels.v.in, no kernel check. All CE IDs stay separate from C01–33.
+CE05-A/C have public-policy signatures in AccessRegression.v.in; CE05-B in ReviewModels.v.in; CE05-D has finite-support countable basis signatures in FiniteSupport.v.in; CE05-E has an exact Bellman instance in CostModels.v.in. None kernel-checked. All CE IDs stay separate from C01–33.
 
 Acceptance: reviewer compares quantifiers, scopes, hypotheses, actual model, cost and conclusion with frozen clauses; verify no silent strengthening/weakening. A formal proof of a proper fragment is insufficient. After approval of corrected design and later proof, rocq check and Print Assumptions plus original corpus check. No assertion earns VERIFIED from a diagnostic or Admitted.
 
 ## PD-10/11 update
-GraphFactors.v.in, EdgePackets.v.in, ReviewModels.v.in and ModelBridges.v.in add candidate T11/T27/T32/T35, edge-packet optimum, C06/07/17/18/19/23/26 and CE05-A/B/C core signatures. No isolated elaboration or proof check. All 72 IDs now have named draft statements (some are only fragments or reuse aliases); this is not full exact-signature coverage. O-ELAB must check all Section variables used only in eventual proofs: Admitted may omit them from generalized types. Make local decision, choice or basis assumptions explicit where necessary; minimize them against source. CE05-D and several exact operational/graph bridges remain open. No acceptance status changed.
+GraphFactors.v.in, EdgePackets.v.in, ReviewModels.v.in and ModelBridges.v.in add candidate T11/T27/T32/T35, edge-packet optimum, C06/07/17/18/19/23/26 and CE05-A/B/C core signatures. No isolated elaboration or proof check. All 72 IDs now have named draft statements (some are only fragments or reuse aliases); this is not full exact-signature coverage. O-ELAB must check all Section variables used only in eventual proofs: Admitted may omit them from generalized types. Make local decision, choice or basis assumptions explicit where necessary; minimize them against source. Several exact operational/graph bridges and all proof/type validation remain open; PD-12–18 add CE05-D and the other priority signatures. No acceptance status changed.
+
+## PD-12–18 continuation (current design status)
+
+The priority gaps received candidate signatures, not completed proofs:
+
+| Checkpoint | Drafts | Scope |
+|---|---|---|
+| PD-12 | LinearAccess | Explicit public cumulative/tight/two-stage policies, visible profile premises, exact posterior and cost, factor codes |
+| PD-13 | CostGame | Actual history semantics, all-prefix budget, observed residual, local König bridge and explicit CompressionOK |
+| PD-14 | Cost, CostModels | Transparent nat cost carrier; C32/C33 and CE05-E direct J instances |
+| PD-15 | C28Operational, FiniteSupport | Paid read/mount distinction, explicit evidence, countable chains and actual leaf graph |
+| PD-16 | ChainFactor, GraphChainBridge, C31Graph | Finite dimension existence; induced graph maps; joint factor and two defects; composite cycle model |
+| PD-17 | AccessRegression | CE05-A/C public policies and C29/30 common-code models |
+| PD-18 | C28Semantic, C28Operational | F/C/S/D on finite realized profiles, sound-verifier-independent lower bound and odd/even resource supply |
+
+Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof registration. Candidate interfaces must be elaborated and matched clause-by-clause to the source. In particular check Section generalization, explicit premises, argument order of specialized aliases, totality of reference decisions, and that model proofs use the intended actual transitions (not a substitute arithmetic predicate). Existing fragment rows outside the priority group are still fragments.
+
+### Priority negative controls
+| Review ID | Candidate interface | Required semantic boundary |
+|---|---|---|
+| CE05-A | AccessRegression.Finite.CE05_A_* | Individual trace rank 2 vs one public policy minimax 3 |
+| CE05-B | ReviewModels.CE05_B_* | Two incomparable minimum-size operational factors; no least |
+| CE05-C | AccessRegression.Countable.CE05_C_* | Each finite horizon vs one policy with every finite prefix |
+| CE05-D | VIII_ReviewD.CE05_D_* (FiniteSupport) | Equal countably infinite basis sizes with nonzero lost cycle |
+| CE05-E | CostModels.CE05_E_value | Equal ell, unequal Goal and J_0 |
+
+The count of 72 is ID registration only; these five review regressions are additional checks, not new author claims.

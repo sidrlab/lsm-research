@@ -7,7 +7,7 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 **STOP: this checkpoint is not an authorization to mechanize.** First independent review of proof design, then close missing exact signatures and semantic bridges, owner approval required. Do not merge, edit theory/review branches, start revision 0.6 or comprehensive audit.
 
 ## Resume design
-1. Checkout formal/surk-viii-proof-design at latest committed SHA; confirm ancestor 590bb0a94ff5c229951c226dfa107bc867215564. Read AGENTS, HANDOFF, RESEARCH_WORKFLOW, all VIII source/review documents, all relevant GSF/I–VII formal definitions. Review PD-00…PD-10; read PROOF_PLAN, VALIDATION, OBLIGATIONS, DEPENDENCY_GRAPH, FORMALIZATION_DECISIONS. All 72 IDs are registered, not all have complete candidate signatures.
+1. Checkout formal/surk-viii-proof-design at latest committed SHA; confirm ancestor 590bb0a94ff5c229951c226dfa107bc867215564. Read AGENTS, HANDOFF, RESEARCH_WORKFLOW, all VIII source/review documents, all relevant GSF/I–VII formal definitions. Review PD-00…PD-18; read PROOF_PLAN, VALIDATION, OBLIGATIONS, DEPENDENCY_GRAPH, FORMALIZATION_DECISIONS. All 72 IDs are registered, not all have complete candidate signatures.
 2. Finish O-REUSE and O-ELAB in isolated temporary workspace; no actual proof work before owner gate. Resolve namespace/type issues and local logical assumptions. Check actual statement equivalence; no weaker replacement. For unsupported conclusions, report exact countermodel and stop theory changes pending owner.
 3. Priority closure: T37 scheduler and two-stage proof signatures, C28 actual grammar/old cycle/countable supply, C29/C30 exact operational contracts; T38 finite dimension and actual graph/quotient/atomic/packet interfaces; T39 exact information state and all ell-invariance conditions; CE05-A–E; then remaining T/C rows. Full 72/72 statement-equivalent signatures and semantic acceptance required.
 4. Independent review must separately review draft and source, quantify completeness and check assumptions. Do not approve by count alone. Stop at review/owner gate.
@@ -22,4 +22,26 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 No local Rocq command was run here. Full earlier corpus source reading and exhaustive independent semantic comparison not completed. Drafts may contain elaboration mistakes and insufficient premises. No new theorem verified. Next work is design completion, not mechanization.
 
 ## PD-10/11 update
-GraphFactors.v.in, EdgePackets.v.in, ReviewModels.v.in and ModelBridges.v.in add candidate T11/T27/T32/T35, edge-packet optimum, C06/07/17/18/19/23/26 and CE05-A/B/C core signatures. No isolated elaboration or proof check. All 72 IDs now have named draft statements (some are only fragments or reuse aliases); this is not full exact-signature coverage. O-ELAB must check all Section variables used only in eventual proofs: Admitted may omit them from generalized types. Make local decision, choice or basis assumptions explicit where necessary; minimize them against source. CE05-D and several exact operational/graph bridges remain open. No acceptance status changed.
+GraphFactors.v.in, EdgePackets.v.in, ReviewModels.v.in and ModelBridges.v.in add candidate T11/T27/T32/T35, edge-packet optimum, C06/07/17/18/19/23/26 and CE05-A/B/C core signatures. No isolated elaboration or proof check. All 72 IDs now have named draft statements (some are only fragments or reuse aliases); this is not full exact-signature coverage. O-ELAB must check all Section variables used only in eventual proofs: Admitted may omit them from generalized types. Make local decision, choice or basis assumptions explicit where necessary; minimize them against source. Several exact operational/graph bridges and all proof/type validation remain open; PD-12–18 add CE05-D and the other priority signatures. No acceptance status changed.
+
+## PD-12–18 continuation (current design status)
+
+The priority gaps received candidate signatures, not completed proofs:
+
+| Checkpoint | Drafts | Scope |
+|---|---|---|
+| PD-12 | LinearAccess | Explicit public cumulative/tight/two-stage policies, visible profile premises, exact posterior and cost, factor codes |
+| PD-13 | CostGame | Actual history semantics, all-prefix budget, observed residual, local König bridge and explicit CompressionOK |
+| PD-14 | Cost, CostModels | Transparent nat cost carrier; C32/C33 and CE05-E direct J instances |
+| PD-15 | C28Operational, FiniteSupport | Paid read/mount distinction, explicit evidence, countable chains and actual leaf graph |
+| PD-16 | ChainFactor, GraphChainBridge, C31Graph | Finite dimension existence; induced graph maps; joint factor and two defects; composite cycle model |
+| PD-17 | AccessRegression | CE05-A/C public policies and C29/30 common-code models |
+| PD-18 | C28Semantic, C28Operational | F/C/S/D on finite realized profiles, sound-verifier-independent lower bound and odd/even resource supply |
+
+Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof registration. Candidate interfaces must be elaborated and matched clause-by-clause to the source. In particular check Section generalization, explicit premises, argument order of specialized aliases, totality of reference decisions, and that model proofs use the intended actual transitions (not a substitute arithmetic predicate). Existing fragment rows outside the priority group are still fragments.
+
+### Resume order from PD-18
+1. Recheck exact design head and protected tree. Inspect PD-12–18 before modifying any draft. Do not redo the priority model design from scratch.
+2. Complete remaining mathematical statement coverage, including T31/T36 general profiles, graph/physical/trace transfers, and incomplete C01–C27 bridges. Verify each essential premise survives Section closing; explicit local classical/choice conditions where necessary.
+3. Complete old formal-interface inventory and isolated Rocq 9.3.0 type elaboration of templates. Current session has no Rocq executable. If a necessary source theorem cannot be faithfully formalized, document countermodel/defect instead of silently weakening it.
+4. Produce independent review package for exact SHA. Stop before mechanization. Only owner approval after review opens implementation.

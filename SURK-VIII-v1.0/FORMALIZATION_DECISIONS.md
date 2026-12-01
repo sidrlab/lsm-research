@@ -20,4 +20,27 @@ Provisional architecture decisions made within requested design, pending indepen
 Known design blockers: incomplete source-equivalence bridges for T11/T27/T32/T35, general-price T31 and T36 scheduler, graph and physical bridges, missing C models and source-equivalence review. Do not start implementation until corrected design receives approval.
 
 ## PD-10/11 update
-GraphFactors.v.in, EdgePackets.v.in, ReviewModels.v.in and ModelBridges.v.in add candidate T11/T27/T32/T35, edge-packet optimum, C06/07/17/18/19/23/26 and CE05-A/B/C core signatures. No isolated elaboration or proof check. All 72 IDs now have named draft statements (some are only fragments or reuse aliases); this is not full exact-signature coverage. O-ELAB must check all Section variables used only in eventual proofs: Admitted may omit them from generalized types. Make local decision, choice or basis assumptions explicit where necessary; minimize them against source. CE05-D and several exact operational/graph bridges remain open. No acceptance status changed.
+GraphFactors.v.in, EdgePackets.v.in, ReviewModels.v.in and ModelBridges.v.in add candidate T11/T27/T32/T35, edge-packet optimum, C06/07/17/18/19/23/26 and CE05-A/B/C core signatures. No isolated elaboration or proof check. All 72 IDs now have named draft statements (some are only fragments or reuse aliases); this is not full exact-signature coverage. O-ELAB must check all Section variables used only in eventual proofs: Admitted may omit them from generalized types. Make local decision, choice or basis assumptions explicit where necessary; minimize them against source. Several exact operational/graph bridges and all proof/type validation remain open; PD-12–18 add CE05-D and the other priority signatures. No acceptance status changed.
+
+## PD-12–18 continuation (current design status)
+
+The priority gaps received candidate signatures, not completed proofs:
+
+| Checkpoint | Drafts | Scope |
+|---|---|---|
+| PD-12 | LinearAccess | Explicit public cumulative/tight/two-stage policies, visible profile premises, exact posterior and cost, factor codes |
+| PD-13 | CostGame | Actual history semantics, all-prefix budget, observed residual, local König bridge and explicit CompressionOK |
+| PD-14 | Cost, CostModels | Transparent nat cost carrier; C32/C33 and CE05-E direct J instances |
+| PD-15 | C28Operational, FiniteSupport | Paid read/mount distinction, explicit evidence, countable chains and actual leaf graph |
+| PD-16 | ChainFactor, GraphChainBridge, C31Graph | Finite dimension existence; induced graph maps; joint factor and two defects; composite cycle model |
+| PD-17 | AccessRegression | CE05-A/C public policies and C29/30 common-code models |
+| PD-18 | C28Semantic, C28Operational | F/C/S/D on finite realized profiles, sound-verifier-independent lower bound and odd/even resource supply |
+
+Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof registration. Candidate interfaces must be elaborated and matched clause-by-clause to the source. In particular check Section generalization, explicit premises, argument order of specialized aliases, totality of reference decisions, and that model proofs use the intended actual transitions (not a substitute arithmetic predicate). Existing fragment rows outside the priority group are still fragments.
+
+### Additional decisions
+- Section-only proof premises are not relied on for T37 or T39; essential constraints explicitly occur in theorem signatures. The remaining modules require the same audit.
+- Use public reference scans for T37; no efficiency claim. Exact prefix optimality uses actual history and no lookahead.
+- C28 charged Read is distinct from making a contact accessible; odd/even supply constraints are explicit. Cut raw constant is not authentic evidence. Common-code lower bound is independent of the example certificate syntax.
+- T38 exactness is relational if a representative-valued function is not justified. Countable chains have finite support. C31 atomicity is an external implementation contract, not a theorem of graph composition.
+- Concrete Bellman regressions use actual J, with transparent carriers/reflectors intended; no numerical claim based on unelaborated templates.

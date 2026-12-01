@@ -337,7 +337,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-T37
 - Source: REFLEXIVE_TRANSITION §7 T37
-- Candidate formal interface: LinearAccess.T37_feasible/rank_lower/exact_prefix/accumulate/budget/increment/ablation/two_lower/two_attains/two_budget/signature_factor/minimal_factor/factor_price; F2.two_stage_*
+- Candidate formal interface: LinearAccess.T37_*; cumulative_scheduler/tight_scheduler/two_scheduler; posterior_exact/affine; factor_code_exact; F2.two_stage_*
 - Dependencies (design, not established imports): T01,T03,T30,T36
 - Constructive profile: Finite F2; explicit grammar, costs, public states, certificate relation
 - Lemma/proof strategy: Affine posterior, row-span criteria; causal policy; prefix rank; two-stage projection/intersection; quotient dual
@@ -346,7 +346,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-T38
 - Source: LSM-N01 T38
-- Candidate formal interface: ChainFactor.T38_cokernel_graph/iso_iff/defects/comp_*; ExactDynamics.T38_relation/semantic_factor/function_factor/trace/policy_trace/horizon/value
+- Candidate formal interface: ChainFactor.T38_*; GraphChainBridge.T38_joint_exact/joint_finite; graph_boundary_square; EdgePackets; ExactDynamics.T38_*
 - Dependencies (design, not established imports): T20,T21,T32,T33,T35
 - Constructive profile: Exact sequence relational arbitrary dimension; finite-dimensional arithmetic + local basis logic
 - Lemma/proof strategy: A=ker E, B=im d∩ker V, C=dA; lift graph; kernel/cokernel; labeled relation conjugacy; basis greedy
@@ -355,7 +355,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-T39
 - Source: LSM-N04 T39
-- Candidate formal interface: CostGame.T39_history/exact/attains/infinity/prefix_budget/maxplus/ell_step/ell_value
+- Candidate formal interface: CostGame.T39_* (history_optimum/all_prefix_budget/initial_threshold/observed_residual included); explicit CompressionOK
 - Dependencies (design, not established imports): T23,T34
 - Constructive profile: Finite exact sets/decisions; ordered additive costs; local finite branching for unbounded horizon
 - Lemma/proof strategy: Trajectory state (w,d), Bellman with nonempty outcomes, optimal finite policy; per-world max projection
@@ -607,7 +607,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-C28
 - Source: COUNTERMODELS C28 + REFLEXIVE_TRANSITION §7
-- Candidate formal interface: PriorityModels.C28_single_policy/channel_correct/profile_full/strict/ablation/paths
+- Candidate formal interface: C28Operational.C28_*; C28Semantic.C28_*; VIII_C28Graph.C28_H1 (FiniteSupport); PriorityModels semantic projection
 - Dependencies (design, not established imports): T26,T30,T37
 - Constructive profile: Constructive finite unless stream/explicit local LPO or countable supply
 - Lemma/proof strategy: Instantiate actual source model; prove Explicit binary head, independent θ and x, 2^k profiles, old square + leaf, correct calibration ablation, same policy countably with replenishment; catalog 2^k only fixed full packages
@@ -616,7 +616,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-C29
 - Source: COUNTERMODELS C29
-- Candidate formal interface: PriorityModels.C29
+- Candidate formal interface: AccessRegression.Finite.C29_*; PriorityModels.C29
 - Dependencies (design, not established imports): T37
 - Constructive profile: Constructive finite unless stream/explicit local LPO or countable supply
 - Lemma/proof strategy: Instantiate actual source model; prove A1=e1,A2=e2,W1=0,W2=e1+e2: 2 reads rank1; variant e1: early mandatory one read despite prefix rank0
@@ -625,7 +625,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-C30
 - Source: COUNTERMODELS C30
-- Candidate formal interface: PriorityModels.C30
+- Candidate formal interface: AccessRegression.Finite.C30_*; PriorityModels.C30
 - Dependencies (design, not established imports): T03,T37
 - Constructive profile: Constructive finite unless stream/explicit local LPO or countable supply
 - Lemma/proof strategy: Instantiate actual source model; prove Only u of (u,v) needed, unique p=u; no u impossible; both codes good permits zero reads; x independent
@@ -634,7 +634,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-C31
 - Source: COUNTERMODELS C31
-- Candidate formal interface: PriorityModels.C31
+- Candidate formal interface: C31Graph.C31_*; PriorityModels.C31
 - Dependencies (design, not established imports): T38
 - Constructive profile: Constructive finite unless stream/explicit local LPO or countable supply
 - Lemma/proof strategy: Instantiate actual source model; prove Disjoint edges + square → parallel edges + square → single edge + square; defects +1/−1, composite exact, intermediate not; same H1 but dynamics ablation separately
@@ -643,7 +643,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-C32
 - Source: COUNTERMODELS C32
-- Candidate formal interface: PriorityModels.C32/cheap_dead
+- Candidate formal interface: CostModels.C32_*; PriorityModels.C32/cheap_dead
 - Dependencies (design, not established imports): T39
 - Constructive profile: Constructive finite unless stream/explicit local LPO or countable supply
 - Lemma/proof strategy: Instantiate actual source model; prove Cheap x1 no future info, expensive x1 plus θ read; goal one growth min1, two min4; exact Bellman bridge
@@ -652,7 +652,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-C33
 - Source: COUNTERMODELS C33
-- Candidate formal interface: PriorityModels.C33
+- Candidate formal interface: CostModels.C33_*; PriorityModels.C33
 - Dependencies (design, not established imports): T39
 - Constructive profile: Constructive finite unless stream/explicit local LPO or countable supply
 - Lemma/proof strategy: Instantiate actual source model; prove Same posterior and global max2, opposite correlation; future (0,2), maxima 2 vs4; exact trajectory bridge
@@ -670,4 +670,27 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 All 72 rows must have source-equivalent, independently reviewed signatures, every named premise accounted for, dependency graph refined to lemma level, all CE regressions specified, no placeholders standing in for source theorem. Full proof design not yet ready for mechanization.
 
 ## PD-10/11 update
-GraphFactors.v.in, EdgePackets.v.in, ReviewModels.v.in and ModelBridges.v.in add candidate T11/T27/T32/T35, edge-packet optimum, C06/07/17/18/19/23/26 and CE05-A/B/C core signatures. No isolated elaboration or proof check. All 72 IDs now have named draft statements (some are only fragments or reuse aliases); this is not full exact-signature coverage. O-ELAB must check all Section variables used only in eventual proofs: Admitted may omit them from generalized types. Make local decision, choice or basis assumptions explicit where necessary; minimize them against source. CE05-D and several exact operational/graph bridges remain open. No acceptance status changed.
+GraphFactors.v.in, EdgePackets.v.in, ReviewModels.v.in and ModelBridges.v.in add candidate T11/T27/T32/T35, edge-packet optimum, C06/07/17/18/19/23/26 and CE05-A/B/C core signatures. No isolated elaboration or proof check. All 72 IDs now have named draft statements (some are only fragments or reuse aliases); this is not full exact-signature coverage. O-ELAB must check all Section variables used only in eventual proofs: Admitted may omit them from generalized types. Make local decision, choice or basis assumptions explicit where necessary; minimize them against source. Several exact operational/graph bridges and all proof/type validation remain open; PD-12–18 add CE05-D and the other priority signatures. No acceptance status changed.
+
+## PD-12–18 continuation (current design status)
+
+The priority gaps received candidate signatures, not completed proofs:
+
+| Checkpoint | Drafts | Scope |
+|---|---|---|
+| PD-12 | LinearAccess | Explicit public cumulative/tight/two-stage policies, visible profile premises, exact posterior and cost, factor codes |
+| PD-13 | CostGame | Actual history semantics, all-prefix budget, observed residual, local König bridge and explicit CompressionOK |
+| PD-14 | Cost, CostModels | Transparent nat cost carrier; C32/C33 and CE05-E direct J instances |
+| PD-15 | C28Operational, FiniteSupport | Paid read/mount distinction, explicit evidence, countable chains and actual leaf graph |
+| PD-16 | ChainFactor, GraphChainBridge, C31Graph | Finite dimension existence; induced graph maps; joint factor and two defects; composite cycle model |
+| PD-17 | AccessRegression | CE05-A/C public policies and C29/30 common-code models |
+| PD-18 | C28Semantic, C28Operational | F/C/S/D on finite realized profiles, sound-verifier-independent lower bound and odd/even resource supply |
+
+Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof registration. Candidate interfaces must be elaborated and matched clause-by-clause to the source. In particular check Section generalization, explicit premises, argument order of specialized aliases, totality of reference decisions, and that model proofs use the intended actual transitions (not a substitute arithmetic predicate). Existing fragment rows outside the priority group are still fragments.
+
+### Remaining proof-design work (not proofs)
+- O-REUSE: complete actual prior-module interface inventory, compare exact source statements and minimize dependencies.
+- O-ELAB/LOGIC: isolated Rocq 9.3.0 elaboration (not available in current environment); review all local conditions and exact generalized types before independent acceptance.
+- T36: arbitrary publicly revealed map scheduler and general cost; T31: general scalar costs, affine/restricted query and amortization.
+- T38: exact belief transfer, certificate translation, finite fixed-point/value transfer, actual edge quotient and atomic implementation boundary. T39: finite exact resource embedding, König bridge, R4 and T31/36/37 specializations.
+- Remaining general clauses and fragment models must receive full source-equivalent statements. No promotion to formal/*.v before review and authorization.
