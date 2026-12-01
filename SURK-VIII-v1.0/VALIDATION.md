@@ -1,0 +1,89 @@
+# VALIDATION — source-to-formal traceability
+
+Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf917225231d38071fbf8bef6ebacad0b8e; review 4e4b32169ae5b08819f2e63e9aa4fa860f9dbd9b; protected baseline e50316ac87f0ae76c7fa4695bbc3b7faacf8e879. Rocq 9.3.0 only.
+
+**Status: OPEN — PARTIAL DESIGN.** No new statement is kernel-checked. No claim of full semantic coverage or approval for mechanization. English technical documents preserve canonical Russian mathematical sources by stable ID; no source changes.
+
+72/72 IDs registered. A named candidate signature is not a full formal translation. SPEC-ONLY = no dedicated complete Rocq interface; FRAGMENT = intentionally incomplete model; DRAFT/BRIDGE-OPEN = draft candidates or reuse, no accepted equivalence to source. The matrix is an index of obligations, not a proof certificate. All rows require independent clause-by-clause review. Exact source text wins if draft differs.
+
+| ID | Canonical source | Interface / goal | Status | Semantic acceptance |
+|---|---|---|---|---|
+| T01 | FOUNDATIONS §3 T01 | Core.T01_graph/decoder/factive | DRAFT/BRIDGE-OPEN | Decoder on realized image, not all observation values; prove no extra knowledge |
+| T02 | FOUNDATIONS §3 T02 | Core.T02_kernel/cells/determined/common | DRAFT/BRIDGE-OPEN | Information cells and all common-good sets unchanged; not just one property |
+| T03 | FOUNDATIONS §3 T03 | Core.T03_selector/finite/choice/certified/certificate_selector | DRAFT/BRIDGE-OPEN | Nonempty realized cells; no extraction from Prop; exact uniform policy and completeness distinction |
+| T04 | FOUNDATIONS §§3–4 | Core.T04_mono/new; Hypergraph.T04_hypergraph/no_singletons | DRAFT/BRIDGE-OPEN | New action iff excluded witness in larger cell; exact hypergraph criterion, singleton obstruction |
+| T05 | FOUNDATIONS §3 T05 | Core.T05 | DRAFT/BRIDGE-OPEN | Same fixed evaluation order and contract throughout; no metric rewriting |
+| T06 | FOUNDATIONS §3 T06 | Core.T06 | DRAFT/BRIDGE-OPEN | Both directions; arbitrary finite family, not only one query |
+| T07 | FOUNDATIONS §3 T07 | Core.T07 | DRAFT/BRIDGE-OPEN | Forward and reverse guarantee where source/target coverage holds; do not infer completeness from one-way abstraction |
+| T08 | FOUNDATIONS §3 T08 | Core.T08_semantic/not_effective/search | DRAFT/BRIDGE-OPEN | Existence ≠ computable selector; fair search only under actual effectiveness hypotheses |
+| T09 | FOUNDATIONS §3 T09 | Core.T09/strength | DRAFT/BRIDGE-OPEN | No global LPO; pointwise stabilization not finite stopping |
+| T10 | FOUNDATIONS §3 T10 | Core.T10_nodup/bound/wf | DRAFT/BRIDGE-OPEN | Distinguish bounded increasing real/rational sequence from well-founded order |
+| T11 | FOUNDATIONS §3 T11 | Models.C04/C05; C16 via T27 | DRAFT/BRIDGE-OPEN | Dedicated general comparison signatures still needed; concrete examples cannot prove implication not stated |
+| T12 | FOUNDATIONS §§3,6 | Core.T12_sound/complete_finite | DRAFT/BRIDGE-OPEN | k=0 base, all realized outcomes; history policy vs memoryless abstraction; empty action alphabet edge case |
+| T13 | FOUNDATIONS §4 | Hypergraph.T13_partition/cover/old | DRAFT/BRIDGE-OPEN | Exact minimum number of new symbols, not sum over old cells |
+| T14 | FOUNDATIONS §4 | Hypergraph.T14_test_cover/private/arity/strength/sharp/countable_failure/compact/realize/realize_edges | DRAFT/BRIDGE-OPEN | Every bound and sharpness; no selector from compactness alone; finite decision for tests |
+| T15 | FOUNDATIONS §5 | Choice.T15_D/F/C/S/chain/compact/countable/finite_image | DRAFT/BRIDGE-OPEN | Four exact iff and chain; compact F=C, countable S=D, finite all; strict examples and no effective conclusion |
+| T16 | FOUNDATIONS §5 | Choice.T16_always/indicators/countable_S | DRAFT/BRIDGE-OPEN | Sufficient indicator condition not necessary; distinguish effective enumeration, semantic existence and stabilization |
+| T17 | FOUNDATIONS §6 | Games.T17_decreasing/stabilizes/stable_at_bound/depth/no_infinite | DRAFT/BRIDGE-OPEN | Every reached safe prefix has successor; infinite strict progress excluded only under rank conditions |
+| T18 | FOUNDATIONS §6 | Games.T18_inner_fixed/outer_fixed/T18/bounded | DRAFT/BRIDGE-OPEN | Büchi progress, not mere safety or arbitrary infinite strict quality; bounds and progress event |
+| T19 | FOUNDATIONS §6 | Games.T19_down | DRAFT/BRIDGE-OPEN | No hidden pointwise assumption for collective H; failure model C11 |
+| T20 | FOUNDATIONS §7 | Dual.T20_pull_injective/descent/all_descend/dual_iso/extensions | DRAFT/BRIDGE-OPEN | All equivalences including restricted subspace, nondegenerate pairing and naturality; graph/weight bridge OPEN |
+| T21 | FOUNDATIONS §7 | Games.T21_horizon; ExactDynamics transfer bridge | DRAFT/BRIDGE-OPEN | Action bijection/translation and all outcomes; exact belief quotient; both horizon and infinite progress |
+| T22 | FOUNDATIONS §8 | Strategic.T22_count/T22 | DRAFT/BRIDGE-OPEN | No vacuous win at dead prefix; bound by strategies and maximal areas; collective exception |
+| T23 | FOUNDATIONS §8 | Repair.T23_exact/recurrence | DRAFT/BRIDGE-OPEN | Static only; all outcomes; optimality and attainment; adaptive vs fixed cost separate |
+| T24 | FOUNDATIONS §9 | Choice.T24/D_kernel/finite | DRAFT/BRIDGE-OPEN | For restricted P require membership of tested indicators; distinguish expressive inclusion and effective realizability |
+| T25 | FOUNDATIONS §9 | Choice.T25_closed/no_D_gain | DRAFT/BRIDGE-OPEN | All accessible initial profile retained, no external info; D not F/C/S unless separate proof |
+| T26 | FOUNDATIONS §9 | Layers.T26_trans/bound | DRAFT/BRIDGE-OPEN | Common fixed Ω and benchmark; independent certificate, no existence of physical mechanism assumed |
+| T27 | FOUNDATIONS §9 | Models.C16; general criteria bridge | DRAFT/BRIDGE-OPEN | All eight combinations, not merely pairwise independence; C17 nontrivial combined model |
+| T28 | REFLEXIVE_TRANSITION §2 | Choice.T28_F_translate/F_atoms/order/strict/C | DRAFT/BRIDGE-OPEN | Complete profile order reduced to F; local C analog; restricted P countermodel; no effective translator without witness |
+| T29 | REFLEXIVE_TRANSITION §3 | Choice.T29_local/compact | DRAFT/BRIDGE-OPEN | New atoms C; preserve C/S/D, F only compact; noncompact first-one example; operational assumptions |
+| T30 | REFLEXIVE_TRANSITION §4 | Synthesis.T30/mono/strict_one/compile_correct | DRAFT/BRIDGE-OPEN | P_b for arbitrary Boolean functions monotone; linear criterion exact; new nonzero parity strict at b=1; full D unchanged |
+| T31 | REFLEXIVE_TRANSITION §5 | Synthesis.T31_stage/budget_nat/ablation | DRAFT/BRIDGE-OPEN | Exact general-price k(na+c), capacity, nonempty M, restricted alphabet injectivity, affine dimension, amortization; nat only currently |
+| T32 | LSM-N01 T32 | GraphRank; ExactDynamics; ChainFactor (bridge not yet typed) | SPEC-ONLY | Actual graph quotient with retained edge IDs; all semantics/invariants iff auxiliary forest under stipulated local conditions |
+| T33 | LSM-N01 T33 | GraphRank.T33_exchange/maximal/greatest/greedy | DRAFT/BRIDGE-OPEN | Greatest iff nonloops forest; prefix realization, distinct-weight uniqueness, nonpositive weight profile; nat draft only |
+| T34 | LSM-N04 T34 | Games.T34_fixed/rank/T34 | DRAFT/BRIDGE-OPEN | Exact public/hidden state, joint constraints, all outcomes; minimal resource, ∞ and stop semantics |
+| T35 | LSM-N01 T35 | GraphRank; ChainFactor; ExactDynamics (bridge not yet typed) | SPEC-ONLY | Exact quotient iff ranks equal, maximal/greatest quotient, hereditary zero defect; exchange only independent generators |
+| T36 | REFLEXIVE_TRANSITION T36 | Synthesis.T36_necessary/rank_lower/extension; LinearAccess specialization | DRAFT/BRIDGE-OPEN | All-prefix equality by one policy; mandatory signature path for minimax; full erasure vs transcript-only; public arbitrary L_i scheduler OPEN |
+| T37 | REFLEXIVE_TRANSITION §7 T37 | LinearAccess.T37_feasible/rank_lower/exact_prefix/accumulate/budget/increment/ablation/two_lower/two_attains/two_budget/signature_factor/minimal_factor/factor_price; F2.two_stage_* | DRAFT/BRIDGE-OPEN | All branch quantifiers, realized path only; no future oracle; exact two-stage lower/attainment; factor operational only under access/price conditions; CE-A/B/C |
+| T38 | LSM-N01 T38 | ChainFactor.T38_cokernel_graph/iso_iff/defects/comp_*; ExactDynamics.T38_relation/semantic_factor/function_factor/trace/policy_trace/horizon/value | DRAFT/BRIDGE-OPEN | Finite dim only; actual vertex/edge chain bridge, both defects, dynamics+certs, packet selection, composition, atomic contract, CE-D |
+| T39 | LSM-N04 T39 | CostGame.T39_history/exact/attains/infinity/prefix_budget/maxplus/ell_step/ell_value | DRAFT/BRIDGE-OPEN | Goal + all collective/admissibility ell-invariant; no branch filtering; exact public-state updates, reserve, unbounded caveats and CE-E |
+| C01 | COUNTERMODELS C01 | Models.C01 | DRAFT/BRIDGE-OPEN | Two worlds incompatible actions, distinct observation repairs; bridge realized cell |
+| C02 | COUNTERMODELS C02 | Models.C02 | DRAFT/BRIDGE-OPEN | Three pairwise compatible domains but triple conflict; minimum two colors, no singleton/pair edge |
+| C03 | COUNTERMODELS C03 | Models.C03 (fragment) | FRAGMENT | Constant observation and arbitrary postprocessing cannot split two worlds; replace trivial equality with full kernel statement |
+| C04 | COUNTERMODELS C04 | Models.C04 | DRAFT/BRIDGE-OPEN | Functional rank grows, loss of determined t; exact source/target models |
+| C05 | COUNTERMODELS C05 | Models.C05 | DRAFT/BRIDGE-OPEN | Epistemic access grows at fixed functionality; use same benchmark |
+| C06 | COUNTERMODELS C06 | Core.T08_semantic/not_effective | DRAFT/BRIDGE-OPEN | Direct instantiate halting selector with finite action encoding; no new undecidability premise |
+| C07 | COUNTERMODELS C07 | Core.T09/strength | DRAFT/BRIDGE-OPEN | Reuse exact VII-C02 stable-but-not-local with local stream_LPO |
+| C08 | COUNTERMODELS C08 | Models.C08 | DRAFT/BRIDGE-OPEN | Strict rational q_n=1−2^-n bounded; no finite termination follows |
+| C09 | COUNTERMODELS C09 | Models.C09 (fragment) | FRAGMENT | Keep/forget identical initial improvement; exact R1,R2,R3 and winning horizon distinction |
+| C10 | COUNTERMODELS C10 | Models.C10 (fragment) | FRAGMENT | Unsound certificate acceptance and metric rewrite not true improvement; encode actual cert/predicate |
+| C11 | COUNTERMODELS C11 | Models.C11 (fragment) | FRAGMENT | One action, collective cap; hereditary, minimal bad size r+1; show transition and local Good |
+| C12 | COUNTERMODELS C12 | Models.C12 | DRAFT/BRIDGE-OPEN | Three worlds, two-step policy codes; pairs compatible, all incompatible; explicit policy area |
+| C13 | COUNTERMODELS C13 | Models.C13 | DRAFT/BRIDGE-OPEN | Four worlds, 3 fixed tests necessary, 2 adaptive suffice; unit-cost value |
+| C14 | COUNTERMODELS C14 | Models.C14_profiles (fragment) | FRAGMENT | Prefix activation, 2^j profiles, memory of prior bit, exact n-j horizon; not synthesis |
+| C15 | COUNTERMODELS C15 | Models.C15 (fragment) | FRAGMENT | Expressive target exists but no legal transition; replace trivial proposition with actual mechanism/profile |
+| C16 | COUNTERMODELS C16 | Models.C16 | DRAFT/BRIDGE-OPEN | Eight independent combinations, explicit functional/structural/epistemic flags |
+| C17 | COUNTERMODELS C17 | OPEN actual graph model | SPEC-ONLY | Square plus two leaves; merge leaves and edges, H1 iso; right relation/readout and nonzero class preserve |
+| C18 | COUNTERMODELS C18 | OPEN stream instantiation | SPEC-ONLY | Full coordinate stream, add has_one; D equal, F/C grow, S via local LPO |
+| C19 | COUNTERMODELS C19 | OPEN restricted benchmark | SPEC-ONLY | P={has_one}, constant vs coordinates: F both empty, S/D differ; restricted benchmark exception |
+| C20 | COUNTERMODELS C20 | Models.C20 | DRAFT/BRIDGE-OPEN | 4-dim parity e1+e2 old 2, new 1; no semantic D gain |
+| C21 | COUNTERMODELS C21 | Models.C21 | DRAFT/BRIDGE-OPEN | 11 candidates initially, 10 next; prices 5/10 at unit costs; actual schedule bridge |
+| C22 | COUNTERMODELS C22 | Models.C22 | DRAFT/BRIDGE-OPEN | B4 impossible, B5 first yes second no, insufficient slots separately |
+| C23 | COUNTERMODELS C23 | OPEN four-cycle graph | SPEC-ONLY | Four maximal forests, no greatest; deleting one edge gives unique greatest |
+| C24 | COUNTERMODELS C24 | Models.C24 (fragment) | FRAGMENT | Collective H requiring ≥2 worlds; exact measurement creates singleton and violates H |
+| C25 | COUNTERMODELS C25 | Models.C25 | DRAFT/BRIDGE-OPEN | Constant observation charges executor, enables progress; exact game vs static redundancy |
+| C26 | COUNTERMODELS C26 | OPEN triangle graph | SPEC-ONLY | Overlapping triangle r_H=r_L=2, redundant generator; exact quotient not matroid on arbitrary lists |
+| C27 | COUNTERMODELS C27 | Models.C27 | DRAFT/BRIDGE-OPEN | Ranks 2,3,3, bits 2,1,0, cost 6; all-traces erasure cost 5 measurements, journal-only insufficient |
+| C28 | COUNTERMODELS C28 + REFLEXIVE_TRANSITION §7 | PriorityModels.C28_single_policy/channel_correct/profile_full/strict/ablation/paths | DRAFT/BRIDGE-OPEN | Explicit binary head, independent θ and x, 2^k profiles, old square + leaf, correct calibration ablation, same policy countably with replenishment; catalog 2^k only fixed full packages |
+| C29 | COUNTERMODELS C29 | PriorityModels.C29 | DRAFT/BRIDGE-OPEN | A1=e1,A2=e2,W1=0,W2=e1+e2: 2 reads rank1; variant e1: early mandatory one read despite prefix rank0 |
+| C30 | COUNTERMODELS C30 | PriorityModels.C30 | DRAFT/BRIDGE-OPEN | Only u of (u,v) needed, unique p=u; no u impossible; both codes good permits zero reads; x independent |
+| C31 | COUNTERMODELS C31 | PriorityModels.C31 | DRAFT/BRIDGE-OPEN | Disjoint edges + square → parallel edges + square → single edge + square; defects +1/−1, composite exact, intermediate not; same H1 but dynamics ablation separately |
+| C32 | COUNTERMODELS C32 | PriorityModels.C32/cheap_dead | DRAFT/BRIDGE-OPEN | Cheap x1 no future info, expensive x1 plus θ read; goal one growth min1, two min4; exact Bellman bridge |
+| C33 | COUNTERMODELS C33 | PriorityModels.C33 | DRAFT/BRIDGE-OPEN | Same posterior and global max2, opposite correlation; future (0,2), maxima 2 vs4; exact trajectory bridge |
+
+## Review fences
+R05-01: T38 requires finite chain dimensions for numeric subtraction, but exact sequence arbitrary dimension. R05-02: T39 Goal and all admissibility/collective/cert conditions must be invariant under per-world max; upper bounds not hidden filters. R05-03: C28 mathematical grammar and fixed-package catalog only. R05-04: diagnostics not reproduced here. R05-05: log historical attribution van Ditmarsch–Kooi, cs/0610093; no frozen-source edit. R05-06: no multi-stage extrapolation, no least operational factor, no infinite policy from separate finite horizons.
+
+CE05-A/B/C/D: exact review countermodels are independent obligations, currently source-level specification; CE05-E has candidate finite model in PriorityModels.v.in, no kernel check. All CE IDs stay separate from C01–33.
+
+Acceptance: reviewer compares quantifiers, scopes, hypotheses, actual model, cost and conclusion with frozen clauses; verify no silent strengthening/weakening. A formal proof of a proper fragment is insufficient. After approval of corrected design and later proof, rocq check and Print Assumptions plus original corpus check. No assertion earns VERIFIED from a diagnostic or Admitted.

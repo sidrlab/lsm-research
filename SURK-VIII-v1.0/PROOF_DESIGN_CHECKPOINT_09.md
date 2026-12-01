@@ -1,0 +1,3 @@
+# PD-09 — integrated registry and handoff
+
+All 72 canonical IDs registered; draft goal and source-specific acceptance entries, constructive profiles, provisional DAG, open obligations and decisions. This is PARTIAL DESIGN, not completed proof project. Explicit gaps in VALIDATION and OBLIGATIONS; all proof obligations open. No new kernel checks. R05-01–06, CE05-A–E, RP05-01–06 mapped separately. Next checkpoint: finish missing signatures and actual source bridges, then independent review. SHA: commit introducing this file.
