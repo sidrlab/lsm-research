@@ -93,8 +93,8 @@ function diagnostic(){
     if(refine!==preserves)refinementMismatches++;
   }
   // C14: every layer on four hidden bits has exactly twice as many profiles as preceding layer.
-  const layerProfiles=Array.from({length:5},(_,j)=>new Set(Array.from({length:16},(_,w)=>w&((1<<j)-1))).size);
-  // C16: independence checked by finite factorization over the four scenarios.
+  const distinctObservationProfiles=Array.from({length:5},(_,j)=>new Set(Array.from({length:16},(_,w)=>w&((1<<j)-1))).size);
+  // C16: structural/epistemic parts of independence checked by finite factorization; functional part analytic over the four scenarios.
   let independenceCases=0,independenceMismatches=0;
   for(let a=0;a<2;a++)for(let b=0;b<2;b++)for(let c=0;c<2;c++){
     const states=Array.from({length:4},(_,i)=>({s:i>>1,t:i&1}));
@@ -102,10 +102,10 @@ function diagnostic(){
     const obs=w=>c?w.t:0;
     const exact=states.every(w=>states.every(v=>repr(w)!==repr(v)||w.s===v.s));
     const knows=states.every(w=>states.every(v=>obs(w)!==obs(v)||w.t===v.t));
-    if(exact!==!!b||knows!==!!c||(a>0)!==!!a)independenceMismatches++;
+    if(exact!==!!b||knows!==!!c)independenceMismatches++;
     independenceCases++;
   }
-  return {models,beliefCases,policyMismatches,downwardMismatches,c12,c13,comparisonCases,refinementMismatches,layerProfiles,independenceCases,independenceMismatches};
+  return {models,beliefCases,policyMismatches,downwardMismatches,c12,c13,comparisonCases,refinementMismatches,distinctObservationProfiles,independenceCases,independenceMismatches};
 }
 const result=diagnostic();
 console.log(JSON.stringify(result,null,2));
