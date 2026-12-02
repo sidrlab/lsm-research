@@ -155,3 +155,7 @@ PD-37 33/33 PASS (1415 constants); PD-38 30/33 FAIL (Boolean scope, two dependen
 
 ## PD-40 delta (OPEN)
 PD-39 31/33 FAIL: unused X in GraphFactors.weight_pull_surjective lacks type; ModelBridges cascaded; canonical CI PASS. Explicit pullback map/typed X, finite labelled histories and concrete C23/C26 combined contract signatures added. See [PD-40](PROOF_DESIGN_CHECKPOINT_40.md). New exact diagnostics, actual T18 finite-profile/policy and VI bridge still required. O-ELAB/O-REUSE and full source audit OPEN; no mechanization.
+
+
+## PD-41 delta (OPEN)
+PD-40 exact diagnostics PASS 33/33, 1555 constants (803 closed-reported, 752 open). PD-41 adds actual T18 profile, W/buchi_win, explicit Good (distinct from progress), terminal/safe/progress reflection and combined candidate contracts. See [PD-41](PROOF_DESIGN_CHECKPOINT_41.md). New exact diagnostics and independent semantic/source audit required. O-ELAB/O-REUSE OPEN. No mechanization.
