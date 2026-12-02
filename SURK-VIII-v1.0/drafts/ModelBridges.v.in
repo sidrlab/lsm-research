@@ -533,6 +533,54 @@ Theorem C23_final_contract (K:Field) X:allowed23 X->
    candidate conjunction, not to proof or source-equivalence closure. *)
 Admitted.
 
+
+(* PD-42: author C23 clauses on the combined semantic contract,
+   not merely the structural/cycle fragment. Generator costs in nat
+   are distinct from arbitrary-field interaction cochains. *)
+Definition maximal_final23 (K:Field)(X:list P23):Prop :=
+ allowed23 X /\ final_contract23 K X /\
+ forall Y,allowed23 Y->final_contract23 K Y->
+ coarse23 X Y->coarse23 Y X.
+Theorem C23_full_maximal (K:Field):
+ (forall p,In p stock23->maximal_final23 K(drop23 p)) /\
+ (forall p q,In p stock23->In q stock23->p<>q->
+   ~same23(drop23 p)(drop23 q)) /\
+ (forall X,maximal_final23 K X->
+   exists p,In p stock23 /\ same23 X(drop23 p)) /\
+ ~ (exists X,allowed23 X /\ final_contract23 K X /\
+      forall Y,allowed23 Y->final_contract23 K Y->coarse23 Y X).
+(* Substitute final_contract iff full on allowed stocks, then C23_actual.
+   Equality and maximality refer to induced quotient equivalence,
+   not list order. *)
+Admitted.
+Definition equal_cost23 (w:nat)(X:list P23):nat :=
+ fold_right(fun _ n=>w+n)0 X.
+Theorem C23_full_equal_positive_optima (K:Field)(w:nat):0<w->
+ (forall X,allowed23 X->final_contract23 K X->
+   (length X=3 <->
+     forall Y,allowed23 Y->final_contract23 K Y->
+       equal_cost23 w Y<=equal_cost23 w X)) /\
+ (forall p,In p stock23->
+   allowed23(drop23 p) /\ final_contract23 K(drop23 p) /\
+   equal_cost23 w(drop23 p)=3*w).
+(* Sum is w*length, strictly increasing at w>0. Every compatible
+   proper subset extends to a triple. Nat is a specialization:
+   arbitrary equal positive additive weights follow by ordered
+   scalar multiplication by naturals; general T33 is separate. *)
+Admitted.
+Definition allowed_deleted23 (p:P23)(X:list P23):Prop :=
+ NoDup X /\ forall q,In q X->In q(drop23 p).
+Theorem C23_full_deleted (K:Field) p:In p stock23->
+ allowed_deleted23 p(drop23 p) /\ final_contract23 K(drop23 p) /\
+ (forall X,allowed_deleted23 p X->
+   final_contract23 K X /\ coarse23 X(drop23 p)) /\
+ (forall X,allowed_deleted23 p X->final_contract23 K X->
+   (forall Y,allowed_deleted23 p Y->final_contract23 K Y->coarse23 Y X)->
+   same23 X(drop23 p)).
+(* The permitted stock is restricted, not the original physical
+   graph. The greatest quotient is unique up to equal_factor. *)
+Admitted.
+
 End Finite23.
 
 
@@ -727,6 +775,24 @@ Theorem C26_final_contract (K:Field) X:allowed26 X->
  (final_contract26 K X<->True).
 (* Compose earlier concrete interfaces. Final refers only to the
    candidate conjunction, not to proof or source-equivalence closure. *)
+Admitted.
+
+
+(* PD-42: complete C26 source clauses on the combined contract. *)
+Theorem C26_full_redundant (K:Field):
+ allowed26 stock26 /\ h26 stock26=2 /\ l26 stock26=2 /\
+ length stock26=3 /\ final_contract26 K stock26 /\
+ (forall X,allowed26 X->final_contract26 K X /\ coarse26 X stock26) /\
+ (forall p,In p stock26->
+   allowed26(drop26 p) /\ length(drop26 p)=2 /\
+   final_contract26 K(drop26 p) /\ same26(drop26 p)stock26) /\
+ (forall X,allowed26 X->final_contract26 K X->
+    (forall Y,allowed26 Y->final_contract26 K Y->coarse26 Y X)->
+     same26 X stock26) /\
+ ~(@GF.disjoint V26 P26 pair26 stock26).
+(* C26_actual and C26_final_contract, mutual coarsening for unique
+   greatest equivalence; third generator changes no quotient.
+   L is a triangle but the actual retained-edge quotient is a star. *)
 Admitted.
 
 End Finite26.
