@@ -1,0 +1,1371 @@
+{
+ "sigs": null,
+ "rows": [
+  {
+   "id": "T01",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 33,
+    "text": "### VIII-T01. Относительное самопознание"
+   },
+   "source_decls": [
+    "Core.T01_graph:51",
+    "Core.T01_decoder:53",
+    "Core.T01_factive:58"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T02",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 37,
+    "text": "### VIII-T02. Отсутствие семантического прироста от одной постобработки"
+   },
+   "source_decls": [
+    "Core.T02_kernel:62",
+    "Core.T02_cells:65",
+    "Core.T02_determined:68",
+    "Core.T02_common:72"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T03",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 41,
+    "text": "### VIII-T03. Точный критерий гарантированного улучшения"
+   },
+   "source_decls": [
+    "Core.T03_selector:77",
+    "Core.T03_necessary:82",
+    "Core.T03_graph:91",
+    "Core.T03_finite:97",
+    "Core.T03_choice:105",
+    "Core.T03_certified:112",
+    "Core.T03_certificate_selector:120"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T04",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 45,
+    "text": "### VIII-T04. Монотонность робастного улучшения и точная цена различимости"
+   },
+   "source_decls": [
+    "Core.T04_mono:131",
+    "Core.T04_new:134",
+    "Hypergraph.T04_hypergraph:43",
+    "Hypergraph.T04_no_singletons:47"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T05",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 53,
+    "text": "### VIII-T05. Композиция сертифицированных улучшений"
+   },
+   "source_decls": [
+    "Core.T05:146"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T06",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 57,
+    "text": "### VIII-T06. Сохранение будущей обучаемости"
+   },
+   "source_decls": [
+    "Core.T06:172"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T07",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 61,
+    "text": "### VIII-T07. Перенос гарантии по представлению"
+   },
+   "source_decls": [
+    "Core.T07:180"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T08",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 65,
+    "text": "### VIII-T08. Существование не гарантирует эффективное обнаружение"
+   },
+   "source_decls": [
+    "Core.T08_semantic:192",
+    "Core.T08_not_effective:196",
+    "Core.T08_search:201"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T09",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 69,
+    "text": "### VIII-T09. Предельная политика не равна удостоверенному решению"
+   },
+   "source_decls": [
+    "Core.T09:207",
+    "Core.T09_strength:209"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T10",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 73,
+    "text": "### VIII-T10. Условия завершения"
+   },
+   "source_decls": [
+    "Core.T10_nodup:151",
+    "Core.T10_bound:155",
+    "Core.T10_wf:160"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T11",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 77,
+    "text": "### VIII-T11. Различие видов улучшения (конкретная независимость — T27)"
+   },
+   "source_decls": [
+    "ModelBridges.T11:9"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T12",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 81,
+    "text": "### VIII-T12. Рефлексивная жизнеспособность: конечный горизонт"
+   },
+   "source_decls": [
+    "Core.T12_sound:229",
+    "Core.T12_complete_finite:234",
+    "Core.T12_optional_finite:249"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T13",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 90,
+    "text": "**VIII-T13 (тройная эквивалентность).** Для разбиения P эквивалентны: (i) гарантированная политика на ячейках P; (ii) ни одна ячейка P не со"
+   },
+   "source_decls": [
+    "Hypergraph.T13_partition:58",
+    "Hypergraph.T13_cover:62",
+    "Hypergraph.T13_minimum:69",
+    "Hypergraph.T13_old:81"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T14",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 92,
+    "text": "**VIII-T14 (ограниченная арность и тесты).** Любое минимальное плохое E имеет |E|≤|U|. Для каждого w∈E при |E|>1 выберем u_w∈I(E\\{w}); u_w∉G"
+   },
+   "source_decls": [
+    "Hypergraph.T14_test_cover:95",
+    "Hypergraph.T14_weighted_budget:111",
+    "Hypergraph.T14_weighted_minimum:120",
+    "Hypergraph.T14_private:140",
+    "Hypergraph.T14_arity:146",
+    "Hypergraph.T14_strength:148",
+    "Hypergraph.T14_sharp:156",
+    "Hypergraph.T14_countable_failure:164",
+    "Hypergraph.T14_compact:176",
+    "Hypergraph.T14_realize:199",
+    "Hypergraph.T14_realize_edges:205"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T15",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 103,
+    "text": "**VIII-T15 (точные критерии выбора).**"
+   },
+   "source_decls": [
+    "Choice.T15_D:30",
+    "Choice.T15_F:32",
+    "Choice.T15_C:35",
+    "Choice.T15_S:43",
+    "Choice.T15_chain:51",
+    "Choice.T15_compact:53",
+    "Choice.T15_countable:55",
+    "Choice.T15_finite_image:59"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T16",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 111,
+    "text": "**VIII-T16 (робастность без полного распознавания).** Никакая из четырёх способностей выбора не требует определения всех Good(w,u) или полно"
+   },
+   "source_decls": [
+    "Choice.T16_always:64",
+    "Choice.T16_indicators:69",
+    "Choice.T16_countable_S:86"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T17",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 118,
+    "text": "**VIII-T17 (локально оптимальная глубина и полная C09).** R_k из VIII-T12 образуют убывающую цепочку: R1⊆R0=H; индукция монотонностью предоп"
+   },
+   "source_decls": [
+    "Games.T17_decreasing:54",
+    "Games.T17_stabilizes:57",
+    "Games.T17_stable_at_bound:59",
+    "Games.T17_depth:63",
+    "Games.T17_no_infinite:110"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T18",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 122,
+    "text": "**VIII-T18 (прогресс без противоречия с T10).** Дополнительный профиль: конечное множество информационных состояний, непустые наблюдаемые ве"
+   },
+   "source_decls": [
+    "Games.T18_inner_fixed:87",
+    "Games.T18_outer_fixed:90",
+    "Games.T18:92",
+    "Games.T18_bounded:127"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T19",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 126,
+    "text": "**VIII-T19 (динамический гиперграф на фиксированном горизонте).** Для данного множества допустимых исходных ячеек D и горизонта k, класс про"
+   },
+   "source_decls": [
+    "Games.T19_down:194"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T20",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 133,
+    "text": "**VIII-T20 (точные линейные условия).** (a) φ^* инъективно iff φ_* сюръективно: ядро φ^* — аннулятор im φ_*. (b) Старый класс [F] допускает "
+   },
+   "source_decls": [
+    "Dual.T20_pull_injective:34",
+    "Dual.T20_descent:37",
+    "Dual.T20_all_descend:43",
+    "Dual.T20_dual_iso:47",
+    "Dual.T20_extensions:52"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T21",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 137,
+    "text": "**VIII-T21 (достаточный динамический перенос, не LSM-N01 в целом).** Пусть f_D сюръективно отображает информационные состояния, H=f_D^{-1}(H"
+   },
+   "source_decls": [
+    "Games.T21_horizon:220",
+    "Games.T21_buchi_iter:241"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T22",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 141,
+    "text": "**VIII-T22. Стратегический гиперграф, точное покрытие горизонта.** Фиксируем конечные множества фактических состояний W, кодов U≠∅ и общих н"
+   },
+   "source_decls": [
+    "Strategic.T22_count:46",
+    "Strategic.T22:54"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T23",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 158,
+    "text": "**VIII-T23. Оптимальный адаптивный ремонт наблюдения.** В фиксированной конечной статической начальной области D, перед динамическим улучшен"
+   },
+   "source_decls": [
+    "Repair.T23_exact:48",
+    "Repair.T23_recurrence:56"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T24",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 174,
+    "text": "**VIII-T24. Эквивалентность роста выразимости и универсального роста способности выбора (конечные действия).** Пусть P=2^Ω, X∈{F,C,S,D}, A,B"
+   },
+   "source_decls": [
+    "Choice.T24:99",
+    "Choice.T24_D_kernel:109",
+    "Choice.T24_finite:113"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T25",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 183,
+    "text": "**VIII-T25. Барьер замкнутой постобработки.** Пусть эталонное состояние ω фиксировано, начальный наблюдательный профиль e_A(ω) — вся исходна"
+   },
+   "source_decls": [
+    "Choice.T25_closed:152",
+    "Choice.T25_no_D_gain:155",
+    "Choice.T25_finite_family:191"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T26",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 187,
+    "text": "**VIII-T26. Достижимость рефлексивного перехода и границы H10-L.** В динамической модели T12 конфигурация m входит в фактическое состояние. "
+   },
+   "source_decls": [
+    "Layers.T26_trans:23",
+    "Layers.T26_bound:39"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T27",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 193,
+    "text": "**VIII-T27. Разделение критериев и связь с LSM-N01.** Три компонента сравнения должны быть независимы по смыслу: (a) строгое функциональное "
+   },
+   "source_decls": [
+    "ModelBridges.T27:15",
+    "ModelBridges.T27_epistemic_expansion:127"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T28",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 241,
+    "text": "### 2. VIII-T28 — редукция порядка полного профиля"
+   },
+   "source_decls": [
+    "Choice.T28_F_translate:121",
+    "Choice.T28_F_atoms:126",
+    "Choice.T28_order:131",
+    "Choice.T28_strict:135",
+    "Choice.T28_C:138"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T29",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 247,
+    "text": "### 3. VIII-T29 — барьер тотального замкнутого конструктора"
+   },
+   "source_decls": [
+    "Choice.T29_local:178",
+    "Choice.T29_compact:180",
+    "Choice.T29_family_atoms:204",
+    "Choice.T29_family:213"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T30",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 253,
+    "text": "### 4. VIII-T30 — теорема о синтезируемом измерительном интерфейсе"
+   },
+   "source_decls": [
+    "Synthesis.T30:26",
+    "Synthesis.T30_mono:30",
+    "Synthesis.T30_strict_one:33"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T31",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 263,
+    "text": "### 5. VIII-T31 — необходимое знание, синтез, рекурсия и точная граница"
+   },
+   "source_decls": [
+    "SequentialSynthesis.T31_budget_general:24",
+    "SequentialSynthesis.T31_restricted:43",
+    "SequentialSynthesis.T31_posterior_singleton:50",
+    "SequentialSynthesis.T31_affine:57",
+    "SequentialSynthesis.T31_evaluation_minimum:69",
+    "SequentialSynthesis.T31_amortization_nat:76",
+    "Synthesis.T31_stage:71",
+    "Synthesis.T31_budget_nat:93",
+    "Synthesis.T31_ablation:101"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T32",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 306,
+    "text": "### VIII-T32 — точная матроидная редукция совместимого сжатия"
+   },
+   "source_decls": [
+    "GraphFactors.T32_component_forest_bridge:128",
+    "GraphFactors.T32:182",
+    "GraphFactors.T32_full_local:619"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T33",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 316,
+    "text": "### VIII-T33 — существование, достижимость, оптимальность"
+   },
+   "source_decls": [
+    "GraphFactors.T33_component_rank_bridge:122",
+    "GraphRank.T33_exchange:35",
+    "GraphRank.T33_maximal:42",
+    "GraphRank.T33_greatest:44",
+    "GraphRank.T33_extension:56",
+    "GraphRank.T33_prefix:60",
+    "GraphRank.T33_greedy:69",
+    "GraphRank.T33_greedy_unique:74",
+    "GraphRank.T33_signed:91",
+    "GraphRank.T33_ordered_positive:130",
+    "GraphRank.T33_ordered_unique:137",
+    "GraphRank.T33_ordered_signed:146"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T34",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 348,
+    "text": "### VIII-T34 — динамическая ресурсная семантика"
+   },
+   "source_decls": [
+    "Games.T34_fixed:151",
+    "Games.T34_rank:155",
+    "Games.T34:171",
+    "Games.T34_goal_stop:173"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T35",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 323,
+    "text": "### VIII-T35 — пересекающиеся локально стабильные склейки: точный дефект ранга"
+   },
+   "source_decls": [
+    "GraphFactors.T35:185",
+    "GraphFactors.T35_prefix:187",
+    "GraphFactors.T35_maximal:193",
+    "GraphFactors.T35_greatest:196",
+    "GraphFactors.T35_greatest_is_M0:200",
+    "GraphFactors.T35_perspective:203",
+    "GraphFactors.T35_independent:206",
+    "GraphFactors.T35_full_local:612",
+    "GraphFactors.T35_full_certified:674",
+    "GraphFactors.T35_full_prefix:751",
+    "GraphFactors.T35_full_maximal:763",
+    "GraphFactors.T35_full_extension:767",
+    "GraphFactors.T35_full_greatest:776",
+    "GraphFactors.T35_full_greatest_is_M0:780"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T36",
+   "author": {
+    "file": "FOUNDATIONS.md",
+    "line": 280,
+    "text": "### VIII-T36 — закон повторного использования знания при последовательном синтезе"
+   },
+   "source_decls": [
+    "SequentialSynthesis.T36_prefix_lower:160",
+    "SequentialSynthesis.T36_prefix_exact:191",
+    "SequentialSynthesis.T36_price_exact:209",
+    "SequentialSynthesis.T36_mandatory_minimax:237",
+    "SequentialSynthesis.T36_mount_bridge:259",
+    "Synthesis.T36_necessary:115",
+    "Synthesis.T36_rank_lower:121",
+    "Synthesis.T36_extension:126"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T37",
+   "author": {
+    "file": "REFLEXIVE_TRANSITION.md",
+    "line": 81,
+    "text": "### VIII-T37. Точный критерий рефлексивного продолжения и ранговая цена"
+   },
+   "source_decls": [
+    "LinearAccess.T37_feasible:138",
+    "LinearAccess.T37_rank_lower:146",
+    "LinearAccess.T37_exact_prefix:150",
+    "LinearAccess.T37_accumulate:154",
+    "LinearAccess.T37_budget:167",
+    "LinearAccess.T37_increment:172",
+    "LinearAccess.T37_ablation:182",
+    "LinearAccess.T37_two_lower:198",
+    "LinearAccess.T37_two_attains:201",
+    "LinearAccess.T37_two_budget:211",
+    "LinearAccess.T37_signature_factor:222",
+    "LinearAccess.T37_minimal_factor:225",
+    "LinearAccess.T37_factor_price:231",
+    "LinearAccess.T37_physical_feasibility:375"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T38",
+   "author": {
+    "file": "LSM-N01.md",
+    "line": 55,
+    "text": "## VIII-T38. Два дефекта, точный пакет и сохранение продолжений"
+   },
+   "source_decls": [
+    "ChainFactor.T38_cokernel_graph:56",
+    "ChainFactor.T38_iso_iff:60",
+    "ChainFactor.T38_defects:65",
+    "ChainFactor.T38_dimensions_exist:79",
+    "ChainFactor.T38_comp_kernel:122",
+    "ChainFactor.T38_comp_coker:127",
+    "ChainFactor.T38_comp_iso:133",
+    "EdgePackets.T38_packet_exists:29",
+    "EdgePackets.T38_packet_basis:32",
+    "EdgePackets.T38_packet_optimum:45",
+    "ExactDynamics.T38_relation:16",
+    "ExactDynamics.T38_relation_unique:21",
+    "ExactDynamics.T38_semantic_factor:47",
+    "ExactDynamics.T38_function_factor:56",
+    "ExactDynamics.T38_trace:70",
+    "ExactDynamics.T38_policy_trace:78",
+    "ExactDynamics.T38_horizon:98",
+    "ExactDynamics.T38_value:134",
+    "GraphChainBridge.T38_joint_exact:94",
+    "GraphChainBridge.T38_joint_finite:102"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "T39",
+   "author": {
+    "file": "LSM-N04.md",
+    "line": 27,
+    "text": "## VIII-T39. Совместная цена при изменяемых действиях и ненаблюдаемом расходе"
+   },
+   "source_decls": [
+    "CostGame.T39_history:62",
+    "CostGame.T39_exact:107",
+    "CostGame.T39_attains:119",
+    "CostGame.T39_infinity:123",
+    "CostGame.T39_prefix_budget:129",
+    "CostGame.T39_maxplus:178",
+    "CostGame.T39_ell_step:181",
+    "CostGame.T39_ell_value:184",
+    "CostGame.T39_history_optimum:247",
+    "CostGame.T39_all_prefix_budget:261",
+    "CostGame.T39_initial_threshold:265",
+    "CostGame.T39_observed_residual:299",
+    "CostGame.T39_unbounded_conditional:322"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C01",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 5,
+    "text": "C01 (T03): B={a,b}, U={u,v}, G(a)={u}, G(b)={v}; наблюдение постоянно. В каждом мире есть улучшение, общего нет. Различающий тест восстанавл"
+   },
+   "source_decls": [
+    "EarlyModels.C01_cells:21",
+    "Models.C01:9"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C02",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 7,
+    "text": "C02 (T04): три мира a,b,c, три действия 1,2,3; G(a)={1,2}, G(b)={2,3}, G(c)={1,3}. Каждая пара совместима, тройка нет. Попарный граф несовме"
+   },
+   "source_decls": [
+    "EarlyModels.C02_actual_hypergraph:27",
+    "Models.C02:14"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C03",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 9,
+    "text": "C03 (T02): два мира и постоянное o; добавление h(o) не разделяет миры при любом h. Истинный дополнительный тест может разделить. Вычислитель"
+   },
+   "source_decls": [
+    "EarlyModels.C03_kernel:36",
+    "Models.C03:18"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C04",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 11,
+    "text": "C04 (T06/T11): два мира с целью t∈{0,1} и наблюдением o=t. Замена наблюдателя на константу при повышении фиксированной функциональной оценки"
+   },
+   "source_decls": [
+    "EarlyModels.C04_fixed:58",
+    "Models.C04:24"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C05",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 13,
+    "text": "C05 (T11): переход от постоянного наблюдения к инъективному различает миры, но если Q постоянно, строгого функционального улучшения нет. Это"
+   },
+   "source_decls": [
+    "EarlyModels.C05_fixed:63",
+    "Models.C05:27"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C06",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 15,
+    "text": "C06 (T08): единственный правильный бит — характеристическая функция проблемы остановки. Семантический селектор существует классически, вычис"
+   },
+   "source_decls": [
+    "ModelBridges.C06:23"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C07",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 17,
+    "text": "C07 (T09): вопрос о наличии единицы на двоичном потоке. Префиксный ответ на нулевом потоке стабилен, но не удостоверим конечным наблюдением."
+   },
+   "source_decls": [
+    "ModelBridges.C07:27"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C08",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 19,
+    "text": "C08 (T10): q_n=1−2^{-n}, n≥0, строго растёт, ограничен и не завершается."
+   },
+   "source_decls": [
+    "Models.C08:32"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C09",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 21,
+    "text": "C09 (T12/T17): начальные состояния (b,0,start), b∈{0,1}, общий символ *. keep переводит в (b,1,seen), наблюдение b; blind — в (b,1,blind), н"
+   },
+   "source_decls": [
+    "EarlyModels.C09_actual_updates:89",
+    "EarlyModels.C09_exact:95",
+    "Models.C09:51"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C10",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 23,
+    "text": "C10 (D04): сертификат проверяется предикатом, принимающим всё; при ложном Good получаем принятую ложную гарантию. Независимость проверяющего"
+   },
+   "source_decls": [
+    "EarlyModels.C10_unsound:111",
+    "Models.C10:57"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C11",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 27,
+    "text": "C11 (T19/T22): r+1 начальных состояний (b,0) и одно действие u:(b,0)→(b,1), наблюдение постоянно, Q=q. H включает все непустые начальные обл"
+   },
+   "source_decls": [
+    "EarlyModels.C11_exact:134",
+    "EarlyModels.C11_singletons:144",
+    "EarlyModels.C11_next_worlds:148",
+    "Models.C11:61"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C12",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 29,
+    "text": "C12 (T22): начальные состояния a,b,c, Q=0; оба кода 0,1 ведут в Q=1, сохраняя имя исходного состояния и добавляя метку первого кода. Наблюде"
+   },
+   "source_decls": [
+    "EarlyModels.C12_horizon:173",
+    "Models.C12:74"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C13",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 39,
+    "text": "C13 (T23): четыре состояния a0,a1,b0,b1, каждому соответствует уникальное допустимое действие. Три бинарных теста: принадлежность b-группе, "
+   },
+   "source_decls": [
+    "EarlyModels.C13_actual_value:202",
+    "Models.C13:85"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C14",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 41,
+    "text": "C14 (T26, положительная модель H10-L): Ω={0,1}^n, m_j активирует первые j координат, j=0,…,n. Из j=0 код enable активирует первый канал. Из "
+   },
+   "source_decls": [
+    "EarlyModels.C14_profiles_exact:217",
+    "EarlyModels.C14_growth:224",
+    "EarlyModels.C14_actual_horizon:254",
+    "EarlyModels.C14_actual_selector:257",
+    "Models.C14_profiles:91"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C15",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 43,
+    "text": "C15 (T26): те же эталонные вопросы и мыслимые конфигурации m0,m1 с K0⊊K1, но ни одного допустимого перехода m0→m1. Рост возможной выразимост"
+   },
+   "source_decls": [
+    "EarlyModels.C15_unreachable:269",
+    "Models.C15:98"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C16",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 45,
+    "text": "C16 (T27): Ω={(s,t):s,t∈2}. Начальное представление (s,t), наблюдение t, Q0=0. Каждая из восьми модификаций задаётся (a,b,c)∈2³: функциональ"
+   },
+   "source_decls": [
+    "Models.C16:108"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C17",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 47,
+    "text": "C17 (T27, положительная модель N01): двудольный квадрат плюс два листа a2,a3, каждый соединён с b0. Склеить листья в a*. Граф 6→5 рёбер; цик"
+   },
+   "source_decls": [
+    "ModelBridges.C17_labels:39",
+    "ModelBridges.C17:63",
+    "ModelBridges.C17_weight:84",
+    "ModelBridges.C17_phase:108",
+    "ModelBridges.C17_leaf_distinction_impossible:122"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C18",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 49,
+    "text": "C18 (T24/T25): на полном пространстве двоичных потоков старые тесты — координаты, новый тест p=«встречается единица». p∈S_A\\C_A в классическ"
+   },
+   "source_decls": [
+    "ModelBridges.C18:139"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C19",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 60,
+    "text": "C19 (ограниченный P): Ω=2^N, P={exists1}, A постоянный, B координатный. F-профили равны и пусты на P, S и D различны: конечный префикс нулей"
+   },
+   "source_decls": [
+    "ModelBridges.C19:144"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C20",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 62,
+    "text": "C20 (ресурсный рост без семантического роста): Ω=F₂^4, S={e_i}, добавить v=e₁+e₂ через XOR-схему. Один старый запрос не определяет v, два до"
+   },
+   "source_decls": [
+    "Models.C20:116"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C21",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 64,
+    "text": "C21 (калибровка необходима): n=4, k=1, 11 возможных ненулевых неединичных коэффициентов; 3 двоичных запроса дают ≤8 листьев, 4 базисных дост"
+   },
+   "source_decls": [
+    "Models.C21:121"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C22",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 66,
+    "text": "C22 (ресурсный тупик): тот же C21, остаток 4 или нет свободного слота, семантическая возможность синтеза есть, гарантированного первого пере"
+   },
+   "source_decls": [
+    "Models.C22:125"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C23",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 68,
+    "text": "C23 (неединственность совместимого фактора): CE06, четыре исходные компоненты; вспомогательный L — цикл из четырёх рёбер. Любые три пары скл"
+   },
+   "source_decls": [
+    "ModelBridges.C23:158",
+    "ModelBridges.C23_disjoint:235",
+    "ModelBridges.C23_actual_ranks:237",
+    "ModelBridges.C23_actual:243",
+    "ModelBridges.C23_optimal:256",
+    "ModelBridges.C23_deleted_stock:260",
+    "ModelBridges.C23_finite_semantics:359",
+    "ModelBridges.C23_game_transfer:386",
+    "ModelBridges.C23_trace_transfer:414",
+    "ModelBridges.C23_weight_bridge:429",
+    "ModelBridges.C23_contract:444",
+    "ModelBridges.C23_actual_buchi:479",
+    "ModelBridges.C23_metadata:501",
+    "ModelBridges.C23_good_horizon:512",
+    "ModelBridges.C23_final_contract:530",
+    "ModelBridges.C23_full_maximal:544",
+    "ModelBridges.C23_full_equal_positive_optima:558",
+    "ModelBridges.C23_full_deleted:573",
+    "ModelBridges.C23_generic_mask_iso:633",
+    "ModelBridges.C23_generic_semantic_bridge:641",
+    "ModelBridges.C23_generic_full_bridge:668",
+    "ModelBridges.C23_generic_ordered_optima:689"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C24",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 70,
+    "text": "C24 (коллективный контракт): H(D)=|D|≥2 до смены фазы; одно измерение с singleton posterior нарушает H, хотя информативно. Необходимость зна"
+   },
+   "source_decls": [
+    "LateModels.C24_actual:29",
+    "Models.C24:131"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C25",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 72,
+    "text": "C25 (динамический тест): постоянный символ, но действие переводит выключенный исполнитель в готовый. Без него единственный progress непримен"
+   },
+   "source_decls": [
+    "LateModels.C25_dynamic:76",
+    "Models.C25:136"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C26",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 74,
+    "text": "C26 (избыточная пара): три разные компоненты G, по одной отмеченной вершине одной доли; M — все три пары, постоянные метки, тождественная ди"
+   },
+   "source_decls": [
+    "ModelBridges.C26:174",
+    "ModelBridges.C26_overlapping:320",
+    "ModelBridges.C26_actual_ranks:322",
+    "ModelBridges.C26_actual:326",
+    "ModelBridges.C26_finite_semantics:724",
+    "ModelBridges.C26_game_transfer:751",
+    "ModelBridges.C26_trace_transfer:779",
+    "ModelBridges.C26_weight_bridge:794",
+    "ModelBridges.C26_contract:809",
+    "ModelBridges.C26_actual_buchi:844",
+    "ModelBridges.C26_metadata:866",
+    "ModelBridges.C26_good_horizon:877",
+    "ModelBridges.C26_final_contract:895",
+    "ModelBridges.C26_full_redundant:903",
+    "ModelBridges.C26_generic_mask_iso:968",
+    "ModelBridges.C26_generic_semantic_bridge:976",
+    "ModelBridges.C26_generic_full_bridge:1003"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C27",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 76,
+    "text": "C27 (повторное использование): пример T36, r=(2,3,3), всего 3 калибровочных бита для трёх строгих подъёмов P₁. При цене запроса a=1, каждой "
+   },
+   "source_decls": [
+    "LateModels.C27_fresh_stage:108",
+    "LateModels.C27_all_trace_erasure:117",
+    "LateModels.C27_readable_code:136",
+    "LateModels.C27_reference:148",
+    "Models.C27:143"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C28",
+   "author": {
+    "file": "REFLEXIVE_TRANSITION.md",
+    "line": 128,
+    "text": "### C28. Построенный канал является источником следующего структурного знания"
+   },
+   "source_decls": [
+    "C28Operational.C28_single_infinite:117",
+    "C28Operational.C28_finite:121",
+    "C28Operational.C28_read_lower:130",
+    "C28Operational.C28_independent_toggle:136",
+    "C28Operational.C28_ablation:141",
+    "C28Operational.C28_dependent:150",
+    "C28Operational.C28_mount_correct:159",
+    "C28Operational.C28_strict:163",
+    "C28Operational.C28_profiles:167",
+    "C28Operational.C28_catalog:174",
+    "C28Operational.C28_budget:192",
+    "C28Operational.C28_odd_prefix:208",
+    "C28Operational.C28_supply_explicit:212",
+    "C28Operational.C28_replenished:219",
+    "C28Semantic.C28_semantic_lower:18",
+    "C28Semantic.C28_semantic_ablation:28",
+    "C28Semantic.C28_realized_finite:37",
+    "C28Semantic.C28_kernel_refines:42",
+    "C28Semantic.C28_profile_growth:47",
+    "FiniteSupport.C28_H1:134",
+    "PriorityModels.C28_single_policy:38",
+    "PriorityModels.C28_channel_correct:45",
+    "PriorityModels.C28_profile_full:48",
+    "PriorityModels.C28_strict:52",
+    "PriorityModels.C28_ablation:58",
+    "PriorityModels.C28_paths:70"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C29",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 84,
+    "text": "### C29. Утрата направления и обязательное заблаговременное измерение"
+   },
+   "source_decls": [
+    "AccessRegression.C29_sum_upper:153",
+    "AccessRegression.C29_sum_lower:158",
+    "AccessRegression.C29_early_only:162",
+    "PriorityModels.C29:76"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C30",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 88,
+    "text": "### C30. Для монтажа может быть достаточно собственного свойства структуры"
+   },
+   "source_decls": [
+    "AccessRegression.C30_exact:179",
+    "AccessRegression.C30_alternative:187",
+    "PriorityModels.C30:85"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C31",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 92,
+    "text": "### C31. Точный пакет с промежуточным дефектом"
+   },
+   "source_decls": [
+    "C31Graph.C31_cycle0:52",
+    "C31Graph.C31_cycle1:55",
+    "C31Graph.C31_cycle2:58",
+    "C31Graph.C31_first_defect:61",
+    "C31Graph.C31_second_defect:67",
+    "C31Graph.C31_composite_exact:74",
+    "PriorityModels.C31:99"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C32",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 98,
+    "text": "### C32. Самая дешёвая первая сборка может лишить будущего"
+   },
+   "source_decls": [
+    "CostModels.C32_actions_complete:54",
+    "CostModels.C32_cheap_no_second:56",
+    "CostModels.C32_value_one:59",
+    "CostModels.C32_value_two:61",
+    "CostModels.C32_action_limit:63",
+    "CostModels.C32_profile_equal:69",
+    "CostModels.C32_profile_growth:72",
+    "PriorityModels.C32_cheap_dead:121",
+    "PriorityModels.C32:123"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "C33",
+   "author": {
+    "file": "COUNTERMODELS.md",
+    "line": 102,
+    "text": "### C33. Старый расход должен оставаться связанным с фактическим миром"
+   },
+   "source_decls": [
+    "CostModels.C33_actions_complete:114",
+    "CostModels.C33_reached:116",
+    "CostModels.C33_values:121",
+    "PriorityModels.C33:135"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "CE05-A",
+   "author": {
+    "file": "VALIDATION.md",
+    "line": 113,
+    "text": "| CE05-A | AccessRegression.Finite.CE05_A_* | Individual trace rank 2 vs one public policy minimax 3 |"
+   },
+   "source_decls": [
+    "AccessRegression.CE05_A_offline_policy:102",
+    "AccessRegression.CE05_A_common_upper:109",
+    "AccessRegression.CE05_A_common_lower:114",
+    "AccessRegression.CE05_A_minimax:124",
+    "ReviewModels.CE05_A_offline:13",
+    "ReviewModels.CE05_A_early:19",
+    "ReviewModels.CE05_A_replay:23"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "CE05-B",
+   "author": {
+    "file": "VALIDATION.md",
+    "line": 114,
+    "text": "| CE05-B | ReviewModels.CE05_B_* | Two incomparable minimum-size operational factors; no least |"
+   },
+   "source_decls": [
+    "ReviewModels.CE05_B:35",
+    "ReviewModels.CE05_B_minimal:39",
+    "ReviewModels.CE05_B_no_least:41"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "CE05-C",
+   "author": {
+    "file": "VALIDATION.md",
+    "line": 115,
+    "text": "| CE05-C | AccessRegression.Countable.CE05_C_* | Each finite horizon vs one policy with every finite prefix |"
+   },
+   "source_decls": [
+    "AccessRegression.CE05_C_every_finite:219",
+    "AccessRegression.CE05_C_no_single_policy:222",
+    "AccessRegression.CE05_C_separation:233",
+    "ReviewModels.CE05_C_finite:52",
+    "ReviewModels.CE05_C_missed:56"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "CE05-D",
+   "author": {
+    "file": "VALIDATION.md",
+    "line": 116,
+    "text": "| CE05-D | VIII_ReviewD.CE05_D_* (FiniteSupport) | Equal countably infinite basis sizes with nonzero lost cycle |"
+   },
+   "source_decls": [
+    "FiniteSupport.CE05_D_commute:88",
+    "FiniteSupport.CE05_D_A_basis:91",
+    "FiniteSupport.CE05_D_C_basis:97",
+    "FiniteSupport.CE05_D_lost:108"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  },
+  {
+   "id": "CE05-E",
+   "author": {
+    "file": "VALIDATION.md",
+    "line": 117,
+    "text": "| CE05-E | CostModels.CE05_E_value | Equal ell, unequal Goal and J_0 |"
+   },
+   "source_decls": [
+    "CostModels.CE05_E_value:150",
+    "PriorityModels.CE05_E:145"
+   ],
+   "machine": null,
+   "C1": true,
+   "C2": null
+  }
+ ]
+}
