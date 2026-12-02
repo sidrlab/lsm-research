@@ -2,7 +2,7 @@
    Finite graph examples use actual coefficients, not only Betti numbers. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
 From SURKVII Require Import Semantics Language Levels C02 Streams Machine Jump.
-Require Import Core Models Choice Linear ExactDynamics GraphFactors Games.
+Require Import Core Models Choice Linear ExactDynamics GraphFactors Games GraphRank.
 Import ListNotations VIII_Linear.
 Module VIII_ModelBridges.
 (* T11 is two separations, not independence of arbitrary three orders. *)
@@ -674,6 +674,33 @@ Theorem C23_generic_full_bridge (K:Field) X:allowed23 X->
    For the concrete model all other clauses are realized independently
    by identity transitions and constant local labels. *)
 Admitted.
+
+
+(* PD-47: the full generic C23 contract and the same ordered additive
+   weight interface as T33. This is not a cost monoid with max as sum. *)
+Section OrderedC23.
+Context {W:Type}.
+Variable wz:W.
+Variable wadd:W->W->W.
+Variable wle:W->W->Prop.
+Variable w:W.
+Definition equal_ordered23 (X:list P23):W :=
+ fold_right(fun _ s=>wadd w s)wz X.
+Theorem C23_generic_ordered_optima (K:Field)
+ (laws:@VIII_GraphRank.WeightLaws W wz wadd wle)
+ (positive:@VIII_GraphRank.wstrict W wle wz w):
+ (forall X,allowed23 X->generic_full23 K X->
+   (length X=3 <->
+     forall Y,allowed23 Y->generic_full23 K Y->
+       wle(equal_ordered23 Y)(equal_ordered23 X))) /\
+ (forall p,In p stock23->
+   allowed23(drop23 p) /\ generic_full23 K(drop23 p) /\
+   equal_ordered23(drop23 p)=wadd w(wadd w(wadd w wz))).
+(* Convert to the actual generic full bridge and rank criterion.
+   Three generators form every maximum; strict translation gives
+   strict increase of the n-fold sum, independent of field K. *)
+Admitted.
+End OrderedC23.
 
 End Finite23.
 
