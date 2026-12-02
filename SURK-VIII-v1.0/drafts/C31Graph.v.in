@@ -131,8 +131,10 @@ Lemma g2_add a b:g2f(padd a b)=fadd K(g2f a)(g2f b).
 Admitted.
 Lemma g2_scale c a:g2f(psm c a)=fmul K c(g2f a).
 Admitted.
-Definition g1c:Hom Kline Kpair:={| app:=g1f; app_zero:=g1_zero; app_add:=g1_add; app_scale:=g1_scale |}.
-Definition g2c:Hom Kpair Kline:={| app:=g2f; app_zero:=g2_zero; app_add:=g2_add; app_scale:=g2_scale |}.
+(* Explicit constructor: record syntax does not propagate the implicit
+   spaces of Hom into the app field (run 46932643756, C31Graph:134). *)
+Definition g1c:Hom Kline Kpair:=@Build_Hom K Kline Kpair g1f g1_zero g1_add g1_scale.
+Definition g2c:Hom Kpair Kline:=@Build_Hom K Kpair Kline g2f g2_zero g2_add g2_scale.
 (* Chart compatibility: the coordinate maps commute with the actual
    inclusion of cycle spaces and with push (coefficientwise equality).
    Defects: step 1 has ker 0 and cokernel dim 1 (d+ = 1, d- = 0); step 2
