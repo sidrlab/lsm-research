@@ -188,3 +188,6 @@ Diagnostic 46782456495: 25/33 draft modules elaborate with holes; two primary fa
 
 ## PD-31 delta (OPEN)
 Diagnostic 46783084408: 28/33 elaborate with holes, 3 primary failures, 2 blocked imports. Candidate type/import corrections in ModelBridges, CostModels, C28Operational. Generalized signatures/assumptions and natural/rational transport audit outstanding. O-ELAB/O-REUSE OPEN.
+
+## PD-32 delta (OPEN)
+Diagnostic 46786572622: 30/33 elaborate with holes, 2 primary failures, 1 blocked import. Candidate fixes: universe-polymorphic SequentialSynthesis (NatCost instantiation in LateModels), explicit Eval carrier for C28_profiles. Re-elaborate all dependent declarations and inspect generalized types/assumptions. No proof closure.

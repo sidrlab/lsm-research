@@ -4,6 +4,9 @@
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
 Require Import F2 Synthesis Cost.
 Import ListNotations VIII_F2 VIII_Synthesis VIII_Cost.
+(* The shared Cost carrier is universe-polymorphic. Keep the generic
+   consumers polymorphic so the concrete NatCost at Set can instantiate them. *)
+Set Universe Polymorphism.
 Module VIII_SequentialSynthesis.
 
 (* T31: same stage tree and adversarial target schedule, general additive cost.

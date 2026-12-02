@@ -165,8 +165,8 @@ Theorem C28_strict theta k :
  map x(visited theta(S k))<>map y(visited theta(S k)).
 Admitted.
 Theorem C28_profiles theta k :
- (forall x,length(map x(visited theta k))=k) /\
- (forall w,length w=k->exists x:Eval,map x(visited theta k)=w).
+ (forall x:Eval,length(map x(visited theta k))=k) /\
+ (forall w:list bool,length w=k->exists x:Eval,map x(visited theta k)=w).
 (* words cardinality 2^k; finite realized profile allows VII t02_finite_image
    to identify F/C/S/D, even when Eval is infinite. Old θ knowledge is
    a constant in fixed θ evaluation and does not refine x. *)
