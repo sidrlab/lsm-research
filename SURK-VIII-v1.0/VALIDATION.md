@@ -147,3 +147,7 @@ PD-36 diagnostic 46792253020 PASS (33/33, 1397 constants, 738 closed-reported, 6
 
 ## PD-38 delta (OPEN)
 Finite canonical mask carrier, exact finite post/next candidate signatures and actual q23/q26 identity/certificate instantiation added; see [PD-38](PROOF_DESIGN_CHECKPOINT_38.md). Prior CI in progress at inspection. New exact snapshot CI required. Game/trace/weight-class bridge, O-ELAB/O-REUSE and full clause audit remain OPEN. No mechanization.
+
+
+## PD-39 delta (OPEN)
+PD-37 33/33 PASS (1415 constants); PD-38 30/33 FAIL (Boolean scope, two dependency cascades). Candidate scope repair, concrete Games horizon/iteration interfaces and retained-edge cycle/cochain pairing bridge; see [PD-39](PROOF_DESIGN_CHECKPOINT_39.md). Exact diagnostics and finite game/trace/VI bridge completion pending. O-ELAB/O-REUSE and 72-ID audit OPEN. No mechanization.

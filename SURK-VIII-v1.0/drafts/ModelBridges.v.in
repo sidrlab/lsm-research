@@ -2,7 +2,7 @@
    Finite graph examples use actual coefficients, not only Betti numbers. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
 From SURKVII Require Import Semantics Language Levels C02 Streams Machine Jump.
-Require Import Core Models Choice Linear ExactDynamics GraphFactors.
+Require Import Core Models Choice Linear ExactDynamics GraphFactors Games.
 Import ListNotations VIII_Linear.
 Module VIII_ModelBridges.
 (* T11 is two separations, not independence of arbitrary three orders. *)
@@ -369,6 +369,33 @@ Theorem C23_finite_semantics : forall X:list P23,allowed23 X ->
    Full T21 game/trace and cycle-weight-class correspondence follow
    as separate bridge obligations, not assumed by this theorem. *)
 Admitted.
+
+(* PD-39: actual game carriers and T21/T18 iteration targets.
+   All masks enumerated; H excludes empty states, Next excludes empty posts. *)
+Definition game_states23 := FB.masks(length vs23).
+Definition game_statesq23 X := FB.masks(length(reps23 X)).
+Definition safe23 (_:FB.Mask(length vs23))(_:unit):Prop := True.
+Definition progress23 (_:FB.Mask(length vs23))(_:unit):Prop := False.
+Definition safeq23 X (_:FB.Mask(length(reps23 X)))(_:unit):Prop := True.
+Definition progressq23 X (_:FB.Mask(length(reps23 X)))(_:unit):Prop := False.
+Definition gameR23 := @VIII_Games.R1 (FB.Mask(length vs23)) unit H23 progress23 next23.
+Definition gameRq23 X := @VIII_Games.R2 (FB.Mask(length(reps23 X))) unit (Hq23 X) (progressq23 X) (nextq23 X).
+Definition gameW23 := @VIII_Games.outer1 (FB.Mask(length vs23)) unit H23 next23 safe23 progress23.
+Definition gameWq23 X := @VIII_Games.outer2 (FB.Mask(length(reps23 X))) unit (Hq23 X) (nextq23 X) (safeq23 X) (progressq23 X).
+Definition game_bound23 X := Nat.max(length game_states23)(length(game_statesq23 X)).
+Theorem C23_game_transfer X:allowed23 X->
+ (forall k D,gameR23 k D<->gameRq23 X k(image23 X D)) /\
+ (forall m k D,gameW23 m k D<->gameWq23 X m k(image23 X D)) /\
+ (forall D,gameR23 0 D<->H23 D) /\
+ (forall k D,~gameR23 (S k) D) /\
+ (forall D,~gameW23 (game_bound23 X) (game_bound23 X) D).
+(* Apply T21_horizon/T21_buchi_iter via C23_finite_semantics, unit
+   action bijection and exact safe/progress. FiniteGameProfile from
+   masks_cover/masks_nodup, decisions by finite membership/eq mask.
+   H excludes empty masks. T18 stabilizes at common positive bound;
+   progress=false implies no recurrent progress, not deadlock. *)
+Admitted.
+
 End Finite23.
 
 
@@ -401,6 +428,33 @@ Theorem C26_finite_semantics : forall X:list P26,allowed26 X ->
    Full T21 game/trace and cycle-weight-class correspondence follow
    as separate bridge obligations, not assumed by this theorem. *)
 Admitted.
+
+(* PD-39: actual game carriers and T21/T18 iteration targets.
+   All masks enumerated; H excludes empty states, Next excludes empty posts. *)
+Definition game_states26 := FB.masks(length vs26).
+Definition game_statesq26 X := FB.masks(length(reps26 X)).
+Definition safe26 (_:FB.Mask(length vs26))(_:unit):Prop := True.
+Definition progress26 (_:FB.Mask(length vs26))(_:unit):Prop := False.
+Definition safeq26 X (_:FB.Mask(length(reps26 X)))(_:unit):Prop := True.
+Definition progressq26 X (_:FB.Mask(length(reps26 X)))(_:unit):Prop := False.
+Definition gameR26 := @VIII_Games.R1 (FB.Mask(length vs26)) unit H26 progress26 next26.
+Definition gameRq26 X := @VIII_Games.R2 (FB.Mask(length(reps26 X))) unit (Hq26 X) (progressq26 X) (nextq26 X).
+Definition gameW26 := @VIII_Games.outer1 (FB.Mask(length vs26)) unit H26 next26 safe26 progress26.
+Definition gameWq26 X := @VIII_Games.outer2 (FB.Mask(length(reps26 X))) unit (Hq26 X) (nextq26 X) (safeq26 X) (progressq26 X).
+Definition game_bound26 X := Nat.max(length game_states26)(length(game_statesq26 X)).
+Theorem C26_game_transfer X:allowed26 X->
+ (forall k D,gameR26 k D<->gameRq26 X k(image26 X D)) /\
+ (forall m k D,gameW26 m k D<->gameWq26 X m k(image26 X D)) /\
+ (forall D,gameR26 0 D<->H26 D) /\
+ (forall k D,~gameR26 (S k) D) /\
+ (forall D,~gameW26 (game_bound26 X) (game_bound26 X) D).
+(* Apply T21_horizon/T21_buchi_iter via C26_finite_semantics, unit
+   action bijection and exact safe/progress. FiniteGameProfile from
+   masks_cover/masks_nodup, decisions by finite membership/eq mask.
+   H excludes empty masks. T18 stabilizes at common positive bound;
+   progress=false implies no recurrent progress, not deadlock. *)
+Admitted.
+
 End Finite26.
 
 End VIII_ModelBridges.
