@@ -265,7 +265,7 @@
    "name": "T38_dimensions_exist",
    "section": "Square",
    "line": 79,
-   "statement": "Lemma T38_dimensions_exist (commute:forall x,app d'(app E x)=app Vmap(app d x)) : (* quot_dim Y1 Z' old_image needs old_image ⊆ Z' (quot_basis), i.e. commute. *) (forall P:Prop,P\\/~P) -> finite_dim X0 -> finite_dim X1 -> finite_dim Y0 -> finite_dim Y1 -> exists a b c dm dp beta beta', has_dim X1 A a /\\ has_dim X0 B b /\\ has_dim X0 C c /\\ has_dim X1 lost dm /\\ quot_dim Y1 Z' old_image dp /\\ has_dim X1 Z beta /\\ has_dim Y1 Z' beta'.",
+   "statement": "Lemma T38_dimensions_exist (commute:forall x,app d'(app E x)=app Vmap(app d x)) :  (forall P:Prop,P\\/~P) -> finite_dim X0 -> finite_dim X1 -> finite_dim Y0 -> finite_dim Y1 -> exists a b c dm dp beta beta', has_dim X1 A a /\\ has_dim X0 B b /\\ has_dim X0 C c /\\ has_dim X1 lost dm /\\ quot_dim Y1 Z' old_image dp /\\ has_dim X1 Z beta /\\ has_dim Y1 Z' beta'.",
    "admitted": "Admitted",
    "ids": [
     "T38"
@@ -276,7 +276,7 @@
    "name": "GraphChains",
    "section": "",
    "line": 94,
-   "statement": "Record GraphChains (K:Field) := { Vert:Type; Edge:Type; verts:list Vert; edges:list Edge; verts_nd:NoDup verts; edges_nd:NoDup edges; verts_all:forall v,In v verts; edges_all:forall e,In e edges; src:Edge->Vert; dst:Edge->Vert; C0:Space K; C1:Space K; vb:Vert->V C0; eb:Edge->V C1; v_basis:is_basis C0(all C0)(map vb verts); e_basis:is_basis C1(all C1)(map eb edges); boundary:Hom C1 C0; boundary_edge:forall e,app boundary(eb e)=minus C0(vb(dst e))(vb(src e)) }. (* Future bridge: actual vertex and edge maps preserve orientation and  Definition g21:=comp g2 g1. Definition I1:=image g1(all Z0). Definition I2:=image g2(all Z1). Definition I21:=image g21(all Z0). Definition direct_sum_mid:= eqsub(plus_sub I1(ker g2))(all Z1) /\\ eqsub(meet I1(ker g2))(only0 Z1). Theorem T38_comp_kernel a b c: finite_dim Z0->finite_dim Z1->finite_dim Z2-> has_dim Z0(ker g1)a->has_dim Z1(meet I1(ker g2))b-> has_dim Z0(ker g21)c -> c=a+b.",
+   "statement": "Record GraphChains (K:Field) := { Vert:Type; Edge:Type; verts:list Vert; edges:list Edge; verts_nd:NoDup verts; edges_nd:NoDup edges; verts_all:forall v,In v verts; edges_all:forall e,In e edges; src:Edge->Vert; dst:Edge->Vert; C0:Space K; C1:Space K; vb:Vert->V C0; eb:Edge->V C1; v_basis:is_basis C0(all C0)(map vb verts); e_basis:is_basis C1(all C1)(map eb edges); boundary:Hom C1 C0; boundary_edge:forall e,app boundary(eb e)=minus C0(vb(dst e))(vb(src e)) }.     Definition g21:=comp g2 g1. Definition I1:=image g1(all Z0). Definition I2:=image g2(all Z1). Definition I21:=image g21(all Z0). Definition direct_sum_mid:= eqsub(plus_sub I1(ker g2))(all Z1) /\\ eqsub(meet I1(ker g2))(only0 Z1). Theorem T38_comp_kernel a b c: finite_dim Z0->finite_dim Z1->finite_dim Z2-> has_dim Z0(ker g1)a->has_dim Z1(meet I1(ker g2))b-> has_dim Z0(ker g21)c -> c=a+b.",
    "admitted": "Admitted",
    "ids": []
   },

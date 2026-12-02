@@ -35,14 +35,14 @@
   {
    "section": "Relations",
    "line": 11,
-   "text": "Context {W Q:Type}(f:W->Q). (* PD-FINAL Block B: surj deleted; T38_relation_unique carries the",
+   "text": "Context {W Q:Type}(f:W->Q).  ",
    "kind": "Context",
    "generalized": null
   },
   {
    "section": "Dynamic",
    "line": 29,
-   "text": "Context {S T Act Label Meta:Type}(q:S->T). (* PD-FINAL Block B: onto deleted (T38_semantic_factor takes cover and",
+   "text": "Context {S T Act Label Meta:Type}(q:S->T).     ",
    "kind": "Context",
    "generalized": null
   },
@@ -77,7 +77,7 @@
   {
    "section": "ValueTransfer",
    "line": 111,
-   "text": "Variable acts:list A. (* PD-FINAL Block B: acts_all deleted; both bell and bell' enumerate the",
+   "text": "Variable acts:list A.  ",
    "kind": "Variable",
    "generalized": null
   },
@@ -416,7 +416,7 @@
    "name": "path",
    "section": "Dynamic",
    "line": 62,
-   "statement": "Inductive path: S->Hist->S->Prop := | p_nil:forall s,path s [] s | p_cons:forall s a z v h last, enabled s a->step s a z v->path v h last->path s((a,z)::h)last. Inductive path_q:T->Hist->T->Prop := | q_nil:forall t,path_q t [] t | q_cons:forall t a z u h last, enabled_q t a->step_q t a z u->path_q u h last->path_q t((a,z)::h)last. Theorem T38_trace:stable->forall s h t, path_q(q s)h t<->exists v,path s h v /\\ q v=t. (* Crucial direction: each quotient transition lifts FROM THE GIVEN s; Admitted.",
+   "statement": "Inductive path: S->Hist->S->Prop := | p_nil:forall s,path s [] s | p_cons:forall s a z v h last, enabled s a->step s a z v->path v h last->path s((a,z)::h)last. Inductive path_q:T->Hist->T->Prop := | q_nil:forall t,path_q t [] t | q_cons:forall t a z u h last, enabled_q t a->step_q t a z u->path_q u h last->path_q t((a,z)::h)last. Theorem T38_trace:stable->forall s h t, path_q(q s)h t<->exists v,path s h v /\\ q v=t.   Admitted.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -472,7 +472,7 @@
    "name": "bell",
    "section": "ValueTransfer",
    "line": 124,
-   "statement": "Fixpoint bell (n:nat)s:ECost K:= if goal s then Some(term s) else match n with 0=>None | Datatypes.S k=> emin_list K D(map(fun a=>emax_list K D(map(fun z=>bell k(next s a z))(observations s a))) (filter(enabled s)acts)) end. Fixpoint bell' (n:nat)t:ECost K:= if goal' t then Some(term' t) else match n with 0=>None | Datatypes.S k=> emin_list K D(map(fun a=>emax_list K D(map(fun z=>bell' k(next' t a z))(observations' t a))) (filter(enabled' t)acts)) end. Theorem T38_value: (forall s,goal s=goal'(q s))-> (forall s,term s=term'(q s))-> (forall s a,enabled s a=enabled'(q s)a)-> (forall s a z,enabled s a=true-> (In z(observations s a)<->In z(observations'(q s)a)))-> (forall s a z,enabled s a=true->In z(observations s a)-> q(next s a z)=next'(q s)a z)-> forall n s,bell n s=bell' n(q s). (* Extensional min/max over lists, induction on n. Bridge to Admitted.",
+   "statement": "Fixpoint bell (n:nat)s:ECost K:= if goal s then Some(term s) else match n with 0=>None | Datatypes.S k=> emin_list K D(map(fun a=>emax_list K D(map(fun z=>bell k(next s a z))(observations s a))) (filter(enabled s)acts)) end. Fixpoint bell' (n:nat)t:ECost K:= if goal' t then Some(term' t) else match n with 0=>None | Datatypes.S k=> emin_list K D(map(fun a=>emax_list K D(map(fun z=>bell' k(next' t a z))(observations' t a))) (filter(enabled' t)acts)) end. Theorem T38_value: (forall s,goal s=goal'(q s))-> (forall s,term s=term'(q s))-> (forall s a,enabled s a=enabled'(q s)a)-> (forall s a z,enabled s a=true-> (In z(observations s a)<->In z(observations'(q s)a)))-> (forall s a z,enabled s a=true->In z(observations s a)-> q(next s a z)=next'(q s)a z)-> forall n s,bell n s=bell' n(q s).     Admitted.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -1057,7 +1057,7 @@
    "name": "trace1",
    "section": "Traces",
    "line": 397,
-   "statement": "Inductive trace1:Mask(length xs)->hist->Mask(length xs)->Prop := | tr1_nil:forall D,nonempty xs D->trace1 D [] D | tr1_cons:forall D a z E h last, nonempty xs D->good1 D a->E=p1 D a z-> trace1 E h last->trace1 D((a,z)::h)last. Inductive trace2:Mask(length ys)->hist->Mask(length ys)->Prop := | tr2_nil:forall D,nonempty ys D->trace2 D [] D | tr2_cons:forall D a z E h last, nonempty ys D->good2 D a->E=p2 D a z-> trace2 E h last->trace2 D((a,z)::h)last. Theorem trace_exact (range:@range_exact W Q xs ys q) (nd:NoDup ys) (stable:@local_exact W Q A Z xs eqQ q enabled step) : forall D h E,trace2(pushD D)h E<-> exists D',trace1 D h D' /\\ pushD D'=E. (* Induct on h; use common_exact, post_exact and push_nonempty. Admitted.",
+   "statement": "Inductive trace1:Mask(length xs)->hist->Mask(length xs)->Prop := | tr1_nil:forall D,nonempty xs D->trace1 D [] D | tr1_cons:forall D a z E h last, nonempty xs D->good1 D a->E=p1 D a z-> trace1 E h last->trace1 D((a,z)::h)last. Inductive trace2:Mask(length ys)->hist->Mask(length ys)->Prop := | tr2_nil:forall D,nonempty ys D->trace2 D [] D | tr2_cons:forall D a z E h last, nonempty ys D->good2 D a->E=p2 D a z-> trace2 E h last->trace2 D((a,z)::h)last. Theorem trace_exact (range:@range_exact W Q xs ys q) (nd:NoDup ys) (stable:@local_exact W Q A Z xs eqQ q enabled step) : forall D h E,trace2(pushD D)h E<-> exists D',trace1 D h D' /\\ pushD D'=E.   Admitted.",
    "admitted": "Admitted",
    "ids": []
   },

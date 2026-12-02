@@ -25,7 +25,7 @@
   {
    "section": "Model",
    "line": 16,
-   "text": "Variable out : Public->World->C K->Act->list(Obs*(World*C K)). (* out is the entire exact finite outcome relation; no probability.",
+   "text": "Variable out : Public->World->C K->Act->list(Obs*(World*C K)).   ",
    "kind": "Variable",
    "generalized": null
   },
@@ -165,7 +165,7 @@
    "name": "info_after",
    "section": "Model",
    "line": 50,
-   "statement": "Fixpoint info_after s I (h:Hist) : Public*Info := match h with | []=>(s,I) | (a,z)::tl=>info_after (nxt s a z) (update s I a z) tl end. Inductive realizes : Public->(World*C K)->Hist->World*C K->Prop := | realize_nil : forall s wd,realizes s wd [] wd | realize_cons : forall s w d a z v c tl last, In(z,(v,c))(out s w d a) -> realizes (nxt s a z) (v,ca K d c) tl last -> realizes s (w,d) ((a,z)::tl) last. (* T39-A. Same world trajectory carries cumulative cost. *) Theorem T39_history s I h wd : In wd (snd(info_after s I h)) <-> exists start,In start I /\\ realizes s start h wd.",
+   "statement": "Fixpoint info_after s I (h:Hist) : Public*Info := match h with | []=>(s,I) | (a,z)::tl=>info_after (nxt s a z) (update s I a z) tl end. Inductive realizes : Public->(World*C K)->Hist->World*C K->Prop := | realize_nil : forall s wd,realizes s wd [] wd | realize_cons : forall s w d a z v c tl last, In(z,(v,c))(out s w d a) -> realizes (nxt s a z) (v,ca K d c) tl last -> realizes s (w,d) ((a,z)::tl) last.  Theorem T39_history s I h wd : In wd (snd(info_after s I h)) <-> exists start,In start I /\\ realizes s start h wd.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -183,7 +183,7 @@
    "name": "J",
    "section": "Model",
    "line": 67,
-   "statement": "Fixpoint J (n:nat) s I : ECost K := if dec_goal s I then Some(terminal s I) else match n with | 0=>None | S k=>emin_list K D (map (fun a=>emax_list K D (map (fun z=>J k (nxt s a z) (update s I a z)) (observations s I a))) (valid_actions s I)) end. (* Plans inspect only public observation; action includes concrete cert code. Inductive Plan : Type := | Stop : Plan | Do : Act->(Obs->Plan)->Plan. Fixpoint bounded (n:nat) (p:Plan) s I b {struct n} : Prop := match p with | Stop=>Goal s I /\\ cl K (terminal s I) b | Do a cont=>~Goal s I /\\ admissible s I a /\\ match n with | 0=>False | S k=>forall z,In z (observations s I a) -> bounded k (cont z) (nxt s a z) (update s I a z) b end end. Fixpoint terminal_costs (n:nat) (p:Plan) s I {struct n} : list(C K) := match p with | Stop=>map(fun wd=>ca K reserve(snd wd))I | Do a cont=>match n with | 0=>[] | S k=>flat_map (fun z=>terminal_costs k (cont z) (nxt s a z) (update s I a z)) (observations s I a) end end. (* Finite choice helper: from witnesses in Prop to an Obs-indexed Lemma choose_branches (zs:list Obs) (P:Obs->Plan->Prop) : (forall z,In z zs -> exists p,P z p) -> exists f:Obs->Plan,forall z,In z zs -> P z(f z).",
+   "statement": "Fixpoint J (n:nat) s I : ECost K := if dec_goal s I then Some(terminal s I) else match n with | 0=>None | S k=>emin_list K D (map (fun a=>emax_list K D (map (fun z=>J k (nxt s a z) (update s I a z)) (observations s I a))) (valid_actions s I)) end.   Inductive Plan : Type := | Stop : Plan | Do : Act->(Obs->Plan)->Plan. Fixpoint bounded (n:nat) (p:Plan) s I b {struct n} : Prop := match p with | Stop=>Goal s I /\\ cl K (terminal s I) b | Do a cont=>~Goal s I /\\ admissible s I a /\\ match n with | 0=>False | S k=>forall z,In z (observations s I a) -> bounded k (cont z) (nxt s a z) (update s I a z) b end end. Fixpoint terminal_costs (n:nat) (p:Plan) s I {struct n} : list(C K) := match p with | Stop=>map(fun wd=>ca K reserve(snd wd))I | Do a cont=>match n with | 0=>[] | S k=>flat_map (fun z=>terminal_costs k (cont z) (nxt s a z) (update s I a z)) (observations s I a) end end.    Lemma choose_branches (zs:list Obs) (P:Obs->Plan->Prop) : (forall z,In z zs -> exists p,P z p) -> exists f:Obs->Plan,forall z,In z zs -> P z(f z).",
    "admitted": "Admitted",
    "ids": []
   },

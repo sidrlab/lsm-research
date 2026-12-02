@@ -46,7 +46,7 @@
   {
    "section": "Model",
    "line": 28,
-   "text": "Variable ps:list(Pred Omega). (* PD-FINAL Block B: ndP/enumP deleted; rank_strict and T26_bound take",
+   "text": "Variable ps:list(Pred Omega).  ",
    "kind": "Variable",
    "generalized": null
   }

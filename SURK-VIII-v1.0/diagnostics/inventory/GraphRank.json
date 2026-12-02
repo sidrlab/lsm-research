@@ -83,7 +83,7 @@
    "name": "conn",
    "section": "Graph",
    "line": 13,
-   "statement": "Inductive conn (S:list E):V->V->Prop:= | crefl:forall x,conn S x x | cedge:forall e,In e S->conn S(fst(ends e))(snd(ends e)) | csym:forall x y,conn S x y->conn S y x | ctrans:forall x y z,conn S x y->conn S y z->conn S x z. Definition connected_dec (dec:forall x y:V,{x=y}+{x<>y})(enum:list V) (cover:forall v,In v enum) S x y:{conn S x y}+{~conn S x y}. (* finite closure by union-find or |V|-bounded simple paths *) Admitted.",
+   "statement": "Inductive conn (S:list E):V->V->Prop:= | crefl:forall x,conn S x x | cedge:forall e,In e S->conn S(fst(ends e))(snd(ends e)) | csym:forall x y,conn S x y->conn S y x | ctrans:forall x y z,conn S x y->conn S y z->conn S x z. Definition connected_dec (dec:forall x y:V,{x=y}+{x<>y})(enum:list V) (cover:forall v,In v enum) S x y:{conn S x y}+{~conn S x y}.  Admitted.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -152,7 +152,7 @@
    "name": "greedy",
    "section": "Graph",
    "line": 50,
-   "statement": "Fixpoint greedy M A:=match M with | []=>A | e::tl=>if connected_dec veq vertices vertices_all A(fst(ends e))(snd(ends e)) then greedy tl A else greedy tl(e::A)end. (* The list of retained operations is distinct; uniqueness concerns Theorem T33_extension (nd:NoDup vertices) M A : NoDup M -> forest A -> inclE A M -> exists B,maximal M B /\\ inclE A B /\\ length B=rank M.",
+   "statement": "Fixpoint greedy M A:=match M with | []=>A | e::tl=>if connected_dec veq vertices vertices_all A(fst(ends e))(snd(ends e)) then greedy tl A else greedy tl(e::A)end.   Theorem T33_extension (nd:NoDup vertices) M A : NoDup M -> forest A -> inclE A M -> exists B,maximal M B /\\ inclE A B /\\ length B=rank M.",
    "admitted": "Admitted",
    "ids": []
   },

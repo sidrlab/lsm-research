@@ -19,7 +19,7 @@
    "section": "",
    "line": 9,
    "statement": "Lemma neq_bool_false : false<>true. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -524,7 +524,7 @@
  ],
  "counts": {
   "declarations": 55,
-  "admitted": 20,
+  "admitted": 21,
   "admit": 0
  }
 }

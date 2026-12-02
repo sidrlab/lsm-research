@@ -76,8 +76,8 @@
    "name": "Profile",
    "section": "",
    "line": 14,
-   "statement": "Inductive Profile:=Independent|Dependent. Definition valid_theta p (theta:Theta):Prop:= match p with Independent=>True|Dependent=>theta[false]=theta[] end. Inductive Mode:=Live|CutAfterFirst. Definition accessible (v:Node)(installed:list Node)(w:Node):Prop:= In w installed \\/ w=v. Definition trusted mode v installed w := accessible v installed w /\\ match mode with Live=>True|CutAfterFirst=>w=[] end. (* The cut removes information about non-root contacts, not the old Definition signal mode (theta:Theta) w := match mode with Live=>theta w | CutAfterFirst=>match w with []=>theta []|_=>false end end. Definition node_dec : forall x y:Node,{x=y}+{x<>y}.",
-   "admitted": null,
+   "statement": "Inductive Profile:=Independent|Dependent. Definition valid_theta p (theta:Theta):Prop:= match p with Independent=>True|Dependent=>theta[false]=theta[] end. Inductive Mode:=Live|CutAfterFirst. Definition accessible (v:Node)(installed:list Node)(w:Node):Prop:= In w installed \\/ w=v. Definition trusted mode v installed w := accessible v installed w /\\ match mode with Live=>True|CutAfterFirst=>w=[] end.     Definition signal mode (theta:Theta) w := match mode with Live=>theta w | CutAfterFirst=>match w with []=>theta []|_=>false end end. Definition node_dec : forall x y:Node,{x=y}+{x<>y}.",
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -370,7 +370,7 @@
    "name": "C28_replenished",
    "section": "Money",
    "line": 219,
-   "statement": "Theorem C28_replenished theta head_supply money_supply : (* Require enough BEFORE each read/mount; cumulative stock by action (forall t f,execute Independent Live theta(policy Independent)t initial=Some f -> length(heads f)<=head_supply t /\\ cl K(spent f)(money_supply t)) -> forall k,exists f,execute Independent Live theta(policy Independent)(2*k)initial=Some f /\\ length(heads f)=k /\\ length(heads f)<=head_supply(2*k) /\\ cl K(spent f)(money_supply(2*k)).",
+   "statement": "Theorem C28_replenished theta head_supply money_supply :   (forall t f,execute Independent Live theta(policy Independent)t initial=Some f -> length(heads f)<=head_supply t /\\ cl K(spent f)(money_supply t)) -> forall k,exists f,execute Independent Live theta(policy Independent)(2*k)initial=Some f /\\ length(heads f)=k /\\ length(heads f)<=head_supply(2*k) /\\ cl K(spent f)(money_supply(2*k)).",
    "admitted": "Admitted",
    "ids": [
     "C28"
@@ -379,7 +379,7 @@
  ],
  "counts": {
   "declarations": 37,
-  "admitted": 18,
+  "admitted": 19,
   "admit": 0
  }
 }

@@ -34,7 +34,7 @@
    "name": "Level",
    "section": "",
    "line": 8,
-   "statement": "Inductive Level:=F|C|S|D. Definition know {W}(l:Level)(a:Obs W)(P:Pred W):Prop:= match l with F=>FiniteQ a P | C=>LocalQ a P | S=>StableQ a P | D=>DetQ a P end. Definition robust w u:=forall v,eqs(a w)(a v)->Good v u. Definition good_selector(d:W->U):=forall w,Good w(d w). Definition Table:=(nat*(list bool->U))%type. Definition eval_table(t:Table)w:=snd t(prefix_word(fst t)(a w)). Definition has_level l (d:W->U):Prop:= match l with | F=>exists t:Table,forall w,eval_table t w=d w | C=>forall w,exists n,forall v,pref n(a w)(a v)->d w=d v | S=>exists h:nat->Table,forall w,exists N,forall n,N<=n->eval_table(h n)w=d w | D=>forall w v,eqs(a w)(a v)->d w=d v end. Definition Sel l:=exists d,good_selector d /\\ has_level l d. (* Enumeration is a theorem-local premise below, not a duplicated Section hypothesis. *) (* Finite U: use repeated default outside the finite list; least-index (* All semantic choice premises appear explicitly in statement binders. *) Theorem T15_D (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel D<->forall w,exists u,robust w u.",
+   "statement": "Inductive Level:=F|C|S|D. Definition know {W}(l:Level)(a:Obs W)(P:Pred W):Prop:= match l with F=>FiniteQ a P | C=>LocalQ a P | S=>StableQ a P | D=>DetQ a P end. Definition robust w u:=forall v,eqs(a w)(a v)->Good v u. Definition good_selector(d:W->U):=forall w,Good w(d w). Definition Table:=(nat*(list bool->U))%type. Definition eval_table(t:Table)w:=snd t(prefix_word(fst t)(a w)). Definition has_level l (d:W->U):Prop:= match l with | F=>exists t:Table,forall w,eval_table t w=d w | C=>forall w,exists n,forall v,pref n(a w)(a v)->d w=d v | S=>exists h:nat->Table,forall w,exists N,forall n,N<=n->eval_table(h n)w=d w | D=>forall w v,eqs(a w)(a v)->d w=d v end. Definition Sel l:=exists d,good_selector d /\\ has_level l d.     Theorem T15_D (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel D<->forall w,exists u,robust w u.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -324,7 +324,7 @@
    "name": "Instruction",
    "section": "Program",
    "line": 164,
-   "statement": "Inductive Instruction:=Halt(bool_result:bool)|Query(i:nat)(cont:bool->State). Fixpoint execute fuel s (x:stream):option bool:= match fuel with 0=>None | Datatypes.S n=>match instr s with | Halt b=>Some b | Query i k=>execute n(k(x i))x end end. (* Termination on the realized image is explicit in T29_local/compact. Definition P w:=exists n,execute n start(a w)=Some true. Lemma execution_stable n s x b:execute n s x=Some b-> forall m,n<=m->execute m s x=Some b.",
+   "statement": "Inductive Instruction:=Halt(bool_result:bool)|Query(i:nat)(cont:bool->State). Fixpoint execute fuel s (x:stream):option bool:= match fuel with 0=>None | Datatypes.S n=>match instr s with | Halt b=>Some b | Query i k=>execute n(k(x i))x end end.   Definition P w:=exists n,execute n start(a w)=Some true. Lemma execution_stable n s x b:execute n s x=Some b-> forall m,n<=m->execute m s x=Some b.",
    "admitted": "Admitted",
    "ids": []
   },

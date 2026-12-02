@@ -128,7 +128,7 @@
    "section": "",
    "line": 49,
    "statement": "Definition eqE0:forall x y:E0,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -137,7 +137,7 @@
    "section": "",
    "line": 50,
    "statement": "Definition eqE1:forall x y:E1,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -146,7 +146,7 @@
    "section": "",
    "line": 51,
    "statement": "Definition eqV0:forall x y:V0,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -155,7 +155,7 @@
    "section": "",
    "line": 52,
    "statement": "Definition eqV1:forall x y:V1,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -406,7 +406,7 @@
    "section": "",
    "line": 123,
    "statement": "Definition eqV:forall x y:Vertex,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -415,7 +415,7 @@
    "section": "",
    "line": 124,
    "statement": "Definition eqE:forall x y:Edge,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -477,7 +477,7 @@
  ],
  "counts": {
   "declarations": 48,
-  "admitted": 7,
+  "admitted": 13,
   "admit": 0
  }
 }

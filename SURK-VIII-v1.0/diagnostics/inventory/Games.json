@@ -58,7 +58,7 @@
   {
    "section": "Finite/Actual",
    "line": 104,
-   "text": "Variable real_step:World->Act->World->Prop. (* PD-FINAL Block B: realized/lift/strict_step/allW/decContains/decReal",
+   "text": "Variable real_step:World->Act->World->Prop.    ",
    "kind": "Variable",
    "generalized": null
   },
@@ -100,7 +100,7 @@
   {
    "section": "Transfer",
    "line": 210,
-   "text": "Context {S1 S2 U1 U2:Type}(q:S1->S2)(g:U1->U2). (* State/action map hypotheses belong to each explicit theorem. *)",
+   "text": "Context {S1 S2 U1 U2:Type}(q:S1->S2)(g:U1->U2). ",
    "kind": "Context",
    "generalized": null
   },
@@ -168,7 +168,7 @@
    "name": "iter",
    "section": "",
    "line": 11,
-   "statement": "Fixpoint iter {A}(n:nat)(f:Pred A->Pred A)(P:Pred A):Pred A:= match n with 0=>P | S k=>f(iter k f P) end. (* PD-FINAL Block B: allS/ndS/allU/decSafe/decProgress/decN superseded by Definition enabled (A:State->Act->Prop)s a:= A s a /\\ exists t,N s a t. Definition Pre A (P:Pred State):Pred State:=fun s=> H s /\\ exists a,enabled A s a /\\ forall t,N s a t->P t. Definition R k:=iter k(Pre progress)H. (* A finite list is not an enumeration unless it covers the carrier. Record FiniteGameProfile : Type := { fg_states : forall s,In s ss; fg_state_nodup : NoDup ss; fg_actions : forall a,In a us; fg_h : forall s,{H s}+{~H s}; fg_safe : forall s a,{safe s a}+{~safe s a}; fg_progress : forall s a,{progress s a}+{~progress s a}; fg_next : forall s a t,{N s a t}+{~N s a t} }. Record FiniteProgressProfile : Type := { fp_states : forall s,In s ss; fp_state_nodup : NoDup ss; fp_actions : forall a,In a us; fp_progress : forall s a,{progress s a}+{~progress s a}; fp_next : forall s a t,{N s a t}+{~N s a t} }. (* hcount already uses decH explicitly, so it need not be duplicated Lemma pre_mono A P Q:incl P Q->incl(Pre A P)(Pre A Q).",
+   "statement": "Fixpoint iter {A}(n:nat)(f:Pred A->Pred A)(P:Pred A):Pred A:= match n with 0=>P | S k=>f(iter k f P) end.      Definition enabled (A:State->Act->Prop)s a:= A s a /\\ exists t,N s a t. Definition Pre A (P:Pred State):Pred State:=fun s=> H s /\\ exists a,enabled A s a /\\ forall t,N s a t->P t. Definition R k:=iter k(Pre progress)H.    Record FiniteGameProfile : Type := { fg_states : forall s,In s ss; fg_state_nodup : NoDup ss; fg_actions : forall a,In a us; fg_h : forall s,{H s}+{~H s}; fg_safe : forall s a,{safe s a}+{~safe s a}; fg_progress : forall s a,{progress s a}+{~progress s a}; fg_next : forall s a t,{N s a t}+{~N s a t} }. Record FiniteProgressProfile : Type := { fp_states : forall s,In s ss; fp_state_nodup : NoDup ss; fp_actions : forall a,In a us; fp_progress : forall s a,{progress s a}+{~progress s a}; fp_next : forall s a t,{N s a t}+{~N s a t} }.   Lemma pre_mono A P Q:incl P Q->incl(Pre A P)(Pre A Q).",
    "admitted": "Admitted",
    "ids": []
   },
@@ -420,7 +420,7 @@
    "name": "R_belief",
    "section": "Hereditary",
    "line": 189,
-   "statement": "Fixpoint R_belief (k:nat)(D:Belief):Prop:= match k with 0=>valid D /\\ H D | S j=>valid D /\\ H D /\\ exists a,common D a /\\ possible D a /\\ forall E,Next D a E->R_belief j E end. (* Closure and simulation premises are explicit in T19_down. *) Theorem T19_down (nonempty_valid:forall D,valid D->nonempty D) (sub_closed:forall D E,valid D->nonempty E->incl E D->valid E) (hereditary:forall D E,valid D->valid E->incl E D->H D->H E) (simulation:forall D E a,valid D->valid E->incl E D->common D a->possible D a-> possible E a /\\ forall E',Next E a E'->valid E' /\\ exists D',Next D a D' /\\ incl E' D') k D E: valid E->incl E D->R_belief k D->R_belief k E.",
+   "statement": "Fixpoint R_belief (k:nat)(D:Belief):Prop:= match k with 0=>valid D /\\ H D | S j=>valid D /\\ H D /\\ exists a,common D a /\\ possible D a /\\ forall E,Next D a E->R_belief j E end.  Theorem T19_down (nonempty_valid:forall D,valid D->nonempty D) (sub_closed:forall D E,valid D->nonempty E->incl E D->valid E) (hereditary:forall D E,valid D->valid E->incl E D->H D->H E) (simulation:forall D E a,valid D->valid E->incl E D->common D a->possible D a-> possible E a /\\ forall E',Next E a E'->valid E' /\\ exists D',Next D a D' /\\ incl E' D') k D E: valid E->incl E D->R_belief k D->R_belief k E.",
    "admitted": "Admitted",
    "ids": []
   },

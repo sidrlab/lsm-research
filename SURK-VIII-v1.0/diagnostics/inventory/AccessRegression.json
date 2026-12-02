@@ -440,7 +440,7 @@
    "section": "",
    "line": 206,
    "statement": "Definition support_dec:forall a b:support,{a=b}+{a<>b}.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -497,7 +497,7 @@
  ],
  "counts": {
   "declarations": 48,
-  "admitted": 17,
+  "admitted": 18,
   "admit": 0
  }
 }

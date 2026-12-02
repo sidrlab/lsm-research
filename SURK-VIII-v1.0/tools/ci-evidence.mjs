@@ -136,7 +136,12 @@ for (const spec of opt('diff')) {
   const added = Object.keys(B).filter(k => !(k in A)).sort();
   const removed = Object.keys(A).filter(k => !(k in B)).sort();
   const changed = Object.keys(B).filter(k => k in A && A[k] !== B[k]).sort();
-  report.diff[spec] = { added, removed, changed, before: Object.fromEntries(changed.map(k => [k, A[k]])), after: Object.fromEntries(changed.map(k => [k, B[k]])) };
+  // Universe-normalized comparison: drop @{...} instances, Audit.N levels
+  // and the trailing constraint comment, so that only binder/term changes count.
+  const norm = (t) => t.replace(/\(\*[^]*?\*\)/g, '').replace(/@\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
+  const semantic = changed.filter(k => norm(A[k]) !== norm(B[k]));
+  const universeOnly = changed.filter(k => norm(A[k]) === norm(B[k]));
+  report.diff[spec] = { added, removed, changed, semantic, universe_only: universeOnly, before: Object.fromEntries(changed.map(k => [k, A[k]])), after: Object.fromEntries(changed.map(k => [k, B[k]])) };
 }
 const slim = JSON.parse(JSON.stringify(report, (k, v) => (k === '_types' ? undefined : v)));
 writeFileSync(outPath, JSON.stringify(slim, null, 1));
@@ -146,9 +151,14 @@ const note = (title, obj) => console.log(`::notice title=${title}::${esc(typeof 
 for (const [n, r] of Object.entries(slim.diag)) { const { _selfHoles, ...rest } = r; note(`diag ${n}`, rest); }
 for (const [n, r] of Object.entries(slim.verify)) note(`verify ${n}`, r);
 for (const [n, d] of Object.entries(slim.diff)) {
-  note(`diff ${n} names`, { added: d.added, removed: d.removed, changed: d.changed });
-  const lines = d.changed.map(k => `${k}\n  BEFORE ${d.before[k]}\n  AFTER  ${d.after[k]}`).join('\n');
-  for (let i = 0, c = 0; i < lines.length && c < 3; i += 3900, c++) note(`diff ${n} types ${c}`, lines.slice(i, i + 3900));
+  const byMod = (xs) => count(xs.map(k => k.split('.')[0]));
+  note(`diff ${n} summary`, { added: d.added, removed: d.removed, changed: d.changed.length,
+    semantic: d.semantic.length, universe_only: d.universe_only.length,
+    semantic_by_module: byMod(d.semantic), universe_only_by_module: byMod(d.universe_only) });
+  note(`diff ${n} semantic names`, d.semantic.map(k => k.split('.').slice(-1)[0] + '@' + k.split('.')[0]).join(' '));
+  const shortT = (t) => t.replace(/\(\*[^]*?\*\)/g, '').replace(/@\{[^}]*\}/g, '').replace(/Linear\.VIII_Linear\.|[A-Za-z]+\.VIII_[A-Za-z]+\./g, '').replace(/\s+/g, ' ').trim();
+  const lines = d.semantic.map(k => `${k.split('.').pop()}\n  - ${shortT(d.before[k]).slice(0, 600)}\n  + ${shortT(d.after[k]).slice(0, 600)}`).join('\n');
+  for (let i = 0, c = 0; i < lines.length && c < 2; i += 3900, c++) note(`diff ${n} types ${c}`, lines.slice(i, i + 3900));
 }
 if (slim.failures.length) { console.log(`::error title=contract failures::${esc(slim.failures.join('\n'))}`); process.exitCode = 1; }
 else note('contract', 'ALL CONTRACT CHECKS PASSED');

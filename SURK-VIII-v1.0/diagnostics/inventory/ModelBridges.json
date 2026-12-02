@@ -413,7 +413,7 @@
    "name": "tri_conn",
    "section": "",
    "line": 169,
-   "statement": "Inductive tri_conn (L:list(nat*nat)):nat->nat->Prop:= | t_refl:forall x,tri_conn L x x | t_edge:forall x y,In(x,y)L->tri_conn L x y | t_sym:forall x y,tri_conn L x y->tri_conn L y x | t_trans:forall x y z,tri_conn L x y->tri_conn L y z->tri_conn L x z. Theorem C26: (forall x y,tri_conn tri_pairs x y<->tri_conn tri_generators x y) /\\ (forall x y,x<3->y<3->tri_conn tri_pairs x y) /\\ length tri_pairs=3 /\\ length tri_generators=2. (* Actual graph with one marked same-side vertex per component; Admitted.",
+   "statement": "Inductive tri_conn (L:list(nat*nat)):nat->nat->Prop:= | t_refl:forall x,tri_conn L x x | t_edge:forall x y,In(x,y)L->tri_conn L x y | t_sym:forall x y,tri_conn L x y->tri_conn L y x | t_trans:forall x y z,tri_conn L x y->tri_conn L y z->tri_conn L x z. Theorem C26: (forall x y,tri_conn tri_pairs x y<->tri_conn tri_generators x y) /\\ (forall x y,x<3->y<3->tri_conn tri_pairs x y) /\\ length tri_pairs=3 /\\ length tri_generators=2.   Admitted.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -432,7 +432,7 @@
    "section": "",
    "line": 205,
    "statement": "Definition eqV23 : forall x y:V23,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -441,7 +441,7 @@
    "section": "",
    "line": 206,
    "statement": "Definition eqP23 : forall x y:P23,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -450,7 +450,7 @@
    "section": "",
    "line": 207,
    "statement": "Lemma vs_nd23 : NoDup vs23. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -459,7 +459,7 @@
    "section": "",
    "line": 208,
    "statement": "Lemma vs_all23 : forall v:V23,In v vs23. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -468,7 +468,7 @@
    "section": "",
    "line": 209,
    "statement": "Lemma es_nd23 : NoDup es23. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -477,7 +477,7 @@
    "section": "",
    "line": 210,
    "statement": "Lemma es_all23 : forall e:E23,In e es23. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -486,7 +486,7 @@
    "section": "",
    "line": 211,
    "statement": "Lemma stock_nd23 : NoDup stock23. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -495,7 +495,7 @@
    "section": "",
    "line": 212,
    "statement": "Lemma oriented23 : forall e,side23(fst(ends23 e))=false /\\ side23(snd(ends23 e))=true. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -671,9 +671,20 @@
    "name": "weight23",
    "section": "",
    "line": 255,
-   "statement": "Definition weight23 (X:list P23) := length X. (* all weights = 1 *) Theorem C23_optimal (K:Field) : forall p,In p stock23 -> allowed23 (drop23 p) /\\ full23 K (drop23 p) /\\ weight23(drop23 p)=3 /\\ forall X,allowed23 X -> full23 K X -> weight23 X<=weight23(drop23 p).",
-   "admitted": "Admitted",
+   "statement": "Definition weight23 (X:list P23) := length X.",
+   "admitted": null,
    "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C23_optimal",
+   "section": "",
+   "line": 256,
+   "statement": "Theorem C23_optimal (K:Field) : forall p,In p stock23 -> allowed23 (drop23 p) /\\ full23 K (drop23 p) /\\ weight23(drop23 p)=3 /\\ forall X,allowed23 X -> full23 K X -> weight23 X<=weight23(drop23 p).",
+   "admitted": "Admitted",
+   "ids": [
+    "C23"
+   ]
   },
   {
    "kind": "Theorem",
@@ -701,7 +712,7 @@
    "section": "",
    "line": 290,
    "statement": "Definition eqV26 : forall x y:V26,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -710,7 +721,7 @@
    "section": "",
    "line": 291,
    "statement": "Definition eqP26 : forall x y:P26,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -719,7 +730,7 @@
    "section": "",
    "line": 292,
    "statement": "Lemma vs_nd26 : NoDup vs26. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -728,7 +739,7 @@
    "section": "",
    "line": 293,
    "statement": "Lemma vs_all26 : forall v:V26,In v vs26. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -737,7 +748,7 @@
    "section": "",
    "line": 294,
    "statement": "Lemma es_nd26 : NoDup es26. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -746,7 +757,7 @@
    "section": "",
    "line": 295,
    "statement": "Lemma es_all26 : forall e:E26,In e es26. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -755,7 +766,7 @@
    "section": "",
    "line": 296,
    "statement": "Lemma stock_nd26 : NoDup stock26. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -764,7 +775,7 @@
    "section": "",
    "line": 297,
    "statement": "Lemma oriented26 : forall e,side26(fst(ends26 e))=false /\\ side26(snd(ends26 e))=true. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -2660,8 +2671,8 @@
   }
  ],
  "counts": {
-  "declarations": 280,
-  "admitted": 88,
+  "declarations": 281,
+  "admitted": 104,
   "admit": 0
  }
 }

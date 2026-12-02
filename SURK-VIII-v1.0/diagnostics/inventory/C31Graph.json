@@ -24,7 +24,7 @@
    "section": "",
    "line": 26,
    "statement": "Definition eqE:forall x y:E,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -33,7 +33,7 @@
    "section": "",
    "line": 27,
    "statement": "Definition eqE2:forall x y:E2,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -42,7 +42,7 @@
    "section": "",
    "line": 28,
    "statement": "Definition eqV0:forall x y:V0,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -51,7 +51,7 @@
    "section": "",
    "line": 29,
    "statement": "Definition eqV1:forall x y:V1,{x=y}+{x<>y}. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -276,7 +276,7 @@
  ],
  "counts": {
   "declarations": 28,
-  "admitted": 6,
+  "admitted": 10,
   "admit": 0
  }
 }

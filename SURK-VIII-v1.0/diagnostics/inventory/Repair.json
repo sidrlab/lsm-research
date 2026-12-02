@@ -25,7 +25,7 @@
   {
    "section": "Model",
    "line": 11,
-   "text": "Variable tests:list Test. (* PD-FINAL Block B: allTests/positive deleted; both T23 theorems take",
+   "text": "Variable tests:list Test.  ",
    "kind": "Variable",
    "generalized": null
   },
@@ -102,7 +102,7 @@
    "name": "J",
    "section": "Model",
    "line": 25,
-   "statement": "Fixpoint J(n:nat) B:ECost K:= if decGoal B then Some(cz K) else match n with 0=>None|S j=> emin_list K D(map(fun t=>plus_cost(price t) (emax_list K D(map(fun z=>J j(cell B t z))(labels B t))))(branch B)) end. Definition repair B:=J(length B)B. Inductive Plan:=Stop|Read(t:Test)(cont:Obs->Plan). Fixpoint bounded (n:nat)(p:Plan) B b:Prop:= match p with | Stop=>Goal B | Read t cont=>match n with 0=>False|S j=> exists rem,cl K(ca K(price t)rem)b /\\ forall z,In z(labels B t)->bounded j(cont z)(cell B t z)rem end end. (* With nonempty B, every realized split cell smaller. (* PD-FINAL Block B: Goal_ext deleted; both T23 theorems take ext Lemma split_smaller B t z:NoDup B->splits B t->In z(labels B t)-> cell B t z<>[] /\\ length(cell B t z)<length B.",
+   "statement": "Fixpoint J(n:nat) B:ECost K:= if decGoal B then Some(cz K) else match n with 0=>None|S j=> emin_list K D(map(fun t=>plus_cost(price t) (emax_list K D(map(fun z=>J j(cell B t z))(labels B t))))(branch B)) end. Definition repair B:=J(length B)B. Inductive Plan:=Stop|Read(t:Test)(cont:Obs->Plan). Fixpoint bounded (n:nat)(p:Plan) B b:Prop:= match p with | Stop=>Goal B | Read t cont=>match n with 0=>False|S j=> exists rem,cl K(ca K(price t)rem)b /\\ forall z,In z(labels B t)->bounded j(cont z)(cell B t z)rem end end.      Lemma split_smaller B t z:NoDup B->splits B t->In z(labels B t)-> cell B t z<>[] /\\ length(cell B t z)<length B.",
    "admitted": "Admitted",
    "ids": []
   },

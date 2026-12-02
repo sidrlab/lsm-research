@@ -9,7 +9,7 @@
    "name": "A24",
    "section": "",
    "line": 19,
-   "statement": "Inductive A24 := Measure24. Definition all24 (w:bool) : Prop := True. Definition single24 (z:bool)(w:bool) : Prop := w=z. Definition valid24 (D:bool->Prop) := exists w,D w. Definition H24 (D:bool->Prop) := exists x y,D x /\\ D y /\\ x<>y. Definition good24 (_:bool)(_:A24) : Prop := True. Definition next24 (D:bool->Prop)(_ :A24)(E:bool->Prop) := exists z,D z /\\ forall w,E w <-> D w /\\ w=z. Definition R24 k D := @G.R_belief bool A24 valid24 H24 good24 next24 k D. Theorem C24_actual : R24 0 all24 /\\ ~R24 1 all24 /\\ (forall z,next24 all24 Measure24 (single24 z)) /\\ (forall E,next24 all24 Measure24 E -> valid24 E /\\ ~H24 E) /\\ (forall E,next24 all24 Measure24 E -> forall x y,E x -> E y -> x=y). (* Two distinct initial worlds; each of the two authentic outcomes has Admitted.",
+   "statement": "Inductive A24 := Measure24. Definition all24 (w:bool) : Prop := True. Definition single24 (z:bool)(w:bool) : Prop := w=z. Definition valid24 (D:bool->Prop) := exists w,D w. Definition H24 (D:bool->Prop) := exists x y,D x /\\ D y /\\ x<>y. Definition good24 (_:bool)(_:A24) : Prop := True. Definition next24 (D:bool->Prop)(_ :A24)(E:bool->Prop) := exists z,D z /\\ forall w,E w <-> D w /\\ w=z. Definition R24 k D := @G.R_belief bool A24 valid24 H24 good24 next24 k D. Theorem C24_actual : R24 0 all24 /\\ ~R24 1 all24 /\\ (forall z,next24 all24 Measure24 (single24 z)) /\\ (forall E,next24 all24 Measure24 E -> valid24 E /\\ ~H24 E) /\\ (forall E,next24 all24 Measure24 E -> forall x y,E x -> E y -> x=y).    Admitted.",
    "admitted": "Admitted",
    "ids": []
   },

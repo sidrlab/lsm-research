@@ -207,13 +207,6 @@
   },
   {
    "section": "Finite/GeneralContract",
-   "line": 497,
-   "text": "Variable acceptm:Meta->PublicHist->Act->Cert->Prop. (* Informative finite profile is explicit, as in author section 11.",
-   "kind": "Variable",
-   "generalized": null
-  },
-  {
-   "section": "Finite/GeneralContract",
    "line": 635,
    "text": "Context {CertQ:Type}.",
    "kind": "Context",
@@ -254,7 +247,7 @@
    "name": "FiniteStructure",
    "section": "Finite",
    "line": 31,
-   "statement": "Record FiniteStructure : Prop := { fs_vertices_nodup:NoDup vs; fs_vertices_all:forall v,In v vs; fs_edges_nodup:NoDup es; fs_edges_all:forall e,In e es; fs_pairs_nodup:NoDup M; fs_oriented:forall e,side(fst(ends e))=false /\\ side(snd(ends e))=true; fs_pair_valid:forall p,In p M-> fst(pair p)<>snd(pair p) /\\ side(fst(pair p))=side(snd(pair p)) }. Definition subset (X Y:list P):=forall p,In p X->In p Y. Definition allowed X:=NoDup X /\\ subset X M. Inductive connected (L:list(V*V)):V->V->Prop:= | refl_c:forall x,connected L x x | edge_c:forall x y,In(x,y)L->connected L x y | sym_c:forall x y,connected L x y->connected L y x | trans_c:forall x y z,connected L x y->connected L y z->connected L x z. Definition conn_dec (dec:forall x y:V,{x=y}+{x<>y})(enum:list V) (cover:forall v,In v enum) L x y:{connected L x y}+{~connected L x y}. (* finite reachability; proof of termination and completeness of search *) Admitted.",
+   "statement": "Record FiniteStructure : Prop := { fs_vertices_nodup:NoDup vs; fs_vertices_all:forall v,In v vs; fs_edges_nodup:NoDup es; fs_edges_all:forall e,In e es; fs_pairs_nodup:NoDup M; fs_oriented:forall e,side(fst(ends e))=false /\\ side(snd(ends e))=true; fs_pair_valid:forall p,In p M-> fst(pair p)<>snd(pair p) /\\ side(fst(pair p))=side(snd(pair p)) }. Definition subset (X Y:list P):=forall p,In p X->In p Y. Definition allowed X:=NoDup X /\\ subset X M. Inductive connected (L:list(V*V)):V->V->Prop:= | refl_c:forall x,connected L x x | edge_c:forall x y,In(x,y)L->connected L x y | sym_c:forall x y,connected L x y->connected L y x | trans_c:forall x y z,connected L x y->connected L y z->connected L x z. Definition conn_dec (dec:forall x y:V,{x=y}+{x<>y})(enum:list V) (cover:forall v,In v enum) L x y:{connected L x y}+{~connected L x y}.  Admitted.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -663,7 +656,7 @@
    "name": "incidence_rank_field",
    "section": "Finite",
    "line": 171,
-   "statement": "Lemma incidence_rank_field: (* bridge actual basis/coordinate chains; numeric Euler formula *) forall (finite:FiniteStructure) X,allowed X-> rL X<=rH X.",
+   "statement": "Lemma incidence_rank_field:  forall (finite:FiniteStructure) X,allowed X-> rL X<=rH X.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -1273,7 +1266,7 @@
    "name": "route_chain",
    "section": "Finite",
    "line": 407,
-   "statement": "Fixpoint route_chain (eqE:forall e d:E,{e=d}+{e<>d}) (w:list(E*bool))(e:E):F K := match w with | []=>f0 K | (d,b)::tail=>fadd K (if eqE d e then if b then f1 K else fneg K(f1 K) else f0 K) (route_chain eqE tail e) end. Lemma route_boundary (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) f x w y: @SURKVI.Walks.route E V (vi_src f)(vi_dst f)es x w y-> forall v,boundary f(route_chain eqE w)v= fadd K (if eqV y v then f1 K else f0 K) (fneg K(if eqV x v then f1 K else f0 K)). (* Induct on signed route, telescope intermediate vertices; account Admitted.",
+   "statement": "Fixpoint route_chain (eqE:forall e d:E,{e=d}+{e<>d}) (w:list(E*bool))(e:E):F K := match w with | []=>f0 K | (d,b)::tail=>fadd K (if eqE d e then if b then f1 K else fneg K(f1 K) else f0 K) (route_chain eqE tail e) end. Lemma route_boundary (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) f x w y: @SURKVI.Walks.route E V (vi_src f)(vi_dst f)es x w y-> forall v,boundary f(route_chain eqE w)v= fadd K (if eqV y v then f1 K else f0 K) (fneg K(if eqV x v then f1 K else f0 K)).   Admitted.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -1372,7 +1365,7 @@
    "name": "OperationalProfile",
    "section": "Finite/GeneralContract",
    "line": 501,
-   "statement": "Record OperationalProfile : Prop := { op_act_cover:forall a,In a acts; op_label_cover:forall z,In z labels; op_enabled:forall v a,enabledb v a=true<->enabled v a; op_step:forall v a z w,stepb v a z w=true<->step v a z w; op_progress_safe:forall m a,pm m a=true->sm m a=true }. Definition B1 := FB.Mask(length vs). Definition B2 (X:list P) := FB.Mask(length(qenum X)). Definition pushB X := @FB.push V (QCarrier X) vs (qenum X)(qdec X)(qmap X). Definition postB1 := @FB.post V Act Obs vs enabledb stepb. Definition postB2 X := @FB.postq V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb. Definition nextB1 := @FB.next V Act Obs vs enabledb stepb. Definition nextB2 X := @FB.nextq V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb. Definition commonB1 := @FB.common V Act vs enabledb. Definition commonB2 X := @FB.commonq V (QCarrier X) Act vs (qenum X)(qdec X)(qmap X) enabledb. Definition traceB1 := @FT.trace1 V Act Obs vs enabledb stepb. Definition traceB2 X := @FT.trace2 V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb. Definition H1 (D:B1):Prop := FB.nonempty vs D /\\ forall v,In v(FB.members vs D)->hm(meta v)=true. Definition H2 X (D:B2 X):Prop := FB.nonempty(qenum X)D /\\ forall t,In t(FB.members(qenum X)D)->hm(qmeta X t)=true. Definition eligibility1 (p:Meta->Act->bool)(D:B1)(a:Act):Prop := commonB1 D a /\\ forall v,In v(FB.members vs D)->p(meta v)a=true. Definition eligibility2 X (p:Meta->Act->bool)(D:B2 X)(a:Act):Prop := commonB2 X D a /\\ forall t,In t(FB.members(qenum X)D)->p(qmeta X t)a=true. Definition good1 := eligibility1 gm. Definition good2 X := eligibility2 X gm. Definition safe1 := eligibility1 sm. Definition safe2 X := eligibility2 X sm. Definition progress1 := eligibility1 pm. Definition progress2 X := eligibility2 X pm. Definition accept1 (h:PublicHist)(D:B1)(a:Act)(c:Cert):Prop := FB.nonempty vs D /\\ forall v,In v(FB.members vs D)->acceptm(meta v)h a c. Definition accept2 X (h:PublicHist)(D:B2 X)(a:Act)(c:Cert):Prop := FB.nonempty(qenum X)D /\\ forall t,In t(FB.members(qenum X)D)->acceptm(qmeta X t)h a c. Lemma finite_local_bridge (local:LocalStructure)(op:OperationalProfile) X:allowed X-> @FB.range_exact V (QCarrier X) vs (qenum X)(qmap X) /\\ @FB.local_exact V (QCarrier X) Act Obs vs (qdec X)(qmap X) enabledb stepb. (* Actual target mask enumeration, reflection of source Booleans, Admitted.",
+   "statement": "Record OperationalProfile : Prop := { op_act_cover:forall a,In a acts; op_label_cover:forall z,In z labels; op_enabled:forall v a,enabledb v a=true<->enabled v a; op_step:forall v a z w,stepb v a z w=true<->step v a z w; op_progress_safe:forall m a,pm m a=true->sm m a=true }. Definition B1 := FB.Mask(length vs). Definition B2 (X:list P) := FB.Mask(length(qenum X)). Definition pushB X := @FB.push V (QCarrier X) vs (qenum X)(qdec X)(qmap X). Definition postB1 := @FB.post V Act Obs vs enabledb stepb. Definition postB2 X := @FB.postq V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb. Definition nextB1 := @FB.next V Act Obs vs enabledb stepb. Definition nextB2 X := @FB.nextq V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb. Definition commonB1 := @FB.common V Act vs enabledb. Definition commonB2 X := @FB.commonq V (QCarrier X) Act vs (qenum X)(qdec X)(qmap X) enabledb. Definition traceB1 := @FT.trace1 V Act Obs vs enabledb stepb. Definition traceB2 X := @FT.trace2 V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb. Definition H1 (D:B1):Prop := FB.nonempty vs D /\\ forall v,In v(FB.members vs D)->hm(meta v)=true. Definition H2 X (D:B2 X):Prop := FB.nonempty(qenum X)D /\\ forall t,In t(FB.members(qenum X)D)->hm(qmeta X t)=true. Definition eligibility1 (p:Meta->Act->bool)(D:B1)(a:Act):Prop := commonB1 D a /\\ forall v,In v(FB.members vs D)->p(meta v)a=true. Definition eligibility2 X (p:Meta->Act->bool)(D:B2 X)(a:Act):Prop := commonB2 X D a /\\ forall t,In t(FB.members(qenum X)D)->p(qmeta X t)a=true. Definition good1 := eligibility1 gm. Definition good2 X := eligibility2 X gm. Definition safe1 := eligibility1 sm. Definition safe2 X := eligibility2 X sm. Definition progress1 := eligibility1 pm. Definition progress2 X := eligibility2 X pm. Definition accept1 (h:PublicHist)(D:B1)(a:Act)(c:Cert):Prop := FB.nonempty vs D /\\ forall v,In v(FB.members vs D)->acceptm(meta v)h a c. Definition accept2 X (h:PublicHist)(D:B2 X)(a:Act)(c:Cert):Prop := FB.nonempty(qenum X)D /\\ forall t,In t(FB.members(qenum X)D)->acceptm(qmeta X t)h a c. Lemma finite_local_bridge (local:LocalStructure)(op:OperationalProfile) X:allowed X-> @FB.range_exact V (QCarrier X) vs (qenum X)(qmap X) /\\ @FB.local_exact V (QCarrier X) Act Obs vs (qdec X)(qmap X) enabledb stepb.   Admitted.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -1444,7 +1437,7 @@
    "name": "protocol_run",
    "section": "Finite/GeneralContract",
    "line": 566,
-   "statement": "Fixpoint protocol_run {B C:Type} (live:B->Prop)(eligible:B->Act->Prop) (accept:PublicHist->B->Act->C->Prop)(post:B->Act->Obs->B) (h:PublicHist)(D:B)(tr:list((Act*Obs)*C))(E:B):Prop := match tr with | []=>live D /\\ D=E | ((a,z),c)::tail=>live D /\\ eligible D a /\\ accept h D a c /\\ protocol_run live eligible accept post (h++[(a,z)]) (post D a z) tail E end. Definition cert_trace1 := @protocol_run B1 Cert (FB.nonempty vs) commonB1 accept1 postB1. Definition cert_trace2 X := @protocol_run (B2 X) Cert (FB.nonempty(qenum X)) (commonB2 X)(accept2 X)(postB2 X). Lemma local_cert_trace_generated (local:LocalStructure)(op:OperationalProfile) X: allowed X->forall h D tr E,cert_trace2 X h(pushB X D)tr E<-> exists D',cert_trace1 h D tr D' /\\ pushB X D'=E. (* Induct on tr; at each step commute post, reflect eligibility and Admitted.",
+   "statement": "Fixpoint protocol_run {B C:Type} (live:B->Prop)(eligible:B->Act->Prop) (accept:PublicHist->B->Act->C->Prop)(post:B->Act->Obs->B) (h:PublicHist)(D:B)(tr:list((Act*Obs)*C))(E:B):Prop := match tr with | []=>live D /\\ D=E | ((a,z),c)::tail=>live D /\\ eligible D a /\\ accept h D a c /\\ protocol_run live eligible accept post (h++[(a,z)]) (post D a z) tail E end. Definition cert_trace1 := @protocol_run B1 Cert (FB.nonempty vs) commonB1 accept1 postB1. Definition cert_trace2 X := @protocol_run (B2 X) Cert (FB.nonempty(qenum X)) (commonB2 X)(accept2 X)(postB2 X). Lemma local_cert_trace_generated (local:LocalStructure)(op:OperationalProfile) X: allowed X->forall h D tr E,cert_trace2 X h(pushB X D)tr E<-> exists D',cert_trace1 h D tr D' /\\ pushB X D'=E.   Admitted.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -1529,7 +1522,7 @@
    "name": "translate_trace",
    "section": "Finite/GeneralContract",
    "line": 649,
-   "statement": "Fixpoint translate_trace {C1 C2:Type} (f:PublicHist->Act->C1->C2)(h:PublicHist) (tr:list((Act*Obs)*C1)):list((Act*Obs)*C2) := match tr with | []=>[] | ((a,z),c)::tail=>((a,z),f h a c)::translate_trace f (h++[(a,z)]) tail end. Definition translated_runS := @protocol_run B1 Cert (FB.nonempty vs) commonB1 acceptS postB1. Definition translated_runT X := @protocol_run (B2 X) CertQ (FB.nonempty(qenum X))(commonB2 X)(acceptT X) (postB2 X). Definition translated_protocol_exact X:Prop := (forall h D tr E,translated_runS h D tr E-> translated_runT X h(pushB X D)(translate_trace toCert h tr)(pushB X E)) /\\ (forall h D tr E,translated_runT X h(pushB X D)tr E-> exists D',translated_runS h D(translate_trace fromCert h tr)D' /\\ pushB X D'=E). Lemma translated_protocol_generated (local:LocalStructure)(op:OperationalProfile) X: allowed X->translator_exact X->translated_protocol_exact X. (* Both directions by recursion on the same normalized public history. Admitted.",
+   "statement": "Fixpoint translate_trace {C1 C2:Type} (f:PublicHist->Act->C1->C2)(h:PublicHist) (tr:list((Act*Obs)*C1)):list((Act*Obs)*C2) := match tr with | []=>[] | ((a,z),c)::tail=>((a,z),f h a c)::translate_trace f (h++[(a,z)]) tail end. Definition translated_runS := @protocol_run B1 Cert (FB.nonempty vs) commonB1 acceptS postB1. Definition translated_runT X := @protocol_run (B2 X) CertQ (FB.nonempty(qenum X))(commonB2 X)(acceptT X) (postB2 X). Definition translated_protocol_exact X:Prop := (forall h D tr E,translated_runS h D tr E-> translated_runT X h(pushB X D)(translate_trace toCert h tr)(pushB X E)) /\\ (forall h D tr E,translated_runT X h(pushB X D)tr E-> exists D',translated_runS h D(translate_trace fromCert h tr)D' /\\ pushB X D'=E). Lemma translated_protocol_generated (local:LocalStructure)(op:OperationalProfile) X: allowed X->translator_exact X->translated_protocol_exact X.   Admitted.",
    "admitted": "Admitted",
    "ids": []
   },

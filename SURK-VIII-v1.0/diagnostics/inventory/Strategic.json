@@ -11,7 +11,7 @@
   {
    "section": "Local",
    "line": 7,
-   "text": "Context {World Act Obs:Type}(ws:list World)(us:list Act)(zs:list Obs). (* PD-FINAL Block B: ndW/ndU/ndZ/allW/allU/allZ/nonU/nonZ deleted; the",
+   "text": "Context {World Act Obs:Type}(ws:list World)(us:list Act)(zs:list Obs).    ",
    "kind": "Context",
    "generalized": null
   },

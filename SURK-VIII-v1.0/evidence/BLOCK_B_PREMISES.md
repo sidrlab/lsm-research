@@ -70,8 +70,10 @@ by hand (§3).
 
 | metric (33 templates) | before (5cb03d2) | after |
 |---|---|---|
-| Section binder lines (design-inventory) | 224 | 164 |
-| declarations / explicit `Admitted` | 1496 / 652 | 1496 / 652 |
+| Section binder lines (design-inventory, comment-stripped) | 223 | 163 |
+| declarations / `Admitted.` (design-inventory) | 1491 / 690 | 1491 / 690 |
+| machine: constants / CLOSED_REPORTED / OPEN (ci-evidence) | 1818 / 846 / 972 (run 46816776429) | 1818 / 846 / 972 (run 46897590647) |
+| machine: self-admitted / dependent-only holes | 690 / 282 | 690 / 282 |
 | source-dead non-`Context` binders (binder-audit) | 72 (70 dead, 2 self-only) | 10 (GraphFactors 9, GraphRank 1: reverted) |
 
 ### 3.1 Premises threaded explicitly (needed for truth)
@@ -169,9 +171,18 @@ current signatures are over-premised, never under-premised.
 
 ## 6. Obligations
 
-* **E-B1**: session elaboration CI must report 33/33 ELABORATED_WITH_HOLES,
-  and the reference↔current signature diff must be confined to the 9
-  templates above (`ci-evidence.mjs`, `diff ref:cur`).
+* **E-B1 — CLOSED** (run 46897590647, commit 176e3de): 33/33
+  ELABORATED_WITH_HOLES, ALL CONTRACT CHECKS PASSED, 0 constants added or
+  removed. Raw type changes are confined to the 9 edited templates. The
+  universe-normalized semantic diff is in the next run's `diff` annotations.
+  Machine BEFORE/AFTER confirm §1. Example: `C_in_B` BEFORE
+  `onto E -> onto Vmap -> commute -> inc C B`, AFTER `commute -> inc C B`.
+  `T38_cokernel_graph` AFTER keeps an unused `Hom X0 Y0` (absorbed Vmap)
+  and loses all three hypotheses.
+* Count reconciliation: the source has exactly 690 `Admitted.` = 690
+  machine self-admitted holes. The earlier 652 came from a design-inventory
+  parse defect with inline `Admitted.` (fixed). PD-47's 677/1796 described
+  an earlier snapshot. The reference run on 7a9ad8d itself gives 1818/846/972.
 * **E-B2**: the PROOF_PLAN / VALIDATION cards for T20 and T38 must quote the
   threaded signatures.
 * **R-B1** (residual): T38_packet_basis / T38_packet_exists ⇐ and

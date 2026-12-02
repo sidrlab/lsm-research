@@ -9,7 +9,7 @@
    "name": "Cost",
    "section": "",
    "line": 8,
-   "statement": "Record Cost := { C : Type; cz : C; ca : C -> C -> C; cl : C -> C -> Prop; cl_refl : forall x,cl x x; cl_trans : forall x y z,cl x y -> cl y z -> cl x z; cl_antisym : forall x y,cl x y -> cl y x -> x=y; cl_total : forall x y,cl x y \\/ cl y x; cz_min : forall x,cl cz x; ca_zero : forall x,ca cz x=x; ca_comm : forall x y,ca x y=ca y x; ca_assoc : forall x y z,ca (ca x y) z=ca x (ca y z); ca_mono : forall x y z,cl x y -> cl (ca x z) (ca y z) }. Arguments C _ : clear implicits. Definition dec_order (K:Cost) := forall x y:C K,{cl K x y}+{~cl K x y}. Definition strict (K:Cost) x y := cl K x y /\\ x<>y. Fixpoint times_nat (K:Cost) (n:nat) (x:C K) : C K := match n with 0=>cz K | S m=>ca K x (times_nat K m x) end. Definition sum (K:Cost) (xs:list(C K)) := fold_right (ca K) (cz K) xs. Definition max2 (K:Cost) (D:dec_order K) x y := if D x y then y else x. Definition min2 (K:Cost) (D:dec_order K) x y := if D x y then x else y. Definition maximum K D (xs:list(C K)) := fold_right (max2 K D) (cz K) xs. Definition ECost (K:Cost) := option(C K). (* None = +infinity *) Definition ele K (x y:ECost K) := match x,y with | Some a,Some b=>cl K a b | _,None=>True | None,Some _=>False end. Definition emin K D (x y:ECost K) := match x,y with | Some a,Some b=>Some(min2 K D a b) | None,_=>y | _,None=>x end. Definition emax K D (x y:ECost K) := match x,y with | Some a,Some b=>Some(max2 K D a b) | _,_=>None end. Definition emin_list K D (xs:list(ECost K)) := fold_right (emin K D) None xs. Definition emax_list K D (xs:list(ECost K)) := fold_right (emax K D) (Some(cz K)) xs. Lemma maximum_spec K D (xs:list(C K)) : xs<>[] -> In (maximum K D xs) xs /\\ forall x,In x xs -> cl K x (maximum K D xs).",
+   "statement": "Record Cost := { C : Type; cz : C; ca : C -> C -> C; cl : C -> C -> Prop; cl_refl : forall x,cl x x; cl_trans : forall x y z,cl x y -> cl y z -> cl x z; cl_antisym : forall x y,cl x y -> cl y x -> x=y; cl_total : forall x y,cl x y \\/ cl y x; cz_min : forall x,cl cz x; ca_zero : forall x,ca cz x=x; ca_comm : forall x y,ca x y=ca y x; ca_assoc : forall x y z,ca (ca x y) z=ca x (ca y z); ca_mono : forall x y z,cl x y -> cl (ca x z) (ca y z) }. Arguments C _ : clear implicits. Definition dec_order (K:Cost) := forall x y:C K,{cl K x y}+{~cl K x y}. Definition strict (K:Cost) x y := cl K x y /\\ x<>y. Fixpoint times_nat (K:Cost) (n:nat) (x:C K) : C K := match n with 0=>cz K | S m=>ca K x (times_nat K m x) end. Definition sum (K:Cost) (xs:list(C K)) := fold_right (ca K) (cz K) xs. Definition max2 (K:Cost) (D:dec_order K) x y := if D x y then y else x. Definition min2 (K:Cost) (D:dec_order K) x y := if D x y then x else y. Definition maximum K D (xs:list(C K)) := fold_right (max2 K D) (cz K) xs. Definition ECost (K:Cost) := option(C K). Definition ele K (x y:ECost K) := match x,y with | Some a,Some b=>cl K a b | _,None=>True | None,Some _=>False end. Definition emin K D (x y:ECost K) := match x,y with | Some a,Some b=>Some(min2 K D a b) | None,_=>y | _,None=>x end. Definition emax K D (x y:ECost K) := match x,y with | Some a,Some b=>Some(max2 K D a b) | _,_=>None end. Definition emin_list K D (xs:list(ECost K)) := fold_right (emin K D) None xs. Definition emax_list K D (xs:list(ECost K)) := fold_right (emax K D) (Some(cz K)) xs. Lemma maximum_spec K D (xs:list(C K)) : xs<>[] -> In (maximum K D xs) xs /\\ forall x,In x xs -> cl K x (maximum K D xs).",
    "admitted": "Admitted",
    "ids": []
   },
@@ -64,7 +64,7 @@
    "section": "",
    "line": 69,
    "statement": "Lemma nc_refl:forall x:nat,x<=x. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -73,7 +73,7 @@
    "section": "",
    "line": 70,
    "statement": "Lemma nc_trans:forall x y z:nat,x<=y->y<=z->x<=z. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -82,7 +82,7 @@
    "section": "",
    "line": 71,
    "statement": "Lemma nc_antisym:forall x y:nat,x<=y->y<=x->x=y. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -91,7 +91,7 @@
    "section": "",
    "line": 72,
    "statement": "Lemma nc_total:forall x y:nat,x<=y\\/y<=x. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -100,7 +100,7 @@
    "section": "",
    "line": 73,
    "statement": "Lemma nc_min:forall x:nat,0<=x. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -109,7 +109,7 @@
    "section": "",
    "line": 74,
    "statement": "Lemma nc_zero:forall x:nat,0+x=x. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -118,7 +118,7 @@
    "section": "",
    "line": 75,
    "statement": "Lemma nc_comm:forall x y:nat,x+y=y+x. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -127,7 +127,7 @@
    "section": "",
    "line": 76,
    "statement": "Lemma nc_assoc:forall x y z:nat,(x+y)+z=x+(y+z). Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -136,7 +136,7 @@
    "section": "",
    "line": 77,
    "statement": "Lemma nc_mono:forall x y z:nat,x<=y->x+z<=y+z. Admitted.",
-   "admitted": null,
+   "admitted": "Admitted",
    "ids": []
   },
   {
@@ -160,7 +160,7 @@
  ],
  "counts": {
   "declarations": 17,
-  "admitted": 6,
+  "admitted": 15,
   "admit": 0
  }
 }

@@ -5,7 +5,7 @@
   "sections": 1,
   "binders": 4,
   "declarations": 48,
-  "admitted": 17,
+  "admitted": 18,
   "admit": 0
  },
  {
@@ -14,7 +14,7 @@
   "sections": 1,
   "binders": 1,
   "declarations": 37,
-  "admitted": 18,
+  "admitted": 19,
   "admit": 0
  },
  {
@@ -32,7 +32,7 @@
   "sections": 1,
   "binders": 0,
   "declarations": 28,
-  "admitted": 6,
+  "admitted": 10,
   "admit": 0
  },
  {
@@ -68,7 +68,7 @@
   "sections": 0,
   "binders": 0,
   "declarations": 17,
-  "admitted": 6,
+  "admitted": 15,
   "admit": 0
  },
  {
@@ -86,7 +86,7 @@
   "sections": 0,
   "binders": 0,
   "declarations": 55,
-  "admitted": 20,
+  "admitted": 21,
   "admit": 0
  },
  {
@@ -140,7 +140,7 @@
   "sections": 3,
   "binders": 2,
   "declarations": 48,
-  "admitted": 7,
+  "admitted": 13,
   "admit": 0
  },
  {
@@ -165,7 +165,7 @@
   "file": "GraphFactors.v.in",
   "module": "VIII_GraphFactors",
   "sections": 3,
-  "binders": 33,
+  "binders": 32,
   "declarations": 165,
   "admitted": 85,
   "admit": 0
@@ -220,7 +220,7 @@
   "module": "VIII_LinearAccess",
   "sections": 1,
   "binders": 9,
-  "declarations": 76,
+  "declarations": 70,
   "admitted": 33,
   "admit": 0
  },
@@ -229,8 +229,8 @@
   "module": "Finite26",
   "sections": 2,
   "binders": 4,
-  "declarations": 280,
-  "admitted": 88,
+  "declarations": 281,
+  "admitted": 104,
   "admit": 0
  },
  {

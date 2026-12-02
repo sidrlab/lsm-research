@@ -15,12 +15,23 @@ const BINDER = /^\s*(Context|Variable|Variables|Hypothesis|Hypotheses)\b/;
 const SECTION = /^\s*Section\s+([A-Za-z0-9_']+)\s*\./;
 const END = /^\s*End\s+/;
 const MOD = /^\s*Module\s+([A-Za-z0-9_']+)\s*\./;
-const ADMIT = /^\s*(Admitted|admit)\b/;
+// Admitted may follow a statement or a comment on the same line
+// (e.g. "Definition eqE:... . Admitted."); comments are stripped first.
+const ADMIT = /(?:^|[\s.])(Admitted|admit)\s*\./;
+const stripComments = src => {
+  let out = '', depth = 0;
+  for (let i = 0; i < src.length; i++) {
+    if (src[i] === '(' && src[i + 1] === '*') { depth++; out += '  '; i++; continue; }
+    if (depth > 0 && src[i] === '*' && src[i + 1] === ')') { depth--; out += '  '; i++; continue; }
+    out += depth > 0 ? (src[i] === '\n' ? '\n' : ' ') : src[i];
+  }
+  return out;
+};
 
 const files = readdirSync(draftsDir).filter(f => f.endsWith('.v.in')).sort();
 const summary = [];
 for (const f of files) {
-  const text = readFileSync(join(draftsDir, f), 'utf8');
+  const text = stripComments(readFileSync(join(draftsDir, f), 'utf8'));
   const lines = text.split('\n');
   const sectionStack = [];
   let module = null;

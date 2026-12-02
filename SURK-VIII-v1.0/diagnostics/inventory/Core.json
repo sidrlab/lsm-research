@@ -144,7 +144,7 @@
    "name": "Contract",
    "section": "",
    "line": 32,
-   "statement": "Record Contract (W U Q:Type) := { step : W -> U -> W -> Prop; invariant : Pred W; quality : W -> Q; better : Q -> Q -> Prop }. Definition good {W U Q} (c:Contract W U Q) w u := (exists v, step _ _ _ c w u v) /\\ forall v, step _ _ _ c w u v -> (invariant _ _ _ c w -> invariant _ _ _ c v) /\\ better _ _ _ c (quality _ _ _ c w) (quality _ _ _ c v).  Definition factor_graph (z:realized B o) v := exists w, Cell B o (proj1_sig z) w /\\ t w=v. Definition determined := forall w v, B w -> B v -> o w=o v -> t w=t v. (* T01. Restrict W to sig B, transport GSF.T03_graph via image. Theorem T01_graph : determined <-> forall z, exists! v, factor_graph z v.",
+   "statement": "Record Contract (W U Q:Type) := { step : W -> U -> W -> Prop; invariant : Pred W; quality : W -> Q; better : Q -> Q -> Prop }. Definition good {W U Q} (c:Contract W U Q) w u := (exists v, step _ _ _ c w u v) /\\ forall v, step _ _ _ c w u v -> (invariant _ _ _ c w -> invariant _ _ _ c v) /\\ better _ _ _ c (quality _ _ _ c w) (quality _ _ _ c v).  Definition factor_graph (z:realized B o) v := exists w, Cell B o (proj1_sig z) w /\\ t w=v. Definition determined := forall w v, B w -> B v -> o w=o v -> t w=t v.   Theorem T01_graph : determined <-> forall z, exists! v, factor_graph z v.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -473,7 +473,7 @@
    "name": "R",
    "section": "Game",
    "line": 215,
-   "statement": "Fixpoint R (k:nat) (s:State) : Prop := match k with | 0 => H s | S k' => H s /\\ exists u,eligible s u /\\ forall v,N s u v -> R k' v end. (* S is an exact sufficient code, with realized observation incorporated. Definition policy := list State -> U. Fixpoint wins (k:nat) (p:policy) (hist:list State) (s:State) : Prop := match k with | 0 => H s | S k' => H s /\\ eligible s (p(hist++[s])) /\\ forall v,N s (p(hist++[s])) v -> wins k' p (hist++[s]) v end. Theorem T12_sound k p hist s : wins k p hist s -> R k s.",
+   "statement": "Fixpoint R (k:nat) (s:State) : Prop := match k with | 0 => H s | S k' => H s /\\ exists u,eligible s u /\\ forall v,N s u v -> R k' v end.   Definition policy := list State -> U. Fixpoint wins (k:nat) (p:policy) (hist:list State) (s:State) : Prop := match k with | 0 => H s | S k' => H s /\\ eligible s (p(hist++[s])) /\\ forall v,N s (p(hist++[s])) v -> wins k' p (hist++[s]) v end. Theorem T12_sound k p hist s : wins k p hist s -> R k s.",
    "admitted": "Admitted",
    "ids": []
   },

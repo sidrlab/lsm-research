@@ -362,7 +362,7 @@
    "name": "Phase12",
    "section": "",
    "line": 155,
-   "statement": "Inductive Phase12:=Begin12|After12(b:bool)|Done12. Definition Bel12:=(Phase12*list M.Three)%type. Definition G12 (D:Bel12)(a:bool):Prop:= match fst D with | Begin12=>True | After12 first=>forall w,In w(snd D)->M.good12 w first a | Done12=>False end. Definition N12 (D:Bel12)(a:bool)(E:Bel12):Prop:= match fst D with | Begin12=>E=(After12 a,snd D) | After12 first=>E=(Done12,filter (fun w=>match w,first with | M.A,_=>negb a | M.B,false=>true | M.B,true=>a | M.C,false=>a | M.C,true=>negb a end)(snd D)) /\\ snd E<>[] | Done12=>False end. Definition H12 (D:Bel12):Prop:=snd D<>[] /\\ NoDup(snd D). Definition R12 k D:=@C.R Bel12 bool H12 G12 N12 k D. Theorem C12_horizon : (forall xs,NoDup xs->xs<>[]-> (R12 2 (Begin12,xs)<->exists a b,forall w,In w xs->M.good12 w a b)) /\\ R12 2 (Begin12,[M.A;M.B]) /\\ R12 2 (Begin12,[M.B;M.C]) /\\ R12 2 (Begin12,[M.A;M.C]) /\\ ~R12 2 (Begin12,all3). (* Exact comparison of each phase transition with the source table; Admitted.",
+   "statement": "Inductive Phase12:=Begin12|After12(b:bool)|Done12. Definition Bel12:=(Phase12*list M.Three)%type. Definition G12 (D:Bel12)(a:bool):Prop:= match fst D with | Begin12=>True | After12 first=>forall w,In w(snd D)->M.good12 w first a | Done12=>False end. Definition N12 (D:Bel12)(a:bool)(E:Bel12):Prop:= match fst D with | Begin12=>E=(After12 a,snd D) | After12 first=>E=(Done12,filter (fun w=>match w,first with | M.A,_=>negb a | M.B,false=>true | M.B,true=>a | M.C,false=>a | M.C,true=>negb a end)(snd D)) /\\ snd E<>[] | Done12=>False end. Definition H12 (D:Bel12):Prop:=snd D<>[] /\\ NoDup(snd D). Definition R12 k D:=@C.R Bel12 bool H12 G12 N12 k D. Theorem C12_horizon : (forall xs,NoDup xs->xs<>[]-> (R12 2 (Begin12,xs)<->exists a b,forall w,In w xs->M.good12 w a b)) /\\ R12 2 (Begin12,[M.A;M.B]) /\\ R12 2 (Begin12,[M.B;M.C]) /\\ R12 2 (Begin12,[M.A;M.C]) /\\ ~R12 2 (Begin12,all3).   Admitted.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -371,7 +371,7 @@
    "name": "Test13",
    "section": "",
    "line": 186,
-   "statement": "Inductive Test13:=Group13|AOne13|BOne13. Definition answer13 (t:Test13)(w:bool*bool):bool:= match t with Group13=>M.test13 0 w|AOne13=>M.test13 1 w|BOne13=>M.test13 2 w end. Definition tests13:=[Group13;AOne13;BOne13]. Definition goal13 (B:list(bool*bool)):Prop:= exists a:bool*bool,forall w,In w B->w=a. Definition split13 B t:Prop:= exists w v,In w B /\\ In v B /\\ answer13 t w<>answer13 t v. Definition dec_goal13:forall B,{goal13 B}+{~goal13 B}. (* finite scan; empty list vacuous, nonempty choose first candidate. *) Admitted.",
+   "statement": "Inductive Test13:=Group13|AOne13|BOne13. Definition answer13 (t:Test13)(w:bool*bool):bool:= match t with Group13=>M.test13 0 w|AOne13=>M.test13 1 w|BOne13=>M.test13 2 w end. Definition tests13:=[Group13;AOne13;BOne13]. Definition goal13 (B:list(bool*bool)):Prop:= exists a:bool*bool,forall w,In w B->w=a. Definition split13 B t:Prop:= exists w v,In w B /\\ In v B /\\ answer13 t w<>answer13 t v. Definition dec_goal13:forall B,{goal13 B}+{~goal13 B}.  Admitted.",
    "admitted": "Admitted",
    "ids": []
   },

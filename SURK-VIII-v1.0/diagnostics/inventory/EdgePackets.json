@@ -151,7 +151,7 @@
    "name": "greedy",
    "section": "Packet",
    "line": 41,
-   "statement": "Fixpoint greedy S acc:=match S with []=>acc|e::tl=> if indep_dec(acc++[e]) then greedy tl(acc++[e]) else greedy tl acc end. Definition ascending S:=forall i j e f,i<j->nth_error S i=Some e-> nth_error S j=Some f->cl money(weight e)(weight f). Theorem T38_packet_optimum: (* aligned is derivable here: eqsub(C available)B puts every available ascending available->eqsub(C available)B-> allowed(greedy available[]) /\\ exact_packet(greedy available[]) /\\ forall S,allowed S->exact_packet S->cl money(price(greedy available[]))(price S). (* Basis exchange in boundary image; nonnegative costs; remove redundant Admitted.",
+   "statement": "Fixpoint greedy S acc:=match S with []=>acc|e::tl=> if indep_dec(acc++[e]) then greedy tl(acc++[e]) else greedy tl acc end. Definition ascending S:=forall i j e f,i<j->nth_error S i=Some e-> nth_error S j=Some f->cl money(weight e)(weight f). Theorem T38_packet_optimum:   ascending available->eqsub(C available)B-> allowed(greedy available[]) /\\ exact_packet(greedy available[]) /\\ forall S,allowed S->exact_packet S->cl money(price(greedy available[]))(price S).   Admitted.",
    "admitted": "Admitted",
    "ids": []
   }

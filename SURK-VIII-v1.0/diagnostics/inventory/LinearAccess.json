@@ -60,7 +60,7 @@
   {
    "section": "Profile",
    "line": 25,
-   "text": "Variable make_cert:State->list Answer->list bool->Cert. (* Physical grammar and independently fixed comparison contract.",
+   "text": "Variable make_cert:State->list Answer->list bool->Cert.     ",
    "kind": "Variable",
    "generalized": null
   },
@@ -123,61 +123,7 @@
    "name": "ideal",
    "section": "Profile",
    "line": 33,
-   "statement": "Fixpoint ideal (k:nat) s v : list(State*list bool) := match k with 0=>[] | S j=> let y:=signature s v in (s,y)::ideal j(phi s y)v end.",
-   "admitted": null,
-   "ids": []
-  },
-  {
-   "kind": "Definition",
-   "name": "WellFormed",
-   "section": "Profile",
-   "line": 38,
-   "statement": "Definition WellFormed (A:State->list row) := (forall s,valid_rows n(A s)) /\\ (forall s,valid_rows n(rows s)) /\\ (forall s,length(offset s)=length(rows s)).",
-   "admitted": null,
-   "ids": []
-  },
-  {
-   "kind": "Definition",
-   "name": "Sound",
-   "section": "Profile",
-   "line": 42,
-   "statement": "Definition Sound := forall s q y p v, valid n v -> authentic q -> consistent v q -> Accept s q y p -> y=signature s v.",
-   "admitted": null,
-   "ids": []
-  },
-  {
-   "kind": "Definition",
-   "name": "CompleteLinear",
-   "section": "Profile",
-   "line": 45,
-   "statement": "Definition CompleteLinear := forall s q v,valid n v -> authentic q -> consistent v q -> sub n(rows s)(transcript_rows q) -> Accept s q(signature s v)(make_cert s q(signature s v)).",
-   "admitted": null,
-   "ids": []
-  },
-  {
-   "kind": "Definition",
-   "name": "Physical",
-   "section": "Profile",
-   "line": 49,
-   "statement": "Definition Physical k := forall v s y,valid n v -> In(s,y)(ideal k root v) -> Material v s /\\ MountSpec v s y(phi s y).",
-   "admitted": null,
-   "ids": []
-  },
-  {
-   "kind": "Definition",
-   "name": "PositivePrice",
-   "section": "Profile",
-   "line": 52,
-   "statement": "Definition PositivePrice := strict K(cz K)alpha.",
-   "admitted": null,
-   "ids": []
-  },
-  {
-   "kind": "Record",
-   "name": "Snapshot",
-   "section": "Profile",
-   "line": 55,
-   "statement": "Record Snapshot := snap { before:State; sig_code:list bool; knowledge:list Answer }. Inductive Cmd := | Read : row->Cmd | Mount : list bool->Cert->Cmd. Record Frame := frame { st:State; known:list Answer; completed:list Snapshot; public_commands:list Cmd; spent:C K }. Definition initial := frame root [] [] [] (cz K). Definition Policy := Frame->option Cmd. (* A frame contains only public information; even costs are functions of Inductive step (A:State->list row) (v:row) : Frame->Cmd->Frame->Prop := | query_step : forall s q c h b a, span n(A s)a -> step A v(frame s q c h b)(Read a) (frame s(q++[(a,dot a v)])c(h++[Read a])(ca K b alpha)) | install_step : forall s q c h b y p, Accept s q y p -> y=signature s v -> step A v(frame s q c h b)(Mount y p) (frame(phi s y)q(c++[snap s y q])(h++[Mount y p]) (ca K b(install_cost s y))). Inductive run (A:State->list row) (v:row) (P:Policy) : Frame->Frame->Prop := | run_refl : forall f,run A v P f f | run_next : forall f g h cmd, P f=Some cmd -> step A v f cmd g -> run A v P g h -> run A v P f h. Definition succeeds A k P v f := run A v P initial f /\\ P f=None /\\ length(completed f)=k. Definition guaranteed A k P := forall v,valid n v -> exists f,succeeds A k P v f. Definition feasible A k := exists P,guaranteed A k P. Definition states k v := map fst(ideal k root v). Definition W k v i := concat(map rows(firstn i(states k v))). Definition M (A:State->list row) k v i := concat(map A(firstn i(states k v))). Definition row_at k v i := match nth_error(states k v)i with | Some s=>rows s | None=>[] end. Definition access_at (A:State->list row) k v i := match nth_error(states k v)i with | Some s=>A s | None=>[] end. Definition prefix_feasible A k := forall v i,valid n v -> i<k -> sub n(row_at k v i)(M A k v(S i)). Definition prefix_tight A k := forall v i,valid n v -> i<k -> sub n(row_at k v i)(W k v i++access_at A k v i). Definition q_at f i := match nth_error(completed f)i with | Some sn=>length(knowledge sn) | None=>0 end. Definition exact_prefixes k A P := forall v f,valid n v -> succeeds A k P v f -> forall i,i<k -> q_at f i=rank n(W k v(S i)). Lemma run_deterministic_final A k P v f g : succeeds A k P v f -> succeeds A k P v g -> f=g.",
+   "statement": "Fixpoint ideal (k:nat) s v : list(State*list bool) := match k with 0=>[] | S j=> let y:=signature s v in (s,y)::ideal j(phi s y)v end.   Definition WellFormed (A:State->list row) := (forall s,valid_rows n(A s)) /\\ (forall s,valid_rows n(rows s)) /\\ (forall s,length(offset s)=length(rows s)). Definition Sound := forall s q y p v, valid n v -> authentic q -> consistent v q -> Accept s q y p -> y=signature s v. Definition CompleteLinear := forall s q v,valid n v -> authentic q -> consistent v q -> sub n(rows s)(transcript_rows q) -> Accept s q(signature s v)(make_cert s q(signature s v)). Definition Physical k := forall v s y,valid n v -> In(s,y)(ideal k root v) -> Material v s /\\ MountSpec v s y(phi s y). Definition PositivePrice := strict K(cz K)alpha.   Record Snapshot := snap { before:State; sig_code:list bool; knowledge:list Answer }. Inductive Cmd := | Read : row->Cmd | Mount : list bool->Cert->Cmd. Record Frame := frame { st:State; known:list Answer; completed:list Snapshot; public_commands:list Cmd; spent:C K }. Definition initial := frame root [] [] [] (cz K). Definition Policy := Frame->option Cmd.   Inductive step (A:State->list row) (v:row) : Frame->Cmd->Frame->Prop := | query_step : forall s q c h b a, span n(A s)a -> step A v(frame s q c h b)(Read a) (frame s(q++[(a,dot a v)])c(h++[Read a])(ca K b alpha)) | install_step : forall s q c h b y p, Accept s q y p -> y=signature s v -> step A v(frame s q c h b)(Mount y p) (frame(phi s y)q(c++[snap s y q])(h++[Mount y p]) (ca K b(install_cost s y))). Inductive run (A:State->list row) (v:row) (P:Policy) : Frame->Frame->Prop := | run_refl : forall f,run A v P f f | run_next : forall f g h cmd, P f=Some cmd -> step A v f cmd g -> run A v P g h -> run A v P f h. Definition succeeds A k P v f := run A v P initial f /\\ P f=None /\\ length(completed f)=k. Definition guaranteed A k P := forall v,valid n v -> exists f,succeeds A k P v f. Definition feasible A k := exists P,guaranteed A k P. Definition states k v := map fst(ideal k root v). Definition W k v i := concat(map rows(firstn i(states k v))). Definition M (A:State->list row) k v i := concat(map A(firstn i(states k v))). Definition row_at k v i := match nth_error(states k v)i with | Some s=>rows s | None=>[] end. Definition access_at (A:State->list row) k v i := match nth_error(states k v)i with | Some s=>A s | None=>[] end. Definition prefix_feasible A k := forall v i,valid n v -> i<k -> sub n(row_at k v i)(M A k v(S i)). Definition prefix_tight A k := forall v i,valid n v -> i<k -> sub n(row_at k v i)(W k v i++access_at A k v i). Definition q_at f i := match nth_error(completed f)i with | Some sn=>length(knowledge sn) | None=>0 end. Definition exact_prefixes k A P := forall v f,valid n v -> succeeds A k P v f -> forall i,i<k -> q_at f i=rank n(W k v(S i)). Lemma run_deterministic_final A k P v f g : succeeds A k P v f -> succeeds A k P v g -> f=g.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -787,7 +733,7 @@
   }
  ],
  "counts": {
-  "declarations": 76,
+  "declarations": 70,
   "admitted": 33,
   "admit": 0
  }
