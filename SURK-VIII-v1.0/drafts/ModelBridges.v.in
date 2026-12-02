@@ -334,4 +334,73 @@ Theorem C26_actual (K:Field) :
    invariant. Every two-edge spanning path induces the same kernel. *)
 Admitted.
 End Actual26.
+
+
+(* PD-38 actual graph quotients use finite masks, not predicate equality.
+   No new model with assigned ranks. These definitions are candidates. *)
+Module FB := VIII_FiniteBeliefs.
+
+Module Finite23.
+Import Actual23.
+Definition reps23 (X:list P23) := @FB.reps V23 vs23 eqV23 (q23 X).
+Definition image23 (X:list P23) := @FB.push_id V23 vs23 eqV23 (q23 X).
+Definition post23 := @FB.id_post V23 vs23 eqV23.
+Definition postq23 (X:list P23) := @FB.id_postq V23 vs23 eqV23 (q23 X).
+Definition next23 := @FB.id_next V23 vs23 eqV23.
+Definition nextq23 (X:list P23) := @FB.id_nextq V23 vs23 eqV23 (q23 X).
+Lemma actual_step23:forall w a z v,
+ enable23 w a /\ step23 w a z v <->
+ @FB.id_enabled V23 w a=true /\ @FB.id_step V23 eqV23 w a z v=true.
+Admitted.
+Definition H23 (D:FB.Mask(length vs23)) := FB.nonempty vs23 D.
+Definition Hq23 X (D:FB.Mask(length(reps23 X))) := FB.nonempty(reps23 X)D.
+Definition Accept23 (_:list(unit*unit))(D:FB.Mask(length vs23))(_:unit)(_:unit):Prop := H23 D.
+Definition Acceptq23 X (_:list(unit*unit))(D:FB.Mask(length(reps23 X)))(_:unit)(_:unit):Prop := Hq23 X D.
+Theorem C23_finite_semantics : forall X:list P23,allowed23 X ->
+ (forall E,exists D,image23 X D=E) /\
+ (forall D,H23 D<->Hq23 X(image23 X D)) /\
+ (forall D a z,image23 X(post23 D a z)=postq23 X(image23 X D)a z) /\
+ (forall D a E,nextq23 X(image23 X D)a E<->
+     exists D',next23 D a D' /\ image23 X D'=E) /\
+ (forall hist D a cert,Accept23 hist D a cert<->
+    Acceptq23 X hist(image23 X D)a cert).
+(* Use identity_transport; actual_step ties the masks to the original
+   constant-label transitions. Both public translators are identity.
+   Full T21 game/trace and cycle-weight-class correspondence follow
+   as separate bridge obligations, not assumed by this theorem. *)
+Admitted.
+End Finite23.
+
+
+Module Finite26.
+Import Actual26.
+Definition reps26 (X:list P26) := @FB.reps V26 vs26 eqV26 (q26 X).
+Definition image26 (X:list P26) := @FB.push_id V26 vs26 eqV26 (q26 X).
+Definition post26 := @FB.id_post V26 vs26 eqV26.
+Definition postq26 (X:list P26) := @FB.id_postq V26 vs26 eqV26 (q26 X).
+Definition next26 := @FB.id_next V26 vs26 eqV26.
+Definition nextq26 (X:list P26) := @FB.id_nextq V26 vs26 eqV26 (q26 X).
+Lemma actual_step26:forall w a z v,
+ enable26 w a /\ step26 w a z v <->
+ @FB.id_enabled V26 w a=true /\ @FB.id_step V26 eqV26 w a z v=true.
+Admitted.
+Definition H26 (D:FB.Mask(length vs26)) := FB.nonempty vs26 D.
+Definition Hq26 X (D:FB.Mask(length(reps26 X))) := FB.nonempty(reps26 X)D.
+Definition Accept26 (_:list(unit*unit))(D:FB.Mask(length vs26))(_:unit)(_:unit):Prop := H26 D.
+Definition Acceptq26 X (_:list(unit*unit))(D:FB.Mask(length(reps26 X)))(_:unit)(_:unit):Prop := Hq26 X D.
+Theorem C26_finite_semantics : forall X:list P26,allowed26 X ->
+ (forall E,exists D,image26 X D=E) /\
+ (forall D,H26 D<->Hq26 X(image26 X D)) /\
+ (forall D a z,image26 X(post26 D a z)=postq26 X(image26 X D)a z) /\
+ (forall D a E,nextq26 X(image26 X D)a E<->
+     exists D',next26 D a D' /\ image26 X D'=E) /\
+ (forall hist D a cert,Accept26 hist D a cert<->
+    Acceptq26 X hist(image26 X D)a cert).
+(* Use identity_transport; actual_step ties the masks to the original
+   constant-label transitions. Both public translators are identity.
+   Full T21 game/trace and cycle-weight-class correspondence follow
+   as separate bridge obligations, not assumed by this theorem. *)
+Admitted.
+End Finite26.
+
 End VIII_ModelBridges.

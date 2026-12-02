@@ -215,3 +215,153 @@ Lemma cert_exists_exact (translators:cert_exact)(hist:Hist)(D:W->Prop)(a:A):
 Admitted.
 End Image.
 End VIII_BeliefBridge.
+
+
+(* PD-38 candidate finite extensional representation. No function or
+   proof irrelevance axiom: Mask n is an iterated finite product. *)
+Module VIII_FiniteBeliefs.
+Fixpoint Mask (n:nat):Type :=
+ match n with O=>unit | S k=>(bool*Mask k)%type end.
+Fixpoint bits (n:nat):Mask n->list bool :=
+ match n as j return Mask j->list bool with
+ | O=>fun _=>[]
+ | S k=>fun m=>fst m::bits k(snd m)
+ end.
+Fixpoint masks (n:nat):list(Mask n) :=
+ match n as j return list(Mask j) with
+ | O=>[tt]
+ | S k=>map(fun m=>(false,m))(masks k)++map(fun m=>(true,m))(masks k)
+ end.
+Fixpoint encode {W:Type}(xs:list W)(f:W->bool):Mask(length xs) :=
+ match xs as ys return Mask(length ys) with
+ | []=>tt
+ | x::ys=>(f x,encode ys f)
+ end.
+Definition members {W:Type}(xs:list W)(D:Mask(length xs)):list W :=
+ map fst(filter(fun wb=>snd wb)(combine xs(bits(length xs)D))).
+Definition nonempty {W:Type}(xs:list W)(D:Mask(length xs)):Prop :=
+ exists w,In w(members xs D).
+Lemma masks_cover n : forall D:Mask n,In D(masks n).
+Admitted.
+Lemma masks_nodup n : NoDup(masks n).
+Admitted.
+Lemma masks_size n : length(masks n)=Nat.pow 2 n.
+Admitted.
+Definition mask_dec n : forall D E:Mask n,{D=E}+{D<>E}.
+(* Structural product equality, not a decision of equality of functions. *)
+Admitted.
+Lemma members_encode {W:Type}(xs:list W)(f:W->bool) w :
+ In w(members xs(encode xs f))<->In w xs /\ f w=true.
+Admitted.
+Lemma members_subset {W:Type}(xs:list W)(D:Mask(length xs)) w :
+ In w(members xs D)->In w xs.
+Admitted.
+Lemma members_nodup {W:Type}(xs:list W)(D:Mask(length xs)):
+ NoDup xs->NoDup(members xs D).
+Admitted.
+Lemma members_injective {W:Type}(xs:list W)(D E:Mask(length xs)):
+ NoDup xs->(forall w,In w(members xs D)<->In w(members xs E))->D=E.
+(* Induct on xs: NoDup rules out a second occurrence of its head. *)
+Admitted.
+Definition eqb_of {W:Type}(eqW:forall x y:W,{x=y}+{x<>y})(x y:W):bool :=
+ if eqW x y then true else false.
+Definition push {W Q:Type}(xs:list W)(ys:list Q)
+ (eqQ:forall x y:Q,{x=y}+{x<>y})(q:W->Q)(D:Mask(length xs)):
+ Mask(length ys) :=
+ encode ys(fun t=>existsb(fun w=>eqb_of eqQ(q w)t)(members xs D)).
+Definition pull {W Q:Type}(xs:list W)(ys:list Q)
+ (eqQ:forall x y:Q,{x=y}+{x<>y})(q:W->Q)(E:Mask(length ys)):
+ Mask(length xs) :=
+ encode xs(fun w=>existsb(eqb_of eqQ(q w))(members ys E)).
+Section FiniteImage.
+Context {W Q A Z:Type}.
+Variables xs:list W.
+Variables ys:list Q.
+Variable eqQ:forall x y:Q,{x=y}+{x<>y}.
+Variable q:W->Q.
+Definition range_exact:Prop :=
+ (forall w,In w xs->In(q w)ys) /\
+ (forall t,In t ys->exists w,In w xs /\ q w=t).
+Lemma push_exact (range:range_exact)(D:Mask(length xs)) t:
+ In t(members ys(push xs ys eqQ q D))<->
+ exists w,In w(members xs D) /\ q w=t.
+Admitted.
+Lemma push_onto (range:range_exact)(nd:NoDup ys)(E:Mask(length ys)):
+ push xs ys eqQ q(pull xs ys eqQ q E)=E.
+Admitted.
+Lemma push_nonempty (range:range_exact)(D:Mask(length xs)):
+ nonempty xs D<->nonempty ys(push xs ys eqQ q D).
+Admitted.
+Variables enabled:W->A->bool.
+Variable step:W->A->Z->W->bool.
+Definition outb (w:W)(a:A)(z:Z)(t:Q):bool :=
+ enabled w a && existsb(fun v=>step w a z v && eqb_of eqQ(q v)t)xs.
+Definition enabledqb (t:Q)(a:A):bool :=
+ existsb(fun w=>eqb_of eqQ(q w)t && enabled w a)xs.
+Definition outqb (t:Q)(a:A)(z:Z)(u:Q):bool :=
+ existsb(fun w=>eqb_of eqQ(q w)t && outb w a z u)xs.
+Definition local_exact:Prop :=
+ forall w v,In w xs->In v xs->q w=q v->
+ (forall a,enabled w a=enabled v a) /\
+ (forall a z t,outb w a z t=outb v a z t).
+Definition post (D:Mask(length xs))(a:A)(z:Z):Mask(length xs) :=
+ encode xs(fun v=>existsb(fun w=>enabled w a && step w a z v)(members xs D)).
+Definition postq (E:Mask(length ys))(a:A)(z:Z):Mask(length ys) :=
+ encode ys(fun u=>existsb(fun t=>outqb t a z u)(members ys E)).
+Definition common (D:Mask(length xs))(a:A):Prop :=
+ forall w,In w(members xs D)->enabled w a=true.
+Definition commonq (E:Mask(length ys))(a:A):Prop :=
+ forall t,In t(members ys E)->enabledqb t a=true.
+Lemma common_exact (range:range_exact)(local:local_exact) D a:
+ common D a<->commonq(push xs ys eqQ q D)a.
+Admitted.
+Lemma post_exact (range:range_exact)(nd:NoDup ys)(local:local_exact) D a z:
+ push xs ys eqQ q(post D a z)=postq(push xs ys eqQ q D)a z.
+(* Compare membership using push_exact and exact outb on each fiber,
+   then members_injective. The finite source post includes enabled. *)
+Admitted.
+Definition next (D:Mask(length xs))(a:A)(E:Mask(length xs)):Prop :=
+ exists z:Z, E=post D a z /\ nonempty xs E.
+Definition nextq (D:Mask(length ys))(a:A)(E:Mask(length ys)):Prop :=
+ exists z:Z,E=postq D a z /\ nonempty ys E.
+Lemma next_exact (range:range_exact)(nd:NoDup ys)(local:local_exact) D a E:
+ nextq(push xs ys eqQ q D)a E<->
+ exists D',next D a D' /\ push xs ys eqQ q D'=E.
+(* Each realized labelled branch corresponds to the post from this D.
+   Empty successor is excluded, even if an action is listed. *)
+Admitted.
+End FiniteImage.
+
+(* In the concrete C23/C26 profile, the physical transition is identity;
+   labels, terminal answers, h and Good are constant; progress is false.
+   The actual quotient range, rather than all representative labels, is
+   enumerated. The following is a specialization plan, not a proof. *)
+Section Identity.
+Context {W:Type}(xs:list W).
+Variable eqW:forall x y:W,{x=y}+{x<>y}.
+Variable q:W->W.
+Definition reps:=nodup eqW(map q xs).
+Definition push_id:=push xs reps eqW q.
+Definition id_enabled (_:W)(_:unit):bool:=true.
+Definition id_step (w:W)(_:unit)(_:unit)(v:W):bool:=eqb_of eqW w v.
+Definition id_post:=@post W unit unit xs id_enabled id_step.
+Definition id_postq:=@postq W W unit unit xs reps eqW q id_enabled id_step.
+Definition id_next:=@next W unit unit xs id_enabled id_step.
+Definition id_nextq:=@nextq W W unit unit xs reps eqW q id_enabled id_step.
+Lemma identity_range: @range_exact W W xs reps q.
+Admitted.
+Lemma identity_local: @local_exact W W unit unit xs eqW q id_enabled id_step.
+Admitted.
+Lemma identity_posts (nd:NoDup xs):
+ (forall D a z,id_post D a z=D) /\
+ (forall E a z,id_postq E a z=E).
+Admitted.
+Theorem identity_transport (nd:NoDup xs):
+ (forall E,exists D,push_id D=E) /\
+ (forall D,nonempty xs D<->nonempty reps(push_id D)) /\
+ (forall D a z,push_id(id_post D a z)=id_postq(push_id D)a z) /\
+ (forall D a E,id_nextq(push_id D)a E<->
+    exists D',id_next D a D' /\ push_id D'=E).
+Admitted.
+End Identity.
+End VIII_FiniteBeliefs.

@@ -1,5 +1,7 @@
 # Передача исследования ChatGPT
 
+**PD-38 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_38.md). Finite mask carrier, exact post/next and concrete q23/q26 finite semantic adapters added. Exact diagnostics pending; actual T21/T18 games, trace and VI weight-class adapter, O-ELAB/O-REUSE and 72-ID audit OPEN. No mechanization.
+
 **PD-37 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_37.md). PD-36 diagnostic PASS, 1397 constants; concrete C23/C26 rank/cycle reasoning and candidate extensional belief/post/certificate bridge added. Exact PD-37 CI, finite belief/game adapter, concrete semantic instantiation, O-REUSE/O-ELAB and 72-ID audit OPEN. No mechanization.
 
 **PD-36 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_36.md). PD-34/35 isolated signature diagnostics PASS; PD-35 1330 declarations. Actual23/Actual26 retained-edge graph model signatures added to ModelBridges (actual GF predicates, ranks, maximal/greatest/optimality and redundancy). Fresh elaboration and full belief/certificate transport OPEN. No mechanization.
