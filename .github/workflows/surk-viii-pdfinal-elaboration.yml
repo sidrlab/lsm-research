@@ -54,7 +54,14 @@ jobs:
             --volume "$artifacts:/artifacts" \
             --env GITHUB_SHA \
             rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
-            bash /src/diagnostics/surk-viii-elaboration.sh 2>&1 | tee "$artifacts/run.log"
+            bash /src/diagnostics/surk-viii-elaboration.sh 2>&1 | tee "$artifacts/run.log" || status=$?
+          if [[ ${status:-0} -ne 0 ]]; then
+            enc() { head -c 3800 | sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g'; }
+            echo "::error title=elaboration exit ${status}::$( { grep -v ELABORATED_WITH_HOLES "$artifacts/drafts.tsv" 2>/dev/null || true; grep -E 'DIAGNOSTIC ERROR|Draft elaboration:|Signature audit:' "$artifacts/run.log" | tail -n 4 || true; } | enc)"
+            echo "::error title=rocq error context::$( { grep -n -B3 -A14 -E '^Error|Error:' "$artifacts/run.log" | head -n 60 || true; } | enc)"
+            echo "::error title=log tail::$(tail -n 25 "$artifacts/run.log" | enc)"
+            exit "$status"
+          fi
       - name: Archive checksums
         if: always()
         shell: bash
@@ -70,3 +77,73 @@ jobs:
           name: surk-viii-pdfinal-elaboration-diagnostics
           path: ${{ runner.temp }}/draft-elaboration
           if-no-files-found: error
+  evidence:
+    # Archive checksums vs API digests, script-contract checks, blob
+    # reconciliation and reference/current signature diff. Results are
+    # emitted as check-run annotations.
+    needs: draft-elaboration
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Download artifacts and verify archive digests
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p art
+          fetch() { # name run-id artifact-name
+            local id digest
+            read -r id digest < <(gh api "repos/$REPO/actions/runs/$2/artifacts" \
+              --jq ".artifacts[] | select(.name==\"$3\") | \"\(.id) \(.digest)\"" | head -1)
+            [[ -n "$id" ]] || { echo "::error::missing artifact $3 in run $2"; return 1; }
+            gh api "repos/$REPO/actions/artifacts/$id/zip" > "art/$1.zip"
+            local got="sha256:$(sha256sum "art/$1.zip" | cut -d' ' -f1)"
+            echo "$1 run=$2 artifact=$id api_digest=$digest zip_digest=$got bytes=$(stat -c%s "art/$1.zip")" | tee -a art/digests.txt
+            [[ "$got" == "$digest" ]] || { echo "::error::digest mismatch $1"; return 1; }
+            mkdir -p "art/$1" && unzip -q "art/$1.zip" -d "art/$1"
+          }
+          fetch ref-diag 46816776429 surk-viii-elaboration-diagnostics
+          fetch ref-ver-formal 46816721094 research-verification
+          fetch ref-ver-diag 46816776473 research-verification
+          fetch cur-diag "$GITHUB_RUN_ID" surk-viii-pdfinal-elaboration-diagnostics || true
+          # Research verification of this exact commit (separate workflow).
+          for i in $(seq 1 40); do
+            vr=$(gh api "repos/$REPO/actions/runs?head_sha=$GITHUB_SHA&per_page=50" \
+              --jq '.workflow_runs[] | select(.name=="Research verification") | "\(.id) \(.status) \(.conclusion)"' | head -1)
+            [[ "$vr" == *" completed "* ]] && break; sleep 30
+          done
+          echo "current verify run: $vr" | tee -a art/digests.txt
+          fetch cur-ver "${vr%% *}" research-verification || true
+          echo "::notice title=archive digests::$(sed ':a;N;$!ba;s/\n/%0A/g' art/digests.txt)"
+      - name: Contract checks and signature diff
+        shell: bash
+        run: |
+          set -euo pipefail
+          a=(--repo=. --out=art/ci-evidence.json
+             --diag=ref:art/ref-diag:7a9ad8d9d548ea5a5635cafb916f9a215bed1f36
+             --verify=ref-formal:art/ref-ver-formal --verify=ref-diag:art/ref-ver-diag)
+          [[ -d art/cur-diag ]] && a+=(--diag=cur:art/cur-diag:$GITHUB_SHA --diff=ref:cur)
+          [[ -d art/cur-ver ]] && a+=(--verify=cur:art/cur-ver)
+          node SURK-VIII-v1.0/tools/ci-evidence.mjs "${a[@]}"
+      - name: Publish evidence report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surk-viii-pdfinal-ci-evidence
+          path: |
+            art/ci-evidence.json
+            art/digests.txt
+          if-no-files-found: warn

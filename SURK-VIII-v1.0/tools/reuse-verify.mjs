@@ -20,13 +20,13 @@ const cited = [
   ['SURK-IV-v1.0/formal/Factor.v', ['tuple_kernel', 'tuple_exact_factor', 'tuple_factor_unique', 'binary_exact_factor']],
   ['SURK-V-v1.0/formal/Futures.v', ['family_joint_queries', 'family_future_equivalence']],
   ['SURK-V-v1.0/formal/Certificates.v', ['minimum_cost_selection', 'finite_minimal_cover']],
-  ['SURK-V-v1.0/formal/Reconstruction.v', ['unique_reconstruction', 'witnessed_reconstruction', 'invariant_value']],
-  ['SURK-V-v1.0/formal/Behavior.v', ['stable_sound', 'equiv_step']],
+  ['SURK-III-v1.0/formal/surk/Reconstruction.v', ['unique_reconstruction', 'witnessed_reconstruction', 'invariant_value']],
+  ['SURK-III-v1.0/formal/surk/Behavior.v', ['stable_sound', 'equiv_step']],
   ['SURK-VI-v1.0/formal/Dimension.v', ['fundamental_chord_basis', 'quotient_dimension']],
   ['SURK-VI-v1.0/formal/Restriction.v', ['restriction_kernel_dimension']],
   ['SURK-VI-v1.0/formal/Abelian.v', ['abelian_exact_iff_closed']],
-  ['SURK-VI-v1.0/formal/Coordinates.v', ['chart_class', 'chart_onto', 'ring_theory']],
-  ['SURK-VI-v1.0/formal/Forest.v', ['scan', 'scan_spans', 'same_component', 'scan_counts', 'beta', 'cycle_dimension_count', 'chords', 'trees']],
+  ['SURK-VI-v1.0/formal/Coordinates.v', ['chart_class', 'chart_onto', 'congruent', 'stdlib:ring_theory']],
+  ['SURK-VI-v1.0/formal/Forest.v', ['scan', 'scan_spans', 'same_component', 'scan_counts', 'beta', 'cycle_dimension_count', 'field:chords', 'field:trees']],
   ['SURK-VI-v1.0/formal/ForestWalk.v', ['spans_return_route']],
   ['SURK-VI-v1.0/formal/Walks.v', ['route']],
   ['SURK-VII-v1.0/formal/C02.v', ['c02_event_with_lpo', 'c02_original_iff_lpo']],
@@ -44,9 +44,20 @@ for (const [path, syms] of cited) {
   const row = { path, exists: text !== null, symbols: {} };
   if (text === null) { missing += 1; row.error = 'missing at protected SHA'; report.push(row); continue; }
   const lines = text.split('\n');
-  for (const s of syms) {
+  for (const s0 of syms) {
+    // 'field:x' = Record projection x; 'stdlib:x' = Stdlib constant used by
+    // the cited file (must occur in it; its home is Stdlib, not the corpus).
+    const [mode, s] = s0.includes(':') ? s0.split(':') : ['decl', s0];
     const hits = [];
+    const useRe = new RegExp("(?<![A-Za-z0-9_'])" + s + "(?![A-Za-z0-9_'])");
     for (let i = 0; i < lines.length; i++) {
+      if (mode === 'field' || mode === 'stdlib') {
+        const ok = mode === 'field'
+          ? new RegExp("(^|[{;]|\\s)" + s + "\\s*:").test(lines[i]) && !declRe.test(lines[i])
+          : useRe.test(lines[i]);
+        if (ok) { hits.push({ line: i + 1, kind: mode === 'field' ? 'RecordField' : 'StdlibUse', statement: lines[i].trim().slice(0, 400) }); if (mode === 'field') break; }
+        continue;
+      }
       const m = declRe.exec(lines[i]);
       if (m && m[2] === s) {
         // capture statement up to terminating period on start or following lines
@@ -56,7 +67,7 @@ for (const [path, syms] of cited) {
         hits.push({ line: i + 1, kind: m[1], statement: stmt.slice(0, 400) });
       }
     }
-    row.symbols[s] = hits;
+    row.symbols[s0] = hits;
     if (hits.length === 0) missing += 1;
   }
   report.push(row);

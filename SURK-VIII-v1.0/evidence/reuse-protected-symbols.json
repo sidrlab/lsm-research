@@ -151,16 +151,51 @@
    }
   },
   {
-   "path": "SURK-V-v1.0/formal/Reconstruction.v",
-   "exists": false,
-   "symbols": {},
-   "error": "missing at protected SHA"
+   "path": "SURK-III-v1.0/formal/surk/Reconstruction.v",
+   "exists": true,
+   "symbols": {
+    "unique_reconstruction": [
+     {
+      "line": 11,
+      "kind": "Theorem",
+      "statement": "Theorem unique_reconstruction : injective_obs <-> forall o x y, possible o x -> possible o y -> x = y."
+     }
+    ],
+    "witnessed_reconstruction": [
+     {
+      "line": 24,
+      "kind": "Theorem",
+      "statement": "Theorem witnessed_reconstruction : injective_obs -> forall (w : witnessed_image) x, obs x = projT1 w -> reconstruct w = x."
+     }
+    ],
+    "invariant_value": [
+     {
+      "line": 31,
+      "kind": "Theorem",
+      "statement": "Theorem invariant_value : invariant_property <-> forall o, (exists x, possible o x) -> exists! z, exists x, possible o x /\\ p x = z."
+     }
+    ]
+   }
   },
   {
-   "path": "SURK-V-v1.0/formal/Behavior.v",
-   "exists": false,
-   "symbols": {},
-   "error": "missing at protected SHA"
+   "path": "SURK-III-v1.0/formal/surk/Behavior.v",
+   "exists": true,
+   "symbols": {
+    "stable_sound": [
+     {
+      "line": 29,
+      "kind": "Theorem",
+      "statement": "Theorem stable_sound (R : X -> X -> Prop) : (forall x y, R x y -> out M x = out M y) -> (forall x y, R x y -> forall a, R (delta M x a) (delta M y a)) -> forall x y, R x y -> equiv x y."
+     }
+    ],
+    "equiv_step": [
+     {
+      "line": 27,
+      "kind": "Theorem",
+      "statement": "Theorem equiv_step : forall x y, equiv x y -> forall a, equiv (delta M x a) (delta M y a)."
+     }
+    ]
+   }
   },
   {
    "path": "SURK-VI-v1.0/formal/Dimension.v",
@@ -226,7 +261,20 @@
       "statement": "Theorem chart_onto E s h : spans src dst E s -> NoDup E -> forall e, In e (chords s) -> chart (trees s) (fill (chords s) h) e = h e."
      }
     ],
-    "ring_theory": []
+    "congruent": [
+     {
+      "line": 45,
+      "kind": "Definition",
+      "statement": "Definition congruent E (F G : I -> K) := exact src dst minus E (fun i => minus (F i) (G i))."
+     }
+    ],
+    "stdlib:ring_theory": [
+     {
+      "line": 9,
+      "kind": "StdlibUse",
+      "statement": "(alg : ring_theory zero one plus times minus opp (@eq K))."
+     }
+    ]
    }
   },
   {
@@ -275,8 +323,20 @@
       "statement": "Theorem cycle_dimension_count vs E : NoDup vs -> endpoints_in vs E -> beta vs E = length E + length (roots (scan vs E)) - length vs."
      }
     ],
-    "chords": [],
-    "trees": []
+    "field:chords": [
+     {
+      "line": 26,
+      "kind": "RecordField",
+      "statement": "root : V -> V; trees : list I; chords : list I; roots : list V"
+     }
+    ],
+    "field:trees": [
+     {
+      "line": 26,
+      "kind": "RecordField",
+      "statement": "root : V -> V; trees : list I; chords : list I; roots : list V"
+     }
+    ]
    }
   },
   {
@@ -420,5 +480,5 @@
    }
   }
  ],
- "missing": 5
+ "missing": 0
 }
