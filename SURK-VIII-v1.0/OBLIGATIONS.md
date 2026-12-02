@@ -176,3 +176,6 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 
 ## PD-26 delta (OPEN)
 Diagnostic setup only: baseline 81 modules compiled in run 46767253501 (not a new full audit); draft dependency order returned 49 entries for 33 targets. Diagnostic-only fix 45c61194ef1405fe5f91583e45702b371676e12c, run 46767690126 not yet concluded. O-ELAB remains OPEN, no draft compiled. C23/C26 concrete graph bridge plan and static risks in PD-26; O-REUSE and full clause/assumption audit OPEN. No proof registration or mechanization.
+
+## PD-28 delta (OPEN)
+Rocq diagnostic 46771655312: 23/33 draft modules elaborate with holes; Synthesis syntax error at Stage binder, nine downstream blocked imports. Candidate syntax correction in PD-28. O-ELAB requires fresh exact-snapshot diagnostic and generalized signatures/assumptions, not mere compilation. O-REUSE and C23/C26 remain OPEN. No proof closure.
