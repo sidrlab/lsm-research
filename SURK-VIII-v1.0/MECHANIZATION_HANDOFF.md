@@ -73,3 +73,6 @@ Diagnostic setup only: baseline 81 modules compiled in run 46767253501 (not a ne
 
 ## PD-33 delta (OPEN)
 All 33 templates elaborate in isolated Rocq 9.3.0 on PD-32, diagnostic 46787639851 PASS; canonical CI 46787639839 PASS. No new proof accepted. O-ELAB still OPEN until generalized types, universes, actual assumptions and source premises are reviewed. C23/C26, O-REUSE and full clause audit pending. Do not enter mechanization. See [PD-33](PROOF_DESIGN_CHECKPOINT_33.md).
+
+## PD-34 delta (OPEN)
+Parent PD-33 E2 inventory complete for scanned constants: 1326 queried, 500 explicitly admitted names, 112 dependent-only open, 714 closed-reported definitions. No outside assumption names observed. See PD-34 for candidate scope-premise cleanup in Choice/Games; E3 and full mathematical coverage remain OPEN. Repeat diagnostics on exact PD-34; do not enter mechanization.

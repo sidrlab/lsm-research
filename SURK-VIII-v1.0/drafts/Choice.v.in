@@ -23,7 +23,7 @@ Definition has_level l (d:W->U):Prop:=
  end.
 Definition Sel l:=exists d,good_selector d /\ has_level l d.
 Variable code:nat->U.
-Hypothesis enumU:forall u,exists i,code i=u.
+(* Enumeration is a theorem-local premise below, not a duplicated Section hypothesis. *)
 (* Finite U: use repeated default outside the finite list; least-index
    construction needs enumeration and nonempty U, not global choice. *)
 (* All semantic choice premises appear explicitly in statement binders. *)
