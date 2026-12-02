@@ -62,3 +62,114 @@ PD-45 actual diagnostic and canonical artifacts independently downloaded and has
 ## PD-47 delta (OPEN)
 
 [PD47 semantic audit](PD47_SEMANTIC_AUDIT.md): independently checked exact PD-46 archives; 33/33 drafts, 1796 source constants, 677 self-listed admitted, 275 dependent-only, 844 closed-reported; protected 801/81/8 PASS. All 33 archived source blobs match both input refs. Candidate actual component carrier/GraphRank bridge, isolated weight sections, generic ordered C23 optimum, relative composition/public word and prefix-local certified transport. 77-ID index with targeted reviews, not a completed clause audit. E2/E3/O-REUSE/O-GRAPH remain OPEN; fresh exact diagnostics required. No mechanization.
+
+## PD-FINAL — reuse continuity correction (Block C)
+
+Generated from `evidence/reuse-continuity.json` (`node tools/reuse-continuity.mjs`; protected `e50316ac87f0ae76c7fa4695bbc3b7faacf8e879`, symbol sources from `evidence/reuse-protected-symbols.json` / `tools/reuse-verify.mjs`). Classes: **FORMAL** = the protected symbol is used in comment-stripped template code and is therefore type-checked against the actual protected library by the CI elaboration; **SHADOWED** = a same-named local VIII declaration or binder hides the protected symbol, so the occurrence is *not* a use; **DESIGN** = mentioned only in template comments (proof plan), no formal dependency; **DOC_ONLY** = cited in ledger documents only.
+
+**Correction of the earlier tables (PD-23, PD-39, PD-43).** Those rows name candidate adapters, and their wording ("reuse", "adapter") must not be read as formal continuity. Of 56 cited protected symbols, 7 are FORMAL, 8 are DESIGN, 3 are SHADOWED, 38 are DOC_ONLY. Only the FORMAL rows give machine-checked continuity, and that continuity is typing of the use (the protected statement is consumed with its exact signature), not a proof of any VIII claim. DESIGN and DOC_ONLY rows are continuity *of mathematical method* only. For them the VIII declaration is stated independently, and its relation to the protected theorem is the adapter recorded in the earlier rows (an obligation, not evidence).
+
+| protected symbol | source (e50316ac) | class | sites |
+|---|---|---|---|
+| `SURKVI.Coordinates.congruent` | SURK-VI-v1.0/formal/Coordinates.v:45 | FORMAL | GraphFactors:365 |
+| `SURKVI.Coordinates.ring_theory` | SURK-VI-v1.0/formal/Coordinates.v:9 | FORMAL | GraphFactors:357 (Stdlib) |
+| `SURKVI.Forest.scan` | SURK-VI-v1.0/formal/Forest.v:38 | FORMAL | GraphFactors:372, Core:95 (comment), Core:119 (comment), EarlyModels:208 (comment), LinearAccess:367 (comment), LinearAccess:371 (comment), SequentialSynthesis:166 (comment) |
+| `SURKVI.Forest.beta` | SURK-VI-v1.0/formal/Forest.v:138 | FORMAL | GraphFactors:309, GraphFactors:374, AccessRegression:92 (binder) (shadow), ChainFactor:75 (comment) |
+| `SURKVI.Forest.chords` | SURK-VI-v1.0/formal/Forest.v:26 | FORMAL | GraphFactors:431 |
+| `SURKVI.Forest.trees` | SURK-VI-v1.0/formal/Forest.v:26 | FORMAL | GraphFactors:436, GraphFactors:464, Strategic:32 (shadow), Strategic:34 (shadow), Strategic:46 (shadow), Strategic:51 (shadow), Strategic:59 (shadow), Strategic:1 (comment), Strategic:65 (comment), Strategic:66 (comment) |
+| `SURKVI.Walks.route` | SURK-VI-v1.0/formal/Walks.v:9 | FORMAL | GraphFactors:417, GraphFactors:435, GraphFactors:228 (comment), GraphFactors:338 (comment), GraphFactors:421 (comment), GraphFactors:457 (comment), GraphFactors:476 (comment) |
+| `GSF.Observation.T03_graph` | SURK-III-v1.0/formal/rocq/Observation.v:11 | SHADOWED | Core:91 (shadow), Core:49 (comment) |
+| `SURKII.Interpretations.ker` | SURK-III-v1.0/formal/surk2/Interpretations.v:2 | SHADOWED | Linear:59 (shadow), Linear:102 (shadow), Linear:131 (shadow), Linear:138 (shadow), Dual:58 (comment), EdgePackets:47 (comment) |
+| `SURKVI.Dimension.quotient_dimension` | SURK-VI-v1.0/formal/Dimension.v:55 | SHADOWED | Linear:133 (shadow) |
+| `SURKIV.Factor.tuple_exact_factor` | SURK-IV-v1.0/formal/Factor.v:83 | DESIGN | ExactDynamics:18 (comment), GraphFactors:292 (comment) |
+| `SURKV.Futures.family_joint_queries` | SURK-V-v1.0/formal/Futures.v:43 | DESIGN | Core:170 (comment) |
+| `SURKVI.Abelian.abelian_exact_iff_closed` | SURK-VI-v1.0/formal/Abelian.v:68 | DESIGN | GraphFactors:477 (comment) |
+| `SURKVI.Forest.scan_spans` | SURK-VI-v1.0/formal/Forest.v:55 | DESIGN | GraphFactors:443 (comment) |
+| `SURKVI.Forest.same_component` | SURK-VI-v1.0/formal/Forest.v:84 | DESIGN | GraphFactors:378 (comment) |
+| `SURKVI.Forest.scan_counts` | SURK-VI-v1.0/formal/Forest.v:117 | DESIGN | GraphFactors:313 (comment), GraphFactors:378 (comment) |
+| `SURKVI.Forest.cycle_dimension_count` | SURK-VI-v1.0/formal/Forest.v:140 | DESIGN | GraphFactors:313 (comment), GraphFactors:378 (comment) |
+| `SURKVI.ForestWalk.spans_return_route` | SURK-VI-v1.0/formal/ForestWalk.v:39 | DESIGN | GraphFactors:443 (comment) |
+| `GSF.Observation.T03_function` | SURK-III-v1.0/formal/rocq/Observation.v:42 | DOC_ONLY | — |
+| `GSF.Observation.factor_necessary` | SURK-III-v1.0/formal/rocq/Observation.v:34 | DOC_ONLY | — |
+| `SURKII.Interpretations.joint_kernel` | SURK-III-v1.0/formal/surk2/Interpretations.v:18 | DOC_ONLY | — |
+| `SURKII.Interpretations.joint_redundant` | SURK-III-v1.0/formal/surk2/Interpretations.v:37 | DOC_ONLY | — |
+| `SURKII.Interpretations.refines` | SURK-III-v1.0/formal/surk2/Interpretations.v:3 | DOC_ONLY | — |
+| `SURKII.Interpretations.stable_refinement` | SURK-III-v1.0/formal/surk2/Interpretations.v:34 | DOC_ONLY | — |
+| `SURKII.Interpretations.postprocess_loss` | SURK-III-v1.0/formal/surk2/Interpretations.v:16 | DOC_ONLY | — |
+| `SURKII.Interpretations.joint_universal` | SURK-III-v1.0/formal/surk2/Interpretations.v:25 | DOC_ONLY | — |
+| `SURKIII.Quotient.stable_exact_image` | SURK-III-v1.0/formal/surk3/Quotient.v:14 | DOC_ONLY | — |
+| `SURKIII.Quotient.exact_requires_stable` | SURK-III-v1.0/formal/surk3/Quotient.v:8 | DOC_ONLY | — |
+| `SURKIII.Quotient.exact_unique_on_onto` | SURK-III-v1.0/formal/surk3/Quotient.v:21 | DOC_ONLY | — |
+| `SURKIV.Factor.tuple_kernel` | SURK-IV-v1.0/formal/Factor.v:74 | DOC_ONLY | — |
+| `SURKIV.Factor.tuple_factor_unique` | SURK-IV-v1.0/formal/Factor.v:118 | DOC_ONLY | — |
+| `SURKIV.Factor.binary_exact_factor` | SURK-IV-v1.0/formal/Factor.v:98 | DOC_ONLY | — |
+| `SURKV.Futures.family_future_equivalence` | SURK-V-v1.0/formal/Futures.v:22 | DOC_ONLY | — |
+| `SURKV.Certificates.minimum_cost_selection` | SURK-V-v1.0/formal/Certificates.v:131 | DOC_ONLY | — |
+| `SURKV.Certificates.finite_minimal_cover` | SURK-V-v1.0/formal/Certificates.v:63 | DOC_ONLY | — |
+| `SURK.Reconstruction.unique_reconstruction` | SURK-III-v1.0/formal/surk/Reconstruction.v:11 | DOC_ONLY | — |
+| `SURK.Reconstruction.witnessed_reconstruction` | SURK-III-v1.0/formal/surk/Reconstruction.v:24 | DOC_ONLY | — |
+| `SURK.Reconstruction.invariant_value` | SURK-III-v1.0/formal/surk/Reconstruction.v:31 | DOC_ONLY | — |
+| `SURK.Behavior.stable_sound` | SURK-III-v1.0/formal/surk/Behavior.v:29 | DOC_ONLY | — |
+| `SURK.Behavior.equiv_step` | SURK-III-v1.0/formal/surk/Behavior.v:27 | DOC_ONLY | — |
+| `SURKVI.Dimension.fundamental_chord_basis` | SURK-VI-v1.0/formal/Dimension.v:46 | DOC_ONLY | — |
+| `SURKVI.Restriction.restriction_kernel_dimension` | SURK-VI-v1.0/formal/Restriction.v:270 | DOC_ONLY | — |
+| `SURKVI.Coordinates.chart_class` | SURK-VI-v1.0/formal/Coordinates.v:75 | DOC_ONLY | — |
+| `SURKVI.Coordinates.chart_onto` | SURK-VI-v1.0/formal/Coordinates.v:130 | DOC_ONLY | — |
+| `SURKVII.C02.c02_event_with_lpo` | SURK-VII-v1.0/formal/C02.v:38 | DOC_ONLY | — |
+| `SURKVII.C02.c02_original_iff_lpo` | SURK-VII-v1.0/formal/C02.v:42 | DOC_ONLY | — |
+| `SURKVII.Jump.jump_strict_independent` | SURK-VII-v1.0/formal/Jump.v:244 | DOC_ONLY | — |
+| `SURKVII.Machine.haltset_not_decidable` | SURK-VII-v1.0/formal/Machine.v:80 | DOC_ONLY | — |
+| `SURKVII.Resources.parity_tree_spec` | SURK-VII-v1.0/formal/Resources.v:47 | DOC_ONLY | — |
+| `SURKVII.Resources.parity_lower` | SURK-VII-v1.0/formal/Resources.v:57 | DOC_ONLY | — |
+| `SURKVII.Resources.c08_finite_queries` | SURK-VII-v1.0/formal/Resources.v:211 | DOC_ONLY | — |
+| `SURKVII.Levels.t01_full` | SURK-VII-v1.0/formal/Levels.v:157 | DOC_ONLY | — |
+| `SURKVII.Levels.t01_chain` | SURK-VII-v1.0/formal/Levels.v:184 | DOC_ONLY | — |
+| `SURKVII.Levels.t01_stable` | SURK-VII-v1.0/formal/Levels.v:151 | DOC_ONLY | — |
+| `SURKVII.Levels.t02_compact` | SURK-VII-v1.0/formal/Levels.v:274 | DOC_ONLY | — |
+| `SURKVII.Levels.t02_countable` | SURK-VII-v1.0/formal/Levels.v:293 | DOC_ONLY | — |
+
+**Shadowing (consequence).** `Core.T03_graph` (Core:91) hides `GSF.Observation.T03_graph`, `Linear.ker` (Linear:59) hides `SURKII.Interpretations.ker`, and `Linear.quotient_dimension` (Linear:133) hides `SURKVI.Dimension.quotient_dimension`. The VIII names are independent definitions. Any statement of the form "VIII T03_graph is GSF T03_graph" needs an explicit bridge lemma; none is claimed in the templates.
+
+**Dead imports (7).** These are imports from which no symbol is used (Export-transitive closure included). They contribute no continuity and are retained only so that elaboration matches the design snapshot:
+- Choice → SURKVII.C02 (Import; 7 declarations available, 0 used)
+- Core → GSF.Observation (Import; 8 declarations available, 0 used)
+- Core → SURKII.Interpretations (Import; 12 declarations available, 0 used)
+- Core → SURKV.Futures (Import; 6 declarations available, 0 used)
+- GraphFactors → SURKVI.ForestWalk (Require; 10 declarations available, 0 used)
+- GraphFactors → SURKVI.Dimension (Require; 10 declarations available, 0 used)
+- GraphFactors → SURKVI.Abelian (Require; 9 declarations available, 0 used)
+
+**Undocumented formal uses (28).** These protected symbols are used in template code (hence type-checked) but are absent from every reuse table above. They are recorded here as the exact continuity evidence. All are *definitions*, i.e. carriers and predicates imported from SURK-VII/VI; no protected *theorem* is consumed as a premise outside the FORMAL rows.
+
+| symbol | kind | reached via | source | sites |
+|---|---|---|---|---|
+| `SURKVII.Language.stream` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/Language.v:6 | ModelBridges:27, ModelBridges:28, ModelBridges:138, ModelBridges:139 |
+| `SURKVII.Language.Obs` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/Language.v:7 | ModelBridges:138, ModelBridges:139 |
+| `SURKVII.Language.Pred` | Definition | SURKVII.Semantics | SURK-VII-v1.0/formal/Language.v:8 | Layers:11, Layers:28 |
+| `SURKVII.Language.eqs` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/Language.v:10 | ModelBridges:145 |
+| `SURKVII.Language.DecProp` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/Language.v:20 | ModelBridges:26, ModelBridges:139, ModelBridges:142 |
+| `SURKVII.Language.pref` | Definition | SURKVII.Extension | SURK-VII-v1.0/formal/Language.v:11 | Choice:20, Choice:33, Choice:36, Choice:176 |
+| `SURKVII.Language.whole` | Definition | SURKVII.Extension | SURK-VII-v1.0/formal/Language.v:14 | Choice:53, Choice:181, Choice:218 |
+| `SURKVII.Language.atomP` | Definition | SURKVII.Extension | SURK-VII-v1.0/formal/Language.v:16 | Choice:127, Choice:133, Choice:139, Choice:192, Choice:207 |
+| `SURKVII.Language.prefix_word` | Definition | SURKVII.Extension | SURK-VII-v1.0/formal/Language.v:19 | Choice:16 |
+| `SURKVII.Language.CountChoice` | Definition | SURKVII.Extension | SURK-VII-v1.0/formal/Language.v:21 | Choice:138, Choice:213 |
+| `SURKVII.Language.form` | Inductive | SURKVII.Extension | SURK-VII-v1.0/formal/Language.v:24 | Choice:86, Choice:119 |
+| `SURKVII.Language.ev` | Fixpoint | SURKVII.Extension | SURK-VII-v1.0/formal/Language.v:28 | Choice:89, Choice:120 |
+| `SURKVII.Language.tagged` | Definition | SURKVII.Extension | SURK-VII-v1.0/formal/Language.v:45 | Choice:156, Choice:157, Choice:193, Choice:217, Choice:219 |
+| `SURKVII.Semantics.FiniteQ` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/Semantics.v:6 | ModelBridges:144, ModelBridges:148 |
+| `SURKVII.Semantics.LocalQ` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/Semantics.v:8 | ModelBridges:30, ModelBridges:143 |
+| `SURKVII.Semantics.StableQ` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/Semantics.v:12 | ModelBridges:30, ModelBridges:143, ModelBridges:149 |
+| `SURKVII.Semantics.DetQ` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/Semantics.v:13 | ModelBridges:150 |
+| `SURKVII.Semantics.ClosedQ` | Definition | SURKVII.Extension | SURK-VII-v1.0/formal/Semantics.v:20 | Choice:40 |
+| `SURKVII.Semantics.Compact` | Definition | SURKVII.Extension | SURK-VII-v1.0/formal/Semantics.v:26 | Choice:53, Choice:181, Choice:218 |
+| `SURKVII.Language.full` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/Language.v:9 | ModelBridges:30, ModelBridges:143, ModelBridges:145, ModelBridges:148, ModelBridges:149, ModelBridges:150 |
+| `SURKVII.Streams.has_one` | Definition | null | SURK-VII-v1.0/formal/Streams.v:6 | ModelBridges:30, ModelBridges:140, ModelBridges:143, ModelBridges:144, ModelBridges:148, ModelBridges:149, ModelBridges:150 |
+| `SURKVII.C02.stream_LPO` | Definition | null | SURK-VII-v1.0/formal/C02.v:6 | ModelBridges:30, ModelBridges:142, ModelBridges:147 |
+| `SURKVII.MachineModel.empty_oracle` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/MachineModel.v:134 | ModelBridges:28 |
+| `SURKVII.MachineModel.computes` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/MachineModel.v:135 | ModelBridges:28 |
+| `SURKVII.MachineModel.bitnum` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/MachineModel.v:137 | ModelBridges:28 |
+| `SURKVII.MachineModel.names` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/MachineModel.v:138 | ModelBridges:27, ModelBridges:28 |
+| `SURKVII.MachineModel.haltset` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/MachineModel.v:144 | ModelBridges:27, ModelBridges:28 |
+| `SURKVI.Coordinates.chart` | Definition | null | SURK-VI-v1.0/formal/Coordinates.v:44 | GraphFactors:463 |
+
+**Limits.** (i) Detection is name-level in source. A cross-check against every qualified constant occurring in the elaborated types of `evidence/ci/710e2f4/signatures.tsv.gz` (1818 constants) finds exactly one protected constant not in the lists above: `SURKVI.Forest.forest_state`, in the type of `GraphFactors.vi_scan`. It enters only as the result type of the FORMAL symbol `Forest.scan`, so it is a type-level consequence of a listed use, not an additional source use. Protected constants occurring only in proof-irrelevant positions (bodies of Admitted declarations) cannot appear in types; the source scan covers them. (ii) Classification is per template source at this commit; the canonical archive is `evidence/ci/<sha>/`. (iii) The FORMAL uses concentrate in GraphFactors (VI chart/forest/route). This is the only machine-checked graph continuity, and it bears on O-GRAPH, not on O-REUSE as a whole.

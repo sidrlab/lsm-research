@@ -73,10 +73,16 @@ const srcCache = {};
 function stmt(file, name) {
   const p = join(base, 'drafts', file + '.v.in'); if (!existsSync(p)) return null;
   const lines = (srcCache[file] ??= strip(readFileSync(p, 'utf8')).split('\n'));
-  const i = lines.findIndex(l => new RegExp(`^\\s*(Theorem|Lemma|Corollary|Proposition|Definition|Fixpoint|Record|Inductive|Example)\\s+${name.replace(/'/g, "\\'")}\\b`).test(l));
+  const re = new RegExp(`^\\s*(Theorem|Lemma|Corollary|Proposition|Definition|Fixpoint|Record|Inductive|Example)\\s+${name.replace(/'/g, "\\'")}\\b`);
+  const i = lines.findIndex(l => re.test(l));
   if (i < 0) return null;
+  // Theorem-like statements end only at the terminating '.', because
+  // `let x := e in` binders contain ':=' (PD-FINAL fix: T14_sharp,
+  // T33_signed, T36_* were truncated). Definitions stop at the body ':='.
+  const theoremLike = /^(Theorem|Lemma|Corollary|Proposition|Example)$/.test(re.exec(lines[i])[1]);
+  const stop = theoremLike ? /\.\s*$/ : /(\.\s*$|:=)/;
   const out = [];
-  for (let k = i; k < lines.length && k < i + 25; k++) { out.push(lines[k].trimEnd()); if (/(\.\s*$|:=)/.test(lines[k]) && !/^\s*$/.test(lines[k])) break; }
+  for (let k = i; k < lines.length && k < i + 40; k++) { out.push(lines[k].trimEnd()); if (stop.test(lines[k]) && !/^\s*$/.test(lines[k])) break; }
   // enclosing sections
   const stack = [];
   for (let k = 0; k < i; k++) {

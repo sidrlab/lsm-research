@@ -65,6 +65,19 @@ Theorem C05_fixed :
  ~det_on (phase45 false) o5 fst /\
  det_on (phase45 true) o5 fst.
 Admitted.
+(* PD-FINAL A-T11: VIII-T11 is exactly the two separations C04 and C05
+   on actual transitions with one fixed contract (quality gain with loss
+   of determinacy; determinacy gain with no good step). Replaces the
+   closed arithmetic fragment ModelBridges.T11 as the audited target.
+   Not a claim of independence of three arbitrary orders. *)
+Theorem T11_separations :
+ ((forall b,C.good (fixed_contract step45 q4) (b,false) tt) /\
+  det_on (phase45 false) o4 fst /\
+  ~det_on (phase45 true) o4 fst) /\
+ ((forall b,~C.good (fixed_contract step45 q5) (b,false) tt) /\
+  ~det_on (phase45 false) o5 fst /\
+  det_on (phase45 true) o5 fst).
+Admitted.
 
 (* C09: actual transitions, exact nonempty observation updates.
    State codes describe reachable information cells, not individual worlds.

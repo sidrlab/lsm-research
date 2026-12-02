@@ -1,5 +1,5 @@
 {
- "sigs": "evidence/ci/5731f92/signatures.tsv.gz",
+ "sigs": "evidence/ci/710e2f4/signatures.tsv.gz",
  "rows": [
   {
    "id": "T01",
@@ -267,7 +267,8 @@
     "text": "### VIII-T11. Различие видов улучшения (конкретная независимость — T27)"
    },
    "source_decls": [
-    "ModelBridges.T11:9"
+    "EarlyModels.T11_separations:73",
+    "ModelBridges.T11:12"
    ],
    "machine": {
     "constants": 1,
@@ -279,7 +280,7 @@
     ]
    },
    "C1": true,
-   "C2": true
+   "C2": false
   },
   {
    "id": "T12",
@@ -705,8 +706,8 @@
     "text": "**VIII-T27. Разделение критериев и связь с LSM-N01.** Три компонента сравнения должны быть независимы по смыслу: (a) строгое функциональное "
    },
    "source_decls": [
-    "ModelBridges.T27:15",
-    "ModelBridges.T27_epistemic_expansion:127"
+    "ModelBridges.T27:18",
+    "ModelBridges.T27_epistemic_expansion:130"
    ],
    "machine": {
     "constants": 2,
@@ -1307,7 +1308,7 @@
     "text": "C06 (T08): единственный правильный бит — характеристическая функция проблемы остановки. Семантический селектор существует классически, вычис"
    },
    "source_decls": [
-    "ModelBridges.C06:23"
+    "ModelBridges.C06:26"
    ],
    "machine": {
     "constants": 1,
@@ -1329,7 +1330,7 @@
     "text": "C07 (T09): вопрос о наличии единицы на двоичном потоке. Префиксный ответ на нулевом потоке стабилен, но не удостоверим конечным наблюдением."
    },
    "source_decls": [
-    "ModelBridges.C07:27"
+    "ModelBridges.C07:30"
    ],
    "machine": {
     "constants": 1,
@@ -1373,8 +1374,8 @@
     "text": "C09 (T12/T17): начальные состояния (b,0,start), b∈{0,1}, общий символ *. keep переводит в (b,1,seen), наблюдение b; blind — в (b,1,blind), н"
    },
    "source_decls": [
-    "EarlyModels.C09_actual_updates:89",
-    "EarlyModels.C09_exact:95",
+    "EarlyModels.C09_actual_updates:102",
+    "EarlyModels.C09_exact:108",
     "Models.C09:51"
    ],
    "machine": {
@@ -1399,7 +1400,7 @@
     "text": "C10 (D04): сертификат проверяется предикатом, принимающим всё; при ложном Good получаем принятую ложную гарантию. Независимость проверяющего"
    },
    "source_decls": [
-    "EarlyModels.C10_unsound:111",
+    "EarlyModels.C10_unsound:124",
     "Models.C10:57"
    ],
    "machine": {
@@ -1423,9 +1424,9 @@
     "text": "C11 (T19/T22): r+1 начальных состояний (b,0) и одно действие u:(b,0)→(b,1), наблюдение постоянно, Q=q. H включает все непустые начальные обл"
    },
    "source_decls": [
-    "EarlyModels.C11_exact:134",
-    "EarlyModels.C11_singletons:144",
-    "EarlyModels.C11_next_worlds:148",
+    "EarlyModels.C11_exact:147",
+    "EarlyModels.C11_singletons:157",
+    "EarlyModels.C11_next_worlds:161",
     "Models.C11:61"
    ],
    "machine": {
@@ -1451,7 +1452,7 @@
     "text": "C12 (T22): начальные состояния a,b,c, Q=0; оба кода 0,1 ведут в Q=1, сохраняя имя исходного состояния и добавляя метку первого кода. Наблюде"
    },
    "source_decls": [
-    "EarlyModels.C12_horizon:173",
+    "EarlyModels.C12_horizon:186",
     "Models.C12:74"
    ],
    "machine": {
@@ -1475,7 +1476,7 @@
     "text": "C13 (T23): четыре состояния a0,a1,b0,b1, каждому соответствует уникальное допустимое действие. Три бинарных теста: принадлежность b-группе, "
    },
    "source_decls": [
-    "EarlyModels.C13_actual_value:202",
+    "EarlyModels.C13_actual_value:215",
     "Models.C13:85"
    ],
    "machine": {
@@ -1499,10 +1500,10 @@
     "text": "C14 (T26, положительная модель H10-L): Ω={0,1}^n, m_j активирует первые j координат, j=0,…,n. Из j=0 код enable активирует первый канал. Из "
    },
    "source_decls": [
-    "EarlyModels.C14_profiles_exact:217",
-    "EarlyModels.C14_growth:224",
-    "EarlyModels.C14_actual_horizon:254",
-    "EarlyModels.C14_actual_selector:257",
+    "EarlyModels.C14_profiles_exact:230",
+    "EarlyModels.C14_growth:237",
+    "EarlyModels.C14_actual_horizon:267",
+    "EarlyModels.C14_actual_selector:270",
     "Models.C14_profiles:91"
    ],
    "machine": {
@@ -1529,7 +1530,7 @@
     "text": "C15 (T26): те же эталонные вопросы и мыслимые конфигурации m0,m1 с K0⊊K1, но ни одного допустимого перехода m0→m1. Рост возможной выразимост"
    },
    "source_decls": [
-    "EarlyModels.C15_unreachable:269",
+    "EarlyModels.C15_unreachable:282",
     "Models.C15:98"
    ],
    "machine": {
@@ -1575,11 +1576,11 @@
     "text": "C17 (T27, положительная модель N01): двудольный квадрат плюс два листа a2,a3, каждый соединён с b0. Склеить листья в a*. Граф 6→5 рёбер; цик"
    },
    "source_decls": [
-    "ModelBridges.C17_labels:39",
-    "ModelBridges.C17:63",
-    "ModelBridges.C17_weight:84",
-    "ModelBridges.C17_phase:108",
-    "ModelBridges.C17_leaf_distinction_impossible:122"
+    "ModelBridges.C17_labels:42",
+    "ModelBridges.C17:66",
+    "ModelBridges.C17_weight:87",
+    "ModelBridges.C17_phase:111",
+    "ModelBridges.C17_leaf_distinction_impossible:125"
    ],
    "machine": {
     "constants": 5,
@@ -1605,7 +1606,7 @@
     "text": "C18 (T24/T25): на полном пространстве двоичных потоков старые тесты — координаты, новый тест p=«встречается единица». p∈S_A\\C_A в классическ"
    },
    "source_decls": [
-    "ModelBridges.C18:139"
+    "ModelBridges.C18:142"
    ],
    "machine": {
     "constants": 1,
@@ -1627,7 +1628,7 @@
     "text": "C19 (ограниченный P): Ω=2^N, P={exists1}, A постоянный, B координатный. F-профили равны и пусты на P, S и D различны: конечный префикс нулей"
    },
    "source_decls": [
-    "ModelBridges.C19:144"
+    "ModelBridges.C19:147"
    ],
    "machine": {
     "constants": 1,
@@ -1715,28 +1716,28 @@
     "text": "C23 (неединственность совместимого фактора): CE06, четыре исходные компоненты; вспомогательный L — цикл из четырёх рёбер. Любые три пары скл"
    },
    "source_decls": [
-    "ModelBridges.C23:158",
-    "ModelBridges.C23_disjoint:235",
-    "ModelBridges.C23_actual_ranks:237",
-    "ModelBridges.C23_actual:243",
-    "ModelBridges.C23_optimal:256",
-    "ModelBridges.C23_deleted_stock:260",
-    "ModelBridges.C23_finite_semantics:359",
-    "ModelBridges.C23_game_transfer:386",
-    "ModelBridges.C23_trace_transfer:414",
-    "ModelBridges.C23_weight_bridge:429",
-    "ModelBridges.C23_contract:444",
-    "ModelBridges.C23_actual_buchi:479",
-    "ModelBridges.C23_metadata:501",
-    "ModelBridges.C23_good_horizon:512",
-    "ModelBridges.C23_final_contract:530",
-    "ModelBridges.C23_full_maximal:544",
-    "ModelBridges.C23_full_equal_positive_optima:558",
-    "ModelBridges.C23_full_deleted:573",
-    "ModelBridges.C23_generic_mask_iso:633",
-    "ModelBridges.C23_generic_semantic_bridge:641",
-    "ModelBridges.C23_generic_full_bridge:668",
-    "ModelBridges.C23_generic_ordered_optima:689"
+    "ModelBridges.C23:161",
+    "ModelBridges.C23_disjoint:238",
+    "ModelBridges.C23_actual_ranks:240",
+    "ModelBridges.C23_actual:246",
+    "ModelBridges.C23_optimal:259",
+    "ModelBridges.C23_deleted_stock:263",
+    "ModelBridges.C23_finite_semantics:362",
+    "ModelBridges.C23_game_transfer:389",
+    "ModelBridges.C23_trace_transfer:417",
+    "ModelBridges.C23_weight_bridge:432",
+    "ModelBridges.C23_contract:447",
+    "ModelBridges.C23_actual_buchi:482",
+    "ModelBridges.C23_metadata:504",
+    "ModelBridges.C23_good_horizon:515",
+    "ModelBridges.C23_final_contract:533",
+    "ModelBridges.C23_full_maximal:547",
+    "ModelBridges.C23_full_equal_positive_optima:561",
+    "ModelBridges.C23_full_deleted:576",
+    "ModelBridges.C23_generic_mask_iso:636",
+    "ModelBridges.C23_generic_semantic_bridge:644",
+    "ModelBridges.C23_generic_full_bridge:671",
+    "ModelBridges.C23_generic_ordered_optima:692"
    ],
    "machine": {
     "constants": 22,
@@ -1827,23 +1828,23 @@
     "text": "C26 (избыточная пара): три разные компоненты G, по одной отмеченной вершине одной доли; M — все три пары, постоянные метки, тождественная ди"
    },
    "source_decls": [
-    "ModelBridges.C26:174",
-    "ModelBridges.C26_overlapping:320",
-    "ModelBridges.C26_actual_ranks:322",
-    "ModelBridges.C26_actual:326",
-    "ModelBridges.C26_finite_semantics:724",
-    "ModelBridges.C26_game_transfer:751",
-    "ModelBridges.C26_trace_transfer:779",
-    "ModelBridges.C26_weight_bridge:794",
-    "ModelBridges.C26_contract:809",
-    "ModelBridges.C26_actual_buchi:844",
-    "ModelBridges.C26_metadata:866",
-    "ModelBridges.C26_good_horizon:877",
-    "ModelBridges.C26_final_contract:895",
-    "ModelBridges.C26_full_redundant:903",
-    "ModelBridges.C26_generic_mask_iso:968",
-    "ModelBridges.C26_generic_semantic_bridge:976",
-    "ModelBridges.C26_generic_full_bridge:1003"
+    "ModelBridges.C26:177",
+    "ModelBridges.C26_overlapping:323",
+    "ModelBridges.C26_actual_ranks:325",
+    "ModelBridges.C26_actual:329",
+    "ModelBridges.C26_finite_semantics:727",
+    "ModelBridges.C26_game_transfer:754",
+    "ModelBridges.C26_trace_transfer:782",
+    "ModelBridges.C26_weight_bridge:797",
+    "ModelBridges.C26_contract:812",
+    "ModelBridges.C26_actual_buchi:847",
+    "ModelBridges.C26_metadata:869",
+    "ModelBridges.C26_good_horizon:880",
+    "ModelBridges.C26_final_contract:898",
+    "ModelBridges.C26_full_redundant:906",
+    "ModelBridges.C26_generic_mask_iso:971",
+    "ModelBridges.C26_generic_semantic_bridge:979",
+    "ModelBridges.C26_generic_full_bridge:1006"
    ],
    "machine": {
     "constants": 17,

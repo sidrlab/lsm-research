@@ -59,6 +59,9 @@ const drafts = readdirSync(join(base, 'drafts')).filter(f => f.endsWith('.v.in')
 function sites(lib, mod, name) {
   const q = new RegExp(`(?<![\\w'.])(?:${lib}\\.)?${esc(mod)}\\.${esc(name)}(?![\\w'])`);
   const u = new RegExp(`(?<![\\w'.])${esc(name)}(?![\\w'])`);
+  // Comment mentions are often qualified informally (`VI.scan_spans`,
+  // `VII t02_finite_image`), so DESIGN detection admits a '.' prefix.
+  const ud = new RegExp(`(?<![\\w'])${esc(name)}(?![\\w'])`);
   const r = { formal: [], design: [], shadowed: [] };
   for (const d of drafts) {
     const imp = d.imports.find(i => i.lib === lib && i.mod === mod);
@@ -66,7 +69,7 @@ function sites(lib, mod, name) {
       if (q.test(l)) r.formal.push(`${d.f}:${i + 1}`);
       else if (u.test(l)) { const binder = new RegExp(`[(\\s]${esc(name)}\\s*:(?!=)|fun\\s+${esc(name)}\\b`).test(l);
         if (binder) r.shadowed.push(`${d.f}:${i + 1} (binder)`); else if (imp?.imported && !d.local.has(name)) r.formal.push(`${d.f}:${i + 1}`); else if (d.local.has(name)) r.shadowed.push(`${d.f}:${i + 1}`); }
-      else if (u.test(d.raw[i])) r.design.push(`${d.f}:${i + 1}`);
+      else if (ud.test(d.raw[i])) r.design.push(`${d.f}:${i + 1}`);
     });
   }
   return r;

@@ -5,7 +5,10 @@ From SURKVII Require Import Semantics Language Levels C02 Streams Machine Jump.
 Require Import Core Models Choice Linear ExactDynamics GraphFactors Games GraphRank.
 Import ListNotations VIII_Linear.
 Module VIII_ModelBridges.
-(* T11 is two separations, not independence of arbitrary three orders. *)
+(* LEGACY ARITHMETIC FRAGMENT (PD-FINAL A-T11): closed facts with no
+   transition or contract; it does not express VIII-T11. The audited
+   target is EarlyModels.T11_separations (C04_fixed /\ C05_fixed).
+   Kept only for name stability of earlier inventories. *)
 Theorem T11:
  (0<1 /\ VIII_Models.determined(fun b:bool=>b)(fun b=>b) /\
  ~VIII_Models.determined(fun _:bool=>tt)(fun b=>b)) /\

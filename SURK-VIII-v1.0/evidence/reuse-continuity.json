@@ -4,9 +4,9 @@
   "cited": 56,
   "by_class": {
    "FORMAL": 7,
-   "DESIGN": 3,
+   "DESIGN": 8,
    "SHADOWED": 3,
-   "DOC_ONLY": 43
+   "DOC_ONLY": 38
   },
   "import_edges": 29,
   "dead_imports": 7,
@@ -19,7 +19,9 @@
    "source": "SURK-III-v1.0/formal/rocq/Observation.v:11",
    "class": "SHADOWED",
    "formal": [],
-   "design": [],
+   "design": [
+    "Core:49"
+   ],
    "shadowed": [
     "Core:91"
    ]
@@ -153,9 +155,12 @@
    "symbol": "SURKIV.Factor.tuple_exact_factor",
    "mode": "decl",
    "source": "SURK-IV-v1.0/formal/Factor.v:83",
-   "class": "DOC_ONLY",
+   "class": "DESIGN",
    "formal": [],
-   "design": [],
+   "design": [
+    "ExactDynamics:18",
+    "GraphFactors:292"
+   ],
    "shadowed": []
   },
   {
@@ -180,9 +185,11 @@
    "symbol": "SURKV.Futures.family_joint_queries",
    "mode": "decl",
    "source": "SURK-V-v1.0/formal/Futures.v:43",
-   "class": "DOC_ONLY",
+   "class": "DESIGN",
    "formal": [],
-   "design": [],
+   "design": [
+    "Core:170"
+   ],
    "shadowed": []
   },
   {
@@ -290,9 +297,11 @@
    "symbol": "SURKVI.Abelian.abelian_exact_iff_closed",
    "mode": "decl",
    "source": "SURK-VI-v1.0/formal/Abelian.v:68",
-   "class": "DOC_ONLY",
+   "class": "DESIGN",
    "formal": [],
-   "design": [],
+   "design": [
+    "GraphFactors:477"
+   ],
    "shadowed": []
   },
   {
@@ -346,7 +355,7 @@
    "design": [
     "Core:95",
     "Core:119",
-    "EarlyModels:195",
+    "EarlyModels:208",
     "LinearAccess:367",
     "LinearAccess:371",
     "SequentialSynthesis:166"
@@ -357,18 +366,22 @@
    "symbol": "SURKVI.Forest.scan_spans",
    "mode": "decl",
    "source": "SURK-VI-v1.0/formal/Forest.v:55",
-   "class": "DOC_ONLY",
+   "class": "DESIGN",
    "formal": [],
-   "design": [],
+   "design": [
+    "GraphFactors:443"
+   ],
    "shadowed": []
   },
   {
    "symbol": "SURKVI.Forest.same_component",
    "mode": "decl",
    "source": "SURK-VI-v1.0/formal/Forest.v:84",
-   "class": "DOC_ONLY",
+   "class": "DESIGN",
    "formal": [],
-   "design": [],
+   "design": [
+    "GraphFactors:378"
+   ],
    "shadowed": []
   },
   {
@@ -378,6 +391,7 @@
    "class": "DESIGN",
    "formal": [],
    "design": [
+    "GraphFactors:313",
     "GraphFactors:378"
    ],
    "shadowed": []
@@ -986,10 +1000,10 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/Language.v:6",
    "sites": [
-    "ModelBridges:24",
-    "ModelBridges:25",
-    "ModelBridges:135",
-    "ModelBridges:136"
+    "ModelBridges:27",
+    "ModelBridges:28",
+    "ModelBridges:138",
+    "ModelBridges:139"
    ]
   },
   {
@@ -998,8 +1012,8 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/Language.v:7",
    "sites": [
-    "ModelBridges:135",
-    "ModelBridges:136"
+    "ModelBridges:138",
+    "ModelBridges:139"
    ]
   },
   {
@@ -1018,7 +1032,7 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/Language.v:10",
    "sites": [
-    "ModelBridges:142"
+    "ModelBridges:145"
    ]
   },
   {
@@ -1027,9 +1041,9 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/Language.v:20",
    "sites": [
-    "ModelBridges:23",
-    "ModelBridges:136",
-    "ModelBridges:139"
+    "ModelBridges:26",
+    "ModelBridges:139",
+    "ModelBridges:142"
    ]
   },
   {
@@ -1126,8 +1140,8 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/Semantics.v:6",
    "sites": [
-    "ModelBridges:141",
-    "ModelBridges:145"
+    "ModelBridges:144",
+    "ModelBridges:148"
    ]
   },
   {
@@ -1136,8 +1150,8 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/Semantics.v:8",
    "sites": [
-    "ModelBridges:27",
-    "ModelBridges:140"
+    "ModelBridges:30",
+    "ModelBridges:143"
    ]
   },
   {
@@ -1146,9 +1160,9 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/Semantics.v:12",
    "sites": [
-    "ModelBridges:27",
-    "ModelBridges:140",
-    "ModelBridges:146"
+    "ModelBridges:30",
+    "ModelBridges:143",
+    "ModelBridges:149"
    ]
   },
   {
@@ -1157,7 +1171,7 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/Semantics.v:13",
    "sites": [
-    "ModelBridges:147"
+    "ModelBridges:150"
    ]
   },
   {
@@ -1186,12 +1200,12 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/Language.v:9",
    "sites": [
-    "ModelBridges:27",
-    "ModelBridges:140",
-    "ModelBridges:142",
+    "ModelBridges:30",
+    "ModelBridges:143",
     "ModelBridges:145",
-    "ModelBridges:146",
-    "ModelBridges:147"
+    "ModelBridges:148",
+    "ModelBridges:149",
+    "ModelBridges:150"
    ]
   },
   {
@@ -1200,13 +1214,13 @@
    "via": null,
    "source": "SURK-VII-v1.0/formal/Streams.v:6",
    "sites": [
-    "ModelBridges:27",
-    "ModelBridges:137",
+    "ModelBridges:30",
     "ModelBridges:140",
-    "ModelBridges:141",
-    "ModelBridges:145",
-    "ModelBridges:146",
-    "ModelBridges:147"
+    "ModelBridges:143",
+    "ModelBridges:144",
+    "ModelBridges:148",
+    "ModelBridges:149",
+    "ModelBridges:150"
    ]
   },
   {
@@ -1215,9 +1229,9 @@
    "via": null,
    "source": "SURK-VII-v1.0/formal/C02.v:6",
    "sites": [
-    "ModelBridges:27",
-    "ModelBridges:139",
-    "ModelBridges:144"
+    "ModelBridges:30",
+    "ModelBridges:142",
+    "ModelBridges:147"
    ]
   },
   {
@@ -1226,7 +1240,7 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/MachineModel.v:134",
    "sites": [
-    "ModelBridges:25"
+    "ModelBridges:28"
    ]
   },
   {
@@ -1235,7 +1249,7 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/MachineModel.v:135",
    "sites": [
-    "ModelBridges:25"
+    "ModelBridges:28"
    ]
   },
   {
@@ -1244,7 +1258,7 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/MachineModel.v:137",
    "sites": [
-    "ModelBridges:25"
+    "ModelBridges:28"
    ]
   },
   {
@@ -1253,8 +1267,8 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/MachineModel.v:138",
    "sites": [
-    "ModelBridges:24",
-    "ModelBridges:25"
+    "ModelBridges:27",
+    "ModelBridges:28"
    ]
   },
   {
@@ -1263,8 +1277,8 @@
    "via": "SURKVII.Jump",
    "source": "SURK-VII-v1.0/formal/MachineModel.v:144",
    "sites": [
-    "ModelBridges:24",
-    "ModelBridges:25"
+    "ModelBridges:27",
+    "ModelBridges:28"
    ]
   },
   {

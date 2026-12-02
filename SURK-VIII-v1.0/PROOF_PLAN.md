@@ -103,7 +103,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 
 ### VIII-T11
 - Source: FOUNDATIONS §3 T11
-- Candidate formal interface: ModelBridges.T11; Models.C04/C05
+- Candidate formal interface: EarlyModels.T11_separations (= C04_fixed ∧ C05_fixed, PD-FINAL A-T11); ModelBridges.T11 is a legacy arithmetic fragment; Models.C04/C05 legacy
 - Dependencies (design, not established imports): T01,T04
 - Constructive profile: Constructive countermodels
 - Lemma/proof strategy: Independent functional, epistemic and structural criteria
