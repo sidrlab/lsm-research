@@ -708,3 +708,7 @@ Core symbol-extensional policies, nontrivial selector/finite-certificate criteri
 - T04/T13/T14: explicit finite profile; attained cardinal minimum, static weighted budget/optimum, compactness and realization premises. Audit precise minimal premises and typecheck all new interfaces. Hypergraph imports Cost (Cost has no draft dependencies).
 - O-ELAB: declaration scan across all 32 draft modules found duplicate VIII_Games.R; hereditary recursion renamed R_belief. Static scan only, not a parser or compiler.
 - O-REUSE: see REUSE_AUDIT.md for 11 protected source files, exact symbols and missing adapters. No reuse obligation closed by citation alone.
+
+
+## PD-40 delta (OPEN)
+PD-39 31/33 FAIL: unused X in GraphFactors.weight_pull_surjective lacks type; ModelBridges cascaded; canonical CI PASS. Explicit pullback map/typed X, finite labelled histories and concrete C23/C26 combined contract signatures added. See [PD-40](PROOF_DESIGN_CHECKPOINT_40.md). New exact diagnostics, actual T18 finite-profile/policy and VI bridge still required. O-ELAB/O-REUSE and full source audit OPEN; no mechanization.

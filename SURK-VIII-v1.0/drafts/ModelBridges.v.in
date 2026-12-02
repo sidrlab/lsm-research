@@ -396,6 +396,58 @@ Theorem C23_game_transfer X:allowed23 X->
    progress=false implies no recurrent progress, not deadlock. *)
 Admitted.
 
+
+(* PD-40: explicit identity-game decisions and concrete public traces. *)
+Definition Hdec23 : forall D:FB.Mask(length vs23),{H23 D}+{~H23 D}.
+Admitted.
+Definition Hdecq23 X : forall D:FB.Mask(length(reps23 X)),{Hq23 X D}+{~Hq23 X D}.
+Admitted.
+Definition nextdec23 : forall D a E,{next23 D a E}+{~next23 D a E}.
+(* Unit label, unique post, decidable masks and nonempty. *)
+Admitted.
+Definition nextdecq23 X : forall D a E,{nextq23 X D a E}+{~nextq23 X D a E}.
+Admitted.
+Definition trace23 := @VIII_FiniteTrace.trace1 V23 unit unit vs23
+ (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Definition traceq23 X := @VIII_FiniteTrace.trace2 V23 V23 unit unit vs23 (reps23 X) eqV23 (q23 X)
+ (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Theorem C23_trace_transfer X:allowed23 X->
+ forall D h E,traceq23 X(image23 X D)h E<->
+ exists D',trace23 D h D' /\ image23 X D'=E.
+Admitted.
+(* Retained edge weights: explicit source and quotient potential class
+   on actual original endpoints. Verify equality with GF.weight_eq
+   using complete es enumeration, not a new weight carrier. *)
+Definition weights23 (K:Field) := E23->F K.
+Definition weightclass23 (K:Field)(f:V23->V23)(w u:weights23 K):Prop :=
+ exists p:V23->F K,forall e:E23,
+ fadd K(w e)(fneg K(u e))=
+ fadd K(p(f(snd(ends23 e))))(fneg K(p(f(fst(ends23 e))))).
+Definition weight_exact23 (K:Field)(X:list P23):Prop :=
+ forall w u:weights23 K,
+ weightclass23 K(fun v=>v)w u<->weightclass23 K(q23 X)w u.
+Theorem C23_weight_bridge (K:Field) X:allowed23 X->
+ (full23 K X<->weight_exact23 K X).
+(* GF.retained_weight_iso + generated local saturation/stability.
+   For C23 full stock the extra cycle is detected by indicator gradient;
+   for C26 all selected subsets remain forests on retained edges. *)
+Admitted.
+Definition contract23 (K:Field)(X:list P23):Prop :=
+ full23 K X /\ weight_exact23 K X /\
+ (forall D,H23 D<->Hq23 X(image23 X D)) /\
+ (forall D h E,traceq23 X(image23 X D)h E<->
+      exists D',trace23 D h D' /\ image23 X D'=E) /\
+ (forall hist D a cert,Accept23 hist D a cert<->
+      Acceptq23 X hist(image23 X D)a cert) /\
+ (forall k D,gameR23 k D<->gameRq23 X k(image23 X D)) /\
+ (forall m k D,gameW23 m k D<->gameWq23 X m k(image23 X D)).
+Theorem C23_contract (K:Field) X:allowed23 X->
+ (contract23 K X<->length X<=3).
+(* Combine concrete rank/factor model, trace transfer, weight bridge,
+   exact finite semantics and game transfer. No arbitrary graph
+   compression or nonconstant certificate contract inferred. *)
+Admitted.
+
 End Finite23.
 
 
@@ -453,6 +505,58 @@ Theorem C26_game_transfer X:allowed26 X->
    masks_cover/masks_nodup, decisions by finite membership/eq mask.
    H excludes empty masks. T18 stabilizes at common positive bound;
    progress=false implies no recurrent progress, not deadlock. *)
+Admitted.
+
+
+(* PD-40: explicit identity-game decisions and concrete public traces. *)
+Definition Hdec26 : forall D:FB.Mask(length vs26),{H26 D}+{~H26 D}.
+Admitted.
+Definition Hdecq26 X : forall D:FB.Mask(length(reps26 X)),{Hq26 X D}+{~Hq26 X D}.
+Admitted.
+Definition nextdec26 : forall D a E,{next26 D a E}+{~next26 D a E}.
+(* Unit label, unique post, decidable masks and nonempty. *)
+Admitted.
+Definition nextdecq26 X : forall D a E,{nextq26 X D a E}+{~nextq26 X D a E}.
+Admitted.
+Definition trace26 := @VIII_FiniteTrace.trace1 V26 unit unit vs26
+ (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Definition traceq26 X := @VIII_FiniteTrace.trace2 V26 V26 unit unit vs26 (reps26 X) eqV26 (q26 X)
+ (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Theorem C26_trace_transfer X:allowed26 X->
+ forall D h E,traceq26 X(image26 X D)h E<->
+ exists D',trace26 D h D' /\ image26 X D'=E.
+Admitted.
+(* Retained edge weights: explicit source and quotient potential class
+   on actual original endpoints. Verify equality with GF.weight_eq
+   using complete es enumeration, not a new weight carrier. *)
+Definition weights26 (K:Field) := E26->F K.
+Definition weightclass26 (K:Field)(f:V26->V26)(w u:weights26 K):Prop :=
+ exists p:V26->F K,forall e:E26,
+ fadd K(w e)(fneg K(u e))=
+ fadd K(p(f(snd(ends26 e))))(fneg K(p(f(fst(ends26 e))))).
+Definition weight_exact26 (K:Field)(X:list P26):Prop :=
+ forall w u:weights26 K,
+ weightclass26 K(fun v=>v)w u<->weightclass26 K(q26 X)w u.
+Theorem C26_weight_bridge (K:Field) X:allowed26 X->
+ (full26 K X<->weight_exact26 K X).
+(* GF.retained_weight_iso + generated local saturation/stability.
+   For C23 full stock the extra cycle is detected by indicator gradient;
+   for C26 all selected subsets remain forests on retained edges. *)
+Admitted.
+Definition contract26 (K:Field)(X:list P26):Prop :=
+ full26 K X /\ weight_exact26 K X /\
+ (forall D,H26 D<->Hq26 X(image26 X D)) /\
+ (forall D h E,traceq26 X(image26 X D)h E<->
+      exists D',trace26 D h D' /\ image26 X D'=E) /\
+ (forall hist D a cert,Accept26 hist D a cert<->
+      Acceptq26 X hist(image26 X D)a cert) /\
+ (forall k D,gameR26 k D<->gameRq26 X k(image26 X D)) /\
+ (forall m k D,gameW26 m k D<->gameWq26 X m k(image26 X D)).
+Theorem C26_contract (K:Field) X:allowed26 X->
+ (contract26 K X<->True).
+(* Combine concrete rank/factor model, trace transfer, weight bridge,
+   exact finite semantics and game transfer. No arbitrary graph
+   compression or nonconstant certificate contract inferred. *)
 Admitted.
 
 End Finite26.

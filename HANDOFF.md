@@ -1,5 +1,7 @@
 # Передача исследования ChatGPT
 
+**PD-40 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_40.md). PD-39 31/33 FAIL, GraphFactors unused X root, ModelBridges cascade; ExactDynamics now elaborates; canonical CI PASS. Explicit pullback, labelled trace and concrete combined contracts added. Exact diagnostics and semantic completeness still OPEN. No mechanization.
+
 **PD-39 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_39.md). PD-38 FAIL 30/33, Boolean scope root and two cascades; candidate repair, concrete T21/T18 iteration targets and retained-edge cycle/cochain pairing signatures added. Exact diagnostics, semantic audit and reuse remain OPEN. No mechanization.
 
 **PD-38 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_38.md). Finite mask carrier, exact post/next and concrete q23/q26 finite semantic adapters added. Exact diagnostics pending; actual T21/T18 games, trace and VI weight-class adapter, O-ELAB/O-REUSE and 72-ID audit OPEN. No mechanization.

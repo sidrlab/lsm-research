@@ -178,8 +178,9 @@ Lemma weight_pull_well_defined X w u:
 Admitted.
 Definition weight_pull_injective X:Prop :=
  forall w u,weight_eq(fun x=>x)w u->weight_eq(quotient X)w u.
-Lemma weight_pull_surjective X:forall w:coeff,exists u:coeff,
- weight_eq(fun x=>x)w u.
+Definition weight_pull (X:list P)(u:coeff):coeff := u.
+Lemma weight_pull_surjective (X:list P):forall w:coeff,exists u:coeff,
+ weight_eq(fun x=>x)w(weight_pull X u).
 (* Identity representative suffices for surjectivity of class pullback
    (same edge carrier); not descent of arbitrary pointwise vertex data. *)
 Admitted.
