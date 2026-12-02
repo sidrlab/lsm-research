@@ -86,7 +86,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     permissions:
-      contents: read
+      contents: write
       actions: read
     env:
       GH_TOKEN: ${{ github.token }}
@@ -137,7 +137,27 @@ jobs:
              --verify=ref-formal:art/ref-ver-formal --verify=ref-diag:art/ref-ver-diag)
           [[ -d art/cur-diag ]] && a+=(--diag=cur:art/cur-diag:$GITHUB_SHA --diff=ref:cur)
           [[ -d art/cur-ver ]] && a+=(--verify=cur:art/cur-ver)
+          [[ -d art/cur-diag ]] && a+=(--sigs=cur=art/signatures.tsv)
           node SURK-VIII-v1.0/tools/ci-evidence.mjs "${a[@]}"
+      - name: Commit evidence to the session branch ([skip ci])
+        if: success() && github.ref_name == 'arena/4dfbe877-lsm-research'
+        shell: bash
+        run: |
+          set -euo pipefail
+          d="SURK-VIII-v1.0/evidence/ci/${GITHUB_SHA:0:7}"
+          mkdir -p "$d"
+          cp art/ci-evidence.json art/digests.txt "$d/"
+          [[ -f art/signatures.tsv ]] && gzip -9 -c art/signatures.tsv > "$d/signatures.tsv.gz"
+          echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > "$d/RUN.txt"
+          git config user.name "pdfinal-ci-evidence"
+          git config user.email "pdfinal-ci-evidence@users.noreply.github.com"
+          git add "$d"
+          git commit -m "CI evidence for ${GITHUB_SHA:0:7} (run $GITHUB_RUN_ID) [skip ci]"
+          for i in 1 2 3; do
+            git pull --rebase "https://x-access-token:${GH_TOKEN}@github.com/${REPO}" "$GITHUB_REF_NAME" && \
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${REPO}" "HEAD:$GITHUB_REF_NAME" && break
+            sleep 5
+          done
       - name: Publish evidence report
         if: always()
         uses: actions/upload-artifact@v4

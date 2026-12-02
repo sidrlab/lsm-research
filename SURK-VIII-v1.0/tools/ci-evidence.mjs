@@ -61,14 +61,14 @@ function checkDiag(name, dir, design) {
   r.context = count(ctx.map(x => x[3]));
   // Per-constant evidence completeness and admitted-hole classification.
   let missing = 0; const holes = { self: 0, dependent_only: 0, closed: 0 };
-  const types = {}; const selfHoles = [];
+  const types = {}; const selfHoles = []; let closedSet = null;
   for (const [lib, idx, kind, , qn] of inv) {
     const t = join(sig, lib, `type-${idx}.out`), a = join(sig, lib, `assumptions-${idx}.out`);
     if (!existsSync(t) || !existsSync(a) || !statSync(t).size || !statSync(a).size) { missing++; continue; }
     types[qn] = readFileSync(t, 'utf8').replace(/\s+/g, ' ').trim();
     const names = assumptionNames(readFileSync(a, 'utf8'));
     const id = qn.split('.').pop();
-    if (!names.length) holes.closed++;
+    if (!names.length) { holes.closed++; (closedSet ??= new Set()).add(qn); }
     else if (names.some(n => n === qn || n === id || n.endsWith('.' + id) && qn.endsWith(n))) { holes.self++; selfHoles.push(qn); }
     else holes.dependent_only++;
   }
@@ -98,7 +98,7 @@ function checkDiag(name, dir, design) {
     r.sha256sums = { good, bad: badSum, digest: createHash('sha256').update(readFileSync(sums)).digest('hex') };
     if (badSum) fail(`${name}: ${badSum} SHA256SUMS mismatches`);
   }
-  r._types = types; r._selfHoles = selfHoles;
+  r._types = types; r._selfHoles = selfHoles; r._closed = closedSet ?? new Set();
   return r;
 }
 
@@ -143,7 +143,16 @@ for (const spec of opt('diff')) {
   const universeOnly = changed.filter(k => norm(A[k]) === norm(B[k]));
   report.diff[spec] = { added, removed, changed, semantic, universe_only: universeOnly, before: Object.fromEntries(changed.map(k => [k, A[k]])), after: Object.fromEntries(changed.map(k => [k, B[k]])) };
 }
-const slim = JSON.parse(JSON.stringify(report, (k, v) => (k === '_types' ? undefined : v)));
+// Optional: write a normalized signature table (name, context, type).
+for (const spec of opt('sigs')) {
+  const [name, path] = spec.split('=');
+  const r = report.diag[name]; if (!r?._types) continue;
+  const norm = (t) => t.replace(/\(\*[^]*?\*\)/g, '').replace(/@\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
+  const self = new Set(r._selfHoles ?? []);
+  const rows = Object.keys(r._types).sort().map(k => `${k}\t${self.has(k) ? 'ADMITTED' : (r._closed?.has(k) ? 'CLOSED' : 'DEPENDENT')}\t${norm(r._types[k])}`);
+  writeFileSync(path, `# design=${r.design} normalized Check output (universes stripped); typing evidence only\nname\tstatus\ttype\n` + rows.join('\n') + '\n');
+}
+const slim = JSON.parse(JSON.stringify(report, (k, v) => (k === '_types' || k === '_closed' ? undefined : v)));
 writeFileSync(outPath, JSON.stringify(slim, null, 1));
 
 const esc = (s) => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
