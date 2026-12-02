@@ -285,3 +285,8 @@ PD-45 actual diagnostic and canonical artifacts independently downloaded and has
 [PD47 semantic audit](PD47_SEMANTIC_AUDIT.md): independently checked exact PD-46 archives; 33/33 drafts, 1796 source constants, 677 self-listed admitted, 275 dependent-only, 844 closed-reported; protected 801/81/8 PASS. All 33 archived source blobs match both input refs. Candidate actual component carrier/GraphRank bridge, isolated weight sections, generic ordered C23 optimum, relative composition/public word and prefix-local certified transport. 77-ID index with targeted reviews, not a completed clause audit. E2/E3/O-REUSE/O-GRAPH remain OPEN; fresh exact diagnostics required. No mechanization.
 
 PD-47 candidate new direct draft edges: `GraphFactors -> GraphRank` (uses actual component rank/forest); `ModelBridges -> GraphRank` (WeightLaws for C23). GraphRank has only Stdlib dependencies. No dependency cycle introduced by these edges; new diagnostic must confirm.
+
+
+## PD-FINAL-R1 delta (OPEN)
+
+R1 adds no import edges. The CostModels countermodel uses existing CostGame/PriorityModels imports, and EdgePackets keeps its imports. The draft-import graph (`evidence/draft-import-graph.json`) still has to be regenerated on one snapshot, because the C31Graph→ChainFactor edge from PD-FINAL is not yet in it (RV-PD-06–09, open).

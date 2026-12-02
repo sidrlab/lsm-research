@@ -173,3 +173,8 @@ Generated from `evidence/reuse-continuity.json` (`node tools/reuse-continuity.mj
 | `SURKVI.Coordinates.chart` | Definition | direct | SURK-VI-v1.0/formal/Coordinates.v:44 | GraphFactors:463 |
 
 **Limits.** (i) Detection is name-level in source. A cross-check against every qualified constant occurring in the elaborated types of `evidence/ci/710e2f4/signatures.tsv.gz` (1818 constants) finds exactly one protected constant not in the lists above: `SURKVI.Forest.forest_state`, in the type of `GraphFactors.vi_scan`. It enters only as the result type of the FORMAL symbol `Forest.scan`, so it is a type-level consequence of a listed use, not an additional source use. Protected constants occurring only in proof-irrelevant positions (bodies of Admitted declarations) cannot appear in types; the source scan covers them. (ii) Classification is per template source at this commit; the canonical archive is `evidence/ci/<sha>/`. (iii) The FORMAL uses concentrate in GraphFactors (VI chart/forest/route). This is the only machine-checked graph continuity, and it bears on O-GRAPH, not on O-REUSE as a whole.
+
+
+## PD-FINAL-R1 status
+
+O-REUSE is **OPEN**. The Block C inventory and classification (7 FORMAL / 8 DESIGN / 3 SHADOWED / 38 DOC_ONLY / 28 undocumented / 7 dead imports) stand as inventory, but they do not meet the original criterion: a content contract for each substantive borrowing, giving the protected signature, the VIII objects, maps/premises, preservation of meaning, constructive status, and a formal dependency or explicit obligation. RV-PD-03 (PD_FINAL_R1_RESPONSE §5.1) will produce those contracts and classify each borrowing as implemented / designed adapter / presumed / conceptual only.

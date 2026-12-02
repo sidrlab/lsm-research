@@ -201,4 +201,10 @@ current signatures are over-premised, never under-premised.
 * **R-B1** (residual): T38_packet_basis / T38_packet_exists ⇐ and
   Linear.sub_dim_exists over a general field need LocalEM or a
   field-decidability instance. This predates PD-FINAL.
+  **PD-FINAL-R1:** T38_packet_exists ⇐ is resolved. The unconditional form
+  implies zero-decidability of every Field (instance K¹, col e=1, d=(a·)),
+  so it now takes a local `lem` binder, and the premise-free necessity is
+  `T38_packet_exists_necessary` (9573337). Still open: T38_packet_basis
+  (O-R1-PB) and the Dual ∃-functional statements (O-R1-UC);
+  see PD_FINAL_ASSUMPTION_AUDIT §2.2.
 * **R-B2** (residual): §5.

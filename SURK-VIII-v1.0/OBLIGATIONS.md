@@ -271,8 +271,20 @@ Open:
 - **O-D1**: LinearAccess → AccessRegression.Public embedding, and C28 as a LinearAccess instance.
 - **O-D2**: C17 → Dual.T20/ChainFactor through Space instances.
 - **O-D3**: CE05-D → T38_iso_iff.
-- **A-CE05**: the R05 review source is needed; CE05-A–E have no author text in 590bb0a9.
+- ~~A-CE05~~: withdrawn in PD-FINAL-R1 (the primary source is the R05 review branch 4e4b321).
 - **R-A1, R-A3, R-B1, R-B2, L-GRAPH.**
 - **Gaps A-T16/T20/T21/T22/T26/T29/T34** (no formal declaration; instance routes are in the audit §3.3).
 
 H09, N01 and N04 remain OPEN. H10/H10-L are unchanged. Nothing is mechanized; no 0.6 and no merge.
+
+## PD-FINAL-R1 delta (OPEN)
+
+Response: PD_FINAL_R1_RESPONSE.md. Premises and universes: PD_FINAL_ASSUMPTION_AUDIT.md. Review package: PD_FINAL_REVIEW_PACKAGE.md.
+
+- **Closed:** A-CE05 and L-CE05 (CE05-A–E vs R05 primary text); R05-01, R05-02 (every CompressionOK conjunct witnessed; `CostModels.R05_02_accept_necessary`) and R05-06 verified in the templates; the universe-normalization flaw (replaced by tools/universe-audit.mjs: 5 entailed, 62 strict generalizations, 0 hidden strengthening); EdgePackets T38_packet_exists ⇐ (local EM; necessity split out).
+- **Re-opened:** O-ELAB E3 and O-REUSE (the content-contract criterion is not met). O-GRAPH closure withdrawn pending RV-PD-05.
+- **New:** O-R1-PB (constructive status of T38_packet_basis); O-R1-UC (∃-functional statements of Dual need unique choice or Type-level coordinates).
+- **For author approval:** R05-05 (FOUNDATIONS §12 attribution of cs/0610093 → van Ditmarsch–Kooi; the frozen file is not edited).
+- **Open, in order:** RV-PD-03 contracts; RV-PD-04 (R-B2: 85 GraphFactors / 13 GraphRank / ModelBridges; R-A1/R-A3/R-B1); RV-PD-05 (O-D1/O-D2/O-D3, L-GRAPH, A-T gaps); RV-PD-02 remainder (Hypergraph, Games, GraphFactors/GraphRank, L-LONG); one-snapshot regeneration of id-matrix / decl↔ID / import graph.
+
+H09, N01 and N04 remain OPEN; H10/H10-L are unchanged; no mechanization, no 0.6, no merge.

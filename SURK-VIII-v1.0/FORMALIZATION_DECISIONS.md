@@ -62,3 +62,9 @@ Represent realized-symbol functions with explicit extensionality on projected sy
 2. **Concrete linear instances.** Special linear models are linked to the general `Linear.Space` contracts by coordinate charts on concrete Leibniz spaces (K, K²), not by function spaces. Function spaces would need funext; subset types would need proof irrelevance (C31 pattern, PD_FINAL_CONTRACTS §2.2).
 3. **Section abstraction.** Rocq abstracts every Admitted declaration over all Section variables. Premise minimization therefore uses theorem-local binders, never deletion of Section hypotheses that are still referenced positionally (R-B2).
 4. **eqE.** `eqE` is the constructive form of immutable edge identifiers (⇔ Fin indexing). It is always a visible binder.
+
+## PD-FINAL-R1 decisions (provisional)
+
+5. **Universe equivalence.** A signature change counts as universe-only only under the criterion of `tools/universe-audit.mjs`: same polymorphism status, positional instance bijection, equal types after renaming, and equal or mutually entailed constraint sets in the global graph. Stripping levels is never evidence (PD_FINAL_ASSUMPTION_AUDIT §3).
+6. **Classical existence over a general Field.** If a statement's truth needs a decision that the Field record does not provide (zero-test, linear dependence), it takes a visible theorem-local `∀P, P∨¬P` binder, as T38_dimensions_exist does. The premise-free direction is stated separately. A premise is added only on a rigorous reduction showing that the unconditional form is not derivable (EdgePackets.T38_packet_exists). Otherwise the obligation is recorded and the signature is unchanged (T38_packet_basis, Dual/FunChoice).
+7. **Review counterexamples.** CE05-A–E are audited against the R05 primary text (review-surk-viii-0.5 @ 4e4b321). They keep reviewer numbering, never C34+ IDs.

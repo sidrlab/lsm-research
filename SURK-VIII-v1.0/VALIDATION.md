@@ -116,6 +116,8 @@ Acceptance remains OPEN. Source text is frozen. No new kernel check, no proof re
 | CE05-D | VIII_ReviewD.CE05_D_* (FiniteSupport) | Equal countably infinite basis sizes with nonzero lost cycle |
 | CE05-E | CostModels.CE05_E_value | Equal ell, unequal Goal and J_0 |
 
+PD-FINAL-R1: rows CE05-A–E were compared clause by clause with the primary source `review-surk-viii-0.5` (4e4b321) `review-0.5/COUNTEREXAMPLES.md`. All match; CE05-C matches up to 0-based coordinate labels (PD_FINAL_R1_RESPONSE §1.2). R05-01–06 are mapped in §1.3 there. R05-02 now has a separating instance for each CompressionOK conjunct (`CostModels.R05_02_accept_necessary` added). None of these is kernel-checked.
+
 The count of 72 is ID registration only; these five review regressions are additional checks, not new author claims.
 
 ## PD-20 clause audit delta

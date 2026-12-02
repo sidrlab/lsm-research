@@ -181,3 +181,11 @@ as N.
 | R-B2 | GraphFactors / GraphRank Section hypotheses not minimized | OPEN (over-premised only) |
 | L-GRAPH | Full contract for collective H and changed public codes (PD-44 §1) | OPEN |
 | E-B2 | PROOF_PLAN cards for T20/T38 quote the threaded signatures | done in this commit (PROOF_PLAN §VIII-T20, §VIII-T38) |
+
+
+## 4. PD-FINAL-R1 amendments
+
+- CE05 rows (§2) are now checked against the R05 primary text; see PD_FINAL_R1_RESPONSE §1.2. CE05-B is unchanged: `T37_minimal_factor` (signature-preserving factors) is not contradicted by the operational no-least result.
+- T39: every conjunct of `CompressionOK` has a separating instance (C33, CE05_E_value, `R05_02_accept_necessary`).
+- EdgePackets: `T38_packet_exists` takes a local `lem` binder, and its necessity direction is premise-free (`T38_packet_exists_necessary`).
+- O-D1–O-D3, L-GRAPH and the A-T gaps remain open (RV-PD-05).

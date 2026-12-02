@@ -136,19 +136,17 @@ Legacy `Models.Cnn` fragments (and `PriorityModels.Cnn` for C28–C33/CE05-E) co
 | C32 | CostModels.C32_* | P | Cheapest first assembly yields value None for the second rise; values 1 and 4; equal and growing profiles. |
 | C33 | CostModels.C33_reached/values | P | Same posterior and same max old cost, different futures: old spend must stay tied to the world (guard of T39 `CostIndependent`). |
 
-### 2.4 CE05-A–E (source outside the frozen theory)
+### 2.4 CE05-A–E (source: R05 review, outside the frozen theory)
 
-**Finding A-CE05 (traceability, consequential).** The frozen theory (590bb0a9) contains no definition of CE05-A … CE05-E. Its only "CE05" is reviewer counterexample CE05 in REVIEW_RESPONSE.md:69 (the parity of the first 1, the T29 noncompact case). The IDs CE05-A–E were introduced at PD-00 (commit 1b072ac, PROOF_DESIGN_CHECKPOINT_00 line 12) as "separate negative checks" of the 0.5 review round R05. The R05 review text is not in the repository. Their only in-repo specifications are the project's one-line VALIDATION.md rows 113–117 and OBLIGATIONS RP05-01–04. K1 is therefore satisfied only against those project summaries, not against an author formula.
+**Finding A-CE05: WITHDRAWN in PD-FINAL-R1.** The earlier statement that CE05-A–E "have no author text" and that "the R05 review source is absent" was wrong. The primary source is `origin/review-surk-viii-0.5` (4e4b32169ae5b08819f2e63e9aa4fa860f9dbd9b) `SURK-VIII-v1.0/review-0.5/COUNTEREXAMPLES.md`, by the independent reviewer (01.12.2026, candidate 590bb0a9). CE05-A–E are reviewer constructions. They get no C34+ IDs, and none refutes T37–T39 within 0.5. REVIEW_RESPONSE.md:69 ("CE05", T29 noncompact) is a different, older object. Each row below was compared clause by clause against the primary text; details are in PD_FINAL_R1_RESPONSE.md §1.2.
 
-| ID | target | finding |
+| ID | target | finding (vs primary text) |
 |---|---|---|
-| CE05-A | AccessRegression.Finite.CE05_A_*; ReviewModels.CE05_A_* | Individual trace rank 2 (offline policy) vs one public policy minimax 3 (lower and upper bounds, minimax). Matches VALIDATION row 113. |
-| CE05-B | ReviewModels.CE05_B/_minimal/_no_least | Two incomparable rank-2 feasible factors, no least. Matches row 114 and RP05-02. |
-| CE05-C | AccessRegression.Countable.CE05_C_*; ReviewModels.CE05_C_* | Each finite horizon has a policy, no single policy for every prefix. Matches row 115 and RP05-03. |
-| CE05-D | FiniteSupport.VIII_ReviewD.CE05_D_* | Countable bases of A and C with a nonzero lost square cycle. Matches row 116. |
-| CE05-E | CostModels.CE05_E_value; PriorityModels.CE05_E | Same ell, different goal. Matches row 117. |
-
-Required for the gate: attach the R05 review source (or an owner-confirmed transcription) to the review package. Until then CE05-A–E are audited only against project summaries (residual limit L-CE05).
+| CE05-A | AccessRegression.Finite.CE05_A_*; ReviewModels.CE05_A_* | A₁=span(u,v), W₁=0; A₂=W₂=span(b); A₃=0, W₃=u/v by b(θ); price 1. Offline rank 2 and non-anticipating minimax 3 (upper, lower, minimax). **Exact match.** |
+| CE05-B | ReviewModels.CE05_B/_minimal/_no_least | W₂=e₃, A₁=span(e₁,e₂), A₂=span(e₁+e₃,e₂+e₃); feasibility W₂⊆(A₁∩U)+(A₂∩U); U_a, U_b minimal, U_a∩U_b=U_* infeasible, no least. **Exact match.** |
+| CE05-C | AccessRegression.Countable.CE05_C_*; ReviewModels.CE05_C_* | A₁=all finite-support queries, W₁=0, A_i=0 and W_i=span(e_{i−1}) for i≥2. **Match up to 0-based coordinate labels.** |
+| CE05-D | FiniteSupport.VIII_ReviewD.CE05_D_* | Two-branch components plus a square factored to an edge; E,V surjective and commuting; ℕ-indexed bases of A and C; non-zero lost square cycle. **Exact match.** |
+| CE05-E | CostModels.CE05_E_value; PriorityModels.CE05_E | S={(w,2)}, S'={(w,0),(w,2)}; equal ℓ, Goal "spent ≥1" separates; J₀ Some 2 vs None. **Exact match.** |
 
 ## 3. Summary of Block A
 
@@ -161,7 +159,7 @@ All 77 identifiers are audited: §2.1 T01–T20, §2.2 T21–T39, §2.3 C01–C3
 | code | kind | status | evidence / fix |
 |---|---|---|---|
 | A-T11 | **D** (formal statement does not express the author's claim) | **FIXED in this commit** | `EarlyModels.T11_separations` (EarlyModels.v.in, after `C05_fixed`) = C04_fixed ∧ C05_fixed on actual transitions with one fixed contract. `ModelBridges.T11` is annotated as a legacy fragment, and PROOF_PLAN §VIII-T11 points to the new target. Elaboration: the CI run on this commit (signature table `evidence/ci/<sha>/`). |
-| A-CE05 | traceability | OPEN (owner input) | CE05-A–E have no author text in 590bb0a9; the R05 review source is absent from the repository (§2.4). |
+| A-CE05 | traceability | **WITHDRAWN (R1)** | The premise was false: the primary source is the R05 review branch (4e4b321, COUNTEREXAMPLES.md). All five rows were compared with it (§2.4). |
 | A-LEG | traceability | DOCUMENTED | Legacy fragments `Models.C03–C05, C09, C10, C24`, `ModelBridges.T11` and the duplicate short names in `PriorityModels.C28_*` coexist with the actual models. Audited targets are fixed per row in §2.3. |
 | T17_depth | redundant duplicate premise (editorial) | FIXED | `dh` removed (Games.v.in), equivalent statement; see §2.1 |
 | GraphFactors note | false design comment about Section abstraction | FIXED | the comment above `FiniteStructure` is corrected (BLOCK_B §1) |
@@ -200,7 +198,7 @@ None of these is a premise of another declaration. Each is either an instance de
 
 ### 3.5 Residual limits of Block A
 
-1. **L-CE05.** CE05-A–E are checked only against project summaries (§2.4).
-2. **L-LONG.** T36, and the T37 two-stage/factor/physical parts, are checked at statement level. Their author proofs are not re-derived here; this is review work, not a typing question.
+1. **L-CE05: ELIMINATED (R1).** CE05-A–E are checked against the R05 primary text (§2.4; PD_FINAL_R1_RESPONSE §1).
+2. **L-LONG (E3 re-opened in R1).** T36, and the T37 two-stage/factor/physical parts, are checked at statement level. R1 re-derived the ChainFactor/T38 statements and found and fixed the EdgePackets constructive defect (PD_FINAL_R1_RESPONSE §2). T36/T37 reconstruction remains open. Their author proofs are not re-derived here; this is review work, not a typing question.
 3. **L-ADM.** Every audited declaration is `Admitted` or depends on one (K9). Correspondence of statements is established; the truth of the open claims is not.
 4. **L-GRAPH.** PD-44 limits remain: collective H and changed public codes for the full contract (T32/T35) are OPEN (Block D).
