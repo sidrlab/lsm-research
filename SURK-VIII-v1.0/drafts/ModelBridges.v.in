@@ -448,6 +448,91 @@ Theorem C23_contract (K:Field) X:allowed23 X->
    compression or nonconstant certificate contract inferred. *)
 Admitted.
 
+
+(* PD-41: actual T18 profile and its policy-winning predicate.
+   The transfer iteration is not itself a winning-strategy definition. *)
+Definition actions23:list unit := [tt].
+Definition safe_dec23:forall D a,{safe23 D a}+{~safe23 D a}.
+Admitted.
+Definition progress_dec23:forall D a,{progress23 D a}+{~progress23 D a}.
+Admitted.
+Definition safe_decq23 X:forall D a,{safeq23 X D a}+{~safeq23 X D a}.
+Admitted.
+Definition progress_decq23 X:forall D a,{progressq23 X D a}+{~progressq23 X D a}.
+Admitted.
+Definition profile_game23: @VIII_Games.FiniteGameProfile
+ (FB.Mask(length vs23)) unit game_states23 actions23
+ H23 safe23 progress23 next23.
+(* Construct record with FB.masks_cover, FB.masks_nodup, unit
+   coverage, Hdec, safe_dec, progress_dec, nextdec. *)
+Admitted.
+Definition profile_gameq23 X: @VIII_Games.FiniteGameProfile
+ (FB.Mask(length(reps23 X))) unit (game_statesq23 X) actions23
+ (Hq23 X) (safeq23 X) (progressq23 X) (nextq23 X).
+Admitted.
+Definition win23:= @VIII_Games.buchi_win (FB.Mask(length vs23)) unit H23 safe23 progress23 next23.
+Definition winq23 X:= @VIII_Games.buchi_win (FB.Mask(length(reps23 X))) unit
+ (Hq23 X) (safeq23 X) (progressq23 X) (nextq23 X).
+Definition fixedW23:= @VIII_Games.W (FB.Mask(length vs23)) unit game_states23 H23 safe23 progress23 next23.
+Definition fixedWq23 X:= @VIII_Games.W (FB.Mask(length(reps23 X))) unit (game_statesq23 X)
+ (Hq23 X) (safeq23 X) (progressq23 X) (nextq23 X).
+Theorem C23_actual_buchi X:allowed23 X->
+ (forall D,fixedW23 D<->win23 D) /\
+ (forall E,fixedWq23 X E<->winq23 X E) /\
+ (forall D,win23 D<->winq23 X(image23 X D)) /\
+ (forall D,~win23 D) /\
+ (forall E,~winq23 X E).
+(* Apply actual T18 with both profiles and progress subset safe
+   (vacuous). For comparison with common-bound iterations, every
+   Pre progress Z is false; Pre safe empty is false because a
+   successor is required. Thus inner from empty stays empty at
+   every n; outer at every positive n is empty. Source and target
+   enumerations are nonempty (contain at least all-false mask).
+   Direct policy check: if H then constant infinite self-loop
+   is realized, but no progress; if not H, initial prefix fails.
+   Distinguish safe infinite continuation from winning Büchi. *)
+Admitted.
+Definition terminal23 (_:FB.Mask(length vs23)):unit:=tt.
+Definition terminalq23 X (_:FB.Mask(length(reps23 X))):unit:=tt.
+Definition publicGood23 (D:FB.Mask(length vs23))(a:unit):Prop :=
+ @FB.common V23 unit vs23 (@FB.id_enabled V23) D a.
+Definition publicGoodq23 X (D:FB.Mask(length(reps23 X)))(a:unit):Prop :=
+ @FB.commonq V23 V23 unit vs23 (reps23 X) eqV23 (q23 X) (@FB.id_enabled V23) D a.
+Theorem C23_metadata X:allowed23 X->
+ (forall D,terminal23 D=terminalq23 X(image23 X D)) /\
+ (forall D a,publicGood23 D a<->publicGoodq23 X(image23 X D)a) /\
+ (forall D a,safe23 D a<->safeq23 X(image23 X D)a) /\
+ (forall D a,progress23 D a<->progressq23 X(image23 X D)a).
+(* Good is constant true (common enabled); progress false is a
+   separate event label. The earlier gameR is the strict-progress
+   horizon, not the horizon for arbitrary Good moves. *)
+Admitted.
+Definition goodR23:= @VIII_Games.R1 (FB.Mask(length vs23)) unit H23 publicGood23 next23.
+Definition goodRq23 X:= @VIII_Games.R2 (FB.Mask(length(reps23 X))) unit (Hq23 X) (publicGoodq23 X) (nextq23 X).
+Theorem C23_good_horizon X:allowed23 X->
+ (forall k D,goodR23 k D<->goodRq23 X k(image23 X D)) /\
+ (forall k D,goodR23 k D<->H23 D).
+(* T21 with Good, not progress. Identity gives a realized loop
+   exactly for nonempty beliefs. No strict-improvement claim. *)
+Admitted.
+Definition final_contract23 (K:Field)(X:list P23):Prop :=
+ contract23 K X /\
+ (forall E,exists D,image23 X D=E) /\
+ (forall D a z,image23 X(post23 D a z)=postq23 X(image23 X D)a z) /\
+ (forall D a E,nextq23 X(image23 X D)a E<->
+    exists D',next23 D a D' /\ image23 X D'=E) /\
+ (forall D,terminal23 D=terminalq23 X(image23 X D)) /\
+ (forall D a,publicGood23 D a<->publicGoodq23 X(image23 X D)a) /\
+ (forall D a,safe23 D a<->safeq23 X(image23 X D)a) /\
+ (forall D a,progress23 D a<->progressq23 X(image23 X D)a) /\
+ (forall k D,goodR23 k D<->goodRq23 X k(image23 X D)) /\
+ (forall D,win23 D<->winq23 X(image23 X D)).
+Theorem C23_final_contract (K:Field) X:allowed23 X->
+ (final_contract23 K X<->length X<=3).
+(* Compose earlier concrete interfaces. Final refers only to the
+   candidate conjunction, not to proof or source-equivalence closure. *)
+Admitted.
+
 End Finite23.
 
 
@@ -557,6 +642,91 @@ Theorem C26_contract (K:Field) X:allowed26 X->
 (* Combine concrete rank/factor model, trace transfer, weight bridge,
    exact finite semantics and game transfer. No arbitrary graph
    compression or nonconstant certificate contract inferred. *)
+Admitted.
+
+
+(* PD-41: actual T18 profile and its policy-winning predicate.
+   The transfer iteration is not itself a winning-strategy definition. *)
+Definition actions26:list unit := [tt].
+Definition safe_dec26:forall D a,{safe26 D a}+{~safe26 D a}.
+Admitted.
+Definition progress_dec26:forall D a,{progress26 D a}+{~progress26 D a}.
+Admitted.
+Definition safe_decq26 X:forall D a,{safeq26 X D a}+{~safeq26 X D a}.
+Admitted.
+Definition progress_decq26 X:forall D a,{progressq26 X D a}+{~progressq26 X D a}.
+Admitted.
+Definition profile_game26: @VIII_Games.FiniteGameProfile
+ (FB.Mask(length vs26)) unit game_states26 actions26
+ H26 safe26 progress26 next26.
+(* Construct record with FB.masks_cover, FB.masks_nodup, unit
+   coverage, Hdec, safe_dec, progress_dec, nextdec. *)
+Admitted.
+Definition profile_gameq26 X: @VIII_Games.FiniteGameProfile
+ (FB.Mask(length(reps26 X))) unit (game_statesq26 X) actions26
+ (Hq26 X) (safeq26 X) (progressq26 X) (nextq26 X).
+Admitted.
+Definition win26:= @VIII_Games.buchi_win (FB.Mask(length vs26)) unit H26 safe26 progress26 next26.
+Definition winq26 X:= @VIII_Games.buchi_win (FB.Mask(length(reps26 X))) unit
+ (Hq26 X) (safeq26 X) (progressq26 X) (nextq26 X).
+Definition fixedW26:= @VIII_Games.W (FB.Mask(length vs26)) unit game_states26 H26 safe26 progress26 next26.
+Definition fixedWq26 X:= @VIII_Games.W (FB.Mask(length(reps26 X))) unit (game_statesq26 X)
+ (Hq26 X) (safeq26 X) (progressq26 X) (nextq26 X).
+Theorem C26_actual_buchi X:allowed26 X->
+ (forall D,fixedW26 D<->win26 D) /\
+ (forall E,fixedWq26 X E<->winq26 X E) /\
+ (forall D,win26 D<->winq26 X(image26 X D)) /\
+ (forall D,~win26 D) /\
+ (forall E,~winq26 X E).
+(* Apply actual T18 with both profiles and progress subset safe
+   (vacuous). For comparison with common-bound iterations, every
+   Pre progress Z is false; Pre safe empty is false because a
+   successor is required. Thus inner from empty stays empty at
+   every n; outer at every positive n is empty. Source and target
+   enumerations are nonempty (contain at least all-false mask).
+   Direct policy check: if H then constant infinite self-loop
+   is realized, but no progress; if not H, initial prefix fails.
+   Distinguish safe infinite continuation from winning Büchi. *)
+Admitted.
+Definition terminal26 (_:FB.Mask(length vs26)):unit:=tt.
+Definition terminalq26 X (_:FB.Mask(length(reps26 X))):unit:=tt.
+Definition publicGood26 (D:FB.Mask(length vs26))(a:unit):Prop :=
+ @FB.common V26 unit vs26 (@FB.id_enabled V26) D a.
+Definition publicGoodq26 X (D:FB.Mask(length(reps26 X)))(a:unit):Prop :=
+ @FB.commonq V26 V26 unit vs26 (reps26 X) eqV26 (q26 X) (@FB.id_enabled V26) D a.
+Theorem C26_metadata X:allowed26 X->
+ (forall D,terminal26 D=terminalq26 X(image26 X D)) /\
+ (forall D a,publicGood26 D a<->publicGoodq26 X(image26 X D)a) /\
+ (forall D a,safe26 D a<->safeq26 X(image26 X D)a) /\
+ (forall D a,progress26 D a<->progressq26 X(image26 X D)a).
+(* Good is constant true (common enabled); progress false is a
+   separate event label. The earlier gameR is the strict-progress
+   horizon, not the horizon for arbitrary Good moves. *)
+Admitted.
+Definition goodR26:= @VIII_Games.R1 (FB.Mask(length vs26)) unit H26 publicGood26 next26.
+Definition goodRq26 X:= @VIII_Games.R2 (FB.Mask(length(reps26 X))) unit (Hq26 X) (publicGoodq26 X) (nextq26 X).
+Theorem C26_good_horizon X:allowed26 X->
+ (forall k D,goodR26 k D<->goodRq26 X k(image26 X D)) /\
+ (forall k D,goodR26 k D<->H26 D).
+(* T21 with Good, not progress. Identity gives a realized loop
+   exactly for nonempty beliefs. No strict-improvement claim. *)
+Admitted.
+Definition final_contract26 (K:Field)(X:list P26):Prop :=
+ contract26 K X /\
+ (forall E,exists D,image26 X D=E) /\
+ (forall D a z,image26 X(post26 D a z)=postq26 X(image26 X D)a z) /\
+ (forall D a E,nextq26 X(image26 X D)a E<->
+    exists D',next26 D a D' /\ image26 X D'=E) /\
+ (forall D,terminal26 D=terminalq26 X(image26 X D)) /\
+ (forall D a,publicGood26 D a<->publicGoodq26 X(image26 X D)a) /\
+ (forall D a,safe26 D a<->safeq26 X(image26 X D)a) /\
+ (forall D a,progress26 D a<->progressq26 X(image26 X D)a) /\
+ (forall k D,goodR26 k D<->goodRq26 X k(image26 X D)) /\
+ (forall D,win26 D<->winq26 X(image26 X D)).
+Theorem C26_final_contract (K:Field) X:allowed26 X->
+ (final_contract26 K X<->True).
+(* Compose earlier concrete interfaces. Final refers only to the
+   candidate conjunction, not to proof or source-equivalence closure. *)
 Admitted.
 
 End Finite26.
