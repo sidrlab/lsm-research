@@ -264,3 +264,8 @@ T03 graph -> local definite description (conditional), finite pair selection ind
 - T04/T13/T14: explicit finite profile; attained cardinal minimum, static weighted budget/optimum, compactness and realization premises. Audit precise minimal premises and typecheck all new interfaces. Hypergraph imports Cost (Cost has no draft dependencies).
 - O-ELAB: declaration scan across all 32 draft modules found duplicate VIII_Games.R; hereditary recursion renamed R_belief. Static scan only, not a parser or compiler.
 - O-REUSE: see REUSE_AUDIT.md for 11 protected source files, exact symbols and missing adapters. No reuse obligation closed by citation alone.
+
+
+PD-43: exact PD-42 E1 PASS; independently downloaded and reconciled both diagnostic and canonical ZIPs. 33/33 templates, 1606 source-spelled constants (810 closed-reported definitions, 607 self-admitted obligations, 189 dependent-only; no external assumption names in queried inventory); protected 801/81/8 verified. E2 inventory subaudit PASS, E2 semantic/universe scope and E3 OPEN. General T32/T35 bridge and exact C23/C26 generalized type audit in [PD-43](PROOF_DESIGN_CHECKPOINT_43.md); O-REUSE/O-GRAPH/full 72-ID clause audit remain OPEN. No draft changes or proof acceptance. STOP before mechanization.
+
+General graph proof design dependencies: finite representation -> generated saturation/stability -> exact relation & labelled traces -> exact beliefs/certificates/H/Good -> T21/T18 game semantics; forest/actual incidence -> rank/cycle equality -> VI dual weight classes -> full contract equivalence -> T33 and T35 maximal/greatest/prefix -> C23/C26. No reverse dependency from concrete models to general contract.

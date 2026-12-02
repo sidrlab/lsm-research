@@ -106,3 +106,6 @@ PD-40 exact diagnostics PASS 33/33, 1555 constants (803 closed-reported, 752 ope
 
 ## PD-42 delta (OPEN)
 PD-41 exact E1 PASS 33/33; 1599 constants (809 closed-reported, 790 open); canonical CI PASS. Concrete C23 maximality/positive equal nat costs/deletion and C26 redundant greatest factor lifted to final_contract signatures. Independent finite rank enumeration agrees with source; no semantic or proof acceptance. Source clause map and residual obligations: [PD-42](PROOF_DESIGN_CHECKPOINT_42.md). PD-42 exact diagnostics required; O-ELAB E2/E3, O-REUSE, O-GRAPH and 72-ID audit remain OPEN. STOP before mechanization.
+
+
+PD-43: exact PD-42 E1 PASS; independently downloaded and reconciled both diagnostic and canonical ZIPs. 33/33 templates, 1606 source-spelled constants (810 closed-reported definitions, 607 self-admitted obligations, 189 dependent-only; no external assumption names in queried inventory); protected 801/81/8 verified. E2 inventory subaudit PASS, E2 semantic/universe scope and E3 OPEN. General T32/T35 bridge and exact C23/C26 generalized type audit in [PD-43](PROOF_DESIGN_CHECKPOINT_43.md); O-REUSE/O-GRAPH/full 72-ID clause audit remain OPEN. No draft changes or proof acceptance. STOP before mechanization.
