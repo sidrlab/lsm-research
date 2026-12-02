@@ -1,7 +1,7 @@
 (* UNVERIFIED. T38 structural and labelled operational factor.
    Common normalized action/certificate codes; changed formats require
    independently checked translators, not only a name bijection. *)
-From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
 Require Import Cost.
 Import ListNotations VIII_Cost.
 Set Universe Polymorphism.
@@ -220,6 +220,7 @@ End VIII_BeliefBridge.
 (* PD-38 candidate finite extensional representation. No function or
    proof irrelevance axiom: Mask n is an iterated finite product. *)
 Module VIII_FiniteBeliefs.
+Local Open Scope bool_scope.
 Fixpoint Mask (n:nat):Type :=
  match n with O=>unit | S k=>(bool*Mask k)%type end.
 Fixpoint bits (n:nat):Mask n->list bool :=
@@ -344,9 +345,11 @@ Definition reps:=nodup eqW(map q xs).
 Definition push_id:=push xs reps eqW q.
 Definition id_enabled (_:W)(_:unit):bool:=true.
 Definition id_step (w:W)(_:unit)(_:unit)(v:W):bool:=eqb_of eqW w v.
-Definition id_post:=@post W unit unit xs id_enabled id_step.
+Definition id_post (D:Mask(length xs))(a z:unit) :=
+ @post W unit unit xs id_enabled id_step D a z.
 Definition id_postq:=@postq W W unit unit xs reps eqW q id_enabled id_step.
-Definition id_next:=@next W unit unit xs id_enabled id_step.
+Definition id_next (D:Mask(length xs))(a:unit)(E:Mask(length xs)) :=
+ exists z:unit,E=id_post D a z /\ nonempty xs E.
 Definition id_nextq:=@nextq W W unit unit xs reps eqW q id_enabled id_step.
 Lemma identity_range: @range_exact W W xs reps q.
 Admitted.

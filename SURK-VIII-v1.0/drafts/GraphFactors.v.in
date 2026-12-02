@@ -151,6 +151,48 @@ Admitted.
 Theorem T35_independent (profile:LocalStructure) X:allowed X->
  (rL X=length X<->rH X=length X /\ full_factor X).
 Admitted.
+
+(* PD-39: pairing and cochain classes on the SAME retained edge IDs.
+   All coefficient equalities pointwise; no function equality assumed. *)
+Definition pairing (w c:coeff):F K :=
+ fold_right(fun e s=>fadd K(fmul K(w e)(c e))s)(f0 K)es.
+Definition gradient (f:V->V)(p:V->F K)(e:E):F K :=
+ fadd K(p(f(snd(ends e))))(fneg K(p(f(fst(ends e))))).
+Definition weight_eq (f:V->V)(w u:coeff):Prop :=
+ exists p:V->F K,forall e,
+ fadd K(w e)(fneg K(u e))=gradient f p e.
+Lemma pairing_gradient_zero (finite:FiniteStructure) f p c:
+ cycles f c->pairing(gradient f p)c=f0 K.
+(* Sum over retained edges, collect terms at vertices. *)
+Admitted.
+Lemma weight_eq_iff_pairing (finite:FiniteStructure) f w u:
+ weight_eq f w u<->forall c,cycles f c->pairing w c=pairing u c.
+(* Forward: discrete summation by parts. Reverse: integrate along
+   spanning forest; each chord residual equals its fundamental cycle
+   pairing. All endpoints covered; fixed edge IDs, arbitrary field.
+   Reuse SURKVI Abelian/Coordinates after exact algebra/route adapters. *)
+Admitted.
+Lemma weight_pull_well_defined X w u:
+ weight_eq(quotient X)w u->weight_eq(fun x=>x)w u.
+(* Pull back potential along q_X. Edge cochain map is identity. *)
+Admitted.
+Definition weight_pull_injective X:Prop :=
+ forall w u,weight_eq(fun x=>x)w u->weight_eq(quotient X)w u.
+Lemma weight_pull_surjective X:forall w:coeff,exists u:coeff,
+ weight_eq(fun x=>x)w u.
+(* Identity representative suffices for surjectivity of class pullback
+   (same edge carrier); not descent of arbitrary pointwise vertex data. *)
+Admitted.
+Theorem retained_weight_iso (finite:FiniteStructure) X:allowed X->
+ (weight_pull_injective X<->cycles_exact X).
+(* One direction by pairing equivalence and inclusion. Converse:
+   a new cycle with nonzero original boundary is separated by an
+   original gradient (one vertex indicator potential). Its pairing
+   is the corresponding nonzero boundary coordinate. Thus the
+   original zero class cannot be zero in the quotient. Use indicator potentials for each vertex to derive boundary=0
+   directly; no double-negation elimination is required. *)
+Admitted.
+
 End Finite.
 End VIII_GraphFactors.
 (* Still required: construct exact observation/terminal/Good/h/progress
