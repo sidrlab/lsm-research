@@ -1,5 +1,7 @@
 # Передача исследования ChatGPT
 
+**PD-42 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_42.md). PD-41 diagnostic and canonical CI PASS. C23/C26 concrete clause map and final-contract maximality/equal positive nat cost/deletion/redundancy targets added; finite rank enumeration agrees. PD-42 diagnostics pending. Next O-ELAB/E2/E3, O-REUSE and full 72-ID audit; STOP before mechanization.
+
 **PD-41 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_41.md). PD-40 E1 PASS 33/33, 1555 constants; actual T18 profiles and Good horizons distinct from progress added. New diagnostics/semantic review required; no mechanization.
 
 **PD-40 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_40.md). PD-39 31/33 FAIL, GraphFactors unused X root, ModelBridges cascade; ExactDynamics now elaborates; canonical CI PASS. Explicit pullback, labelled trace and concrete combined contracts added. Exact diagnostics and semantic completeness still OPEN. No mechanization.

@@ -223,3 +223,7 @@ PD-39 31/33 FAIL: unused X in GraphFactors.weight_pull_surjective lacks type; Mo
 
 ## PD-41 delta (OPEN)
 PD-40 exact diagnostics PASS 33/33, 1555 constants (803 closed-reported, 752 open). PD-41 adds actual T18 profile, W/buchi_win, explicit Good (distinct from progress), terminal/safe/progress reflection and combined candidate contracts. See [PD-41](PROOF_DESIGN_CHECKPOINT_41.md). New exact diagnostics and independent semantic/source audit required. O-ELAB/O-REUSE OPEN. No mechanization.
+
+
+## PD-42 delta (OPEN)
+PD-41 exact E1 PASS 33/33; 1599 constants (809 closed-reported, 790 open); canonical CI PASS. Concrete C23 maximality/positive equal nat costs/deletion and C26 redundant greatest factor lifted to final_contract signatures. Independent finite rank enumeration agrees with source; no semantic or proof acceptance. Source clause map and residual obligations: [PD-42](PROOF_DESIGN_CHECKPOINT_42.md). PD-42 exact diagnostics required; O-ELAB E2/E3, O-REUSE, O-GRAPH and 72-ID audit remain OPEN. STOP before mechanization.
