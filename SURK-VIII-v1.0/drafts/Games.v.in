@@ -199,12 +199,7 @@ Fixpoint R_belief (k:nat)(D:Belief):Prop:=
  match k with 0=>valid D /\ H D
  | S j=>valid D /\ H D /\ exists a,common D a /\ possible D a /\
  forall E,Next D a E->R_belief j E end.
-Hypothesis valid_nonempty:forall D,valid D->nonempty D.
-Hypothesis closed_under_sub:forall D E,valid D->nonempty E->incl E D->valid E.
-Hypothesis H_down:forall D E,valid D->valid E->incl E D->H D->H E.
-Hypothesis next_down:forall D E a,valid D->valid E->incl E D->common D a->possible D a->
- possible E a /\ forall E',Next E a E'->valid E' /\
- exists D',Next D a D' /\ incl E' D'.
+(* Closure and simulation premises are explicit in T19_down. *)
 Theorem T19_down
  (nonempty_valid:forall D,valid D->nonempty D)
  (sub_closed:forall D E,valid D->nonempty E->incl E D->valid E)
@@ -222,16 +217,11 @@ End Hereditary.
 
 Section Transfer.
 Context {S1 S2 U1 U2:Type}(q:S1->S2)(g:U1->U2).
-Hypothesis qonto:forall v,exists s,q s=v.
-Hypothesis gonto:forall v,exists u,g u=v.
-Hypothesis ginj:forall u v,g u=g v->u=v.
+(* State/action map hypotheses belong to each explicit theorem. *)
 Variables H1:S1->Prop. Variables H2:S2->Prop.
 Variables G1:S1->U1->Prop. Variables G2:S2->U2->Prop.
 Variables N1:S1->U1->S1->Prop. Variables N2:S2->U2->S2->Prop.
-Hypothesis exactH:forall s,H1 s<->H2(q s).
-Hypothesis exactG:forall s u,G1 s u<->G2(q s)(g u).
-Hypothesis exactN:forall s u v,N2(q s)(g u)v<->
- exists t,N1 s u t /\ q t=v.
+(* Exactness hypotheses are theorem-local; finite-iteration transport uses its own safe/progress predicates. *)
 Fixpoint R1 k s:=match k with 0=>H1 s | S j=>H1 s /\
  exists u,G1 s u /\ (exists t,N1 s u t) /\ forall t,N1 s u t->R1 j t end.
 Fixpoint R2 k s:=match k with 0=>H2 s | S j=>H2 s /\

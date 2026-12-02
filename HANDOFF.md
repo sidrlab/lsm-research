@@ -1,5 +1,7 @@
 # Передача исследования ChatGPT
 
+**PD-34 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_34.md). Parent E1/E2 PASS: 1326 source constants, 714 closed-reported, 612 open; exactly 500 explicit Admitted holes, 112 dependent-only, no other assumption names. Candidate duplicate Section-premise cleanup in Choice/Games (T15/T19/T21); rerun exact snapshot. E3/O-ELAB/O-REUSE and C23/C26 remain OPEN. No mechanization.
+
 **PD-33 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_33.md). All 33 draft modules elaborate with holes on exact PD-32 snapshot; isolated and canonical CI PASS. O-ELAB E1 PASS, generalized types/universes/assumptions and premise correspondence still OPEN. No proof accepted. Next diagnostic signature inventory; then C23/C26, O-REUSE and full clause audit.
 
 **PD-32 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_32.md). PD-31 run: 30/33 elaborate with holes; two primary errors and one blocked import. Candidate universe-polymorphic SequentialSynthesis cost transport and C28Operational profile carrier correction. Baseline CI PASS. O-ELAB/O-REUSE and C23/C26 OPEN.
