@@ -2,7 +2,7 @@
    Stage 0 disjoint edges; stage 1 parallel edges; stage 2 merged edge.
    The same old square is present in all stages. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-Require Import Linear FiniteSupport.
+Require Import Linear FiniteSupport ChainFactor.
 Import ListNotations VIII_Linear VIII_FiniteSupport.
 Module VIII_C31Graph.
 Inductive E:=First|Second|Q00|Q01|Q10|Q11.
@@ -80,5 +80,75 @@ Admitted.
    dynamic stability is immediate; still instantiate T38_joint_exact
    using the actual finite chain maps above. C28 cut distinguishes
    dynamic failure with unchanged graph. *)
+
+(* PD-FINAL Block D (K7): C31 as an instance of the general sequential
+   composition contract VIII_ChainFactor.Composition. The cycle spaces
+   are coordinatized by C31_cycle0/1/2: Z0 = K (t |-> sq t),
+   Z1 = K^2 ((t,u) |-> sq t ++ parallel u), Z2 = K (t |-> push(sq t)).
+   In these coordinates the inclusion Z0->Z1 is g1 t=(t,0) and the push
+   Z1->Z2 is g2 (t,u)=t. Concrete Space instances with Leibniz equality
+   (no funext, no quotient, no proof irrelevance). *)
+Lemma kl_smd (a b x:F K):fmul K(fadd K a b)x=fadd K(fmul K a x)(fmul K b x).
+Admitted.
+Definition Kline:Space K:={| V:=F K; v0:=f0 K; va:=fadd K; vn:=fneg K; sm:=fmul K;
+ va0:=fa0 K; vac:=fac K; vaa:=faa K; van:=fan K; sm1:=fm1 K;
+ sma:=fma K; smd:=kl_smd; smv:=fdist K |}.
+Definition p0:(F K*F K)%type:=(f0 K,f0 K).
+Definition padd (x y:(F K*F K)%type):(F K*F K)%type:=
+ (fadd K(fst x)(fst y),fadd K(snd x)(snd y)).
+Definition pneg (x:(F K*F K)%type):(F K*F K)%type:=(fneg K(fst x),fneg K(snd x)).
+Definition psm (c:F K)(x:(F K*F K)%type):(F K*F K)%type:=(fmul K c(fst x),fmul K c(snd x)).
+Lemma kp_va0 x:padd p0 x=x.
+Admitted.
+Lemma kp_vac x y:padd x y=padd y x.
+Admitted.
+Lemma kp_vaa x y z:padd(padd x y)z=padd x(padd y z).
+Admitted.
+Lemma kp_van x:padd(pneg x)x=p0.
+Admitted.
+Lemma kp_sm1 x:psm(f1 K)x=x.
+Admitted.
+Lemma kp_sma a b x:psm(fmul K a b)x=psm a(psm b x).
+Admitted.
+Lemma kp_smd a b x:psm(fadd K a b)x=padd(psm a x)(psm b x).
+Admitted.
+Lemma kp_smv a x y:psm a(padd x y)=padd(psm a x)(psm a y).
+Admitted.
+Definition Kpair:Space K:={| V:=(F K*F K)%type; v0:=p0; va:=padd; vn:=pneg; sm:=psm;
+ va0:=kp_va0; vac:=kp_vac; vaa:=kp_vaa; van:=kp_van; sm1:=kp_sm1;
+ sma:=kp_sma; smd:=kp_smd; smv:=kp_smv |}.
+Definition g1f (t:F K):(F K*F K)%type:=(t,f0 K).
+Definition g2f (x:(F K*F K)%type):F K:=fst x.
+Lemma g1_zero:g1f(f0 K)=p0.
+Admitted.
+Lemma g1_add a b:g1f(fadd K a b)=padd(g1f a)(g1f b).
+Admitted.
+Lemma g1_scale c a:g1f(fmul K c a)=psm c(g1f a).
+Admitted.
+Lemma g2_zero:g2f p0=f0 K.
+Admitted.
+Lemma g2_add a b:g2f(padd a b)=fadd K(g2f a)(g2f b).
+Admitted.
+Lemma g2_scale c a:g2f(psm c a)=fmul K c(g2f a).
+Admitted.
+Definition g1c:Hom Kline Kpair:={| app:=g1f; app_zero:=g1_zero; app_add:=g1_add; app_scale:=g1_scale |}.
+Definition g2c:Hom Kpair Kline:={| app:=g2f; app_zero:=g2_zero; app_add:=g2_add; app_scale:=g2_scale |}.
+(* Chart compatibility: the coordinate maps commute with the actual
+   inclusion of cycle spaces and with push (coefficientwise equality).
+   Defects: step 1 has ker 0 and cokernel dim 1 (d+ = 1, d- = 0); step 2
+   has kernel dim 1 = the parallel class (d- = 1) and cokernel 0; the
+   middle space is the direct sum I1 (+) ker g2, so T38_comp_iso gives
+   the composite isomorphism of C31_composite_exact, and T38_comp_kernel /
+   T38_comp_coker give 0 = 0 + 0 for the composite. *)
+Theorem C31_T38_composition_instance :
+ (forall t,eq0(sq t++parallel(f0 K))(sq t)) /\
+ (forall t u,eq2(push(sq t++parallel u))(push(sq t))) /\
+ has_dim Kline(ker g1c)0 /\
+ quot_dim Kpair(all Kpair)(image g1c(all Kline))1 /\
+ has_dim Kpair(ker g2c)1 /\
+ quot_dim Kline(all Kline)(image g2c(all Kpair))0 /\
+ VIII_ChainFactor.direct_sum_mid g1c g2c /\
+ inject_on g1c(all Kline) /\ onto g2c.
+Admitted.
 End FieldModel.
 End VIII_C31Graph.

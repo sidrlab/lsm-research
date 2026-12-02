@@ -84,7 +84,7 @@ jobs:
     needs: draft-elaboration
     if: always()
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 45
     permissions:
       contents: write
       actions: read
@@ -109,7 +109,14 @@ jobs:
             read -r id digest < <(gh api "repos/$REPO/actions/runs/$2/artifacts" \
               --jq ".artifacts[] | select(.name==\"$3\") | \"\(.id) \(.digest)\"" | head -1)
             [[ -n "$id" ]] || { echo "::error::missing artifact $3 in run $2"; return 1; }
-            gh api "repos/$REPO/actions/artifacts/$id/zip" > "art/$1.zip"
+            # Bounded, retried download: an unbounded zip stream hung for 20 min
+            # (runs 46929227143, 46930422985).
+            local ok=0
+            for t in 1 2 3 4; do
+              if timeout 180 gh api "repos/$REPO/actions/artifacts/$id/zip" > "art/$1.zip"; then ok=1; break; fi
+              echo "::warning::artifact $3 run $2 download attempt $t failed"; sleep 15
+            done
+            [[ $ok == 1 ]] || { echo "::error::artifact $3 run $2 not downloadable"; return 1; }
             local got="sha256:$(sha256sum "art/$1.zip" | cut -d' ' -f1)"
             echo "$1 run=$2 artifact=$id api_digest=$digest zip_digest=$got bytes=$(stat -c%s "art/$1.zip")" | tee -a art/digests.txt
             [[ "$got" == "$digest" ]] || { echo "::error::digest mismatch $1"; return 1; }

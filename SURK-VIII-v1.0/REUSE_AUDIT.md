@@ -163,13 +163,13 @@ Generated from `evidence/reuse-continuity.json` (`node tools/reuse-continuity.mj
 | `SURKVII.Semantics.ClosedQ` | Definition | SURKVII.Extension | SURK-VII-v1.0/formal/Semantics.v:20 | Choice:40 |
 | `SURKVII.Semantics.Compact` | Definition | SURKVII.Extension | SURK-VII-v1.0/formal/Semantics.v:26 | Choice:53, Choice:181, Choice:218 |
 | `SURKVII.Language.full` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/Language.v:9 | ModelBridges:30, ModelBridges:143, ModelBridges:145, ModelBridges:148, ModelBridges:149, ModelBridges:150 |
-| `SURKVII.Streams.has_one` | Definition | null | SURK-VII-v1.0/formal/Streams.v:6 | ModelBridges:30, ModelBridges:140, ModelBridges:143, ModelBridges:144, ModelBridges:148, ModelBridges:149, ModelBridges:150 |
-| `SURKVII.C02.stream_LPO` | Definition | null | SURK-VII-v1.0/formal/C02.v:6 | ModelBridges:30, ModelBridges:142, ModelBridges:147 |
+| `SURKVII.Streams.has_one` | Definition | direct | SURK-VII-v1.0/formal/Streams.v:6 | ModelBridges:30, ModelBridges:140, ModelBridges:143, ModelBridges:144, ModelBridges:148, ModelBridges:149, ModelBridges:150 |
+| `SURKVII.C02.stream_LPO` | Definition | direct | SURK-VII-v1.0/formal/C02.v:6 | ModelBridges:30, ModelBridges:142, ModelBridges:147 |
 | `SURKVII.MachineModel.empty_oracle` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/MachineModel.v:134 | ModelBridges:28 |
 | `SURKVII.MachineModel.computes` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/MachineModel.v:135 | ModelBridges:28 |
 | `SURKVII.MachineModel.bitnum` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/MachineModel.v:137 | ModelBridges:28 |
 | `SURKVII.MachineModel.names` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/MachineModel.v:138 | ModelBridges:27, ModelBridges:28 |
 | `SURKVII.MachineModel.haltset` | Definition | SURKVII.Jump | SURK-VII-v1.0/formal/MachineModel.v:144 | ModelBridges:27, ModelBridges:28 |
-| `SURKVI.Coordinates.chart` | Definition | null | SURK-VI-v1.0/formal/Coordinates.v:44 | GraphFactors:463 |
+| `SURKVI.Coordinates.chart` | Definition | direct | SURK-VI-v1.0/formal/Coordinates.v:44 | GraphFactors:463 |
 
 **Limits.** (i) Detection is name-level in source. A cross-check against every qualified constant occurring in the elaborated types of `evidence/ci/710e2f4/signatures.tsv.gz` (1818 constants) finds exactly one protected constant not in the lists above: `SURKVI.Forest.forest_state`, in the type of `GraphFactors.vi_scan`. It enters only as the result type of the FORMAL symbol `Forest.scan`, so it is a type-level consequence of a listed use, not an additional source use. Protected constants occurring only in proof-irrelevant positions (bodies of Admitted declarations) cannot appear in types; the source scan covers them. (ii) Classification is per template source at this commit; the canonical archive is `evidence/ci/<sha>/`. (iii) The FORMAL uses concentrate in GraphFactors (VI chart/forest/route). This is the only machine-checked graph continuity, and it bears on O-GRAPH, not on O-REUSE as a whole.

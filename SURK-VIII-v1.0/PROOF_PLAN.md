@@ -189,6 +189,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 - Constructive profile: Finite-dimensional algebra; explicit local EM or basis witnesses
 - Lemma/proof strategy: Linear pairing, annihilators, extension on image; SURKVI.Dimension/Restriction weight class bridge
 - Semantic acceptance / difficulty: All equivalences including restricted subspace, nondegenerate pairing and naturality; graph/weight bridge OPEN
+- PD-FINAL threaded signatures (E-B2; Dual.v.in, machine types in evidence/ci/<sha>/signatures.tsv.gz): Section {K} {X Y:Space K} (P:subspace X) (Q:subspace Y) (g:Hom X Y), no Section hypotheses. `T20_pull_injective (Pc:closed X P): LocalEM -> finite_dim Y -> (pull_inj <-> onto_cycles)`; `T20_descent f (Pc): LocalEM -> finite_dim Y -> linear_on P f -> (descends f <-> forall x, P x -> app g x = v0 Y -> f x = f0 K)`; `T20_all_descend (Pc): LocalEM -> finite_dim X -> finite_dim Y -> ((forall f, linear_on P f -> descends f) <-> inject_on g P)`; `T20_dual_iso (Pc): LocalEM -> finite_dim X -> finite_dim Y -> ((pull_inj /\ forall f, linear_on P f -> descends f) <-> (onto_cycles /\ inject_on g P))`; `T20_extensions` premise-free. The earlier `maps`/`Qc` Section hypotheses were dropped as unnecessary (a separating functional against R = all Y is globally linear). LocalEM is a theorem premise, not an axiom.
 - State: DRAFT/BRIDGE-OPEN. All unfinished proof and bridge obligations remain OPEN.
 
 ### VIII-T21
@@ -351,6 +352,7 @@ GSF.Observation.T03_graph/T03_function; SURKII.Interpretations.ker/refines/joint
 - Constructive profile: Exact sequence relational arbitrary dimension; finite-dimensional arithmetic + local basis logic
 - Lemma/proof strategy: A=ker E, B=im d∩ker V, C=dA; lift graph; kernel/cokernel; labeled relation conjugacy; basis greedy
 - Semantic acceptance / difficulty: Finite dim only; actual vertex/edge chain bridge, both defects, dynamics+certs, packet selection, composition, atomic contract, CE-D
+- PD-FINAL threaded signatures (E-B2; ChainFactor.v.in Section Square, variables d d' E Vmap only): `T38_iso_iff (Eonto:onto E) (commute:forall x, app d' (app E x) = app Vmap (app d x)) : cycle_iso <-> eqsub lost (only0 X1) /\ eqsub B C`; `T38_defects (Eonto) (commute) a b c dm dp beta beta' : finite_dim X0..Y1 -> has_dim X1 A a -> has_dim X0 B b -> has_dim X0 C c -> has_dim X1 lost dm -> quot_dim Y1 Z' old_image dp -> has_dim X1 Z beta -> has_dim Y1 Z' beta' -> dm=a-c /\ dp=b-c /\ beta'+dm=beta+dp /\ (cycle_iso <-> dm=0 /\ dp=0)`; `C_in_B`, `cycles_map`, `lift_in_B`, `lift_surj` take only commute; `lift_total` takes Eonto + commute; `loss_kernel`, `lift_unique_mod`, `lift_linear_*`, `exact_middle`, `T38_cokernel_graph` are premise-free (Hom linearity). Vonto removed. Eonto and commute are each necessary for T38_iso_iff and T38_defects (two countermodels, PD_FINAL_CONTRACTS §1.3g). Composition: `T38_comp_kernel/coker/iso` (Section Composition, g1 g2); C31 instance `C31Graph.C31_T38_composition_instance`.
 - State: DRAFT/BRIDGE-OPEN. All unfinished proof and bridge obligations remain OPEN.
 
 ### VIII-T39

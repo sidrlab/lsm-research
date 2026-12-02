@@ -195,8 +195,9 @@ current signatures are over-premised, never under-premised.
   machine self-admitted holes. The earlier 652 came from a design-inventory
   parse defect with inline `Admitted.` (fixed). PD-47's 677/1796 described
   an earlier snapshot. The reference run on 7a9ad8d itself gives 1818/846/972.
-* **E-B2**: the PROOF_PLAN / VALIDATION cards for T20 and T38 must quote the
-  threaded signatures.
+* **E-B2 — DONE (PD-FINAL Block D commit)**: PROOF_PLAN §VIII-T20 and §VIII-T38
+  quote the threaded signatures; premise necessity for T38 in
+  PD_FINAL_CONTRACTS §1.3(g).
 * **R-B1** (residual): T38_packet_basis / T38_packet_exists ⇐ and
   Linear.sub_dim_exists over a general field need LocalEM or a
   field-decidability instance. This predates PD-FINAL.

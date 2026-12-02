@@ -122,6 +122,18 @@ Theorem C17_phase :
    must lift from EACH representative; H=True in this simple example.
    Hence depth is 1 before increment, 0 afterwards in both models. *)
 Admitted.
+(* PD-FINAL Block D (K7): C17 as an instance of the general transfer
+   T21_horizon (Games.Transfer) with q:=phase_map17, g:=id on unit,
+   H:=True, G:=enabled, N s a t:=exists z,step s a z t. Every premise of
+   T21_horizon is a conjunct of C17_phase (onto states, G exact, image-
+   exact Next with the label z existentially closed); the conclusion is
+   the depth preservation claimed by the author for C17. *)
+Theorem C17_T21_instance k s :
+ @VIII_Games.R1 phase_state17 unit (fun _=>True) phase_enabled17
+   (fun s a t=>exists z,phase_step17 s a z t) k s <->
+ @VIII_Games.R2 phase_target17 unit (fun _=>True) phase_enabled_q17
+   (fun s a t=>exists z,phase_step_q17 s a z t) k (phase_map17 s).
+Admitted.
 Theorem C17_leaf_distinction_impossible :
  ~ (exists t:Q17->bool,forall e,t(phi17 e)=
     match e with Leaf2=>true|_=>false end).

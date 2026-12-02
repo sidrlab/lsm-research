@@ -55,3 +55,10 @@ Represent realized-symbol functions with explicit extensionality on projected sy
 - T04/T13/T14: explicit finite profile; attained cardinal minimum, static weighted budget/optimum, compactness and realization premises. Audit precise minimal premises and typecheck all new interfaces. Hypergraph imports Cost (Cost has no draft dependencies).
 - O-ELAB: declaration scan across all 32 draft modules found duplicate VIII_Games.R; hereditary recursion renamed R_belief. Static scan only, not a parser or compiler.
 - O-REUSE: see REUSE_AUDIT.md for 11 protected source files, exact symbols and missing adapters. No reuse obligation closed by citation alone.
+
+## PD-FINAL decisions (provisional)
+
+1. **Audited targets for legacy fragments.** The audited target of an identifier is the declaration that expresses the author claim on actual carriers (`*_fixed`, `*_actual`, `*_dynamic`, `EarlyModels.T11_separations`). Legacy `Models.Cnn` / `ModelBridges.T11` / `PriorityModels.C28_*` fragments are kept only for name stability (PD_FINAL_SEMANTIC_AUDIT §2.3).
+2. **Concrete linear instances.** Special linear models are linked to the general `Linear.Space` contracts by coordinate charts on concrete Leibniz spaces (K, K²), not by function spaces. Function spaces would need funext; subset types would need proof irrelevance (C31 pattern, PD_FINAL_CONTRACTS §2.2).
+3. **Section abstraction.** Rocq abstracts every Admitted declaration over all Section variables. Premise minimization therefore uses theorem-local binders, never deletion of Section hypotheses that are still referenced positionally (R-B2).
+4. **eqE.** `eqE` is the constructive form of immutable edge identifiers (⇔ Fin indexing). It is always a visible binder.

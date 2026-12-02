@@ -26,8 +26,12 @@ Variable side:V->bool.
 Hypothesis oriented:forall e,side(fst(ends e))=false /\ side(snd(ends e))=true.
 Hypothesis pair_valid:forall p,In p M->
  fst(pair p)<>snd(pair p) /\ side(fst(pair p))=side(snd(pair p)).
-(* Explicit source profile: the old Section hypotheses alone can be
-   generalized away by an admitted proof. *)
+(* Explicit source profile. CORRECTION (PD-FINAL, machine-confirmed,
+   BLOCK_B_PREMISES §1): the earlier note "the old Section hypotheses
+   alone can be generalized away by an admitted proof" is wrong. Rocq
+   abstracts an Admitted declaration over ALL Section variables, so every
+   admitted statement here carries the raw hypotheses above in addition
+   to this record (over-premised, never under-premised; residual R-B2). *)
 Record FiniteStructure : Prop := {
  fs_vertices_nodup:NoDup vs;
  fs_vertices_all:forall v,In v vs;

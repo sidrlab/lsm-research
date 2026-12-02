@@ -244,3 +244,35 @@ PD-45 actual diagnostic and canonical artifacts independently downloaded and has
 ## PD-47 delta (OPEN)
 
 [PD47 semantic audit](PD47_SEMANTIC_AUDIT.md): independently checked exact PD-46 archives; 33/33 drafts, 1796 source constants, 677 self-listed admitted, 275 dependent-only, 844 closed-reported; protected 801/81/8 PASS. All 33 archived source blobs match both input refs. Candidate actual component carrier/GraphRank bridge, isolated weight sections, generic ordered C23 optimum, relative composition/public word and prefix-local certified transport. 77-ID index with targeted reviews, not a completed clause audit. E2/E3/O-REUSE/O-GRAPH remain OPEN; fresh exact diagnostics required. No mechanization.
+
+## PD-FINAL delta (OPEN — stage not complete)
+
+Deliverables:
+- [PD_FINAL_SEMANTIC_AUDIT](PD_FINAL_SEMANTIC_AUDIT.md) (Block A, 77/77);
+- [PD_FINAL_CONTRACTS](PD_FINAL_CONTRACTS.md) (Blocks B, D);
+- [PD_FINAL_MACHINE_EVIDENCE](PD_FINAL_MACHINE_EVIDENCE.md) (Blocks C, E).
+
+Closed on evidence:
+- **O-ELAB E1/E2/E3**, with limits L-CE05 and L-LONG.
+- **O-REUSE**: inventory and classification; reuse claims downgraded to 7 FORMAL uses.
+- **O-GRAPH** at design level, except L-GRAPH.
+- **E-B1, E-B2**, and **R-A2** (T37 premise records match the author profile).
+
+Fixed defects:
+- A-T11 (`EarlyModels.T11_separations`);
+- T17_depth duplicate premise;
+- the false GraphFactors comment on Section abstraction;
+- `id-matrix.mjs` statement truncation;
+- reuse-continuity DESIGN detection.
+
+New instance links: `C31Graph.C31_T38_composition_instance` and `ModelBridges.C17_T21_instance`.
+
+Open:
+- **O-D1**: LinearAccess → AccessRegression.Public embedding, and C28 as a LinearAccess instance.
+- **O-D2**: C17 → Dual.T20/ChainFactor through Space instances.
+- **O-D3**: CE05-D → T38_iso_iff.
+- **A-CE05**: the R05 review source is needed; CE05-A–E have no author text in 590bb0a9.
+- **R-A1, R-A3, R-B1, R-B2, L-GRAPH.**
+- **Gaps A-T16/T20/T21/T22/T26/T29/T34** (no formal declaration; instance routes are in the audit §3.3).
+
+H09, N01 and N04 remain OPEN. H10/H10-L are unchanged. Nothing is mechanized; no 0.6 and no merge.

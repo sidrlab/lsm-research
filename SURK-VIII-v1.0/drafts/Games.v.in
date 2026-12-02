@@ -60,7 +60,10 @@ Theorem T17_stable_at_bound (finite:FiniteProgressProfile):same(R hcount)(R(S hc
 Admitted.
 Definition finite_depth s d:=R d s /\ ~R(S d)s.
 Definition infinite_depth s:=forall k,R k s.
-Theorem T17_depth (finite:FiniteProgressProfile) (dh:forall s,{H s}+{~H s}) s d:0<d->finite_depth s d->
+(* PD-FINAL: local (dh:forall s,{H s}+{~H s}) removed; it duplicated the
+   Section variable decH, which Admitted abstracts anyway (machine type at
+   710e2f4 carried the same premise twice). Equivalent statement. *)
+Theorem T17_depth (finite:FiniteProgressProfile) s d:0<d->finite_depth s d->
  exists a,enabled progress s a /\
  (forall t,N s a t->R(d-1)t) /\
  (exists t,N s a t /\ ~R d t) /\
