@@ -70,3 +70,6 @@ Static fixes in Core, Choice, Games, Repair, Strategic, Layers, SequentialSynthe
 
 ## PD-26 delta (OPEN)
 Diagnostic setup only: baseline 81 modules compiled in run 46767253501 (not a new full audit); draft dependency order returned 49 entries for 33 targets. Diagnostic-only fix 45c61194ef1405fe5f91583e45702b371676e12c, run 46767690126 not yet concluded. O-ELAB remains OPEN, no draft compiled. C23/C26 concrete graph bridge plan and static risks in PD-26; O-REUSE and full clause/assumption audit OPEN. No proof registration or mechanization.
+
+## PD-33 delta (OPEN)
+All 33 templates elaborate in isolated Rocq 9.3.0 on PD-32, diagnostic 46787639851 PASS; canonical CI 46787639839 PASS. No new proof accepted. O-ELAB still OPEN until generalized types, universes, actual assumptions and source premises are reviewed. C23/C26, O-REUSE and full clause audit pending. Do not enter mechanization. See [PD-33](PROOF_DESIGN_CHECKPOINT_33.md).
