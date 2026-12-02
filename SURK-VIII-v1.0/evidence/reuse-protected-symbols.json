@@ -73,6 +73,40 @@
       "kind": "Theorem",
       "statement": "Theorem postprocess_loss (i : X -> A) (f : A -> B) : refines i (fun x => f (i x))."
      }
+    ],
+    "joint_universal": [
+     {
+      "line": 25,
+      "kind": "Theorem",
+      "statement": "Theorem joint_universal (i : X -> A) (j : X -> B) (k : X -> C) : refines k (joint i j) <-> refines k i /\\ refines k j."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-III-v1.0/formal/surk3/Quotient.v",
+   "exists": true,
+   "symbols": {
+    "stable_exact_image": [
+     {
+      "line": 14,
+      "kind": "Theorem",
+      "statement": "Theorem stable_exact_image {A Q : Type} (R : A -> A -> Prop) (q : A -> Q) : fiber_stable R q -> exact_rel R q (image_rel R q)."
+     }
+    ],
+    "exact_requires_stable": [
+     {
+      "line": 8,
+      "kind": "Theorem",
+      "statement": "Theorem exact_requires_stable {A Q : Type} (R : A -> A -> Prop) (q : A -> Q) (S : Q -> Q -> Prop) : exact_rel R q S -> fiber_stable R q."
+     }
+    ],
+    "exact_unique_on_onto": [
+     {
+      "line": 21,
+      "kind": "Theorem",
+      "statement": "Theorem exact_unique_on_onto {A Q : Type} (R : A -> A -> Prop) (q : A -> Q) (S T : Q -> Q -> Prop) : onto q -> exact_rel R q S -> exact_rel R q T -> forall u v, S u v <-> T u v."
+     }
     ]
    }
   },

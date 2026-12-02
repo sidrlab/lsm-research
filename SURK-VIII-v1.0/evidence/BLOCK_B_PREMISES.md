@@ -173,9 +173,21 @@ current signatures are over-premised, never under-premised.
 
 * **E-B1 — CLOSED** (run 46897590647, commit 176e3de): 33/33
   ELABORATED_WITH_HOLES, ALL CONTRACT CHECKS PASSED, 0 constants added or
-  removed. Raw type changes are confined to the 9 edited templates. The
-  universe-normalized semantic diff is in the next run's `diff` annotations.
-  Machine BEFORE/AFTER confirm §1. Example: `C_in_B` BEFORE
+  removed. Universe-normalized semantic diff (ci-evidence on runs 46898563450
+  / 46899095567, identical; full data `evidence/ci/5731f92/ci-evidence.json`
+  key `diff["ref:cur"]`): 144 raw changes = **77 semantic** + 67
+  universe-renumbering only. Semantic changes per module: ChainFactor 14,
+  Dual 6, EdgePackets 5, ExactDynamics 8, Games 15, Hypergraph 19, Layers 3,
+  Repair 3, Strategic 4 — exactly the 9 edited templates; **0** in
+  GraphFactors, GraphRank, ModelBridges or any other template. Status join
+  with `evidence/ci/5731f92/signatures.tsv.gz`: 76 ADMITTED + 1 DEPENDENT
+  (`Hypergraph.profile_count`, a transparent Definition whose type lost unused
+  binders: not a claim, no truth obligation). The 76 ADMITTED are exactly the
+  76 hand-verified declarations of §2/§3 (names checked by script; the
+  Hypergraph helpers `bad_minimum`/`subsets_complete` keep `FiniteProfile`,
+  a Type-level record carrying the deleted ndW/ndU/nonW/nonU/allU/eqW/eqU, so
+  their informative content is unchanged; `profile_eq_dec` is decidable
+  equality on `list bool`, premise-free). Machine BEFORE/AFTER confirm §1. Example: `C_in_B` BEFORE
   `onto E -> onto Vmap -> commute -> inc C B`, AFTER `commute -> inc C B`.
   `T38_cokernel_graph` AFTER keeps an unused `Hom X0 Y0` (absorbed Vmap)
   and loses all three hypotheses.

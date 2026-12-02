@@ -16,7 +16,8 @@ function show(path) {
 
 const cited = [
   ['SURK-III-v1.0/formal/rocq/Observation.v', ['T03_graph', 'T03_function', 'factor_necessary']],
-  ['SURK-III-v1.0/formal/surk2/Interpretations.v', ['ker', 'joint_kernel', 'joint_redundant', 'refines', 'stable_refinement', 'postprocess_loss']],
+  ['SURK-III-v1.0/formal/surk2/Interpretations.v', ['ker', 'joint_kernel', 'joint_redundant', 'refines', 'stable_refinement', 'postprocess_loss', 'joint_universal']],
+  ['SURK-III-v1.0/formal/surk3/Quotient.v', ['stable_exact_image', 'exact_requires_stable', 'exact_unique_on_onto']],
   ['SURK-IV-v1.0/formal/Factor.v', ['tuple_kernel', 'tuple_exact_factor', 'tuple_factor_unique', 'binary_exact_factor']],
   ['SURK-V-v1.0/formal/Futures.v', ['family_joint_queries', 'family_future_equivalence']],
   ['SURK-V-v1.0/formal/Certificates.v', ['minimum_cost_selection', 'finite_minimal_cover']],

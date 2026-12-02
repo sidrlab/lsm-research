@@ -1,5 +1,5 @@
 {
- "sigs": null,
+ "sigs": "evidence/ci/5731f92/signatures.tsv.gz",
  "rows": [
   {
    "id": "T01",
@@ -13,9 +13,19 @@
     "Core.T01_decoder:53",
     "Core.T01_factive:58"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Core.VIII_Core.T01_decoder",
+     "Core.VIII_Core.T01_factive",
+     "Core.VIII_Core.T01_graph"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T02",
@@ -30,9 +40,20 @@
     "Core.T02_determined:68",
     "Core.T02_common:72"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 4,
+    "admitted": 4,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Core.VIII_Core.T02_cells",
+     "Core.VIII_Core.T02_common",
+     "Core.VIII_Core.T02_determined",
+     "Core.VIII_Core.T02_kernel"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T03",
@@ -50,9 +71,23 @@
     "Core.T03_certified:112",
     "Core.T03_certificate_selector:120"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 7,
+    "admitted": 7,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Core.VIII_Core.T03_certificate_selector",
+     "Core.VIII_Core.T03_certified",
+     "Core.VIII_Core.T03_choice",
+     "Core.VIII_Core.T03_finite",
+     "Core.VIII_Core.T03_graph",
+     "Core.VIII_Core.T03_necessary",
+     "Core.VIII_Core.T03_selector"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T04",
@@ -67,9 +102,20 @@
     "Hypergraph.T04_hypergraph:43",
     "Hypergraph.T04_no_singletons:47"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 4,
+    "admitted": 4,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Core.VIII_Core.T04_mono",
+     "Core.VIII_Core.T04_new",
+     "Hypergraph.VIII_Hypergraph.T04_hypergraph",
+     "Hypergraph.VIII_Hypergraph.T04_no_singletons"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T05",
@@ -81,9 +127,17 @@
    "source_decls": [
     "Core.T05:146"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Core.VIII_Core.T05"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T06",
@@ -95,9 +149,17 @@
    "source_decls": [
     "Core.T06:172"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Core.VIII_Core.T06"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T07",
@@ -109,9 +171,17 @@
    "source_decls": [
     "Core.T07:180"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Core.VIII_Core.T07"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T08",
@@ -125,9 +195,19 @@
     "Core.T08_not_effective:196",
     "Core.T08_search:201"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Core.VIII_Core.T08_not_effective",
+     "Core.VIII_Core.T08_search",
+     "Core.VIII_Core.T08_semantic"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T09",
@@ -140,9 +220,18 @@
     "Core.T09:207",
     "Core.T09_strength:209"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Core.VIII_Core.T09",
+     "Core.VIII_Core.T09_strength"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T10",
@@ -156,9 +245,19 @@
     "Core.T10_bound:155",
     "Core.T10_wf:160"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Core.VIII_Core.T10_bound",
+     "Core.VIII_Core.T10_nodup",
+     "Core.VIII_Core.T10_wf"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T11",
@@ -170,9 +269,17 @@
    "source_decls": [
     "ModelBridges.T11:9"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "ModelBridges.VIII_ModelBridges.T11"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T12",
@@ -186,9 +293,19 @@
     "Core.T12_complete_finite:234",
     "Core.T12_optional_finite:249"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Core.VIII_Core.T12_complete_finite",
+     "Core.VIII_Core.T12_optional_finite",
+     "Core.VIII_Core.T12_sound"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T13",
@@ -203,9 +320,20 @@
     "Hypergraph.T13_minimum:69",
     "Hypergraph.T13_old:81"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 4,
+    "admitted": 4,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Hypergraph.VIII_Hypergraph.T13_cover",
+     "Hypergraph.VIII_Hypergraph.T13_minimum",
+     "Hypergraph.VIII_Hypergraph.T13_old",
+     "Hypergraph.VIII_Hypergraph.T13_partition"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T14",
@@ -227,9 +355,27 @@
     "Hypergraph.T14_realize:199",
     "Hypergraph.T14_realize_edges:205"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 11,
+    "admitted": 11,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Hypergraph.VIII_Hypergraph.T14_arity",
+     "Hypergraph.VIII_Hypergraph.T14_compact",
+     "Hypergraph.VIII_Hypergraph.T14_countable_failure",
+     "Hypergraph.VIII_Hypergraph.T14_private",
+     "Hypergraph.VIII_Hypergraph.T14_realize",
+     "Hypergraph.VIII_Hypergraph.T14_realize_edges",
+     "Hypergraph.VIII_Hypergraph.T14_sharp",
+     "Hypergraph.VIII_Hypergraph.T14_strength",
+     "Hypergraph.VIII_Hypergraph.T14_test_cover",
+     "Hypergraph.VIII_Hypergraph.T14_weighted_budget",
+     "Hypergraph.VIII_Hypergraph.T14_weighted_minimum"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T15",
@@ -248,9 +394,24 @@
     "Choice.T15_countable:55",
     "Choice.T15_finite_image:59"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 8,
+    "admitted": 8,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Choice.VIII_Choice.T15_C",
+     "Choice.VIII_Choice.T15_D",
+     "Choice.VIII_Choice.T15_F",
+     "Choice.VIII_Choice.T15_S",
+     "Choice.VIII_Choice.T15_chain",
+     "Choice.VIII_Choice.T15_compact",
+     "Choice.VIII_Choice.T15_countable",
+     "Choice.VIII_Choice.T15_finite_image"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T16",
@@ -264,9 +425,19 @@
     "Choice.T16_indicators:69",
     "Choice.T16_countable_S:86"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Choice.VIII_Choice.T16_always",
+     "Choice.VIII_Choice.T16_countable_S",
+     "Choice.VIII_Choice.T16_indicators"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T17",
@@ -282,9 +453,21 @@
     "Games.T17_depth:63",
     "Games.T17_no_infinite:110"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 5,
+    "admitted": 5,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Games.VIII_Games.T17_decreasing",
+     "Games.VIII_Games.T17_depth",
+     "Games.VIII_Games.T17_no_infinite",
+     "Games.VIII_Games.T17_stabilizes",
+     "Games.VIII_Games.T17_stable_at_bound"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T18",
@@ -299,9 +482,20 @@
     "Games.T18:92",
     "Games.T18_bounded:127"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 4,
+    "admitted": 4,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Games.VIII_Games.T18",
+     "Games.VIII_Games.T18_bounded",
+     "Games.VIII_Games.T18_inner_fixed",
+     "Games.VIII_Games.T18_outer_fixed"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T19",
@@ -313,9 +507,17 @@
    "source_decls": [
     "Games.T19_down:194"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Games.VIII_Games.T19_down"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T20",
@@ -331,9 +533,21 @@
     "Dual.T20_dual_iso:47",
     "Dual.T20_extensions:52"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 5,
+    "admitted": 5,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Dual.T20_all_descend",
+     "Dual.T20_descent",
+     "Dual.T20_dual_iso",
+     "Dual.T20_extensions",
+     "Dual.T20_pull_injective"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T21",
@@ -346,9 +560,18 @@
     "Games.T21_horizon:220",
     "Games.T21_buchi_iter:241"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Games.VIII_Games.T21_buchi_iter",
+     "Games.VIII_Games.T21_horizon"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T22",
@@ -361,9 +584,18 @@
     "Strategic.T22_count:46",
     "Strategic.T22:54"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Strategic.VIII_Strategic.T22",
+     "Strategic.VIII_Strategic.T22_count"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T23",
@@ -376,9 +608,18 @@
     "Repair.T23_exact:48",
     "Repair.T23_recurrence:56"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Repair.VIII_Repair.T23_exact",
+     "Repair.VIII_Repair.T23_recurrence"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T24",
@@ -392,9 +633,19 @@
     "Choice.T24_D_kernel:109",
     "Choice.T24_finite:113"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Choice.VIII_Choice.T24",
+     "Choice.VIII_Choice.T24_D_kernel",
+     "Choice.VIII_Choice.T24_finite"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T25",
@@ -408,9 +659,19 @@
     "Choice.T25_no_D_gain:155",
     "Choice.T25_finite_family:191"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Choice.VIII_Choice.T25_closed",
+     "Choice.VIII_Choice.T25_finite_family",
+     "Choice.VIII_Choice.T25_no_D_gain"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T26",
@@ -423,9 +684,18 @@
     "Layers.T26_trans:23",
     "Layers.T26_bound:39"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Layers.VIII_Layers.T26_bound",
+     "Layers.VIII_Layers.T26_trans"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T27",
@@ -438,9 +708,18 @@
     "ModelBridges.T27:15",
     "ModelBridges.T27_epistemic_expansion:127"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "ModelBridges.VIII_ModelBridges.T27",
+     "ModelBridges.VIII_ModelBridges.T27_epistemic_expansion"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T28",
@@ -456,9 +735,21 @@
     "Choice.T28_strict:135",
     "Choice.T28_C:138"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 5,
+    "admitted": 5,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Choice.VIII_Choice.T28_C",
+     "Choice.VIII_Choice.T28_F_atoms",
+     "Choice.VIII_Choice.T28_F_translate",
+     "Choice.VIII_Choice.T28_order",
+     "Choice.VIII_Choice.T28_strict"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T29",
@@ -473,9 +764,20 @@
     "Choice.T29_family_atoms:204",
     "Choice.T29_family:213"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 4,
+    "admitted": 4,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Choice.VIII_Choice.T29_compact",
+     "Choice.VIII_Choice.T29_family",
+     "Choice.VIII_Choice.T29_family_atoms",
+     "Choice.VIII_Choice.T29_local"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T30",
@@ -489,9 +791,19 @@
     "Synthesis.T30_mono:30",
     "Synthesis.T30_strict_one:33"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Synthesis.VIII_Synthesis.T30",
+     "Synthesis.VIII_Synthesis.T30_mono",
+     "Synthesis.VIII_Synthesis.T30_strict_one"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T31",
@@ -511,9 +823,25 @@
     "Synthesis.T31_budget_nat:93",
     "Synthesis.T31_ablation:101"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 9,
+    "admitted": 9,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "SequentialSynthesis.VIII_SequentialSynthesis.T31_affine",
+     "SequentialSynthesis.VIII_SequentialSynthesis.T31_amortization_nat",
+     "SequentialSynthesis.VIII_SequentialSynthesis.T31_budget_general",
+     "SequentialSynthesis.VIII_SequentialSynthesis.T31_evaluation_minimum",
+     "SequentialSynthesis.VIII_SequentialSynthesis.T31_posterior_singleton",
+     "SequentialSynthesis.VIII_SequentialSynthesis.T31_restricted",
+     "Synthesis.VIII_Synthesis.T31_ablation",
+     "Synthesis.VIII_Synthesis.T31_budget_nat",
+     "Synthesis.VIII_Synthesis.T31_stage"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T32",
@@ -527,9 +855,19 @@
     "GraphFactors.T32:182",
     "GraphFactors.T32_full_local:619"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "GraphFactors.VIII_GraphFactors.T32",
+     "GraphFactors.VIII_GraphFactors.T32_component_forest_bridge",
+     "GraphFactors.VIII_GraphFactors.T32_full_local"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T33",
@@ -552,9 +890,28 @@
     "GraphRank.T33_ordered_unique:137",
     "GraphRank.T33_ordered_signed:146"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 12,
+    "admitted": 12,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "GraphFactors.VIII_GraphFactors.T33_component_rank_bridge",
+     "GraphRank.VIII_GraphRank.T33_exchange",
+     "GraphRank.VIII_GraphRank.T33_extension",
+     "GraphRank.VIII_GraphRank.T33_greatest",
+     "GraphRank.VIII_GraphRank.T33_greedy",
+     "GraphRank.VIII_GraphRank.T33_greedy_unique",
+     "GraphRank.VIII_GraphRank.T33_maximal",
+     "GraphRank.VIII_GraphRank.T33_ordered_positive",
+     "GraphRank.VIII_GraphRank.T33_ordered_signed",
+     "GraphRank.VIII_GraphRank.T33_ordered_unique",
+     "GraphRank.VIII_GraphRank.T33_prefix",
+     "GraphRank.VIII_GraphRank.T33_signed"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T34",
@@ -569,9 +926,20 @@
     "Games.T34:171",
     "Games.T34_goal_stop:173"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 4,
+    "admitted": 4,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Games.VIII_Games.T34",
+     "Games.VIII_Games.T34_fixed",
+     "Games.VIII_Games.T34_goal_stop",
+     "Games.VIII_Games.T34_rank"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T35",
@@ -596,9 +964,30 @@
     "GraphFactors.T35_full_greatest:776",
     "GraphFactors.T35_full_greatest_is_M0:780"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 14,
+    "admitted": 14,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "GraphFactors.VIII_GraphFactors.T35",
+     "GraphFactors.VIII_GraphFactors.T35_full_certified",
+     "GraphFactors.VIII_GraphFactors.T35_full_extension",
+     "GraphFactors.VIII_GraphFactors.T35_full_greatest",
+     "GraphFactors.VIII_GraphFactors.T35_full_greatest_is_M0",
+     "GraphFactors.VIII_GraphFactors.T35_full_local",
+     "GraphFactors.VIII_GraphFactors.T35_full_maximal",
+     "GraphFactors.VIII_GraphFactors.T35_full_prefix",
+     "GraphFactors.VIII_GraphFactors.T35_greatest",
+     "GraphFactors.VIII_GraphFactors.T35_greatest_is_M0",
+     "GraphFactors.VIII_GraphFactors.T35_independent",
+     "GraphFactors.VIII_GraphFactors.T35_maximal",
+     "GraphFactors.VIII_GraphFactors.T35_perspective",
+     "GraphFactors.VIII_GraphFactors.T35_prefix"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T36",
@@ -617,9 +1006,24 @@
     "Synthesis.T36_rank_lower:121",
     "Synthesis.T36_extension:126"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 8,
+    "admitted": 8,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "SequentialSynthesis.VIII_SequentialSynthesis.T36_mandatory_minimax",
+     "SequentialSynthesis.VIII_SequentialSynthesis.T36_mount_bridge",
+     "SequentialSynthesis.VIII_SequentialSynthesis.T36_prefix_exact",
+     "SequentialSynthesis.VIII_SequentialSynthesis.T36_prefix_lower",
+     "SequentialSynthesis.VIII_SequentialSynthesis.T36_price_exact",
+     "Synthesis.VIII_Synthesis.T36_extension",
+     "Synthesis.VIII_Synthesis.T36_necessary",
+     "Synthesis.VIII_Synthesis.T36_rank_lower"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T37",
@@ -644,9 +1048,30 @@
     "LinearAccess.T37_factor_price:231",
     "LinearAccess.T37_physical_feasibility:375"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 14,
+    "admitted": 14,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "LinearAccess.VIII_LinearAccess.T37_ablation",
+     "LinearAccess.VIII_LinearAccess.T37_accumulate",
+     "LinearAccess.VIII_LinearAccess.T37_budget",
+     "LinearAccess.VIII_LinearAccess.T37_exact_prefix",
+     "LinearAccess.VIII_LinearAccess.T37_factor_price",
+     "LinearAccess.VIII_LinearAccess.T37_feasible",
+     "LinearAccess.VIII_LinearAccess.T37_increment",
+     "LinearAccess.VIII_LinearAccess.T37_minimal_factor",
+     "LinearAccess.VIII_LinearAccess.T37_physical_feasibility",
+     "LinearAccess.VIII_LinearAccess.T37_rank_lower",
+     "LinearAccess.VIII_LinearAccess.T37_signature_factor",
+     "LinearAccess.VIII_LinearAccess.T37_two_attains",
+     "LinearAccess.VIII_LinearAccess.T37_two_budget",
+     "LinearAccess.VIII_LinearAccess.T37_two_lower"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T38",
@@ -677,9 +1102,36 @@
     "GraphChainBridge.T38_joint_exact:94",
     "GraphChainBridge.T38_joint_finite:102"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 20,
+    "admitted": 20,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "ChainFactor.VIII_ChainFactor.T38_cokernel_graph",
+     "ChainFactor.VIII_ChainFactor.T38_comp_coker",
+     "ChainFactor.VIII_ChainFactor.T38_comp_iso",
+     "ChainFactor.VIII_ChainFactor.T38_comp_kernel",
+     "ChainFactor.VIII_ChainFactor.T38_defects",
+     "ChainFactor.VIII_ChainFactor.T38_dimensions_exist",
+     "ChainFactor.VIII_ChainFactor.T38_iso_iff",
+     "EdgePackets.T38_packet_basis",
+     "EdgePackets.T38_packet_exists",
+     "EdgePackets.T38_packet_optimum",
+     "ExactDynamics.VIII_ExactDynamics.T38_function_factor",
+     "ExactDynamics.VIII_ExactDynamics.T38_horizon",
+     "ExactDynamics.VIII_ExactDynamics.T38_policy_trace",
+     "ExactDynamics.VIII_ExactDynamics.T38_relation",
+     "ExactDynamics.VIII_ExactDynamics.T38_relation_unique",
+     "ExactDynamics.VIII_ExactDynamics.T38_semantic_factor",
+     "ExactDynamics.VIII_ExactDynamics.T38_trace",
+     "ExactDynamics.VIII_ExactDynamics.T38_value",
+     "GraphChainBridge.VIII_GraphChainBridge.T38_joint_exact",
+     "GraphChainBridge.VIII_GraphChainBridge.T38_joint_finite"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "T39",
@@ -703,9 +1155,29 @@
     "CostGame.T39_observed_residual:299",
     "CostGame.T39_unbounded_conditional:322"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 13,
+    "admitted": 13,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "CostGame.VIII_CostGame.T39_all_prefix_budget",
+     "CostGame.VIII_CostGame.T39_attains",
+     "CostGame.VIII_CostGame.T39_ell_step",
+     "CostGame.VIII_CostGame.T39_ell_value",
+     "CostGame.VIII_CostGame.T39_exact",
+     "CostGame.VIII_CostGame.T39_history",
+     "CostGame.VIII_CostGame.T39_history_optimum",
+     "CostGame.VIII_CostGame.T39_infinity",
+     "CostGame.VIII_CostGame.T39_initial_threshold",
+     "CostGame.VIII_CostGame.T39_maxplus",
+     "CostGame.VIII_CostGame.T39_observed_residual",
+     "CostGame.VIII_CostGame.T39_prefix_budget",
+     "CostGame.VIII_CostGame.T39_unbounded_conditional"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C01",
@@ -718,9 +1190,18 @@
     "EarlyModels.C01_cells:21",
     "Models.C01:9"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C01_cells",
+     "Models.VIII_Models.C01"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C02",
@@ -733,9 +1214,18 @@
     "EarlyModels.C02_actual_hypergraph:27",
     "Models.C02:14"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C02_actual_hypergraph",
+     "Models.VIII_Models.C02"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C03",
@@ -748,9 +1238,18 @@
     "EarlyModels.C03_kernel:36",
     "Models.C03:18"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C03_kernel",
+     "Models.VIII_Models.C03"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C04",
@@ -763,9 +1262,18 @@
     "EarlyModels.C04_fixed:58",
     "Models.C04:24"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C04_fixed",
+     "Models.VIII_Models.C04"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C05",
@@ -778,9 +1286,18 @@
     "EarlyModels.C05_fixed:63",
     "Models.C05:27"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C05_fixed",
+     "Models.VIII_Models.C05"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C06",
@@ -792,9 +1309,17 @@
    "source_decls": [
     "ModelBridges.C06:23"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "ModelBridges.VIII_ModelBridges.C06"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C07",
@@ -806,9 +1331,17 @@
    "source_decls": [
     "ModelBridges.C07:27"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "ModelBridges.VIII_ModelBridges.C07"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C08",
@@ -820,9 +1353,17 @@
    "source_decls": [
     "Models.C08:32"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Models.VIII_Models.C08"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C09",
@@ -836,9 +1377,19 @@
     "EarlyModels.C09_exact:95",
     "Models.C09:51"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C09_actual_updates",
+     "EarlyModels.VIII_EarlyModels.C09_exact",
+     "Models.VIII_Models.C09"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C10",
@@ -851,9 +1402,18 @@
     "EarlyModels.C10_unsound:111",
     "Models.C10:57"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C10_unsound",
+     "Models.VIII_Models.C10"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C11",
@@ -868,9 +1428,20 @@
     "EarlyModels.C11_next_worlds:148",
     "Models.C11:61"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 4,
+    "admitted": 4,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C11_exact",
+     "EarlyModels.VIII_EarlyModels.C11_next_worlds",
+     "EarlyModels.VIII_EarlyModels.C11_singletons",
+     "Models.VIII_Models.C11"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C12",
@@ -883,9 +1454,18 @@
     "EarlyModels.C12_horizon:173",
     "Models.C12:74"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C12_horizon",
+     "Models.VIII_Models.C12"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C13",
@@ -898,9 +1478,18 @@
     "EarlyModels.C13_actual_value:202",
     "Models.C13:85"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C13_actual_value",
+     "Models.VIII_Models.C13"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C14",
@@ -916,9 +1505,21 @@
     "EarlyModels.C14_actual_selector:257",
     "Models.C14_profiles:91"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 5,
+    "admitted": 5,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C14_actual_horizon",
+     "EarlyModels.VIII_EarlyModels.C14_actual_selector",
+     "EarlyModels.VIII_EarlyModels.C14_growth",
+     "EarlyModels.VIII_EarlyModels.C14_profiles_exact",
+     "Models.VIII_Models.C14_profiles"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C15",
@@ -931,9 +1532,18 @@
     "EarlyModels.C15_unreachable:269",
     "Models.C15:98"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "EarlyModels.VIII_EarlyModels.C15_unreachable",
+     "Models.VIII_Models.C15"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C16",
@@ -945,9 +1555,17 @@
    "source_decls": [
     "Models.C16:108"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Models.VIII_Models.C16"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C17",
@@ -963,9 +1581,21 @@
     "ModelBridges.C17_phase:108",
     "ModelBridges.C17_leaf_distinction_impossible:122"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 5,
+    "admitted": 5,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "ModelBridges.VIII_ModelBridges.C17",
+     "ModelBridges.VIII_ModelBridges.C17_labels",
+     "ModelBridges.VIII_ModelBridges.C17_leaf_distinction_impossible",
+     "ModelBridges.VIII_ModelBridges.C17_phase",
+     "ModelBridges.VIII_ModelBridges.C17_weight"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C18",
@@ -977,9 +1607,17 @@
    "source_decls": [
     "ModelBridges.C18:139"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "ModelBridges.VIII_ModelBridges.C18"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C19",
@@ -991,9 +1629,17 @@
    "source_decls": [
     "ModelBridges.C19:144"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "ModelBridges.VIII_ModelBridges.C19"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C20",
@@ -1005,9 +1651,17 @@
    "source_decls": [
     "Models.C20:116"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Models.VIII_Models.C20"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C21",
@@ -1019,9 +1673,17 @@
    "source_decls": [
     "Models.C21:121"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Models.VIII_Models.C21"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C22",
@@ -1033,9 +1695,17 @@
    "source_decls": [
     "Models.C22:125"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 1,
+    "admitted": 1,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "Models.VIII_Models.C22"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C23",
@@ -1068,9 +1738,38 @@
     "ModelBridges.C23_generic_full_bridge:668",
     "ModelBridges.C23_generic_ordered_optima:689"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 22,
+    "admitted": 22,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "ModelBridges.VIII_ModelBridges.Actual23.C23_actual",
+     "ModelBridges.VIII_ModelBridges.Actual23.C23_actual_ranks",
+     "ModelBridges.VIII_ModelBridges.Actual23.C23_deleted_stock",
+     "ModelBridges.VIII_ModelBridges.Actual23.C23_disjoint",
+     "ModelBridges.VIII_ModelBridges.Actual23.C23_optimal",
+     "ModelBridges.VIII_ModelBridges.C23",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_actual_buchi",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_contract",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_final_contract",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_finite_semantics",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_full_deleted",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_full_equal_positive_optima",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_full_maximal",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_game_transfer",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_generic_full_bridge",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_generic_mask_iso",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_generic_ordered_optima",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_generic_semantic_bridge",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_good_horizon",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_metadata",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_trace_transfer",
+     "ModelBridges.VIII_ModelBridges.Finite23.C23_weight_bridge"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C24",
@@ -1083,9 +1782,18 @@
     "LateModels.C24_actual:29",
     "Models.C24:131"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "LateModels.VIII_LateModels.C24_actual",
+     "Models.VIII_Models.C24"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C25",
@@ -1098,9 +1806,18 @@
     "LateModels.C25_dynamic:76",
     "Models.C25:136"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "LateModels.VIII_LateModels.C25_dynamic",
+     "Models.VIII_Models.C25"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C26",
@@ -1128,9 +1845,33 @@
     "ModelBridges.C26_generic_semantic_bridge:976",
     "ModelBridges.C26_generic_full_bridge:1003"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 17,
+    "admitted": 17,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "ModelBridges.VIII_ModelBridges.Actual26.C26_actual",
+     "ModelBridges.VIII_ModelBridges.Actual26.C26_actual_ranks",
+     "ModelBridges.VIII_ModelBridges.Actual26.C26_overlapping",
+     "ModelBridges.VIII_ModelBridges.C26",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_actual_buchi",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_contract",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_final_contract",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_finite_semantics",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_full_redundant",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_game_transfer",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_generic_full_bridge",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_generic_mask_iso",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_generic_semantic_bridge",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_good_horizon",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_metadata",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_trace_transfer",
+     "ModelBridges.VIII_ModelBridges.Finite26.C26_weight_bridge"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C27",
@@ -1146,9 +1887,21 @@
     "LateModels.C27_reference:148",
     "Models.C27:143"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 5,
+    "admitted": 5,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "LateModels.VIII_LateModels.C27_all_trace_erasure",
+     "LateModels.VIII_LateModels.C27_fresh_stage",
+     "LateModels.VIII_LateModels.C27_readable_code",
+     "LateModels.VIII_LateModels.C27_reference",
+     "Models.VIII_Models.C27"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C28",
@@ -1185,9 +1938,42 @@
     "PriorityModels.C28_ablation:58",
     "PriorityModels.C28_paths:70"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 26,
+    "admitted": 26,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "C28Operational.VIII_C28Operational.C28_ablation",
+     "C28Operational.VIII_C28Operational.C28_budget",
+     "C28Operational.VIII_C28Operational.C28_catalog",
+     "C28Operational.VIII_C28Operational.C28_dependent",
+     "C28Operational.VIII_C28Operational.C28_finite",
+     "C28Operational.VIII_C28Operational.C28_independent_toggle",
+     "C28Operational.VIII_C28Operational.C28_mount_correct",
+     "C28Operational.VIII_C28Operational.C28_odd_prefix",
+     "C28Operational.VIII_C28Operational.C28_profiles",
+     "C28Operational.VIII_C28Operational.C28_read_lower",
+     "C28Operational.VIII_C28Operational.C28_replenished",
+     "C28Operational.VIII_C28Operational.C28_single_infinite",
+     "C28Operational.VIII_C28Operational.C28_strict",
+     "C28Operational.VIII_C28Operational.C28_supply_explicit",
+     "C28Semantic.VIII_C28Semantic.C28_kernel_refines",
+     "C28Semantic.VIII_C28Semantic.C28_profile_growth",
+     "C28Semantic.VIII_C28Semantic.C28_realized_finite",
+     "C28Semantic.VIII_C28Semantic.C28_semantic_ablation",
+     "C28Semantic.VIII_C28Semantic.C28_semantic_lower",
+     "FiniteSupport.VIII_C28Graph.C28_H1",
+     "PriorityModels.VIII_PriorityModels.C28_ablation",
+     "PriorityModels.VIII_PriorityModels.C28_channel_correct",
+     "PriorityModels.VIII_PriorityModels.C28_paths",
+     "PriorityModels.VIII_PriorityModels.C28_profile_full",
+     "PriorityModels.VIII_PriorityModels.C28_single_policy",
+     "PriorityModels.VIII_PriorityModels.C28_strict"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C29",
@@ -1202,9 +1988,20 @@
     "AccessRegression.C29_early_only:162",
     "PriorityModels.C29:76"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 4,
+    "admitted": 4,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "AccessRegression.VIII_AccessRegression.Finite.C29_early_only",
+     "AccessRegression.VIII_AccessRegression.Finite.C29_sum_lower",
+     "AccessRegression.VIII_AccessRegression.Finite.C29_sum_upper",
+     "PriorityModels.VIII_PriorityModels.C29"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C30",
@@ -1218,9 +2015,19 @@
     "AccessRegression.C30_alternative:187",
     "PriorityModels.C30:85"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "AccessRegression.VIII_AccessRegression.Finite.C30_alternative",
+     "AccessRegression.VIII_AccessRegression.Finite.C30_exact",
+     "PriorityModels.VIII_PriorityModels.C30"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C31",
@@ -1238,9 +2045,23 @@
     "C31Graph.C31_composite_exact:74",
     "PriorityModels.C31:99"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 7,
+    "admitted": 7,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "C31Graph.VIII_C31Graph.C31_composite_exact",
+     "C31Graph.VIII_C31Graph.C31_cycle0",
+     "C31Graph.VIII_C31Graph.C31_cycle1",
+     "C31Graph.VIII_C31Graph.C31_cycle2",
+     "C31Graph.VIII_C31Graph.C31_first_defect",
+     "C31Graph.VIII_C31Graph.C31_second_defect",
+     "PriorityModels.VIII_PriorityModels.C31"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C32",
@@ -1260,9 +2081,25 @@
     "PriorityModels.C32_cheap_dead:121",
     "PriorityModels.C32:123"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 9,
+    "admitted": 9,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "CostModels.VIII_CostModels.C32_action_limit",
+     "CostModels.VIII_CostModels.C32_actions_complete",
+     "CostModels.VIII_CostModels.C32_cheap_no_second",
+     "CostModels.VIII_CostModels.C32_profile_equal",
+     "CostModels.VIII_CostModels.C32_profile_growth",
+     "CostModels.VIII_CostModels.C32_value_one",
+     "CostModels.VIII_CostModels.C32_value_two",
+     "PriorityModels.VIII_PriorityModels.C32",
+     "PriorityModels.VIII_PriorityModels.C32_cheap_dead"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "C33",
@@ -1277,9 +2114,20 @@
     "CostModels.C33_values:121",
     "PriorityModels.C33:135"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 4,
+    "admitted": 4,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "CostModels.VIII_CostModels.C33_actions_complete",
+     "CostModels.VIII_CostModels.C33_reached",
+     "CostModels.VIII_CostModels.C33_values",
+     "PriorityModels.VIII_PriorityModels.C33"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "CE05-A",
@@ -1297,9 +2145,23 @@
     "ReviewModels.CE05_A_early:19",
     "ReviewModels.CE05_A_replay:23"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 7,
+    "admitted": 7,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "AccessRegression.VIII_AccessRegression.Finite.CE05_A_common_lower",
+     "AccessRegression.VIII_AccessRegression.Finite.CE05_A_common_upper",
+     "AccessRegression.VIII_AccessRegression.Finite.CE05_A_minimax",
+     "AccessRegression.VIII_AccessRegression.Finite.CE05_A_offline_policy",
+     "ReviewModels.VIII_ReviewModels.CE05_A_early",
+     "ReviewModels.VIII_ReviewModels.CE05_A_offline",
+     "ReviewModels.VIII_ReviewModels.CE05_A_replay"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "CE05-B",
@@ -1313,9 +2175,19 @@
     "ReviewModels.CE05_B_minimal:39",
     "ReviewModels.CE05_B_no_least:41"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 3,
+    "admitted": 3,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "ReviewModels.VIII_ReviewModels.CE05_B",
+     "ReviewModels.VIII_ReviewModels.CE05_B_minimal",
+     "ReviewModels.VIII_ReviewModels.CE05_B_no_least"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "CE05-C",
@@ -1331,9 +2203,21 @@
     "ReviewModels.CE05_C_finite:52",
     "ReviewModels.CE05_C_missed:56"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 5,
+    "admitted": 5,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "AccessRegression.VIII_AccessRegression.Countable.CE05_C_every_finite",
+     "AccessRegression.VIII_AccessRegression.Countable.CE05_C_no_single_policy",
+     "AccessRegression.VIII_AccessRegression.Countable.CE05_C_separation",
+     "ReviewModels.VIII_ReviewModels.CE05_C_finite",
+     "ReviewModels.VIII_ReviewModels.CE05_C_missed"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "CE05-D",
@@ -1348,9 +2232,20 @@
     "FiniteSupport.CE05_D_C_basis:97",
     "FiniteSupport.CE05_D_lost:108"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 4,
+    "admitted": 4,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "FiniteSupport.VIII_ReviewD.CE05_D_A_basis",
+     "FiniteSupport.VIII_ReviewD.CE05_D_C_basis",
+     "FiniteSupport.VIII_ReviewD.CE05_D_commute",
+     "FiniteSupport.VIII_ReviewD.CE05_D_lost"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   },
   {
    "id": "CE05-E",
@@ -1363,9 +2258,18 @@
     "CostModels.CE05_E_value:150",
     "PriorityModels.CE05_E:145"
    ],
-   "machine": null,
+   "machine": {
+    "constants": 2,
+    "admitted": 2,
+    "dependent": 0,
+    "closed": 0,
+    "names": [
+     "CostModels.VIII_CostModels.CE05_E_value",
+     "PriorityModels.VIII_PriorityModels.CE05_E"
+    ]
+   },
    "C1": true,
-   "C2": null
+   "C2": true
   }
  ]
 }

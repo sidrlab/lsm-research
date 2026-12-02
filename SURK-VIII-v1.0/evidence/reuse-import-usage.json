@@ -1,0 +1,399 @@
+{
+ "protected": "e50316ac87f0ae76c7fa4695bbc3b7faacf8e879",
+ "tot": {
+  "files": 7,
+  "imports": 29,
+  "used": 19
+ },
+ "res": [
+  {
+   "file": "C28Semantic.v.in",
+   "lib": "SURKVII",
+   "mod": "Semantics",
+   "decls": 20,
+   "used": []
+  },
+  {
+   "file": "C28Semantic.v.in",
+   "lib": "SURKVII",
+   "mod": "Levels",
+   "decls": 27,
+   "used": []
+  },
+  {
+   "file": "Choice.v.in",
+   "lib": "SURKVII",
+   "mod": "Levels",
+   "decls": 27,
+   "used": []
+  },
+  {
+   "file": "Choice.v.in",
+   "lib": "SURKVII",
+   "mod": "Streams",
+   "decls": 63,
+   "used": []
+  },
+  {
+   "file": "Choice.v.in",
+   "lib": "SURKVII",
+   "mod": "C02",
+   "decls": 7,
+   "used": []
+  },
+  {
+   "file": "Choice.v.in",
+   "lib": "SURKVII",
+   "mod": "Extension",
+   "decls": 51,
+   "used": []
+  },
+  {
+   "file": "Core.v.in",
+   "lib": "GSF",
+   "mod": "Observation",
+   "decls": 8,
+   "used": [
+    {
+     "name": "obs",
+     "kind": "Definition",
+     "srcline": 7,
+     "uses": 1,
+     "first": 183,
+     "shadowed": false
+    },
+    {
+     "name": "T03_graph",
+     "kind": "Theorem",
+     "srcline": 11,
+     "uses": 1,
+     "first": 91,
+     "shadowed": true
+    }
+   ]
+  },
+  {
+   "file": "Core.v.in",
+   "lib": "SURKII",
+   "mod": "Interpretations",
+   "decls": 12,
+   "used": []
+  },
+  {
+   "file": "Core.v.in",
+   "lib": "SURKV",
+   "mod": "Futures",
+   "decls": 6,
+   "used": []
+  },
+  {
+   "file": "Core.v.in",
+   "lib": "SURKVII",
+   "mod": "Streams",
+   "decls": 63,
+   "used": [
+    {
+     "name": "has_one",
+     "kind": "Definition",
+     "srcline": 6,
+     "uses": 2,
+     "first": 207,
+     "shadowed": false
+    }
+   ]
+  },
+  {
+   "file": "Core.v.in",
+   "lib": "SURKVII",
+   "mod": "C02",
+   "decls": 7,
+   "used": [
+    {
+     "name": "stream_LPO",
+     "kind": "Definition",
+     "srcline": 6,
+     "uses": 2,
+     "first": 207,
+     "shadowed": false
+    }
+   ]
+  },
+  {
+   "file": "Core.v.in",
+   "lib": "SURKVII",
+   "mod": "Machine",
+   "decls": 14,
+   "used": []
+  },
+  {
+   "file": "Core.v.in",
+   "lib": "SURKVII",
+   "mod": "Jump",
+   "decls": 23,
+   "used": []
+  },
+  {
+   "file": "EarlyModels.v.in",
+   "lib": "SURKVII",
+   "mod": "Semantics",
+   "decls": 20,
+   "used": []
+  },
+  {
+   "file": "EarlyModels.v.in",
+   "lib": "SURKVII",
+   "mod": "Levels",
+   "decls": 27,
+   "used": []
+  },
+  {
+   "file": "GraphFactors.v.in",
+   "lib": "SURKVI",
+   "mod": "Forest",
+   "decls": 19,
+   "used": [
+    {
+     "name": "scan",
+     "kind": "Fixpoint",
+     "srcline": 38,
+     "uses": 1,
+     "first": 372,
+     "shadowed": false
+    },
+    {
+     "name": "beta",
+     "kind": "Definition",
+     "srcline": 138,
+     "uses": 2,
+     "first": 309,
+     "shadowed": false
+    }
+   ]
+  },
+  {
+   "file": "GraphFactors.v.in",
+   "lib": "SURKVI",
+   "mod": "Walks",
+   "decls": 37,
+   "used": [
+    {
+     "name": "route",
+     "kind": "Inductive",
+     "srcline": 9,
+     "uses": 2,
+     "first": 417,
+     "shadowed": false
+    },
+    {
+     "name": "connected",
+     "kind": "Definition",
+     "srcline": 16,
+     "uses": 8,
+     "first": 43,
+     "shadowed": true
+    },
+    {
+     "name": "gradient",
+     "kind": "Definition",
+     "srcline": 71,
+     "uses": 3,
+     "first": 214,
+     "shadowed": true
+    }
+   ]
+  },
+  {
+   "file": "GraphFactors.v.in",
+   "lib": "SURKVI",
+   "mod": "ForestWalk",
+   "decls": 10,
+   "used": []
+  },
+  {
+   "file": "GraphFactors.v.in",
+   "lib": "SURKVI",
+   "mod": "Coordinates",
+   "decls": 12,
+   "used": [
+    {
+     "name": "chart",
+     "kind": "Definition",
+     "srcline": 44,
+     "uses": 1,
+     "first": 463,
+     "shadowed": false
+    },
+    {
+     "name": "congruent",
+     "kind": "Definition",
+     "srcline": 45,
+     "uses": 1,
+     "first": 365,
+     "shadowed": false
+    }
+   ]
+  },
+  {
+   "file": "GraphFactors.v.in",
+   "lib": "SURKVI",
+   "mod": "Dimension",
+   "decls": 10,
+   "used": []
+  },
+  {
+   "file": "GraphFactors.v.in",
+   "lib": "SURKVI",
+   "mod": "Abelian",
+   "decls": 9,
+   "used": []
+  },
+  {
+   "file": "Layers.v.in",
+   "lib": "SURKVII",
+   "mod": "Semantics",
+   "decls": 20,
+   "used": []
+  },
+  {
+   "file": "ModelBridges.v.in",
+   "lib": "SURKVII",
+   "mod": "Semantics",
+   "decls": 20,
+   "used": [
+    {
+     "name": "FiniteQ",
+     "kind": "Definition",
+     "srcline": 6,
+     "uses": 2,
+     "first": 141,
+     "shadowed": false
+    },
+    {
+     "name": "LocalQ",
+     "kind": "Definition",
+     "srcline": 8,
+     "uses": 2,
+     "first": 27,
+     "shadowed": false
+    },
+    {
+     "name": "StableQ",
+     "kind": "Definition",
+     "srcline": 12,
+     "uses": 3,
+     "first": 27,
+     "shadowed": false
+    },
+    {
+     "name": "DetQ",
+     "kind": "Definition",
+     "srcline": 13,
+     "uses": 1,
+     "first": 147,
+     "shadowed": false
+    }
+   ]
+  },
+  {
+   "file": "ModelBridges.v.in",
+   "lib": "SURKVII",
+   "mod": "Language",
+   "decls": 62,
+   "used": [
+    {
+     "name": "stream",
+     "kind": "Definition",
+     "srcline": 6,
+     "uses": 4,
+     "first": 24,
+     "shadowed": false
+    },
+    {
+     "name": "Obs",
+     "kind": "Definition",
+     "srcline": 7,
+     "uses": 2,
+     "first": 135,
+     "shadowed": false
+    },
+    {
+     "name": "full",
+     "kind": "Definition",
+     "srcline": 9,
+     "uses": 6,
+     "first": 27,
+     "shadowed": false
+    },
+    {
+     "name": "eqs",
+     "kind": "Definition",
+     "srcline": 10,
+     "uses": 1,
+     "first": 142,
+     "shadowed": false
+    },
+    {
+     "name": "DecProp",
+     "kind": "Definition",
+     "srcline": 20,
+     "uses": 3,
+     "first": 23,
+     "shadowed": false
+    }
+   ]
+  },
+  {
+   "file": "ModelBridges.v.in",
+   "lib": "SURKVII",
+   "mod": "Levels",
+   "decls": 27,
+   "used": []
+  },
+  {
+   "file": "ModelBridges.v.in",
+   "lib": "SURKVII",
+   "mod": "C02",
+   "decls": 7,
+   "used": [
+    {
+     "name": "stream_LPO",
+     "kind": "Definition",
+     "srcline": 6,
+     "uses": 3,
+     "first": 27,
+     "shadowed": false
+    }
+   ]
+  },
+  {
+   "file": "ModelBridges.v.in",
+   "lib": "SURKVII",
+   "mod": "Streams",
+   "decls": 63,
+   "used": [
+    {
+     "name": "has_one",
+     "kind": "Definition",
+     "srcline": 6,
+     "uses": 7,
+     "first": 27,
+     "shadowed": false
+    }
+   ]
+  },
+  {
+   "file": "ModelBridges.v.in",
+   "lib": "SURKVII",
+   "mod": "Machine",
+   "decls": 14,
+   "used": []
+  },
+  {
+   "file": "ModelBridges.v.in",
+   "lib": "SURKVII",
+   "mod": "Jump",
+   "decls": 23,
+   "used": []
+  }
+ ]
+}

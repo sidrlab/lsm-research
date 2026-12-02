@@ -1,79 +1,79 @@
 | ID | author locator | source decls | machine const (adm/dep/closed) | C1 | C2 |
 |---|---|---:|---|---|---|
-| T01 | FOUNDATIONS.md:33 | 3 | n/a | PASS | n/a |
-| T02 | FOUNDATIONS.md:37 | 4 | n/a | PASS | n/a |
-| T03 | FOUNDATIONS.md:41 | 7 | n/a | PASS | n/a |
-| T04 | FOUNDATIONS.md:45 | 4 | n/a | PASS | n/a |
-| T05 | FOUNDATIONS.md:53 | 1 | n/a | PASS | n/a |
-| T06 | FOUNDATIONS.md:57 | 1 | n/a | PASS | n/a |
-| T07 | FOUNDATIONS.md:61 | 1 | n/a | PASS | n/a |
-| T08 | FOUNDATIONS.md:65 | 3 | n/a | PASS | n/a |
-| T09 | FOUNDATIONS.md:69 | 2 | n/a | PASS | n/a |
-| T10 | FOUNDATIONS.md:73 | 3 | n/a | PASS | n/a |
-| T11 | FOUNDATIONS.md:77 | 1 | n/a | PASS | n/a |
-| T12 | FOUNDATIONS.md:81 | 3 | n/a | PASS | n/a |
-| T13 | FOUNDATIONS.md:90 | 4 | n/a | PASS | n/a |
-| T14 | FOUNDATIONS.md:92 | 11 | n/a | PASS | n/a |
-| T15 | FOUNDATIONS.md:103 | 8 | n/a | PASS | n/a |
-| T16 | FOUNDATIONS.md:111 | 3 | n/a | PASS | n/a |
-| T17 | FOUNDATIONS.md:118 | 5 | n/a | PASS | n/a |
-| T18 | FOUNDATIONS.md:122 | 4 | n/a | PASS | n/a |
-| T19 | FOUNDATIONS.md:126 | 1 | n/a | PASS | n/a |
-| T20 | FOUNDATIONS.md:133 | 5 | n/a | PASS | n/a |
-| T21 | FOUNDATIONS.md:137 | 2 | n/a | PASS | n/a |
-| T22 | FOUNDATIONS.md:141 | 2 | n/a | PASS | n/a |
-| T23 | FOUNDATIONS.md:158 | 2 | n/a | PASS | n/a |
-| T24 | FOUNDATIONS.md:174 | 3 | n/a | PASS | n/a |
-| T25 | FOUNDATIONS.md:183 | 3 | n/a | PASS | n/a |
-| T26 | FOUNDATIONS.md:187 | 2 | n/a | PASS | n/a |
-| T27 | FOUNDATIONS.md:193 | 2 | n/a | PASS | n/a |
-| T28 | FOUNDATIONS.md:241 | 5 | n/a | PASS | n/a |
-| T29 | FOUNDATIONS.md:247 | 4 | n/a | PASS | n/a |
-| T30 | FOUNDATIONS.md:253 | 3 | n/a | PASS | n/a |
-| T31 | FOUNDATIONS.md:263 | 9 | n/a | PASS | n/a |
-| T32 | FOUNDATIONS.md:306 | 3 | n/a | PASS | n/a |
-| T33 | FOUNDATIONS.md:316 | 12 | n/a | PASS | n/a |
-| T34 | FOUNDATIONS.md:348 | 4 | n/a | PASS | n/a |
-| T35 | FOUNDATIONS.md:323 | 14 | n/a | PASS | n/a |
-| T36 | FOUNDATIONS.md:280 | 8 | n/a | PASS | n/a |
-| T37 | REFLEXIVE_TRANSITION.md:81 | 14 | n/a | PASS | n/a |
-| T38 | LSM-N01.md:55 | 20 | n/a | PASS | n/a |
-| T39 | LSM-N04.md:27 | 13 | n/a | PASS | n/a |
-| C01 | COUNTERMODELS.md:5 | 2 | n/a | PASS | n/a |
-| C02 | COUNTERMODELS.md:7 | 2 | n/a | PASS | n/a |
-| C03 | COUNTERMODELS.md:9 | 2 | n/a | PASS | n/a |
-| C04 | COUNTERMODELS.md:11 | 2 | n/a | PASS | n/a |
-| C05 | COUNTERMODELS.md:13 | 2 | n/a | PASS | n/a |
-| C06 | COUNTERMODELS.md:15 | 1 | n/a | PASS | n/a |
-| C07 | COUNTERMODELS.md:17 | 1 | n/a | PASS | n/a |
-| C08 | COUNTERMODELS.md:19 | 1 | n/a | PASS | n/a |
-| C09 | COUNTERMODELS.md:21 | 3 | n/a | PASS | n/a |
-| C10 | COUNTERMODELS.md:23 | 2 | n/a | PASS | n/a |
-| C11 | COUNTERMODELS.md:27 | 4 | n/a | PASS | n/a |
-| C12 | COUNTERMODELS.md:29 | 2 | n/a | PASS | n/a |
-| C13 | COUNTERMODELS.md:39 | 2 | n/a | PASS | n/a |
-| C14 | COUNTERMODELS.md:41 | 5 | n/a | PASS | n/a |
-| C15 | COUNTERMODELS.md:43 | 2 | n/a | PASS | n/a |
-| C16 | COUNTERMODELS.md:45 | 1 | n/a | PASS | n/a |
-| C17 | COUNTERMODELS.md:47 | 5 | n/a | PASS | n/a |
-| C18 | COUNTERMODELS.md:49 | 1 | n/a | PASS | n/a |
-| C19 | COUNTERMODELS.md:60 | 1 | n/a | PASS | n/a |
-| C20 | COUNTERMODELS.md:62 | 1 | n/a | PASS | n/a |
-| C21 | COUNTERMODELS.md:64 | 1 | n/a | PASS | n/a |
-| C22 | COUNTERMODELS.md:66 | 1 | n/a | PASS | n/a |
-| C23 | COUNTERMODELS.md:68 | 22 | n/a | PASS | n/a |
-| C24 | COUNTERMODELS.md:70 | 2 | n/a | PASS | n/a |
-| C25 | COUNTERMODELS.md:72 | 2 | n/a | PASS | n/a |
-| C26 | COUNTERMODELS.md:74 | 17 | n/a | PASS | n/a |
-| C27 | COUNTERMODELS.md:76 | 5 | n/a | PASS | n/a |
-| C28 | REFLEXIVE_TRANSITION.md:128 | 26 | n/a | PASS | n/a |
-| C29 | COUNTERMODELS.md:84 | 4 | n/a | PASS | n/a |
-| C30 | COUNTERMODELS.md:88 | 3 | n/a | PASS | n/a |
-| C31 | COUNTERMODELS.md:92 | 7 | n/a | PASS | n/a |
-| C32 | COUNTERMODELS.md:98 | 9 | n/a | PASS | n/a |
-| C33 | COUNTERMODELS.md:102 | 4 | n/a | PASS | n/a |
-| CE05-A | VALIDATION.md:113 | 7 | n/a | PASS | n/a |
-| CE05-B | VALIDATION.md:114 | 3 | n/a | PASS | n/a |
-| CE05-C | VALIDATION.md:115 | 5 | n/a | PASS | n/a |
-| CE05-D | VALIDATION.md:116 | 4 | n/a | PASS | n/a |
-| CE05-E | VALIDATION.md:117 | 2 | n/a | PASS | n/a |
+| T01 | FOUNDATIONS.md:33 | 3 | 3 (3/0/0) | PASS | PASS |
+| T02 | FOUNDATIONS.md:37 | 4 | 4 (4/0/0) | PASS | PASS |
+| T03 | FOUNDATIONS.md:41 | 7 | 7 (7/0/0) | PASS | PASS |
+| T04 | FOUNDATIONS.md:45 | 4 | 4 (4/0/0) | PASS | PASS |
+| T05 | FOUNDATIONS.md:53 | 1 | 1 (1/0/0) | PASS | PASS |
+| T06 | FOUNDATIONS.md:57 | 1 | 1 (1/0/0) | PASS | PASS |
+| T07 | FOUNDATIONS.md:61 | 1 | 1 (1/0/0) | PASS | PASS |
+| T08 | FOUNDATIONS.md:65 | 3 | 3 (3/0/0) | PASS | PASS |
+| T09 | FOUNDATIONS.md:69 | 2 | 2 (2/0/0) | PASS | PASS |
+| T10 | FOUNDATIONS.md:73 | 3 | 3 (3/0/0) | PASS | PASS |
+| T11 | FOUNDATIONS.md:77 | 1 | 1 (1/0/0) | PASS | PASS |
+| T12 | FOUNDATIONS.md:81 | 3 | 3 (3/0/0) | PASS | PASS |
+| T13 | FOUNDATIONS.md:90 | 4 | 4 (4/0/0) | PASS | PASS |
+| T14 | FOUNDATIONS.md:92 | 11 | 11 (11/0/0) | PASS | PASS |
+| T15 | FOUNDATIONS.md:103 | 8 | 8 (8/0/0) | PASS | PASS |
+| T16 | FOUNDATIONS.md:111 | 3 | 3 (3/0/0) | PASS | PASS |
+| T17 | FOUNDATIONS.md:118 | 5 | 5 (5/0/0) | PASS | PASS |
+| T18 | FOUNDATIONS.md:122 | 4 | 4 (4/0/0) | PASS | PASS |
+| T19 | FOUNDATIONS.md:126 | 1 | 1 (1/0/0) | PASS | PASS |
+| T20 | FOUNDATIONS.md:133 | 5 | 5 (5/0/0) | PASS | PASS |
+| T21 | FOUNDATIONS.md:137 | 2 | 2 (2/0/0) | PASS | PASS |
+| T22 | FOUNDATIONS.md:141 | 2 | 2 (2/0/0) | PASS | PASS |
+| T23 | FOUNDATIONS.md:158 | 2 | 2 (2/0/0) | PASS | PASS |
+| T24 | FOUNDATIONS.md:174 | 3 | 3 (3/0/0) | PASS | PASS |
+| T25 | FOUNDATIONS.md:183 | 3 | 3 (3/0/0) | PASS | PASS |
+| T26 | FOUNDATIONS.md:187 | 2 | 2 (2/0/0) | PASS | PASS |
+| T27 | FOUNDATIONS.md:193 | 2 | 2 (2/0/0) | PASS | PASS |
+| T28 | FOUNDATIONS.md:241 | 5 | 5 (5/0/0) | PASS | PASS |
+| T29 | FOUNDATIONS.md:247 | 4 | 4 (4/0/0) | PASS | PASS |
+| T30 | FOUNDATIONS.md:253 | 3 | 3 (3/0/0) | PASS | PASS |
+| T31 | FOUNDATIONS.md:263 | 9 | 9 (9/0/0) | PASS | PASS |
+| T32 | FOUNDATIONS.md:306 | 3 | 3 (3/0/0) | PASS | PASS |
+| T33 | FOUNDATIONS.md:316 | 12 | 12 (12/0/0) | PASS | PASS |
+| T34 | FOUNDATIONS.md:348 | 4 | 4 (4/0/0) | PASS | PASS |
+| T35 | FOUNDATIONS.md:323 | 14 | 14 (14/0/0) | PASS | PASS |
+| T36 | FOUNDATIONS.md:280 | 8 | 8 (8/0/0) | PASS | PASS |
+| T37 | REFLEXIVE_TRANSITION.md:81 | 14 | 14 (14/0/0) | PASS | PASS |
+| T38 | LSM-N01.md:55 | 20 | 20 (20/0/0) | PASS | PASS |
+| T39 | LSM-N04.md:27 | 13 | 13 (13/0/0) | PASS | PASS |
+| C01 | COUNTERMODELS.md:5 | 2 | 2 (2/0/0) | PASS | PASS |
+| C02 | COUNTERMODELS.md:7 | 2 | 2 (2/0/0) | PASS | PASS |
+| C03 | COUNTERMODELS.md:9 | 2 | 2 (2/0/0) | PASS | PASS |
+| C04 | COUNTERMODELS.md:11 | 2 | 2 (2/0/0) | PASS | PASS |
+| C05 | COUNTERMODELS.md:13 | 2 | 2 (2/0/0) | PASS | PASS |
+| C06 | COUNTERMODELS.md:15 | 1 | 1 (1/0/0) | PASS | PASS |
+| C07 | COUNTERMODELS.md:17 | 1 | 1 (1/0/0) | PASS | PASS |
+| C08 | COUNTERMODELS.md:19 | 1 | 1 (1/0/0) | PASS | PASS |
+| C09 | COUNTERMODELS.md:21 | 3 | 3 (3/0/0) | PASS | PASS |
+| C10 | COUNTERMODELS.md:23 | 2 | 2 (2/0/0) | PASS | PASS |
+| C11 | COUNTERMODELS.md:27 | 4 | 4 (4/0/0) | PASS | PASS |
+| C12 | COUNTERMODELS.md:29 | 2 | 2 (2/0/0) | PASS | PASS |
+| C13 | COUNTERMODELS.md:39 | 2 | 2 (2/0/0) | PASS | PASS |
+| C14 | COUNTERMODELS.md:41 | 5 | 5 (5/0/0) | PASS | PASS |
+| C15 | COUNTERMODELS.md:43 | 2 | 2 (2/0/0) | PASS | PASS |
+| C16 | COUNTERMODELS.md:45 | 1 | 1 (1/0/0) | PASS | PASS |
+| C17 | COUNTERMODELS.md:47 | 5 | 5 (5/0/0) | PASS | PASS |
+| C18 | COUNTERMODELS.md:49 | 1 | 1 (1/0/0) | PASS | PASS |
+| C19 | COUNTERMODELS.md:60 | 1 | 1 (1/0/0) | PASS | PASS |
+| C20 | COUNTERMODELS.md:62 | 1 | 1 (1/0/0) | PASS | PASS |
+| C21 | COUNTERMODELS.md:64 | 1 | 1 (1/0/0) | PASS | PASS |
+| C22 | COUNTERMODELS.md:66 | 1 | 1 (1/0/0) | PASS | PASS |
+| C23 | COUNTERMODELS.md:68 | 22 | 22 (22/0/0) | PASS | PASS |
+| C24 | COUNTERMODELS.md:70 | 2 | 2 (2/0/0) | PASS | PASS |
+| C25 | COUNTERMODELS.md:72 | 2 | 2 (2/0/0) | PASS | PASS |
+| C26 | COUNTERMODELS.md:74 | 17 | 17 (17/0/0) | PASS | PASS |
+| C27 | COUNTERMODELS.md:76 | 5 | 5 (5/0/0) | PASS | PASS |
+| C28 | REFLEXIVE_TRANSITION.md:128 | 26 | 26 (26/0/0) | PASS | PASS |
+| C29 | COUNTERMODELS.md:84 | 4 | 4 (4/0/0) | PASS | PASS |
+| C30 | COUNTERMODELS.md:88 | 3 | 3 (3/0/0) | PASS | PASS |
+| C31 | COUNTERMODELS.md:92 | 7 | 7 (7/0/0) | PASS | PASS |
+| C32 | COUNTERMODELS.md:98 | 9 | 9 (9/0/0) | PASS | PASS |
+| C33 | COUNTERMODELS.md:102 | 4 | 4 (4/0/0) | PASS | PASS |
+| CE05-A | VALIDATION.md:113 | 7 | 7 (7/0/0) | PASS | PASS |
+| CE05-B | VALIDATION.md:114 | 3 | 3 (3/0/0) | PASS | PASS |
+| CE05-C | VALIDATION.md:115 | 5 | 5 (5/0/0) | PASS | PASS |
+| CE05-D | VALIDATION.md:116 | 4 | 4 (4/0/0) | PASS | PASS |
+| CE05-E | VALIDATION.md:117 | 2 | 2 (2/0/0) | PASS | PASS |

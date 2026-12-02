@@ -1,0 +1,400 @@
+[
+ {
+  "symbol": "GSF.Observation.T03_graph",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/rocq/Observation.v:11",
+  "direct": [],
+  "comment": [
+   "Core:49"
+  ]
+ },
+ {
+  "symbol": "GSF.Observation.T03_function",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/rocq/Observation.v:42",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "GSF.Observation.factor_necessary",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/rocq/Observation.v:34",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKII.Interpretations.ker",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/surk2/Interpretations.v:2",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKII.Interpretations.joint_kernel",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/surk2/Interpretations.v:18",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKII.Interpretations.joint_redundant",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/surk2/Interpretations.v:37",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKII.Interpretations.refines",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/surk2/Interpretations.v:3",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKII.Interpretations.stable_refinement",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/surk2/Interpretations.v:34",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKII.Interpretations.postprocess_loss",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/surk2/Interpretations.v:16",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKIV.Factor.tuple_kernel",
+  "mode": "decl",
+  "source": "SURK-IV-v1.0/formal/Factor.v:74",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKIV.Factor.tuple_exact_factor",
+  "mode": "decl",
+  "source": "SURK-IV-v1.0/formal/Factor.v:83",
+  "direct": [],
+  "comment": [
+   "ExactDynamics:18",
+   "GraphFactors:292"
+  ]
+ },
+ {
+  "symbol": "SURKIV.Factor.tuple_factor_unique",
+  "mode": "decl",
+  "source": "SURK-IV-v1.0/formal/Factor.v:118",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKIV.Factor.binary_exact_factor",
+  "mode": "decl",
+  "source": "SURK-IV-v1.0/formal/Factor.v:98",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKV.Futures.family_joint_queries",
+  "mode": "decl",
+  "source": "SURK-V-v1.0/formal/Futures.v:43",
+  "direct": [],
+  "comment": [
+   "Core:170"
+  ]
+ },
+ {
+  "symbol": "SURKV.Futures.family_future_equivalence",
+  "mode": "decl",
+  "source": "SURK-V-v1.0/formal/Futures.v:22",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKV.Certificates.minimum_cost_selection",
+  "mode": "decl",
+  "source": "SURK-V-v1.0/formal/Certificates.v:131",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKV.Certificates.finite_minimal_cover",
+  "mode": "decl",
+  "source": "SURK-V-v1.0/formal/Certificates.v:63",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURK.Reconstruction.unique_reconstruction",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/surk/Reconstruction.v:11",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURK.Reconstruction.witnessed_reconstruction",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/surk/Reconstruction.v:24",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURK.Reconstruction.invariant_value",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/surk/Reconstruction.v:31",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURK.Behavior.stable_sound",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/surk/Behavior.v:29",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURK.Behavior.equiv_step",
+  "mode": "decl",
+  "source": "SURK-III-v1.0/formal/surk/Behavior.v:27",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Dimension.fundamental_chord_basis",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Dimension.v:46",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Dimension.quotient_dimension",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Dimension.v:55",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Restriction.restriction_kernel_dimension",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Restriction.v:270",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Abelian.abelian_exact_iff_closed",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Abelian.v:68",
+  "direct": [],
+  "comment": [
+   "GraphFactors:477"
+  ]
+ },
+ {
+  "symbol": "SURKVI.Coordinates.chart_class",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Coordinates.v:75",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Coordinates.chart_onto",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Coordinates.v:130",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Coordinates.congruent",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Coordinates.v:45",
+  "direct": [
+   "GraphFactors:365"
+  ],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Coordinates.ring_theory",
+  "mode": "stdlib",
+  "source": "SURK-VI-v1.0/formal/Coordinates.v:9",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Forest.scan",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Forest.v:38",
+  "direct": [
+   "GraphFactors:372"
+  ],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Forest.scan_spans",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Forest.v:55",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Forest.same_component",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Forest.v:84",
+  "direct": [],
+  "comment": [
+   "GraphFactors:378"
+  ]
+ },
+ {
+  "symbol": "SURKVI.Forest.scan_counts",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Forest.v:117",
+  "direct": [],
+  "comment": [
+   "GraphFactors:313",
+   "GraphFactors:378"
+  ]
+ },
+ {
+  "symbol": "SURKVI.Forest.beta",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Forest.v:138",
+  "direct": [
+   "GraphFactors:309",
+   "GraphFactors:374"
+  ],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Forest.cycle_dimension_count",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Forest.v:140",
+  "direct": [],
+  "comment": [
+   "GraphFactors:313",
+   "GraphFactors:378"
+  ]
+ },
+ {
+  "symbol": "SURKVI.Forest.chords",
+  "mode": "field",
+  "source": "SURK-VI-v1.0/formal/Forest.v:26",
+  "direct": [
+   "GraphFactors:431"
+  ],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Forest.trees",
+  "mode": "field",
+  "source": "SURK-VI-v1.0/formal/Forest.v:26",
+  "direct": [
+   "GraphFactors:436",
+   "GraphFactors:464"
+  ],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.ForestWalk.spans_return_route",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/ForestWalk.v:39",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVI.Walks.route",
+  "mode": "decl",
+  "source": "SURK-VI-v1.0/formal/Walks.v:9",
+  "direct": [
+   "GraphFactors:417",
+   "GraphFactors:435"
+  ],
+  "comment": [
+   "GraphFactors:228"
+  ]
+ },
+ {
+  "symbol": "SURKVII.C02.c02_event_with_lpo",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/C02.v:38",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVII.C02.c02_original_iff_lpo",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/C02.v:42",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVII.Jump.jump_strict_independent",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/Jump.v:244",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVII.Machine.haltset_not_decidable",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/Machine.v:80",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVII.Resources.parity_tree_spec",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/Resources.v:47",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVII.Resources.parity_lower",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/Resources.v:57",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVII.Resources.c08_finite_queries",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/Resources.v:211",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVII.Levels.t01_full",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/Levels.v:157",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVII.Levels.t01_chain",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/Levels.v:184",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVII.Levels.t01_stable",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/Levels.v:151",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVII.Levels.t02_compact",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/Levels.v:274",
+  "direct": [],
+  "comment": []
+ },
+ {
+  "symbol": "SURKVII.Levels.t02_countable",
+  "mode": "decl",
+  "source": "SURK-VII-v1.0/formal/Levels.v:293",
+  "direct": [],
+  "comment": []
+ }
+]
