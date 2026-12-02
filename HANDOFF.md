@@ -9,7 +9,8 @@
 
 **Machine state:**
 - 9d4f5ce: run 46957039161, 33/33, commit-back 1a7c844.
-- 9573337: run 46958135479, draft-elaboration 33/33 PASS, evidence job running when this entry was written; commit-back expected at `evidence/ci/9573337/`.
+- 9573337: run 46958135479 / verify 46958135571, 33/33, 1858 constants, failures [], commit-back fa77263. Universe audit: 5 entailed / 62 strict generalizations / 0 hidden strengthening.
+- The doc-only follow-up commits re-run CI; their commit-backs are expected under `evidence/ci/<sha7>/`.
 
 **Next, in order:**
 1. RV-PD-03 reuse content contracts (O-REUSE).

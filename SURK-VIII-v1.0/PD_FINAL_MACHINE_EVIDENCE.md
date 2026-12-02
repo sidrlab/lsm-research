@@ -39,7 +39,7 @@ Artifact digests are from `evidence/ci/710e2f4/digests.txt`. Each API digest equ
 | 5f8aa07 | 46932828227 | 46932828237 | `draft-elaboration` **PASS** 33/33, including `C31_T38_composition_instance`, `C17_T21_instance`, `T11_separations` and the T17_depth change. The evidence job **completed later** and committed back as 486b452 (`evidence/ci/5f8aa07/`). Diagnostic artifact 15635565470 (sha256:995ab53b…); verify artifact 15636045047 (sha256:80defe24…; not in the commit-back, recorded in PD_FINAL_R1_RESPONSE §0). |
 | 5a6c442 | 46934062881 | 46934062820 | PASS 33/33; commit-back c0864b7: 1846 constants, holes 708/286/852, sha256 good 3909, cur-diag artifact 15635618879 |
 | 9d4f5ce (R1) | 46957039161 | 46957039193 | PASS 33/33; commit-back 1a7c844: 1857 constants, holes 710/288/859, sha256 good 3934 (f94f419d…), failures []; first run with the global universe graph and `universe-audit.json`; cur-diag artifact 15647022521, cur-ver 15646754547 |
-| 9573337 (R1) | see HANDOFF | — | EdgePackets constructive fix; universe-audit parser fix |
+| 9573337 (R1) | 46958135479 | 46958135571 | PASS 33/33; 1858 constants; holes 711/288/859; sha256 good 3936; commit-back fa77263; EdgePackets constructive fix verified in the elaborated type |
 
 ## 4. Contracts checked per run (`tools/ci-evidence.mjs`)
 

@@ -107,7 +107,7 @@ Hidden strengthening (a constraint added and not entailed): **0**, including all
 | commit | elaboration run | verify run | result |
 |---|---|---|---|
 | 9d4f5ce | 46957039161 (draft-elaboration 19:53–19:55, evidence 19:55–19:57) | 46957039193 | 33/33 PASS; 1857 constants; failures [] ; commit-back 1a7c844 `evidence/ci/9d4f5ce/` (cur-diag artifact 15647022521, cur-ver 15646754547) |
-| 9573337 | see HANDOFF | — | EdgePackets fix, parser fix |
+| 9573337 | 46958135479, verify 46958135571 | 33/33; 1858 constants (+`T38_packet_exists_necessary`); holes 711/288/859; sha256 good 3936 (d058eef7…); failures []; universe audit unchanged (5/62/76/1; 0 hidden; graph 5398/0 unparsed); elaborated type of `T38_packet_exists` carries the `∀P, P∨¬P` binder | fa77263 | diag 15648031021; corpus 15646769765 |
 
 The evidence-pipeline "blockage" reported in PD_FINAL_MACHINE_EVIDENCE §8.0 resolved itself. 5f8aa07 → 486b452, 5a6c442 → c0864b7 and 9d4f5ce → 1a7c844 all committed back.
 
@@ -127,7 +127,7 @@ The evidence-pipeline "blockage" reported in PD_FINAL_MACHINE_EVIDENCE §8.0 res
 | RV-PD-02 | partial (ChainFactor, EdgePackets, Dual done; rest open) |
 | RV-PD-03/04/05 | open |
 | RV-PD-06–09 | universe flaw resolved; one-snapshot regeneration open |
-| 33/33 elaborate | yes at 9d4f5ce (9573337 pending in CI) |
+| 33/33 elaborate | yes at 9d4f5ce and 9573337 |
 | corpus preserved; frozen theory unchanged | yes |
 | E1/E2/E3/O-REUSE/O-GRAPH closed on evidence | **no** (E3 re-opened, O-REUSE open) |
 

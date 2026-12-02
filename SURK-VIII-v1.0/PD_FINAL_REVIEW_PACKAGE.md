@@ -28,7 +28,7 @@ This package is self-contained for the verified parts. It lists the exact object
 | 5f8aa07 | 46932828227 / 46932828237 | 33/33 | 486b452 | diag 15635565470 (sha256:995ab53b…4416d); corpus 15636045047 (sha256:80defe24…6ac1) |
 | 5a6c442 | 46934062881 / 46934062820 | 33/33; 1846 constants | c0864b7 | diag 15635618879 |
 | 9d4f5ce | 46957039161 / 46957039193 | 33/33; 1857 constants; holes 710/288/859; sha256 good 3934 (f94f419d…); failures [] | 1a7c844 | diag 15647022521; corpus 15646754547 |
-| 9573337 | see HANDOFF | pending at writing | — | — |
+| 9573337 | 46958135479 / 46958135571 | 33/33; 1858 constants (+`T38_packet_exists_necessary`); holes 711/288/859; sha256 good 3936 (d058eef7…); failures []; universe audit unchanged (5/62/76/1; 0 hidden; graph 5398/0 unparsed); elaborated type of `T38_packet_exists` carries the `∀P, P∨¬P` binder | fa77263 | diag 15648031021; corpus 15646769765 |
 
 ## 4. Verified arguments (hand proofs of statement truth; not kernel proofs)
 
