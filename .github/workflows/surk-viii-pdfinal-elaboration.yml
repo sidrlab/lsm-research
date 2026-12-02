@@ -1,0 +1,72 @@
+name: SURK-VIII PD-FINAL isolated elaboration (diagnostic only)
+# Session-branch copy of the diagnostics/surk-viii-elaboration job (e9fff2d).
+# Elaborates the 33 templates of THIS commit outside every _CoqProject.
+# Produces typing evidence only: admitted draft types are NOT proofs.
+on:
+  push:
+    branches:
+      - arena/4dfbe877-lsm-research
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  draft-elaboration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Preservation and blob reconciliation
+        shell: bash
+        run: |
+          set -euo pipefail
+          artifacts="$RUNNER_TEMP/draft-elaboration"
+          mkdir -p "$artifacts"
+          chmod 0777 "$artifacts"
+          protected=e50316ac87f0ae76c7fa4695bbc3b7faacf8e879
+          frozen=590bb0a94ff5c229951c226dfa107bc867215564
+          {
+            echo "head=$GITHUB_SHA"
+            git merge-base --is-ancestor "$protected" HEAD && echo "protected_ancestor=yes"
+            git merge-base --is-ancestor "$frozen" HEAD && echo "frozen_ancestor=yes"
+            git diff --quiet "$protected" HEAD -- '*.v' '*_CoqProject' \
+              && echo "protected_formal_sources=IDENTICAL" \
+              || { echo "protected_formal_sources=CHANGED"; exit 1; }
+            git diff --quiet "$frozen" HEAD -- SURK-VIII-v1.0/FOUNDATIONS.md \
+              SURK-VIII-v1.0/COUNTERMODELS.md SURK-VIII-v1.0/LSM-N01.md SURK-VIII-v1.0/LSM-N04.md \
+              && echo "frozen_author_theory=IDENTICAL" \
+              || { echo "frozen_author_theory=CHANGED"; exit 1; }
+          } | tee "$artifacts/preservation.txt"
+          git ls-tree -r HEAD -- SURK-VIII-v1.0/drafts | awk '$4 ~ /\.v\.in$/ {print $3"\t"$4}' > "$artifacts/draft-blobs.tsv"
+          git ls-tree -r "$protected" | awk '$4 ~ /(\.v|_CoqProject)$/ {print $3"\t"$4}' | sort -k2 > "$artifacts/protected-blobs-ref.tsv"
+          git ls-tree -r HEAD | awk '$4 ~ /(\.v|_CoqProject)$/ {print $3"\t"$4}' | sort -k2 > "$artifacts/protected-blobs-head.tsv"
+          cmp "$artifacts/protected-blobs-ref.tsv" "$artifacts/protected-blobs-head.tsv"
+          wc -l "$artifacts"/*.tsv
+      - name: Rocq 9.3.0 isolated draft diagnostics
+        shell: bash
+        run: |
+          set -euo pipefail
+          artifacts="$RUNNER_TEMP/draft-elaboration"
+          docker run --rm \
+            --volume "$GITHUB_WORKSPACE:/src:ro" \
+            --volume "$artifacts:/artifacts" \
+            --env GITHUB_SHA \
+            rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
+            bash /src/diagnostics/surk-viii-elaboration.sh 2>&1 | tee "$artifacts/run.log"
+      - name: Archive checksums
+        if: always()
+        shell: bash
+        run: |
+          cd "$RUNNER_TEMP/draft-elaboration"
+          find . -type f ! -name SHA256SUMS -print0 | sort -z | xargs -0 sha256sum > SHA256SUMS
+          wc -l SHA256SUMS
+          sha256sum SHA256SUMS
+      - name: Publish diagnostic logs (never proof certificates)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: surk-viii-pdfinal-elaboration-diagnostics
+          path: ${{ runner.temp }}/draft-elaboration
+          if-no-files-found: error
