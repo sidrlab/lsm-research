@@ -86,3 +86,7 @@ PD-34/35 signature diagnostics PASS. Actual C23/C26 graph models added in ModelB
 
 ## PD-37 delta (OPEN)
 PD-36 diagnostic 46792253020 PASS (33/33, 1397 constants, 738 closed-reported, 659 open). See [PD-37](PROOF_DESIGN_CHECKPOINT_37.md) for concrete rank/cycle reasoning and candidate extensional belief/post/certificate signatures in ExactDynamics. New draft requires isolated diagnostic. Finite canonical belief carrier, exact game and actual C23/C26 instantiation, VI weight classes, O-REUSE, E2/E3 and 72-ID audit remain OPEN. No mechanization or author gate opened.
+
+
+## PD-38 delta (OPEN)
+Finite canonical mask carrier, exact finite post/next candidate signatures and actual q23/q26 identity/certificate instantiation added; see [PD-38](PROOF_DESIGN_CHECKPOINT_38.md). Prior CI in progress at inspection. New exact snapshot CI required. Game/trace/weight-class bridge, O-ELAB/O-REUSE and full clause audit remain OPEN. No mechanization.

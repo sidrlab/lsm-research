@@ -1,6 +1,6 @@
 # Isolated SURK-VIII diagnostic elaboration and signature queries
 
-Design snapshot: fe7f0fe184fb7d56653f070ad2e48f805966ca52. Rocq 9.3.0 / Stdlib 9.2.0 / OCaml 5.4.1.
+Design snapshot: 6499a5a0fdd2bf5a6c06f26ed22d5cf40f20956c. Rocq 9.3.0 / Stdlib 9.2.0 / OCaml 5.4.1.
 Prior exact PD-32 run 46787639851: 33/33 elaborated with holes.
 
 The branch is diagnostic only and must not be merged. Compile baseline 81 registered modules, then temporary copies of 33 templates. On successful elaboration, discover constant declarations using .glob header digest, byte offsets, source spelling and scopes (same core test as registered verifier). Query Check @qualified_name with universe/implicit printing, Print Assumptions and Print Module. Artifacts contain indexed raw outputs, .glob, query script, inventory and context status. Missing queries or output fail the diagnostic. Closed-reported counts are not verified theorem counts; admitted holes are expected and must be classified independently. Source completeness (including unusual declaration kinds and all author IDs) needs separate reconciliation. No proof certificates generated, no registration, no changes to the accepted workflow. E2/E3 and O-ELAB remain OPEN until actual query outputs and premise review.
@@ -12,3 +12,5 @@ PD-35 adds candidate family-level T25/T29 signatures and removes duplicate Choic
 PD-36 actual C23/C26 graph models in ModelBridges. Exact-snapshot elaboration required; no proof closure.
 
 PD-37: exact PD-36 diagnostic PASS; candidate extensional belief bridge in ExactDynamics. Re-elaborate exact snapshot; no proof closure.
+
+PD-38: finite canonical masks and actual identity-factor interfaces; exact elaboration required.
