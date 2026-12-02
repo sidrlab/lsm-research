@@ -1,10 +1,13 @@
 (* UNVERIFIED. T32/T35 actual vertex quotient, fixed edge identifiers.
    Relation and transition stability local on each permitted generator.
    Explicit finite enumerations; use pointwise coefficient equality. *)
-From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
-Require Import Linear.
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia Ring Logic.Eqdep_dec Vectors.Fin.
+From SURKVI Require Forest Walks ForestWalk Coordinates Dimension Abelian.
+Require Import Linear ExactDynamics Games.
 Import ListNotations VIII_Linear.
 Module VIII_GraphFactors.
+Module FB := VIII_FiniteBeliefs.
+Module FT := VIII_FiniteTrace.
 Section Finite.
 Context {V E P Act Obs Meta:Type}.
 Variable eqV:forall x y:V,{x=y}+{x<>y}.
@@ -194,10 +197,436 @@ Theorem retained_weight_iso (finite:FiniteStructure) X:allowed X->
    directly; no double-negation elimination is required. *)
 Admitted.
 
+
+(* PD-44: actual represented quotient, no ambient extra states. The
+   equality of dependent pairs uses UIP_dec from eqV, never global PI. *)
+Lemma quotient_idempotent (X:list P) (v:V):
+ quotient X (quotient X v)=quotient X v.
+Admitted.
+Definition QCarrier (X:list P) := {v:V | quotient X v=v}.
+Definition qmap (X:list P)(v:V):QCarrier X :=
+ exist _ (quotient X v) (quotient_idempotent X v).
+Definition qrepr (X:list P)(t:QCarrier X):V := proj1_sig t.
+Lemma qmap_fiber (X:list P) (u v:V):
+ qmap X u=qmap X v <-> quotient X u=quotient X v.
+(* Forward by proj1_sig; reverse by decidable UIP for V. *)
+Admitted.
+Lemma qmap_section (X:list P)(t:QCarrier X):qmap X(qrepr X t)=t.
+Admitted.
+Definition qdec (X:list P):forall u v:QCarrier X,{u=v}+{u<>v}.
+(* Compare projections using eqV; use UIP_dec in the positive branch. *)
+Admitted.
+Definition qenum X := nodup(qdec X)(map(qmap X)vs).
+Lemma qenum_cover (X:list P):forall t:QCarrier X,In t(qenum X).
+Admitted.
+Lemma qenum_nodup (X:list P):NoDup(qenum X).
+Admitted.
+Lemma qenum_count (X:list P):length(qenum X)=length(nodup eqV(map(quotient X)vs)).
+Admitted.
+Definition qrel (X:list P)(ys:list(QCarrier X)):Prop :=
+ exists xs,Rel xs /\ map(qmap X)xs=ys.
+Definition qmeta (X:list P)(t:QCarrier X):Meta := meta(qrepr X t).
+Definition qenabled (X:list P)(t:QCarrier X)(a:Act):Prop :=
+ exists v,qmap X v=t /\ enabled v a.
+Definition qstep (X:list P)(t:QCarrier X)(a:Act)(z:Obs)(u:QCarrier X):Prop :=
+ exists v w,qmap X v=t /\ step v a z w /\ qmap X w=u.
+Lemma quotient_local_semantics (profile:LocalStructure) (X:list P):allowed X->
+ (forall xs,Rel xs<->qrel X(map(qmap X)xs)) /\
+ (forall v,qmeta X(qmap X v)=meta v) /\
+ (forall v a,enabled v a<->qenabled X(qmap X v)a) /\
+ (forall v a z t,qstep X(qmap X v)a z t<->
+    exists w,step v a z w /\ qmap X w=t).
+(* Use saturation_generated/stability_generated and qmap_fiber;
+   apply SURKIV.Factor.tuple_exact_factor to arbitrary relation arity.
+   Raw labelled steps, not just enabled ones, are reflected. *)
+Admitted.
+
+(* Incidence-of-partitions alternative to arbitrary scalar Gaussian
+   elimination. A vertex v is an edge from its G component to its
+   H_X block; parallel edges are retained. A cycle's old boundary
+   is a balanced flow on this auxiliary bipartite multigraph. *)
+Definition partition_vertices := (V+V)%type.
+Definition partition_src (v:V):partition_vertices := inl(comp v).
+Definition partition_dst (X:list P)(v:V):partition_vertices := inr(quotient X v).
+Definition partition_enum X : list partition_vertices :=
+ map (@inl V V) base_components ++ map (@inr V V)(nodup eqV(map(quotient X)vs)).
+Definition partition_eqdec (dec:forall x y:V,{x=y}+{x<>y}) :
+ forall a b:partition_vertices,{a=b}+{a<>b}.
+Admitted.
+Definition partition_beta X :=
+ @SURKVI.Forest.beta V partition_vertices (partition_eqdec eqV) partition_src
+ (partition_dst X)(partition_enum X)vs.
+Lemma partition_beta_defect (finite:FiniteStructure) X:allowed X->
+ partition_beta X+rL X=rH X.
+(* Forest.scan_counts/cycle_dimension_count on the auxiliary graph.
+   Its components correspond bijectively to components of q_X G;
+   count both sorts, including isolated original vertices. *)
+Admitted.
+Lemma partition_boundary_balance (finite:FiniteStructure) X (c:coeff):allowed X->
+ cycles(quotient X)c ->
+ (forall b,In b base_components ->
+   fold_right(fun v s=>fadd K(boundary(fun x=>x)c v)s)(f0 K)
+     (filter(fun v=>if eqV(comp v)b then true else false)vs)=f0 K) /\
+ (forall b,In b(nodup eqV(map(quotient X)vs))->
+   fold_right(fun v s=>fadd K(boundary(fun x=>x)c v)s)(f0 K)
+     (filter(fun v=>if eqV(quotient X v)b then true else false)vs)=f0 K).
+(* First sum cancels every original edge inside its component;
+   second sum is exactly the quotient boundary at b. *)
+Admitted.
+Lemma cycle_exact_of_zero_partition (finite:FiniteStructure) X:allowed X->
+ partition_beta X=0 -> cycles_exact X.
+(* Forest leaf elimination for balanced boundary flow on vertex IDs;
+   reverse inclusion is summation of original boundary over a fiber.
+   No informative equality of coefficients or scalar zero needed. *)
+Admitted.
+Lemma partition_cycle_obstruction (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X->0<partition_beta X->
+ exists c:coeff,cycles(quotient X)c /\
+ exists v,boundary(fun x=>x)c v<>f0 K.
+(* Pick a chord and forest return route in partition graph, build
+   signed unit flow b on original vertex IDs, balance each block.
+   Route b to a root in each original G component: for v != root
+   add b(v) times a signed root->v path. Every path uses actual
+   retained edge IDs (eqE); divergence at v is b(v), at root it
+   is minus the sum of the other b(v), hence b(root). At least one
+   chord coefficient of b is 1. Quotient divergence is zero.
+   No arbitrary basis selection or decidable field equality. *)
+Admitted.
+Theorem cycle_rank_indexed (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X->
+ (cycles_exact X<->rH X=rL X).
+(* partition_beta_defect + cycle_exact_of_zero_partition +
+   partition_cycle_obstruction; rank arithmetic in nat. *)
+Admitted.
+
+(* VI adapter on the same IDs and same orientation. No identification
+   of chains with cochains; a pairing represents the dual class. *)
+Definition vi_minus (a b:F K):F K := fadd K a(fneg K b).
+Lemma vi_ring : ring_theory (f0 K)(f1 K)(fadd K)(fmul K)
+ vi_minus (fneg K) (@eq (F K)).
+(* Derive right identities, inverse, zero multiplication and
+   right distributivity from Field; subtraction is a+(-b). *)
+Admitted.
+Definition vi_src (f:V->V)(e:E):V := f(fst(ends e)).
+Definition vi_dst (f:V->V)(e:E):V := f(snd(ends e)).
+Definition vi_congruent (f:V->V)(w u:coeff):Prop :=
+ @SURKVI.Coordinates.congruent E V (F K) (vi_src f)(vi_dst f) vi_minus es w u.
+Lemma vi_weight_class_exact (finite:FiniteStructure) f w u:
+ weight_eq f w u<->vi_congruent f w u.
+(* VI uses membership In e es, GF forall e; use fs_edges_all.
+   Confirm gradient orientation dst-src on the identical edge ID. *)
+Admitted.
+Definition vi_scan (f:V->V)(vertices:list V) :=
+ @SURKVI.Forest.scan E V eqV (vi_src f)(vi_dst f) vertices es.
+Definition vi_beta (f:V->V)(vertices:list V):nat :=
+ @SURKVI.Forest.beta E V eqV (vi_src f)(vi_dst f) vertices es.
+Lemma vi_beta_change (finite:FiniteStructure) X:allowed X->
+ vi_beta(quotient X)(nodup eqV(map(quotient X)vs))+rL X=
+ vi_beta(fun x=>x)vs+rH X.
+(* Forest.same_component + scan_counts + cycle_dimension_count;
+   use actual represented vertices for both counts. *)
+Admitted.
+Definition EdgeIndex := Fin.t(length es).
+Definition edge_at (i:EdgeIndex):E.
+(* Structural nth on a bounded index. Empty es has no index. *)
+Admitted.
+Definition edge_index (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d})(e:E):EdgeIndex.
+(* Finite search using eqE and fs_edges_all; no choice from Prop. *)
+Admitted.
+Lemma edge_index_section (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}) e:
+ edge_at(edge_index finite eqE e)=e.
+Admitted.
+Lemma edge_index_retraction (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}) i:
+ edge_index finite eqE(edge_at i)=i.
+(* Use NoDup es, bounded-index equality, not function extensionality. *)
+Admitted.
+Definition coeff_index (c:coeff)(i:EdgeIndex):F K := c(edge_at i).
+Definition coeff_unindex (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d})(c:EdgeIndex->F K):coeff :=
+ fun e=>c(edge_index finite eqE e).
+Lemma coeff_index_inverse (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}):
+ (forall c e,coeff_unindex finite eqE(coeff_index c)e=c e) /\
+ (forall c i,coeff_index(coeff_unindex finite eqE c)i=c i).
+Admitted.
+Fixpoint route_chain (eqE:forall e d:E,{e=d}+{e<>d})
+ (w:list(E*bool))(e:E):F K :=
+ match w with
+ | []=>f0 K
+ | (d,b)::tail=>fadd K
+   (if eqE d e then if b then f1 K else fneg K(f1 K) else f0 K)
+   (route_chain eqE tail e)
+ end.
+Lemma route_boundary (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}) f x w y:
+ @SURKVI.Walks.route E V (vi_src f)(vi_dst f)es x w y->
+ forall v,boundary f(route_chain eqE w)v=
+ fadd K (if eqV y v then f1 K else f0 K)
+        (fneg K(if eqV x v then f1 K else f0 K)).
+(* Induct on signed route, telescope intermediate vertices; account
+   for repeated edges and loops. No field equality decision. *)
+Admitted.
+Lemma route_pairing (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}) (w:list(E*bool))(u:coeff):
+ (forall eb,In eb w->In(fst eb)es)->
+ pairing u(route_chain eqE w)=
+ fold_right(fun eb s=>fadd K(if snd eb then u(fst eb) else fneg K(u(fst eb)))s)(f0 K)w.
+Admitted.
+Definition vi_chords (f:V->V)(vertices:list V):list E :=
+ SURKVI.Forest.chords(vi_scan f vertices).
+Definition fundamental_chain_for
+ (eqE:forall e d:E,{e=d}+{e<>d}) f vertices d (c:coeff):Prop :=
+ exists w:list(E*bool),
+ @SURKVI.Walks.route E V (vi_src f)(vi_dst f)
+ (SURKVI.Forest.trees(vi_scan f vertices))(vi_dst f d)w(vi_src f d) /\
+ forall e,c e=route_chain eqE ((d,true)::w)e.
+Lemma fundamental_chain_exists (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}) f vertices d:
+ In d(vi_chords f vertices)->
+ exists c:coeff,fundamental_chain_for eqE f vertices d c /\ cycles f c /\
+ forall e,In e(vi_chords f vertices)->c e=(if eqE d e then f1 K else f0 K).
+(* VI.scan_spans/spans_return_route; chord occurs only in the leading
+   forward step, since NoDup support separates tree and chord IDs. *)
+Admitted.
+Theorem cycle_chord_coordinates (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}) f vertices:
+ exists basis:list(E*coeff),
+ map fst basis=vi_chords f vertices /\
+ (forall dc,In dc basis->fundamental_chain_for eqE f vertices(fst dc)(snd dc) /\
+    cycles f(snd dc) /\
+    forall e,In e(vi_chords f vertices)->
+       snd dc e=(if eqE(fst dc)e then f1 K else f0 K)) /\
+ (forall c:coeff,cycles f c<->
+    forall e,c e=fold_right(fun dc s=>fadd K(fmul K(c(fst dc))(snd dc e))s)(f0 K)basis).
+(* Build the finite list existentially in Prop, not by extracting
+   a route function from Prop. Subtract chord coordinates: the
+   residual is supported on the VI forest and is a cycle, so zero
+   by leaf elimination. This gives explicit independent spanning
+   chains and does not identify the cochain quotient with chains. *)
+Admitted.
+Definition vi_chart (f:V->V)(vertices:list V)(w:coeff):coeff :=
+ SURKVI.Coordinates.chart eqV (vi_src f)(vi_dst f)(f0 K)(fadd K)vi_minus
+ (SURKVI.Forest.trees(vi_scan f vertices))w.
+Lemma vi_chart_pairing (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}) f vertices d w c:
+ In d(vi_chords f vertices)->fundamental_chain_for eqE f vertices d c->
+ vi_chart f vertices w d=pairing w c.
+(* VI.chart_spec/fundamental_cycle_sum; orientation is d forward
+   followed by a forest path from dst d to src d. *)
+Admitted.
+Theorem vi_pairing_indexed (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}) f w u:
+ vi_congruent f w u<->forall c,cycles f c->pairing w c=pairing u c.
+(* Forward: summation by parts. Reverse: map every VI signed
+   closed route to coefficient counts by eqE, telescope boundary,
+   apply Abelian.abelian_exact_iff_closed to w-u. No need to assume
+   every cycle is itself a single closed walk. *)
+Admitted.
+Theorem vi_weight_iso_indexed (finite:FiniteStructure)
+ (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X->
+ (weight_pull_injective X<->cycles_exact X).
+(* Use vi_pairing_indexed in both profiles. Converse by indicator
+   potential at each old vertex; no excluded middle on field. *)
+Admitted.
+
+Section GeneralContract.
+Variable acts:list Act.
+Variable labels:list Obs.
+Variable enabledb:V->Act->bool.
+Variable stepb:V->Act->Obs->V->bool.
+Variable hm:Meta->bool.
+Variables gm sm pm:Meta->Act->bool.
+Context {Term Cert:Type}.
+Variable terminal:Meta->Term.
+Definition PublicHist := list(Act*Obs).
+Variable acceptm:Meta->PublicHist->Act->Cert->Prop.
+(* Informative finite profile is explicit, as in author section 11.
+   For collective H/Good or arbitrary acceptance predicates the
+   additional reflection condition must be independently proved. *)
+Record OperationalProfile : Prop := {
+ op_act_cover:forall a,In a acts;
+ op_label_cover:forall z,In z labels;
+ op_enabled:forall v a,enabledb v a=true<->enabled v a;
+ op_step:forall v a z w,stepb v a z w=true<->step v a z w;
+ op_progress_safe:forall m a,pm m a=true->sm m a=true
+}.
+Definition B1 := FB.Mask(length vs).
+Definition B2 (X:list P) := FB.Mask(length(qenum X)).
+Definition pushB X := @FB.push V (QCarrier X) vs (qenum X)(qdec X)(qmap X).
+Definition postB1 := @FB.post V Act Obs vs enabledb stepb.
+Definition postB2 X := @FB.postq V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb.
+Definition nextB1 := @FB.next V Act Obs vs enabledb stepb.
+Definition nextB2 X := @FB.nextq V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb.
+Definition commonB1 := @FB.common V Act vs enabledb.
+Definition commonB2 X := @FB.commonq V (QCarrier X) Act vs (qenum X)(qdec X)(qmap X) enabledb.
+Definition traceB1 := @FT.trace1 V Act Obs vs enabledb stepb.
+Definition traceB2 X := @FT.trace2 V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb.
+Definition H1 (D:B1):Prop := FB.nonempty vs D /\
+ forall v,In v(FB.members vs D)->hm(meta v)=true.
+Definition H2 X (D:B2 X):Prop := FB.nonempty(qenum X)D /\
+ forall t,In t(FB.members(qenum X)D)->hm(qmeta X t)=true.
+Definition eligibility1 (p:Meta->Act->bool)(D:B1)(a:Act):Prop :=
+ commonB1 D a /\ forall v,In v(FB.members vs D)->p(meta v)a=true.
+Definition eligibility2 X (p:Meta->Act->bool)(D:B2 X)(a:Act):Prop :=
+ commonB2 X D a /\ forall t,In t(FB.members(qenum X)D)->p(qmeta X t)a=true.
+Definition good1 := eligibility1 gm.
+Definition good2 X := eligibility2 X gm.
+Definition safe1 := eligibility1 sm.
+Definition safe2 X := eligibility2 X sm.
+Definition progress1 := eligibility1 pm.
+Definition progress2 X := eligibility2 X pm.
+Definition accept1 (h:PublicHist)(D:B1)(a:Act)(c:Cert):Prop :=
+ FB.nonempty vs D /\ forall v,In v(FB.members vs D)->acceptm(meta v)h a c.
+Definition accept2 X (h:PublicHist)(D:B2 X)(a:Act)(c:Cert):Prop :=
+ FB.nonempty(qenum X)D /\ forall t,In t(FB.members(qenum X)D)->acceptm(qmeta X t)h a c.
+Lemma finite_local_bridge (local:LocalStructure)(op:OperationalProfile) X:allowed X->
+ @FB.range_exact V (QCarrier X) vs (qenum X)(qmap X) /\
+ @FB.local_exact V (QCarrier X) Act Obs vs (qdec X)(qmap X) enabledb stepb.
+(* Actual target mask enumeration, reflection of source Booleans,
+   quotient_local_semantics and every-target coverage. *)
+Admitted.
+Lemma finite_metadata_bridge (local:LocalStructure)(op:OperationalProfile) X:allowed X->
+ (forall D,H1 D<->H2 X(pushB X D)) /\
+ (forall p D a,eligibility1 p D a<->eligibility2 X p(pushB X D)a) /\
+ (forall h D a c,accept1 h D a c<->accept2 X h(pushB X D)a c) /\
+ (forall v,terminal(meta v)=terminal(qmeta X(qmap X v))).
+(* Apply FB.push_exact and image metadata constancy. Local certificate
+   payload may depend on arbitrary public history, not hidden v. *)
+Admitted.
+Definition game_profile1 (op:OperationalProfile) : @VIII_Games.FiniteGameProfile B1 Act
+ (FB.masks(length vs)) acts H1 safe1 progress1 nextB1.
+(* Decide finite universal bool conditions and next by enumerating
+   labels, compare computed masks. Empty post excluded. *)
+Admitted.
+Definition game_profile2 (op:OperationalProfile) X :
+ @VIII_Games.FiniteGameProfile (B2 X) Act (FB.masks(length(qenum X))) acts
+ (H2 X)(safe2 X)(progress2 X)(nextB2 X).
+Admitted.
+Definition horizon1 := @VIII_Games.R1 B1 Act H1 good1 nextB1.
+Definition horizon2 X := @VIII_Games.R2 (B2 X) Act (H2 X)(good2 X)(nextB2 X).
+Definition win1 := @VIII_Games.buchi_win B1 Act H1 safe1 progress1 nextB1.
+Definition win2 X := @VIII_Games.buchi_win (B2 X) Act (H2 X)(safe2 X)(progress2 X)(nextB2 X).
+(* Protocol semantics with explicit normalized public history. The
+   certificate payload is not a hidden input to the transition. *)
+Fixpoint protocol_run {B C:Type}
+ (live:B->Prop)(eligible:B->Act->Prop)
+ (accept:PublicHist->B->Act->C->Prop)(post:B->Act->Obs->B)
+ (h:PublicHist)(D:B)(tr:list((Act*Obs)*C))(E:B):Prop :=
+ match tr with
+ | []=>live D /\ D=E
+ | ((a,z),c)::tail=>live D /\ eligible D a /\ accept h D a c /\
+   protocol_run live eligible accept post (h++[(a,z)]) (post D a z) tail E
+ end.
+Definition cert_trace1 := @protocol_run B1 Cert (FB.nonempty vs) commonB1 accept1 postB1.
+Definition cert_trace2 X := @protocol_run (B2 X) Cert (FB.nonempty(qenum X))
+ (commonB2 X)(accept2 X)(postB2 X).
+Lemma local_cert_trace_generated (local:LocalStructure)(op:OperationalProfile) X:
+ allowed X->forall h D tr E,cert_trace2 X h(pushB X D)tr E<->
+ exists D',cert_trace1 h D tr D' /\ pushB X D'=E.
+(* Induct on tr; at each step commute post, reflect eligibility and
+   acceptance, preserve nonempty and the same normalized history. *)
+Admitted.
+Definition semantic_factor X : Prop :=
+ (forall xs,Rel xs<->qrel X(map(qmap X)xs)) /\
+ (forall v,qmeta X(qmap X v)=meta v) /\
+ (forall v a,enabled v a<->qenabled X(qmap X v)a) /\
+ (forall v a z t,qstep X(qmap X v)a z t<->exists w,step v a z w /\ qmap X w=t) /\
+ (forall E,exists D,pushB X D=E) /\
+ (forall D a z,pushB X(postB1 D a z)=postB2 X(pushB X D)a z) /\
+ (forall D a E,nextB2 X(pushB X D)a E<->exists D',nextB1 D a D' /\ pushB X D'=E) /\
+ (forall D h E,traceB2 X(pushB X D)h E<->exists D',traceB1 D h D' /\ pushB X D'=E) /\
+ (forall D,H1 D<->H2 X(pushB X D)) /\
+ (forall D a,good1 D a<->good2 X(pushB X D)a) /\
+ (forall D a,safe1 D a<->safe2 X(pushB X D)a) /\
+ (forall D a,progress1 D a<->progress2 X(pushB X D)a) /\
+ (forall v,terminal(meta v)=terminal(qmeta X(qmap X v))) /\
+ (forall h D a c,accept1 h D a c<->accept2 X h(pushB X D)a c) /\
+ (forall h D tr E,cert_trace2 X h(pushB X D)tr E<->
+   exists D',cert_trace1 h D tr D' /\ pushB X D'=E) /\
+ (forall k D,horizon1 k D<->horizon2 X k(pushB X D)) /\
+ (forall D,win1 D<->win2 X(pushB X D)).
+Theorem semantic_factor_generated (local:LocalStructure)(op:OperationalProfile) X:
+ allowed X->semantic_factor X.
+(* quotient_local_semantics; FB.push_onto/post_exact/next_exact;
+   FT.trace_exact; finite_metadata_bridge; T21_horizon on identity
+   public action map; T21_buchi_iter at max(mask counts), T18 with
+   both actual game profiles. No graph-rank or cycle premise. *)
+Admitted.
+Definition full_contract X:Prop :=
+ semantic_factor X /\ cycles_exact X /\ weight_pull_injective X.
+Theorem T35_full_local (local:LocalStructure)(op:OperationalProfile)
+ (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X->
+ (full_contract X<->rH X=rL X).
+(* Forward: actual cycle map, cycle_rank_indexed.
+   Reverse: semantic_factor_generated independently + rank criterion
+   + vi_weight_iso_indexed. Do not invoke partial T35 as a premise. *)
+Admitted.
+Theorem T32_full_local (local:LocalStructure)(op:OperationalProfile)
+ (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X->disjoint M->
+ (full_contract X<->rL X=length X).
+Admitted.
+Theorem full_contract_fragment (local:LocalStructure)(op:OperationalProfile)
+ (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X->
+ (full_contract X<->full_factor X).
+(* The legacy full_factor is only the graph fragment; this bridge
+   does not certify any use of it outside this explicit profile. *)
+Admitted.
+
+(* General certificate formats: history uses normalized public action
+   codes and observations. If a certificate changes the transition,
+   its normalized identifier belongs to Act, not hidden payload.
+   Translation of arbitrary acceptance is an independent source
+   hypothesis, not a consequence of stable or soundness. *)
+Context {CertQ:Type}.
+Variable acceptS:PublicHist->B1->Act->Cert->Prop.
+Variable acceptT:forall X:list P,PublicHist->B2 X->Act->CertQ->Prop.
+Variable toCert:PublicHist->Act->Cert->CertQ.
+Variable fromCert:PublicHist->Act->CertQ->Cert.
+Definition translator_exact X:Prop :=
+ (forall h D a c,FB.nonempty vs D->acceptS h D a c->
+    acceptT X h(pushB X D)a(toCert h a c)) /\
+ (forall h D a c,FB.nonempty vs D->acceptT X h(pushB X D)a c->
+    acceptS h D a(fromCert h a c)).
+Lemma certificate_availability X:translator_exact X->
+ forall h D a,FB.nonempty vs D->
+ ((exists c,acceptS h D a c)<->exists c,acceptT X h(pushB X D)a c).
+Admitted.
+Fixpoint translate_trace {C1 C2:Type}
+ (f:PublicHist->Act->C1->C2)(h:PublicHist)
+ (tr:list((Act*Obs)*C1)):list((Act*Obs)*C2) :=
+ match tr with
+ | []=>[]
+ | ((a,z),c)::tail=>((a,z),f h a c)::translate_trace f (h++[(a,z)]) tail
+ end.
+Definition translated_runS :=
+ @protocol_run B1 Cert (FB.nonempty vs) commonB1 acceptS postB1.
+Definition translated_runT X :=
+ @protocol_run (B2 X) CertQ (FB.nonempty(qenum X))(commonB2 X)(acceptT X) (postB2 X).
+Definition translated_protocol_exact X:Prop :=
+ (forall h D tr E,translated_runS h D tr E->
+    translated_runT X h(pushB X D)(translate_trace toCert h tr)(pushB X E)) /\
+ (forall h D tr E,translated_runT X h(pushB X D)tr E->
+    exists D',translated_runS h D(translate_trace fromCert h tr)D' /\ pushB X D'=E).
+Lemma translated_protocol_generated (local:LocalStructure)(op:OperationalProfile) X:
+ allowed X->translator_exact X->translated_protocol_exact X.
+(* Both directions by recursion on the same normalized public history.
+   No inverse identity on certificate payloads is required. *)
+Admitted.
+Definition certified_contract X:Prop :=
+ full_contract X /\ translator_exact X /\ translated_protocol_exact X /\
+ (forall h D a,FB.nonempty vs D->
+ ((exists c,acceptS h D a c)<->exists c,acceptT X h(pushB X D)a c)).
+Theorem T35_full_certified (local:LocalStructure)(op:OperationalProfile)
+ (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X->translator_exact X->
+ (certified_contract X<->rH X=rL X).
+Admitted.
+End GeneralContract.
+
 End Finite.
 End VIII_GraphFactors.
-(* Still required: construct exact observation/terminal/Good/h/progress
-   quotient, prove actual belief image equals exact successor, transfer
-   all protocols and Büchi; instantiate full_factor with entire contract
-   not just relation+stable+cycles predicate. Prove VI weight classes
-   correspond by Dual, not identify cohomology and cycles by fiat. *)
+(* PD-44 interfaces remain UNVERIFIED; see PD44_GENERAL_CONTRACT.md.
+   The legacy partial signatures are retained for dependent models.
+   No semantic or proof acceptance follows from this design. *)
