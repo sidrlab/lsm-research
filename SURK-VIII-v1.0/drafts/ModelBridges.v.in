@@ -1,7 +1,7 @@
 (* UNVERIFIED remaining model signatures and direct reuse.
    Finite graph examples use actual coefficients, not only Betti numbers. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
-From SURKVII Require Import Semantics Language Levels C02 Streams.
+From SURKVII Require Import Semantics Language Levels C02 Streams Machine Jump.
 Require Import Core Models Choice Linear ExactDynamics.
 Import ListNotations VIII_Linear.
 Module VIII_ModelBridges.
@@ -12,7 +12,7 @@ Theorem T11:
  (~(0<0) /\ ~VIII_Models.determined(fun _:bool=>tt)(fun b=>b) /\
  VIII_Models.determined(fun b:bool=>b)(fun b=>b)).
 Admitted.
-Theorem T27 a b c:
+Theorem T27 (a b c:bool):
  ((if a then 1 else 0)>0<->a=true) /\
  (VIII_Models.preserve16 b c<->b=true) /\
  (VIII_Models.determined(VIII_Models.obs16 c)snd<->c=true).
