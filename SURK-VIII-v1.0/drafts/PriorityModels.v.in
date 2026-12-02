@@ -45,7 +45,7 @@ Admitted.
 Theorem C28_channel_correct theta v p:
  (forall x,readout theta v p x=x v)<->p=theta v.
 Admitted.
-Theorem C28_profile_full theta k y:length y=k->
+Theorem C28_profile_full theta k (y:list bool):length y=k->
  exists x:EvalWorld,map x(visited theta k)=y.
 (* Finite assignment on NoDup addresses; extend default false. *)
 Admitted.
@@ -54,7 +54,7 @@ Theorem C28_strict theta k:
  x(visit theta k)<>y(visit theta k).
 Admitted.
 Definition ablate (s:State):State:=st(node s)None(installed s).
-Definition next_code_correct theta s p:=p=theta(node s).
+Definition next_code_correct (theta:Structure) (s:State) (p:bool):=p=theta(node s).
 Theorem C28_ablation:
  exists t u:Structure,exists s s',
  run t 1=Some s /\ run u 1=Some s' /\
@@ -67,7 +67,7 @@ Theorem C28_ablation:
 Admitted.
 (* R2 fixed complete catalog: 2^k traces; distinguish catalog from
    reconfigurable circuits. Do not generalize to all grammars. *)
-Theorem C28_paths k w:length w=k->
+Theorem C28_paths k (w:Node):length w=k->
  exists theta:Structure,visit theta k=w.
 Admitted.
 Definition e1:row:=[true;false].
@@ -131,7 +131,7 @@ Definition I33a:=[(false,2);(true,0)].
 Definition I33b:=[(false,0);(true,2)].
 Definition future33 (w:bool):=if w then 2 else 0.
 Definition maxcost (I:list(bool*nat)):=fold_right Nat.max 0(map snd I).
-Definition pay33 I:=map(fun p=>(fst p,snd p+future33(fst p)))I.
+Definition pay33 (I:list(bool*nat)):=map(fun p=>(fst p,snd p+future33(fst p)))I.
 Theorem C33:map fst I33a=map fst I33b /\ maxcost I33a=maxcost I33b /\
  maxcost(pay33 I33a)=2 /\ maxcost(pay33 I33b)=4.
 Admitted.
@@ -140,7 +140,7 @@ Admitted.
 Definition IEA:=[(false,2)].
 Definition IEB:=[(false,0);(false,2)].
 Definition goalE (I:list(bool*nat)):=forall w d,In(w,d)I->1<=d.
-Definition ellE I w:=fold_right Nat.max 0
+Definition ellE (I:list(bool*nat)) (w:bool):=fold_right Nat.max 0
  (map snd(filter(fun p=>Bool.eqb(fst p)w)I)).
 Theorem CE05_E:(forall w,ellE IEA w=ellE IEB w) /\ goalE IEA /\ ~goalE IEB.
 Admitted.
