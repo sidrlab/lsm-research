@@ -165,7 +165,7 @@
   "file": "GraphFactors.v.in",
   "module": "VIII_GraphFactors",
   "sections": 3,
-  "binders": 24,
+  "binders": 33,
   "declarations": 165,
   "admitted": 85,
   "admit": 0
@@ -174,7 +174,7 @@
   "file": "GraphRank.v.in",
   "module": "VIII_GraphRank",
   "sections": 4,
-  "binders": 7,
+  "binders": 8,
   "declarations": 22,
   "admitted": 13,
   "admit": 0

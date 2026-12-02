@@ -1,9 +1,15 @@
 #!/usr/bin/env node
-// PD-FINAL Block B: classify Section binders as
-//   dead       — name never occurs again in the section (removable, zero signature impact)
-//   self-only  — name occurs only inside its own binder statement (structurally required by siblings)
-//   binder-only— name occurs only in other binders' statements (premise chain; removable only jointly)
-//   used       — occurs in a declaration/definition (fine)
+// PD-FINAL Block B: classify Section binders by SOURCE occurrence:
+//   dead        — name never occurs later in scope (outside comments)
+//   self-only   — occurs only inside its own binder statement
+//   binder-only — occurs only in later binders' statements
+//   used        — occurs in a later declaration/definition
+// CAUTION (confirmed by CI run 46896317731): Rocq abstracts every Admitted
+// declaration over ALL Section variables in scope, so a source-"dead"
+// hypothesis is still an argument of every later Admitted constant and of
+// every Definition built on one. Deleting it STRENGTHENS those constants
+// and shifts their positional arity for consumers. "dead" is a candidate
+// list only; each later Admitted statement must be re-checked.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 

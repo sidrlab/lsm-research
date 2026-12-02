@@ -31,21 +31,21 @@
   },
   {
    "section": "Packet",
-   "line": 35,
+   "line": 36,
    "text": "Variable money:Cost.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Packet",
-   "line": 36,
+   "line": 37,
    "text": "Variable weight:E->VIII_Cost.C money.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Packet",
-   "line": 37,
+   "line": 38,
    "text": "Variable indep_dec:forall S,{independent Y(map(fun e=>app d(col e))S)}+ {~independent Y(map(fun e=>app d(col e))S)}.",
    "kind": "Variable",
    "generalized": null
@@ -56,7 +56,7 @@
    "kind": "Definition",
    "name": "A",
    "section": "Packet",
-   "line": 16,
+   "line": 17,
    "statement": "Definition A S:=span X(map col S).",
    "admitted": null,
    "ids": []
@@ -65,7 +65,7 @@
    "kind": "Definition",
    "name": "B",
    "section": "Packet",
-   "line": 17,
+   "line": 18,
    "statement": "Definition B:=meet(image d(all X))(ker Vmap).",
    "admitted": null,
    "ids": []
@@ -74,7 +74,7 @@
    "kind": "Definition",
    "name": "C",
    "section": "Packet",
-   "line": 18,
+   "line": 19,
    "statement": "Definition C S:=span Y(map(fun e=>app d(col e))S).",
    "admitted": null,
    "ids": []
@@ -83,7 +83,7 @@
    "kind": "Definition",
    "name": "allowed",
    "section": "Packet",
-   "line": 19,
+   "line": 20,
    "statement": "Definition allowed S:=NoDup S /\\ forall e,In e S->In e available.",
    "admitted": null,
    "ids": []
@@ -92,7 +92,7 @@
    "kind": "Definition",
    "name": "exact_packet",
    "section": "Packet",
-   "line": 20,
+   "line": 21,
    "statement": "Definition exact_packet S:=eqsub(meet(A S)(ker d))(only0 X) /\\ eqsub(C S)B.",
    "admitted": null,
    "ids": []
@@ -101,7 +101,7 @@
    "kind": "Lemma",
    "name": "packet_image",
    "section": "Packet",
-   "line": 21,
+   "line": 22,
    "statement": "Lemma packet_image S:eqsub(image d(A S))(C S).",
    "admitted": "Admitted",
    "ids": []
@@ -110,8 +110,8 @@
    "kind": "Lemma",
    "name": "packet_defect",
    "section": "Packet",
-   "line": 23,
-   "statement": "Lemma packet_defect (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z) S h l b lost: has_dim X(A S)h->has_dim Y(C S)l->has_dim Y B b-> has_dim X(meet(A S)(ker d))lost->lost=h-l /\\ (exact_packet S<->h=l /\\ l=b).",
+   "line": 24,
+   "statement": "Lemma packet_defect (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z) S h l b lost: allowed S->has_dim X(A S)h->has_dim Y(C S)l->has_dim Y B b-> has_dim X(meet(A S)(ker d))lost->lost=h-l /\\ (exact_packet S<->h=l /\\ l=b).",
    "admitted": "Admitted",
    "ids": []
   },
@@ -119,7 +119,7 @@
    "kind": "Theorem",
    "name": "T38_packet_exists",
    "section": "Packet",
-   "line": 28,
+   "line": 29,
    "statement": "Theorem T38_packet_exists (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z): (exists S,allowed S /\\ exact_packet S)<->eqsub(C available)B.",
    "admitted": "Admitted",
    "ids": [
@@ -130,7 +130,7 @@
    "kind": "Theorem",
    "name": "T38_packet_basis",
    "section": "Packet",
-   "line": 31,
+   "line": 32,
    "statement": "Theorem T38_packet_basis S:allowed S->exact_packet S-> exists T,allowed T /\\ (forall e,In e T->In e S) /\\ is_basis Y B(map(fun e=>app d(col e))T) /\\ eqsub(A T)(A S).",
    "admitted": "Admitted",
    "ids": [
@@ -141,7 +141,7 @@
    "kind": "Definition",
    "name": "price",
    "section": "Packet",
-   "line": 39,
+   "line": 40,
    "statement": "Definition price S:=sum money(map weight S).",
    "admitted": null,
    "ids": []
@@ -150,8 +150,8 @@
    "kind": "Fixpoint",
    "name": "greedy",
    "section": "Packet",
-   "line": 40,
-   "statement": "Fixpoint greedy S acc:=match S with []=>acc|e::tl=> if indep_dec(acc++[e]) then greedy tl(acc++[e]) else greedy tl acc end. Definition ascending S:=forall i j e f,i<j->nth_error S i=Some e-> nth_error S j=Some f->cl money(weight e)(weight f). Theorem T38_packet_optimum (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z): ascending available->eqsub(C available)B-> allowed(greedy available[]) /\\ exact_packet(greedy available[]) /\\ forall S,allowed S->exact_packet S->cl money(price(greedy available[]))(price S). (* Basis exchange in boundary image; nonnegative costs; remove redundant Admitted.",
+   "line": 41,
+   "statement": "Fixpoint greedy S acc:=match S with []=>acc|e::tl=> if indep_dec(acc++[e]) then greedy tl(acc++[e]) else greedy tl acc end. Definition ascending S:=forall i j e f,i<j->nth_error S i=Some e-> nth_error S j=Some f->cl money(weight e)(weight f). Theorem T38_packet_optimum: (* aligned is derivable here: eqsub(C available)B puts every available ascending available->eqsub(C available)B-> allowed(greedy available[]) /\\ exact_packet(greedy available[]) /\\ forall S,allowed S->exact_packet S->cl money(price(greedy available[]))(price S). (* Basis exchange in boundary image; nonnegative costs; remove redundant Admitted.",
    "admitted": "Admitted",
    "ids": []
   }

@@ -13,14 +13,19 @@ Section Finite.
 Context {V E P Act Obs Meta:Type}.
 Variable eqV:forall x y:V,{x=y}+{x<>y}.
 Variable vs:list V.
+Hypothesis vs_nd:NoDup vs.
 Hypothesis vs_all:forall v,In v vs.
 Variable es:list E.
+Hypothesis es_nd:NoDup es.
+Hypothesis es_all:forall e,In e es.
 Variable M:list P.
+Hypothesis M_nd:NoDup M.
 Variable ends:E->V*V.
 Variable pair:P->V*V.
 Variable side:V->bool.
-(* PD-FINAL Block B: vs_nd/es_nd/es_all/M_nd/oriented/pair_valid deleted;
-   the FiniteStructure record below is their explicit carrier. *)
+Hypothesis oriented:forall e,side(fst(ends e))=false /\ side(snd(ends e))=true.
+Hypothesis pair_valid:forall p,In p M->
+ fst(pair p)<>snd(pair p) /\ side(fst(pair p))=side(snd(pair p)).
 (* Explicit source profile: the old Section hypotheses alone can be
    generalized away by an admitted proof. *)
 Record FiniteStructure : Prop := {
@@ -128,8 +133,7 @@ Variable Rel:list V->Prop.
 Variable meta:V->Meta.
 Variable enabled:V->Act->Prop.
 Variable step:V->Act->Obs->V->Prop.
-(* PD-FINAL Block B: nondead/local_stable/local_saturated deleted;
-   the LocalStructure record below is their explicit carrier. *)
+Hypothesis nondead:forall v a,enabled v a->exists z w,step v a z w.
 Definition same_image X v w a z t:=
  ((exists y,step v a z y /\ quotient X y=t)<->
   (exists y,step w a z y /\ quotient X y=t)).
@@ -138,6 +142,8 @@ Definition stable X:=forall v w,quotient X v=quotient X w->
  forall a z t,same_image X v w a z t.
 Definition saturated X:=forall xs ys,map(quotient X)xs=map(quotient X)ys->
  (Rel xs<->Rel ys).
+Hypothesis local_stable:forall p,In p M->stable[p].
+Hypothesis local_saturated:forall p,In p M->saturated[p].
 Record LocalStructure : Prop := {
  ls_finite:FiniteStructure;
  ls_nondead:forall v a,enabled v a->exists z w,step v a z w;

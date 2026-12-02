@@ -13,8 +13,10 @@ Variable E:Hom X1 Y1.
 Variable Vmap:Hom X0 Y0.
 (* PD-FINAL Block B: Eonto/commute are threaded explicitly into exactly
    the lemmas whose truth needs them (cycles_map needs d'(E x)=Vmap(d x));
-   lift_total/T38_iso_iff/T38_defects need onto E). Vonto deleted: no
-   statement needs it. *)
+   lift_total/T38_iso_iff/T38_defects need onto E; T38_dimensions_exist
+   needs commute for quot_basis). Vonto deleted: no statement needs it.
+   loss_kernel, lift_unique_mod, lift_linear_*, exact_middle and
+   T38_cokernel_graph hold from Hom linearity alone. *)
 Definition Z:=ker d.
 Definition Z':=ker d'.
 Definition A:=ker E.
@@ -74,7 +76,8 @@ Theorem T38_defects (Eonto:onto E) (commute:forall x,app d'(app E x)=app Vmap(ap
 Admitted.
 (* PD-16: existence of finite dimensions is a separate local classical
    obligation, not a hidden inference from supplied numerical witnesses. *)
-Lemma T38_dimensions_exist :
+Lemma T38_dimensions_exist (commute:forall x,app d'(app E x)=app Vmap(app d x)) :
+ (* quot_dim Y1 Z' old_image needs old_image ⊆ Z' (quot_basis), i.e. commute. *)
  (forall P:Prop,P\/~P) ->
  finite_dim X0 -> finite_dim X1 -> finite_dim Y0 -> finite_dim Y1 ->
  exists a b c dm dp beta beta',

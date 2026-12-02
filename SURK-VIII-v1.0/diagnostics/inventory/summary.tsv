@@ -17,8 +17,8 @@ F2.v.in	VIII_F2	0	0	30	23	0
 FiniteSupport.v.in	VIII_C28Graph	3	2	48	7	0
 Games.v.in	VIII_Games	4	15	39	18	0
 GraphChainBridge.v.in	VIII_GraphChainBridge	2	10	26	7	0
-GraphFactors.v.in	VIII_GraphFactors	3	24	165	85	0
-GraphRank.v.in	VIII_GraphRank	4	7	22	13	0
+GraphFactors.v.in	VIII_GraphFactors	3	33	165	85	0
+GraphRank.v.in	VIII_GraphRank	4	8	22	13	0
 Hypergraph.v.in	VIII_Hypergraph	4	2	43	20	0
 LateModels.v.in	VIII_LateModels	0	0	34	8	0
 Layers.v.in	VIII_Layers	1	6	9	4	0
