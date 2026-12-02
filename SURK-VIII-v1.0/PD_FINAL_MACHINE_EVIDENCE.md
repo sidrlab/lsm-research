@@ -35,7 +35,8 @@ Artifact digests are from `evidence/ci/710e2f4/digests.txt`. Each API digest equ
 | 710e2f4 | 46900332260 | 46900332352 | PASS; commit-back `evidence/ci/710e2f4/` |
 | b9a067d | 46929227143 | 46929227408 | `draft-elaboration` PASS (33/33); verify PASS. The `evidence` job was **cancelled at its 20-minute limit** inside the artifact download (an unbounded zip stream), so there is no commit-back. The workflow now bounds and retries each download (180 s × 4) with a 45-minute job limit. |
 | 49c582f | 46930422985 | 46930423018 | `draft-elaboration` PASS, so the template set including the new `EarlyModels.T11_separations` elaborates; verify PASS. `evidence` hit the same download hang. |
-| this commit | (next run) | (next run) | adds `C31Graph.C31_T38_composition_instance` and `ModelBridges.C17_T21_instance`; result recorded in `evidence/ci/<sha7>/` and in root HANDOFF |
+| 5e31d9a | 46932643756 | 46932643788 | **FAIL** at C31Graph:134: record syntax `{| app:=… |}` does not propagate Hom's implicit spaces. Fixed in 5f8aa07 with an explicit `@Build_Hom`. Verify PASS. |
+| 5f8aa07 | 46932828227 | 46932828237 | `draft-elaboration` **PASS**: 33/33 including `C31_T38_composition_instance`, `C17_T21_instance`, `T11_separations` and the T17_depth change. Verify completed. The `evidence` job was still in the bounded download step after 15 min, with outcome **unknown** at the time of writing. If it completes, its commit-back is `evidence/ci/5f8aa07/`. |
 
 ## 4. Contracts checked per run (`tools/ci-evidence.mjs`)
 
@@ -106,6 +107,7 @@ Earlier wording that suggested formal reuse of the DOC_ONLY theorems is correcte
 
 ## 8. Residual limits (Blocks C, E)
 
+0. **Evidence pipeline blockage (external).** Since about 16:54 UTC on 2026-12-02, artifact zip downloads in the `evidence` job hang (runs 46929227143, 46930422985, 46932828227). The REST endpoint redirects to an Azure blob URL, and the stream does not complete. Up to 710e2f4 the same step took about 20 s. Until a commit-back succeeds, the newest machine signature table is `evidence/ci/710e2f4/`. For later commits the elaboration result (33/33) is known from the `draft-elaboration` job conclusion and annotations, but the per-constant E2 table is not archived. Remedy if it persists: fetch reference artifacts with `actions/download-artifact@v4` (`run-id`, `github-token`), or commit the reference extraction under `evidence/ci/ref/`.
 1. **No local toolchain.** Every machine fact comes from a CI run. Artifact downloads into this sandbox fail, so the evidence is the commit-back `evidence/ci/<sha7>/` (signatures, digests, `ci-evidence.json`) written by the run itself.
 2. **Results digests.** `results.json` digests differ between runs (§4); only count and status identity is claimed.
 3. **Holes.** The holes (690 self, 282 dependent) are the open proof obligations of the design. Elaboration says nothing about their truth.
