@@ -185,3 +185,6 @@ Diagnostic 46775520537: 24/33 draft modules elaborate with holes, 3 primary fail
 
 ## PD-30 delta (OPEN)
 Diagnostic 46782456495: 25/33 draft modules elaborate with holes; two primary failures and six blocked imports. Candidate scope and type corrections in Models and PriorityModels. Generalized-signature audit and semantic equivalence still required. O-ELAB/O-REUSE OPEN.
+
+## PD-31 delta (OPEN)
+Diagnostic 46783084408: 28/33 elaborate with holes, 3 primary failures, 2 blocked imports. Candidate type/import corrections in ModelBridges, CostModels, C28Operational. Generalized signatures/assumptions and natural/rational transport audit outstanding. O-ELAB/O-REUSE OPEN.

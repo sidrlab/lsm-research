@@ -29,7 +29,7 @@ Definition signal mode (theta:Theta) w :=
  | CutAfterFirst=>match w with []=>theta []|_=>false end end.
 Definition node_dec : forall x y:Node,{x=y}+{x<>y}.
 (* list equality with Bool.bool_dec. *) Admitted.
-Definition trustedb mode w :=
+Definition trustedb (mode:Mode) (w:Node) :=
  match mode with Live=>true
  | CutAfterFirst=>match w with []=>true|_=>false end end.
 Definition accessibleb v installed w :=
@@ -69,7 +69,7 @@ Definition step profile mode (theta:Theta)(f:Frame)(cmd:Cmd):option Frame :=
         (log f++[(cmd,None)])(reads f))
    else None
  end.
-Definition authentic theta f:=forall v b,In(v,b)(auth f)->theta v=b.
+Definition authentic (theta:Theta) (f:Frame):=forall v b,In(v,b)(auth f)->theta v=b.
 Lemma accept_sound profile theta f p cert:
  valid_theta profile theta -> authentic theta f ->
  accepts profile f p cert=true -> theta(current f)=p.
@@ -159,7 +159,7 @@ Definition readout theta v p (x:Eval) :=
 Theorem C28_mount_correct theta v p :
  (forall x:Eval,readout theta v p x=x v)<->p=theta v.
 Admitted.
-Definition profile_at f x := map x(heads f).
+Definition profile_at (f:Frame) (x:Eval) := map x(heads f).
 Theorem C28_strict theta k :
  exists x y:Eval,map x(visited theta k)=map y(visited theta k) /\
  map x(visited theta(S k))<>map y(visited theta(S k)).

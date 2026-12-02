@@ -81,7 +81,7 @@ Admitted.
 Inductive Phase33:=Start33|Middle33|End33.
 Inductive Act33:=PayA|PayB|Last33.
 Definition acts33:=[PayA;PayB;Last33].
-Definition out33 s theta (_d:nat) a : list(unit*(bool*nat)):=
+Definition out33 (s:Phase33) (theta:bool) (_d:nat) (a:Act33) : list(unit*(bool*nat)):=
  match s,a with
  | Start33,PayA=>[(tt,(theta,if theta then 0 else 2))]
  | Start33,PayB=>[(tt,(theta,if theta then 2 else 0))]
@@ -133,7 +133,7 @@ Definition outE (_:unit)(_w:bool)(_d:nat)(_:unit)
 Definition nextE (_ _:unit)(_:unit):=tt.
 Definition acceptE (_:unit)(_:list(bool*nat))(_:unit):Prop:=False.
 Definition goalE' (_:unit)(I:list(bool*nat)):=goalE I.
-Definition goalEb I:=forallb(fun wd=>Nat.leb 1(snd wd))I.
+Definition goalEb (I:list(bool*nat)):=forallb(fun wd=>Nat.leb 1(snd wd))I.
 Lemma goalE_reflect I:goalEb I=true<->goalE I.
 Admitted.
 Definition dgoalE s I := from_bool(goalE' s I)(goalEb I)(goalE_reflect I).
