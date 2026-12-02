@@ -192,5 +192,19 @@ for src in "${order[@]}"; do
   audit_one "$src"
 done
 cat "$out/signatures/status.tsv"
+# PD-FINAL-R1 (RV-PD-06..09): global universe graph after loading every
+# draft, so that universe constraints of the audited signatures can be
+# decided by entailment (tools/universe-audit.mjs), not by stripping levels.
+{
+  for src in "${order[@]}"; do s=${src##*/}; printf 'Require %s.\n' "${s%.v}"; done
+  printf 'Redirect "universes" Print Universes.\n'
+} > "$work/signature-audit/Universes.v"
+cp "$work/signature-audit/Universes.v" "$out/signatures/Universes.v.txt"
+if ! (cd "$work/signature-audit" && rocq compile -q "${loads[@]}" Universes.v) > "$out/signatures/universes.log" 2>&1; then
+  cat "$out/signatures/universes.log" >&2; exit 1
+fi
+[[ -s "$work/signature-audit/universes.out" ]] || { echo "Missing universe graph" >&2; exit 1; }
+cp "$work/signature-audit/universes.out" "$out/signatures/universes.txt"
+echo "Universe graph: lines=$(wc -l < "$out/signatures/universes.txt")"
 echo "Signature inventory: modules=${#order[@]} constants=$total (not proof certificates)"
 awk -F '\t' 'NR>1 {counts[$4]++} END {for (k in counts) print k,counts[k]}' "$out/signatures/context.tsv"

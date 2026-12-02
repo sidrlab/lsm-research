@@ -141,7 +141,9 @@ for (const spec of opt('diff')) {
   const norm = (t) => t.replace(/\(\*[^]*?\*\)/g, '').replace(/@\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
   const semantic = changed.filter(k => norm(A[k]) !== norm(B[k]));
   const universeOnly = changed.filter(k => norm(A[k]) === norm(B[k]));
-  report.diff[spec] = { added, removed, changed, semantic, universe_only: universeOnly, before: Object.fromEntries(changed.map(k => [k, A[k]])), after: Object.fromEntries(changed.map(k => [k, B[k]])) };
+  // universe_only = equal after stripping universes. This is NOT signature
+  // equivalence (PD-FINAL-R1): tools/universe-audit.mjs decides that.
+  report.diff[spec] = { added, removed, changed, semantic, universe_only: universeOnly, universe_only_is_not_equivalence: true, before: Object.fromEntries(changed.map(k => [k, A[k]])), after: Object.fromEntries(changed.map(k => [k, B[k]])) };
 }
 // Optional: write a normalized signature table (name, context, type).
 for (const spec of opt('sigs')) {
@@ -149,8 +151,11 @@ for (const spec of opt('sigs')) {
   const r = report.diag[name]; if (!r?._types) continue;
   const norm = (t) => t.replace(/\(\*[^]*?\*\)/g, '').replace(/@\{[^}]*\}/g, '').replace(/\s+/g, ' ').trim();
   const self = new Set(r._selfHoles ?? []);
-  const rows = Object.keys(r._types).sort().map(k => `${k}\t${self.has(k) ? 'ADMITTED' : (r._closed?.has(k) ? 'CLOSED' : 'DEPENDENT')}\t${norm(r._types[k])}`);
-  writeFileSync(path, `# design=${r.design} normalized Check output (universes stripped); typing evidence only\nname\tstatus\ttype\n` + rows.join('\n') + '\n');
+  // PD-FINAL-R1: column 4 keeps the raw Check output WITH the universe
+  // instance and constraint context (column 3 is a display form only and
+  // is NOT a basis for any equivalence claim; see tools/universe-audit.mjs).
+  const rows = Object.keys(r._types).sort().map(k => `${k}\t${self.has(k) ? 'ADMITTED' : (r._closed?.has(k) ? 'CLOSED' : 'DEPENDENT')}\t${norm(r._types[k])}\t${r._types[k]}`);
+  writeFileSync(path, `# design=${r.design} col3 display form (universes stripped, not an equivalence test); col4 raw Check output with universe context; typing evidence only\nname\tstatus\ttype\traw\n` + rows.join('\n') + '\n');
 }
 const slim = JSON.parse(JSON.stringify(report, (k, v) => (k === '_types' || k === '_closed' ? undefined : v)));
 writeFileSync(outPath, JSON.stringify(slim, null, 1));

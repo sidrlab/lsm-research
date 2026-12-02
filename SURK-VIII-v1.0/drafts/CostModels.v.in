@@ -152,4 +152,33 @@ Theorem CE05_E_value :
  goalE IEA /\ ~goalE IEB /\
  valueE 0 IEA=Some 2 /\ valueE 0 IEB=None.
 Admitted.
+(* R05-02 / PD-FINAL-R1: necessity of the admissibility clause of
+   CompressionOK. out is cost-independent, Goal depends on the public
+   state only, but Accept reads the hidden spend (a d-dependent
+   admission test, i.e. a branch filter). Same ell, different J_1.
+   With CE05_E_value (Goal clause) and C33 (CostIndependent) every
+   conjunct of CompressionOK has a separating instance.
+   Hand check: IEA admits tt, update=[(false,2)], goal at true, J_1=2;
+   IEB rejects tt, valid_actions=[], emin_list []=None. *)
+Definition outR (_:bool)(w:bool)(_d:nat)(_:unit):list(unit*(bool*nat)):=[(tt,(w,0))].
+Definition out0R (_:bool)(w:bool)(_:unit):list(unit*(bool*nat)):=[(tt,(w,0))].
+Definition nextR (_:bool)(_:unit)(_:unit):bool:=true.
+Definition acceptR (_:bool)(I:list(bool*nat))(_:unit):Prop:=goalE I.
+Definition goalR (s:bool)(_:list(bool*nat)):Prop:=s=true.
+Definition dgoalR s (I:list(bool*nat)):{goalR s I}+{~goalR s I}:=Bool.bool_dec s true.
+Definition admR s (I:list(bool*nat)) a :=
+ acceptR s I a /\ I<>[] /\ forall w d,In(w,d)I->outR s w d a<>[].
+Lemma admR_reflect s I a:(andb(goalEb I)(nonemptyb I))=true<->admR s I a.
+Admitted.
+Definition dadmR s I a := from_bool(admR s I a)(andb(goalEb I)(nonemptyb I))(admR_reflect s I a).
+Definition valueR n s I :=
+ @J NatCost nat_dec bool bool unit unit eq_unit [tt]
+ outR nextR acceptR goalR 0 dgoalR dadmR n s I.
+Theorem R05_02_accept_necessary :
+ (forall s w d a,outR s w d a=out0R s w a) /\
+ (forall s I J,goalR s I<->goalR s J) /\
+ (forall w,ell_nat IEA w=ell_nat IEB w) /\
+ acceptR false IEA tt /\ ~acceptR false IEB tt /\
+ valueR 1 false IEA=Some 2 /\ valueR 1 false IEB=None.
+Admitted.
 End VIII_CostModels.

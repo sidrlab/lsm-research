@@ -146,6 +146,16 @@ jobs:
           [[ -d art/cur-ver ]] && a+=(--verify=cur:art/cur-ver)
           [[ -d art/cur-diag ]] && a+=(--sigs=cur=art/signatures.tsv)
           node SURK-VIII-v1.0/tools/ci-evidence.mjs "${a[@]}"
+          # Universe-aware comparison (RV-PD-06..09): positional instance
+          # bijection, constraint sets, entailment in the global graph.
+          if [[ -d art/cur-diag ]]; then
+            g=$(find art/cur-diag -name universes.txt | head -1)
+            libs=$(ls SURK-VIII-v1.0/drafts/*.v.in | sed 's#.*/##;s#\.v\.in##' | paste -sd,)
+            node SURK-VIII-v1.0/tools/universe-audit.mjs --evidence=art/ci-evidence.json \
+              --libs="$libs" ${g:+--graph=$g} --sigs=art/signatures.tsv --out=art/universe-audit.json
+            [[ -n "$g" ]] && gzip -9 -c "$g" > art/universes.txt.gz
+            echo "::notice title=universe audit::$(node -e 'const j=require("./art/universe-audit.json");console.log(JSON.stringify({classes:j.classes,graph:j.graph,hidden:j.hidden_strengthening.length,census:j.census_cur}))')"
+          fi
       - name: Commit evidence to the session branch ([skip ci])
         if: success() && github.ref_name == 'arena/4dfbe877-lsm-research'
         shell: bash
@@ -154,6 +164,8 @@ jobs:
           d="SURK-VIII-v1.0/evidence/ci/${GITHUB_SHA:0:7}"
           mkdir -p "$d"
           cp art/ci-evidence.json art/digests.txt "$d/"
+          [[ -f art/universe-audit.json ]] && cp art/universe-audit.json "$d/"
+          [[ -f art/universes.txt.gz ]] && cp art/universes.txt.gz "$d/"
           [[ -f art/signatures.tsv ]] && gzip -9 -c art/signatures.tsv > "$d/signatures.tsv.gz"
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > "$d/RUN.txt"
           git config user.name "pdfinal-ci-evidence"
@@ -173,4 +185,5 @@ jobs:
           path: |
             art/ci-evidence.json
             art/digests.txt
+            art/universe-audit.json
           if-no-files-found: warn

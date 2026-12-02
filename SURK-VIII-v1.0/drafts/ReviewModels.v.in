@@ -64,5 +64,7 @@ Admitted.
    four old square edges. Define finite linear combinations and boundary
    E,V; exhibit each independent A and C family and nonzero square cycle.
    Cannot conclude lost kernel=0 from equality of infinite cardinals.
-   Exact sequence general theorem remains appropriate. OPEN signature. *)
+   Exact sequence general theorem remains appropriate. Signatures:
+   FiniteSupport.VIII_ReviewD.CE05_D_* (compared with R05
+   COUNTEREXAMPLES.md CE05-D in PD_FINAL_R1_RESPONSE.md). *)
 End VIII_ReviewModels.
