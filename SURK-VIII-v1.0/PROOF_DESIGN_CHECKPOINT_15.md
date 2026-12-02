@@ -1,0 +1,11 @@
+# PD-15 — C28 paid execution and CE05-D finite-support chains
+
+Status DRAFT / OPEN. Source REFLEXIVE_TRANSITION §7 C28, COUNTERMODELS CE05-D (review-0.5).
+
+C28Operational.v.in separates paid Read from Install. Existing PriorityModels run auto-exposes the next bit and is only a semantic projection; it cannot establish the price of the calibration read. Frame now contains authenticated readings, raw public history, mounted heads and read count. Independent and dependent profiles use explicit checkable evidence (Direct or DependentRoot); cut removes only informative calibration and leaves constant raw signal readable. One policy executes 2k actions for k mounts in the independent profile, finite truncations and an unbounded single policy. Signatures cover lower bound, ablation, dependent zero increment, strict evaluation, catalog cardinal, exact money and explicitly replenished prefixes. The universal semantic necessity against other sound verifiers still requires an independent replay lemma; syntactic verifier alone is not a universal proof. Resource supply premise is per action, not inferred from availability after installation. Full F/C/S/D equivalence via finite realized profile remains an explicit bridge.
+
+FiniteSupport.v.in gives actual countable oriented incidence maps and finite-support chains for CE05-D. A basis indexed by nat consists of three square-edge differences plus all paired-leaf differences; C basis is two square boundary differences plus all paired-leaf boundary differences. State spanning, independence and square lost cycle explicitly over arbitrary field. This expresses equal countably infinite dimensions without subtraction. C28 old-square/new-leaf H1 candidate states cycle sets equal by actual incidence and support.
+
+No proof/typecheck. New obligations: verify countable coefficient module/setoid and map commutation, exact basis statements; C28 semantic replay and correct hardware/graph attachment correspondence; finite model profile bridge and cost prefix adequacy. No modification to accepted theory or active verification. Next: T38 actual incidence-map/atomic bridge, remaining CE05-A/C policy signatures, coverage and isolated type audit.
+
+SHA: commit introducing this file.

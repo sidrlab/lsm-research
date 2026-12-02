@@ -1,0 +1,237 @@
+(* PD-17. UNVERIFIED. Public-policy models for CE05-A/C and C29/30.
+   A semantic certificate checks a common code on the exact posterior;
+   the predicate is not an oracle returning a hidden signature. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Require Import F2 ReviewModels.
+Import ListNotations VIII_F2.
+Module VIII_AccessRegression.
+Section Public.
+Context {World Query:Type}.
+Variable valid_world:World->Prop.
+Variable answer:Query->World->bool.
+Variable access:list bool->Query->Prop.
+Variable target:list bool->World->bool.
+Record Frame:=frame {
+ sigs:list bool;
+ readings:list(Query*bool);
+ at_mount:list nat
+}.
+Inductive Cmd:=Read(q:Query)|Mount(code:bool).
+Definition initial:=frame [] [] [].
+Definition Policy:=Frame->option Cmd.
+Definition consistent (f:Frame) w :=
+ valid_world w /\ forall a z,In(a,z)(readings f)->answer a w=z.
+Definition common_code f p :=
+ forall w,consistent f w->target(sigs f)w=p.
+Inductive step (w:World):Frame->Cmd->Frame->Prop:=
+| read_step:forall f q,access(sigs f)q->
+ step w f(Read q)
+ (frame(sigs f)(readings f++[(q,answer q w)])(at_mount f))
+| mount_step:forall f p,common_code f p->
+ step w f(Mount p)
+ (frame(sigs f++[p])(readings f)(at_mount f++[length(readings f)])).
+Inductive run (w:World)(P:Policy):Frame->Frame->Prop:=
+| run0:forall f,run w P f f
+| runS:forall f g h c,P f=Some c->step w f c g->
+ run w P g h->run w P f h.
+Definition reached w P f:=run w P initial f.
+Definition completed k (f:Frame):=length(sigs f)=k.
+Definition succeeds k P w f:=reached w P f /\ P f=None /\ completed k f.
+Definition guaranteed k P:=forall w,valid_world w->exists f,succeeds k P w f.
+Definition all_prefixes P:=forall w,valid_world w->
+ forall k,exists f,reached w P f /\ completed k f.
+Lemma run_consistent w P f:
+ valid_world w->reached w P f->consistent f w.
+Admitted.
+Lemma replay w w' P f:
+ reached w P f->consistent f w'->reached w' P f.
+(* Induction on public commands; same answers and code; common_code
+   itself depends on public frame only. No failed-mount observation. *)
+Admitted.
+Lemma mount_prefix w P f i :
+ reached w P f->i<length(sigs f)->
+ exists g h p,reached w P g /\ length(sigs g)=i /\
+ P g=Some(Mount p) /\ step w g(Mount p)h /\
+ run w P h f /\ nth_error(at_mount f)i=Some(length(readings g)).
+Admitted.
+Lemma run_deterministic w P f g h:
+ run w P f g->run w P f h->
+ run w P g h \/ run w P h g.
+(* Deterministic one-step outputs; comparability of finite prefixes. *)
+Admitted.
+Lemma reads_prefix w P f g:
+ run w P f g->exists tl,readings g=readings f++tl.
+Admitted.
+End Public.
+
+Module Finite.
+Import VIII_ReviewModels.
+Definition accessA (h:list bool) q:=
+ match length h with 0=>span 3 A1 q|1=>span 3 A2 q|_=>q=zero 3 end.
+Definition targetA (h:list bool) theta :=
+ match h with []=>false|[_]=>dot b theta
+ | _::beta::_=>dot(if beta then v else u)theta end.
+(* Parameter order is checked at isolated elaboration: use exact aliases,
+   not a second reachability semantics. *)
+Definition runA := @run row row (valid 3) (fun a w=>dot a w) accessA targetA.
+Definition successA := @succeeds row row (valid 3) (fun a w=>dot a w) accessA targetA.
+Definition guaranteeA := @guaranteed row row (valid 3) (fun a w=>dot a w) accessA targetA.
+Definition lookup_row a (q:list(row*bool)):option bool :=
+ option_map snd(find(fun ab=>if row_eq_dec(fst ab)a then true else false)q).
+Definition policyA (f:@Frame row) : option(@Cmd row):=
+ match sigs f with
+ | []=>match lookup_row u(readings f),lookup_row v(readings f) with
+       | None,_=>Some(Read u)|_,None=>Some(Read v)
+       | Some _,Some _=>Some(Mount false)end
+ | [_]=>match lookup_row b(readings f)with
+         | None=>Some(Read b)|Some z=>Some(Mount z)end
+ | _::beta::[]=>match lookup_row (if beta then v else u)(readings f)with
+               | Some z=>Some(Mount z)|None=>None end
+ | _=>None
+ end.
+Definition offlineA (beta:bool) (f:@Frame row):option(@Cmd row):=
+ match sigs f with
+ | []=>match lookup_row(if beta then v else u)(readings f)with
+       | None=>Some(Read(if beta then v else u))|Some _=>Some(Mount false)end
+ | [_]=>match lookup_row b(readings f)with
+         | None=>Some(Read b)|Some z=>Some(Mount z)end
+ | _::z::[]=>match lookup_row(if z then v else u)(readings f)with
+              | Some y=>Some(Mount y)|None=>None end
+ | _=>None
+ end.
+Theorem CE05_A_offline_policy beta theta:
+ valid 3 theta->dot b theta=beta->
+ exists f,successA 3(offlineA beta)theta f /\
+ length(readings f)=2.
+(* Branch parameter selects the reference schedule, not extra evidence
+   for the mandatory signature b: the policy still reads b. *)
+Admitted.
+Theorem CE05_A_common_upper :
+ guaranteeA 3 policyA /\
+ forall theta f,valid 3 theta->successA 3 policyA theta f->
+ length(readings f)=3 /\ nth_error(at_mount f)0=Some 2.
+Admitted.
+Theorem CE05_A_common_lower P :
+ guaranteeA 3 P->
+ forall theta f,valid 3 theta->successA 3 P theta f->
+ 3<=length(readings f) /\ 2<=nth 0(at_mount f)0.
+(* Split prefix at first mount. Both b branches can replay that
+   prefix. For any early Q, if u or v is outside Q, choose b branch
+   requiring it; late directions span b only, so no common final
+   code. Contradiction with uniform guarantee. Then b also requires
+   a nonzero late answer. Counterfactual prefix comparability needed. *)
+Admitted.
+Theorem CE05_A_minimax B :
+ (exists P,forall theta,valid 3 theta->
+  exists f,successA 3 P theta f /\ length(readings f)<=B)<->3<=B.
+Admitted.
+
+(* C29: first signature fixed; second either sum or lost first bit. *)
+Definition e1:row:=[true;false].
+Definition e2:row:=[false;true].
+Definition access29 (h:list bool) q:=
+ match length h with 0=>span 2[e1]q|1=>span 2[e2]q|_=>q=zero 2 end.
+Definition target29 (sum_case:bool) (h:list bool) theta:=
+ match h with []=>false|_=>dot(if sum_case then xorv e1 e2 else e1)theta end.
+Definition success29 sum_case:=
+ @succeeds row row (valid 2) (fun a w=>dot a w) access29(target29 sum_case).
+Definition guarantee29 sum_case:=
+ @guaranteed row row (valid 2) (fun a w=>dot a w) access29(target29 sum_case).
+Definition policy29 (sum_case:bool) (f:@Frame row):option(@Cmd row):=
+ match sigs f with
+ | []=>match lookup_row e1(readings f)with
+       |None=>Some(Read e1)|Some _=>Some(Mount false)end
+ | [_]=>match lookup_row e1(readings f)with
+        | None=>None
+        | Some x=>if sum_case then
+             match lookup_row e2(readings f)with
+             | None=>Some(Read e2)|Some y=>Some(Mount(xorb x y))end
+             else Some(Mount x)
+        end
+ | _=>None
+ end.
+Theorem C29_sum_upper:
+ guarantee29 true 2(policy29 true) /\
+ forall theta f,valid 2 theta->success29 true 2(policy29 true)theta f->
+ length(readings f)=2 /\ at_mount f=[1;2].
+Admitted.
+Theorem C29_sum_lower P:
+ guarantee29 true 2 P->forall theta f,valid 2 theta->success29 true 2 P theta f->
+ 2<=length(readings f) /\ 1<=nth 0(at_mount f)0.
+Admitted.
+Theorem C29_early_only:
+ guarantee29 false 2(policy29 false) /\
+ (forall theta f,valid 2 theta->success29 false 2(policy29 false)theta f->
+ length(readings f)=1 /\ at_mount f=[1;1]) /\
+ forall P,guarantee29 false 2 P->
+ forall theta f,valid 2 theta->success29 false 2 P theta f->
+ 1<=nth 0(at_mount f)0.
+(* Prefix rank first is zero; terminal rank one. Operational access
+   loss requires prefetch even when total rank attainable. *)
+Admitted.
+
+(* C30: correctness is a property of θ, not identification of all θ. *)
+Definition W30:=(bool*bool)%type.
+Definition read30 (theta:W30):=fst theta.
+Definition eval30 (theta:W30)p x:=if Bool.eqb p(fst theta)then x else false.
+Definition good30 theta p:=forall x:bool,eval30 theta p x=x.
+Definition cell30 z theta:=read30 theta=z.
+Theorem C30_exact :
+ (forall theta p,good30 theta p<->p=fst theta) /\
+ (forall z,exists p,forall theta,cell30 z theta->good30 theta p) /\
+ (forall z,exists t t',t<>t' /\ cell30 z t /\ cell30 z t') /\
+ (forall theta,exists p,good30 theta p) /\
+ ~(exists p,forall theta,good30 theta p).
+Admitted.
+Definition both_eval30 (_:W30)(_p:bool)(x:bool):=x.
+Theorem C30_alternative:
+ (exists p,forall theta x,both_eval30 theta p x=x) /\
+ (exists x y:bool,x<>y /\ (fun _:bool=>false)x=(fun _:bool=>false)y).
+(* Common code without any reading; fixed independent x gives strict
+   D growth. This is NOT a unique-signature T37 profile. *)
+Admitted.
+End Finite.
+
+Module Countable.
+Import VIII_ReviewModels.
+Definition all_worlds (_:support):Prop:=True.
+Definition accessC (h:list bool)(q:support):Prop:=
+ match h with []=>True|_=>q=[] end.
+Definition targetC (h:list bool)(theta:support):bool:=
+ match h with []=>false|_::tl=>theta_eval theta(length tl)end.
+Definition reachedC:=@reached support support all_worlds measure accessC targetC.
+Definition successC:=@succeeds support support all_worlds measure accessC targetC.
+Definition guaranteeC:=@guaranteed support support all_worlds measure accessC targetC.
+Definition infiniteC:=@all_prefixes support support all_worlds measure accessC targetC.
+Definition support_dec:forall a b:support,{a=b}+{a<>b}.
+(* decide equality; Nat.eq_dec *) Admitted.
+Definition lookupC i (q:list(support*bool)):option bool :=
+ option_map snd(find(fun ab=>if support_dec(fst ab)[i] then true else false)q).
+Definition finiteC k (f:@Frame support):option(@Cmd support):=
+ if Nat.leb k(length(sigs f)) then None else
+ match sigs f with
+ | []=>match find(fun i=>match lookupC i(readings f)with
+                       |None=>true|Some _=>false end)(seq 0(k-1))with
+       |Some i=>Some(Read[i])|None=>Some(Mount false)end
+ | _::tl=>match lookupC(length tl)(readings f)with
+          |Some z=>Some(Mount z)|None=>None end
+ end.
+Theorem CE05_C_every_finite k:
+ guaranteeC k(finiteC k).
+Admitted.
+Theorem CE05_C_no_single_policy:
+ ~exists P,infiniteC P.
+(* Choose one θ, e.g. empty support. All_prefixes requires first mount
+   after finitely many actual reads. Split at first mount; choose i
+   outside the union of finite supports of its transcript. Toggle i
+   in θ' (still finite support). Replay first prefix in θ'; afterwards
+   all queries are zero, so the same public histories persist. At the
+   mount requiring θ_i, common_code is impossible. A policy may not
+   remain in first stage for infinitely many queries, since it must
+   have a realized finite prefix with at least one mount. *)
+Admitted.
+Theorem CE05_C_separation:
+ (forall k,exists P,guaranteeC k P) /\ ~(exists P,infiniteC P).
+Admitted.
+End Countable.
+End VIII_AccessRegression.

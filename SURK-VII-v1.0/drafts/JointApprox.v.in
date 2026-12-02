@@ -1,0 +1,57 @@
+(* UNVERIFIED TEMPLATE — J02. Three characterizations of the triangular schedule. *)
+From SURKVII Require Export Substitution Levels.
+Set Universe Polymorphism.
+Definition coherent {W} (a : Obs W) (f : matrix) m : Pred W := fun w =>
+  forall r s k, m <= r -> m <= s -> k <= r -> k <= s ->
+  ev (f r k) (a w) = ev (f s k) (a w).
+Definition FiniteCover {W} (a q : Obs W) :=
+  exists K : nat -> Pred W,
+    (forall m, ClosedQ a (K m)) /\ (forall m, inclP (K m) (K (S m))) /\
+    (forall w, exists m, K m w) /\
+    (forall m k, exists b : form, forall w, K m w -> ev b (a w) = q w k).
+Definition Ambient {W} (a q : Obs W) :=
+  exists G : nat -> stream -> stream,
+    (forall m x k, exists t, forall y, pref t x y -> G m x k = G m y k) /\
+    forall w, exists M, forall m, M <= m -> eqs (G m (a w)) (q w).
+(* VII-J02-01 *)
+Lemma coherent_closed {W} (a : Obs W) f m : DecProp -> ClosedQ a (coherent a f m).
+(* Extract a failing finite triple classically. Locality of its TWO formulas
+   witnesses an open complement. No continuity of q is used. *)
+Admitted.
+(* VII-J02-02 *)
+Lemma coherent_exact {W} (a q : Obs W) f : good a q f -> forall m k w,
+  coherent a f m w -> ev (f (Nat.max m k) k) (a w) = q w k.
+(* Compare the chosen row with max(m,k,N(w)); bounds matter at k=m. *)
+Admitted.
+(* VII-J02-03 *)
+Lemma joint_cover {W} (a q : Obs W) : DecProp -> joint a q -> FiniteCover a q.
+Admitted.
+(* VII-J02-04 *)
+Lemma cover_joint {W} (a q : Obs W) : CountChoice -> FiniteCover a q -> joint a q.
+(* Choose codes for all (m,k), then use n-th cover member after first entry.
+   Flatten the pair index, or apply countable choice twice. *)
+Admitted.
+(* VII-J02-05 *)
+Lemma joint_ambient {W} (a q : Obs W) : joint a q -> Ambient a q.
+(* G m x k := ev (f (max m k) k) x on the ENTIRE Cantor cube. *)
+Admitted.
+(* VII-J02-06 *)
+Lemma ambient_joint {W} (a q : Obs W) : DecProp -> CountChoice ->
+  Ambient a q -> joint a q.
+(* Each coordinate is continuous on the compact full cube. compact_local_table
+   produces a finite formula for each pair (n,k), then choose the family. *)
+Admitted.
+Definition prefix_uniform {W} (a q : Obs W) (K : Pred W) :=
+  forall d, exists m, forall w v, K w -> K v -> pref m (a w) (a v) ->
+    pref d (q w) (q v).
+(* VII-J02-07 *)
+Lemma uniform_piece {W} (a q : Obs W) K : DecProp ->
+  (prefix_uniform a q K <-> forall k, exists b : form,
+    forall w, K w -> ev b (a w) = q w k).
+(* For output length d take the finite maximum of d formula horizons;
+   conversely, prefix length S k yields one table for coordinate k. *)
+Admitted.
+(* VII-J02-08 *)
+Theorem t08_three_forms {W} (a q : Obs W) : DecProp -> CountChoice ->
+  (joint a q <-> FiniteCover a q) /\ (joint a q <-> Ambient a q).
+Admitted.

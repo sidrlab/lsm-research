@@ -1,0 +1,3 @@
+# PD-11 — all IDs have candidate signatures
+
+ModelBridges.v.in adds T11/T27, direct C06/07 reuse, actual C17 cycle coefficients over arbitrary field, C18/19 stream signatures, C23/26 finite graph cores. Strengthened C03 and C15. Explicit local EM on duality statements, with pending minimality review. All 72 IDs mapped to candidate statements, but several are partial and none typechecked. Updated six design documents. Remaining blocker: actual prior source inventory, complete source-equivalent signature/bridge coverage, CE05-D direct sum, full CE05-A/C operational policy, C28–33 physical/dynamic/price bridges, general cost and logic audit. No mechanization. SHA: commit introducing this file.

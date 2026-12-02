@@ -1,0 +1,115 @@
+(* PD-16. UNVERIFIED actual graph-chain map and joint contract.
+   No new theorem axiom; all asserted equivalences are obligations. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+Require Import Linear ChainFactor ExactDynamics.
+Import ListNotations VIII_Linear VIII_ChainFactor.
+Module VIII_GraphChainBridge.
+Section GraphMap.
+Context {K:Field}(G G':GraphChains K).
+Variable fV:@Vert K G->@Vert K G'.
+Variable fE:@Edge K G->@Edge K G'.
+Definition ontoV:=forall v,exists w,fV w=v.
+Definition ontoE:=forall e,exists d,fE d=e.
+Definition endpoints :=
+ forall e,
+ fV(@src K G e)=@src K G'(fE e) /\
+ fV(@dst K G e)=@dst K G'(fE e).
+Variable E:Hom(@C1 K G)(@C1 K G').
+Variable Vmap:Hom(@C0 K G)(@C0 K G').
+Definition induced :=
+ (forall e,app E(@eb K G e)=@eb K G'(fE e)) /\
+ (forall v,app Vmap(@vb K G v)=@vb K G'(fV v)).
+Lemma graph_spaces_finite :
+ finite_dim(@C0 K G) /\ finite_dim(@C1 K G) /\
+ finite_dim(@C0 K G') /\ finite_dim(@C1 K G').
+Admitted.
+Lemma graph_maps_onto :
+ induced -> ontoV -> ontoE -> onto E /\ onto Vmap.
+(* Every target generator has a preimage; image subspace is closed;
+   the target basis spans the entire chain space. *)
+Admitted.
+Lemma graph_boundary_square :
+ endpoints -> induced ->
+ forall x,app(@boundary K G')(app E x)=app Vmap(app(@boundary K G)x).
+(* Equality on all basis edges by boundary_edge, endpoints and
+   linearity; extend by span induction. *)
+Admitted.
+Lemma graph_map_unique (E':Hom(@C1 K G)(@C1 K G')) :
+ induced -> (forall e,app E'(@eb K G e)=@eb K G'(fE e)) ->
+ forall x,app E x=app E' x.
+Admitted.
+(* Existence of maps for actual quotient requires finite coordinate
+   representation or local finite description. Here explicitly state
+   a coordinate witness: no arbitrary Hom called "graph map". *)
+Definition coords {X:Space K}(L:list(V X))(c:V X->list(F K)):=
+ forall x,length(c x)=length L /\ linear_comb X(combine(c x)L)=x.
+Lemma induced_edge_exists
+ (coord:V(@C1 K G)->list(F K)) :
+ coords (map(@eb K G)(@edges K G)) coord ->
+ exists h:Hom(@C1 K G)(@C1 K G'),
+ forall e,app h(@eb K G e)=@eb K G'(fE e).
+(* Define app by the same coordinates on the target edge images;
+   prove linearity via uniqueness of coordinates on the source basis. *)
+Admitted.
+End GraphMap.
+
+Section Combined.
+Context {K:Field}{X0 X1 Y0 Y1:Space K}.
+Variable d:Hom X1 X0. Variable d':Hom Y1 Y0.
+Variable E:Hom X1 Y1. Variable Vmap:Hom X0 Y0.
+Definition chain_square:=onto E /\ onto Vmap /\
+ forall x,app d'(app E x)=app Vmap(app d x).
+Definition Z:=ker d. Definition Z':=ker d'.
+Definition A:=ker E.
+Definition B:=meet(image d(all X1))(ker Vmap).
+Definition C:=image d A.
+Definition cycle_preservation:=inject_on E Z /\ eqsub(image E Z) Z'.
+Context {Object Object' State State' Act Obs Meta:Type}.
+Variable f:Object->Object'. Variable q:State->State'.
+Variable Rel:list Object->Prop.
+Variable meta:State->Meta.
+Variable enabled:State->Act->Prop.
+Variable step:State->Act->Obs->State->Prop.
+Definition surjects := (forall x,exists y,f y=x) /\ (forall x,exists y,q y=x).
+Definition nondead:=forall s a,enabled s a->exists z t,step s a z t.
+Definition rel_stable:=forall xs ys,map f xs=map f ys->(Rel xs<->Rel ys).
+Definition image_out s a z t:=exists u,step s a z u /\ q u=t.
+Definition local_stable:=forall s t,q s=q t->
+ meta s=meta t /\
+ (forall a,enabled s a<->enabled t a) /\
+ (forall a z u,enabled s a->(image_out s a z u<->image_out t a z u)).
+Definition rel_exact:=exists R':list Object'->Prop,
+ forall xs,Rel xs<->R'(map f xs).
+(* Relational meta graph avoids choice of a representative in Type.
+   Actual observed actions, certificates, resource/Goal/quality fields
+   must be projections of Meta; each instance has a separate bridge. *)
+Definition operational_exact :=
+ exists (M':State'->Meta->Prop)(E':State'->Act->Prop)
+        (N':State'->Act->Obs->State'->Prop),
+ (forall t,exists! m,M' t m) /\
+ (forall s,M'(q s)(meta s)) /\
+ (forall s a,enabled s a<->E'(q s)a) /\
+ (forall s a z t,enabled s a->(image_out s a z t<->N'(q s)a z t)).
+Definition combined_contract:=rel_exact /\ operational_exact /\ cycle_preservation.
+Theorem T38_joint_exact :
+ chain_square -> surjects -> nondead ->
+ (combined_contract<->
+  rel_stable /\ local_stable /\ eqsub(meet Z A)(only0 X1) /\ eqsub B C).
+(* Invoke exact relation and local factor graph, then ChainFactor
+   T38_iso_iff. Relational operational exactness characterizes the
+   full labelled contract, not just winning a prescribed horizon. *)
+Admitted.
+Theorem T38_joint_finite a b c dm dp :
+ chain_square -> surjects -> nondead ->
+ finite_dim X0 -> finite_dim X1 -> finite_dim Y0 -> finite_dim Y1 ->
+ has_dim X1 A a -> has_dim X0 B b -> has_dim X0 C c ->
+ has_dim X1(meet Z A)dm -> quot_dim Y1 Z'(image E Z)dp ->
+ (combined_contract<->rel_stable /\ local_stable /\ dm=0 /\ dp=0).
+Admitted.
+(* Atomic versus exposed intermediates: the boundary contract is
+   T38_joint_exact for the composite chain/observed factor. A concrete
+   two-step implementation must independently show that no intermediate
+   state/observation/permission is exposed. No theorem derives physical
+   atomicity from composition of linear maps. *)
+End Combined.
+End VIII_GraphChainBridge.

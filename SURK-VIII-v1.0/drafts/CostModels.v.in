@@ -1,0 +1,155 @@
+(* PD-14: UNVERIFIED, explicit T39 instances of C32, C33 and CE05-E.
+   These aliases target actual CostGame.J, not a second Bellman oracle.
+   Section argument order to be checked in isolated Rocq elaboration. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Require Import Cost CostGame PriorityModels.
+Import ListNotations VIII_Cost VIII_CostGame VIII_PriorityModels.
+Module VIII_CostModels.
+Definition eq_bool : forall x y:bool,{x=y}+{x<>y} := Bool.bool_dec.
+Lemma neq_bool_false : false<>true. Admitted.
+Definition from_bool (P:Prop)(b:bool)(H:b=true<->P) : {P}+{~P}:=
+ match b as b' return (b'=true<->P)->{P}+{~P} with
+ | true=>fun E=>left(proj1 E eq_refl)
+ | false=>fun E=>right(fun p=>neq_bool_false(proj2 E p))
+ end H.
+Definition nonemptyb {A:Type}(xs:list A):bool :=
+ match xs with []=>false|_=>true end.
+Lemma nonemptyb_spec {A}(xs:list A):nonemptyb xs=true<->xs<>[].
+Admitted.
+
+(* C32: one growth is not one elementary action. Goal counts mounts
+   producing independent readouts; calibration is a distinct action. *)
+Definition eq32 : forall x y:State32,{x=y}+{x<>y}.
+(* decide equality on State32, use Bool.bool_dec. *)
+Admitted.
+Definition out32 (s:State32)(theta:bool)(_d:nat)(a:Act32)
+ : list(State32*(bool*nat)) :=
+ match transition32 theta s a with
+ | Some(s',c)=>[(s',(theta,c))]
+ | None=>[]
+ end.
+Definition next32 (_:State32)(_:Act32)(z:State32):=z.
+Definition accept32 (_:State32)(_:list(bool*nat))(_:Act32):Prop:=True.
+Definition progress32 s:=match s with Root=>0|Done32=>2|_=>1 end.
+Definition goal32 h (s:State32)(_:list(bool*nat)) :=
+ Nat.leb h(progress32 s)=true.
+Lemma goal32_reflect h s I:Nat.leb h(progress32 s)=true<->goal32 h s I.
+Admitted.
+Definition dgoal32 h s I := from_bool(goal32 h s I)
+ (Nat.leb h(progress32 s))(goal32_reflect h s I).
+Definition adm32_exact s (I:list(bool*nat)) a :=
+ accept32 s I a /\ I<>[] /\
+ forall w d,In(w,d)I->out32 s w d a<>[].
+Definition adm32b s I a :=
+ andb(nonemptyb I)
+ (forallb(fun wd=>nonemptyb(out32 s(fst wd)(snd wd)a))I).
+Lemma adm32_reflect s I a:adm32b s I a=true<->adm32_exact s I a.
+Admitted.
+Definition dadm32 s I a := from_bool(adm32_exact s I a)
+ (adm32b s I a)(adm32_reflect s I a).
+Definition value32 h n s I :=
+ @J NatCost nat_dec State32 bool Act32 State32 eq32 actions32
+ out32 next32 accept32 (goal32 h) 0 (dgoal32 h) dadm32 n s I.
+Definition initial32:=[(false,0);(true,0)].
+Lemma C32_actions_complete:forall a:Act32,In a actions32.
+Admitted.
+Lemma C32_cheap_no_second:
+ forall a,~adm32_exact Cheap[(false,1);(true,1)]a.
+Admitted.
+Theorem C32_value_one n:1<=n->value32 1 n Root initial32=Some 1.
+Admitted.
+Theorem C32_value_two n:3<=n->value32 2 n Root initial32=Some 4.
+Admitted.
+Theorem C32_action_limit n:n<3->value32 2 n Root initial32=None.
+Admitted.
+(* Same frozen evaluation interface after either first action. Only
+   Expensive provides a calibration action. Independent x=(x1,x2). *)
+Definition eval32 s (x:bool*bool):list bool :=
+ match s with Root=>[]|Done32=>[fst x;snd x]|_=>[fst x]end.
+Theorem C32_profile_equal:
+ forall x,eval32 Cheap x=eval32 Expensive x.
+Admitted.
+Theorem C32_profile_growth:
+ (exists x y:bool*bool,eval32 Root x=eval32 Root y /\
+ eval32 Cheap x<>eval32 Cheap y) /\
+ (exists x y:bool*bool,eval32 Expensive x=eval32 Expensive y /\
+ eval32 Done32 x<>eval32 Done32 y).
+Admitted.
+
+(* C33: two public choices induce distinct hidden-cost correlations,
+   with the same public successor and constant observation. *)
+Inductive Phase33:=Start33|Middle33|End33.
+Inductive Act33:=PayA|PayB|Last33.
+Definition acts33:=[PayA;PayB;Last33].
+Definition out33 (s:Phase33) (theta:bool) (_d:nat) (a:Act33) : list(unit*(bool*nat)):=
+ match s,a with
+ | Start33,PayA=>[(tt,(theta,if theta then 0 else 2))]
+ | Start33,PayB=>[(tt,(theta,if theta then 2 else 0))]
+ | Middle33,Last33=>[(tt,(theta,future33 theta))]
+ | _,_=>[]
+ end.
+Definition next33 s (_:Act33)(_:unit):=
+ match s with Start33=>Middle33|Middle33=>End33|End33=>End33 end.
+Definition eq_unit:forall x y:unit,{x=y}+{x<>y}.
+Admitted.
+Definition accept33 (_:Phase33)(_:list(bool*nat))(_:Act33):Prop:=True.
+Definition goal33 s (_:list(bool*nat)):=match s with End33=>True|_=>False end.
+Definition goal33b s:=match s with End33=>true|_=>false end.
+Lemma goal33_reflect s I:goal33b s=true<->goal33 s I.
+Admitted.
+Definition dgoal33 s I := from_bool(goal33 s I)(goal33b s)(goal33_reflect s I).
+Definition adm33_exact s (I:list(bool*nat)) a :=
+ accept33 s I a /\ I<>[] /\ forall w d,In(w,d)I->out33 s w d a<>[].
+Definition adm33b s I a := andb(nonemptyb I)
+ (forallb(fun wd=>nonemptyb(out33 s(fst wd)(snd wd)a))I).
+Lemma adm33_reflect s I a:adm33b s I a=true<->adm33_exact s I a.
+Admitted.
+Definition dadm33 s I a := from_bool(adm33_exact s I a)
+ (adm33b s I a)(adm33_reflect s I a).
+Definition value33 n s I :=
+ @J NatCost nat_dec Phase33 bool Act33 unit eq_unit acts33
+ out33 next33 accept33 goal33 0 dgoal33 dadm33 n s I.
+Definition upd33 s I a :=
+ @update NatCost Phase33 bool Act33 unit eq_unit out33 s I a tt.
+Lemma C33_actions_complete:forall a:Act33,In a acts33.
+Admitted.
+Theorem C33_reached :
+ upd33 Start33 initial32 PayA=I33a /\
+ upd33 Start33 initial32 PayB=I33b /\
+ next33 Start33 PayA tt=next33 Start33 PayB tt.
+Admitted.
+Theorem C33_values :
+ map fst I33a=map fst I33b /\
+ maxcost I33a=maxcost I33b /\
+ value33 1 Middle33 I33a=Some 2 /\
+ value33 1 Middle33 I33b=Some 4 /\
+ value33 2 Start33 initial32=Some 2.
+Admitted.
+
+(* CE05-E: actual optional per-world max, not a default-zero scalar.
+   No transition at all is needed for the horizon-zero witness. *)
+Definition outE (_:unit)(_w:bool)(_d:nat)(_:unit)
+ :list(unit*(bool*nat)):=[].
+Definition nextE (_ _:unit)(_:unit):=tt.
+Definition acceptE (_:unit)(_:list(bool*nat))(_:unit):Prop:=False.
+Definition goalE' (_:unit)(I:list(bool*nat)):=goalE I.
+Definition goalEb (I:list(bool*nat)):=forallb(fun wd=>Nat.leb 1(snd wd))I.
+Lemma goalE_reflect I:goalEb I=true<->goalE I.
+Admitted.
+Definition dgoalE s I := from_bool(goalE' s I)(goalEb I)(goalE_reflect I).
+Definition admE s (I:list(bool*nat)) a :=
+ acceptE s I a /\ I<>[] /\ forall w d,In(w,d)I->outE s w d a<>[].
+Lemma admE_reflect s I a:false=true<->admE s I a.
+Admitted.
+Definition dadmE s I a := from_bool(admE s I a)false(admE_reflect s I a).
+Definition valueE n I :=
+ @J NatCost nat_dec unit bool unit unit eq_unit [tt]
+ outE nextE acceptE goalE' 0 dgoalE dadmE n tt I.
+Definition ell_nat (I:list(bool*nat)) w :=
+ @ell NatCost nat_dec bool eq_bool I w.
+Theorem CE05_E_value :
+ (forall w,ell_nat IEA w=ell_nat IEB w) /\
+ goalE IEA /\ ~goalE IEB /\
+ valueE 0 IEA=Some 2 /\ valueE 0 IEB=None.
+Admitted.
+End VIII_CostModels.

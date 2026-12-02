@@ -1,0 +1,149 @@
+(* UNVERIFIED concrete finite models. Prove model claims, then bridge each
+   to canonical theorem predicates, not merely a numeric computation. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia QArith.QArith.
+Require Import F2 Synthesis.
+Import ListNotations VIII_F2 VIII_Synthesis.
+Module VIII_Models.
+Definition B2:=[false;true].
+Definition good1 (w a:bool):Prop:=w=a.
+Theorem C01:(forall w,exists a,good1 w a) /\
+ ~(exists a,forall w,good1 w a) /\ (exists f:bool->bool,forall w,good1 w(f w)).
+Admitted.
+Inductive Three:=A|B|C.
+Definition good2 w a:=match w,a with A,A|B,B|C,C=>False|_,_=>True end.
+Theorem C02:(forall w v,exists a,good2 w a /\ good2 v a) /\
+ ~(exists a,forall w,good2 w a) /\
+ exists f:Three->bool,exists p:bool->Three,forall w,good2 w(p(f w)).
+Admitted.
+Theorem C03 {Y:Type}(h:Datatypes.unit->Y):
+ (forall x y:bool,((fun _:bool=>tt)x,h tt)=((fun _:bool=>tt)y,h tt)) /\
+ (exists x y:bool,x<>y /\ (fun _=>tt)x=(fun _=>tt)y).
+Admitted.
+Definition determined {W O T:Type}(o:W->O)(t:W->T):=
+ forall x y,o x=o y->t x=t y.
+Theorem C04:(0<1)%Q /\ determined(fun b:bool=>b)(fun b=>b) /\
+ ~determined(fun _:bool=>tt)(fun b=>b).
+Admitted.
+Theorem C05:~(0<0)%Q /\ ~determined(fun _:bool=>tt)(fun b=>b) /\
+ determined(fun b:bool=>b)(fun b=>b).
+Admitted.
+(* C06,C07: exact instantiations of Core.T08 and Core.T09; see validation. *)
+Definition qseq (n:nat):Q:=(1-(1#(Pos.of_nat(2^n))))%Q.
+Theorem C08:forall n,(qseq n<qseq(S n))%Q /\ (qseq n<1)%Q.
+Admitted.
+(* Cardinalities, indices and Boolean flags below are natural-number
+   quantities; rational functional comparisons remain explicitly scoped. *)
+Local Open Scope nat_scope.
+(* C09: one-step improvement, different future knowledge. *)
+Inductive Mode:=Init|Kept|Blind|Finished.
+Inductive Act9:=Keep|Forget|GuessBit(b:bool).
+Definition world9:=(bool*Mode)%type.
+Definition good9 (w:world9)(a:Act9):Prop:=
+ match snd w,a with
+ | Init,Keep|Init,Forget=>True
+ | Kept,GuessBit b|Blind,GuessBit b=>fst w=b
+ | _,_=>False end.
+Definition trans9 (w:world9)(a:Act9):world9:=
+ (fst w,match a with Keep=>Kept|Forget=>Blind|GuessBit _=>Finished end).
+Definition obs9 (w:world9):option bool:=
+ match snd w with Kept=>Some(fst w)|_=>None end.
+Definition common9 (m:Mode):=exists a,forall b,good9(b,m)a.
+Theorem C09:common9 Init /\ ~(common9 Blind) /\
+ (forall b,good9 (b,Kept)(GuessBit b)) /\ ~common9 Finished /\
+ (forall b,obs9(trans9(b,Init)Keep)=Some b /\
+           obs9(trans9(b,Init)Forget)=None).
+Admitted.
+(* Lift to Core R1/R2/R3 via actual beliefs and progress semantics. *)
+Theorem C10:(exists w:bool, (fun _:bool=>True) w /\ ~(fun _:bool=>False)w).
+Admitted.
+(* C11: collective capacity, not pointwise Good. *)
+Definition H11 (r:nat) (D:list nat):=(length D<=r)%nat.
+Theorem C11 r:
+ ~H11 r(seq 0(S r)) /\
+ forall D,NoDup D->(forall x,In x D->In x(seq 0(S r)))->
+ (exists x,In x(seq 0(S r)) /\ ~In x D)->H11 r D.
+Admitted.
+(* C12 two action slots, first determines second's compatibility. *)
+Definition good12 (w:Three)(first second:bool):Prop:=
+ match w,first with
+ | A,_=>second=false
+ | B,false=>True
+ | B,true=>second=true
+ | C,false=>second=true
+ | C,true=>second=false end.
+Theorem C12:
+ (forall w v,exists a b,good12 w a b /\ good12 v a b) /\
+ ~(exists a b,forall w,good12 w a b).
+Admitted.
+(* C13 actual finite test suite. *)
+Definition worlds13:=[(false,false);(false,true);(true,false);(true,true)].
+Definition tests13:list nat:=[0;1;2].
+Definition test13 j (w:bool*bool):bool:=
+ match j with 0=>fst w|1=>andb(negb(fst w))(snd w)|_=>andb(fst w)(snd w)end.
+Definition sig13 L w:=map(fun j=>test13 j w)L.
+Definition adaptive13 w:=(test13 0 w,if test13 0 w then test13 2 w else test13 1 w).
+Theorem C13:
+ (forall L,NoDup L->(forall j,In j L->In j tests13)->length L<3->
+ exists w v,In w worlds13 /\ In v worlds13 /\ w<>v /\ sig13 L w=sig13 L v) /\
+ (forall w,adaptive13 w=w).
+Admitted.
+Definition prefix_profile j (x:row):=firstn j x.
+Theorem C14_profiles n j:j<=n->
+ forall v,valid j v->exists x,valid n x /\ prefix_profile j x=v.
+Admitted.
+(* Add exact cardinal 2^j and activated state trajectory, full-memory
+   selector for j>0 from previous observation, horizon n-j. *)
+Definition access15 (m:bool)(x:bool):option bool:=if m then Some x else None.
+Definition transition15 (_ _:bool):Prop:=False.
+Theorem C15:
+ ~determined(access15 false)(fun x=>x) /\
+ determined(access15 true)(fun x=>x) /\
+ ~(exists target,transition15 false target /\ target=true).
+Admitted.
+(* C16 retains independent flags for functionality, relation and epistemic access. *)
+Definition project16 (b c:bool) (w:bool*bool):option bool*option bool:=
+ (if b then Some(fst w) else None,if c then Some(snd w) else None).
+Definition obs16 (c:bool) (w:bool*bool):option bool:=if c then Some(snd w)else None.
+Definition preserve16 b c:=forall w v,project16 b c w=project16 b c v->fst w=fst v.
+Theorem C16 (a b c:bool):
+ (((if a then 1 else 0)>0)%Q<->a=true) /\
+ (preserve16 b c<->b=true) /\
+ (determined(obs16 c)snd<->c=true).
+Admitted.
+(* C17 concrete graph and induced cycle map in separate obligation. *)
+(* C18,C19 stream models reuse SURKVII.C02/Levels and Choice, not finite surrogates. *)
+Definition pair_row:row:=[true;true;false;false].
+Theorem C20:
+ ~solves 4 (units 4)1(dot pair_row) /\
+ solves 4 (units 4)2(dot pair_row) /\
+ solves 4 (pair_row::units 4)1(dot pair_row).
+Admitted.
+Theorem C21:length(candidates 4(units 4))=11 /\
+ (forall theta,In theta(candidates 4(units 4))->
+ length(candidates 4(theta::units 4))=10).
+Admitted.
+Theorem C22:
+ ~(exists p,schedule_ok 4 1(units 4)p /\ total_bound 4 1(units 4)p 1 1 4) /\
+ (exists p,schedule_ok 4 1(units 4)p /\ total_bound 4 1(units 4)p 1 1 5) /\
+ ~(exists p,schedule_ok 4 2(units 4)p /\ total_bound 4 2(units 4)p 1 1 5).
+Admitted.
+(* C23 cycle of four components: bridge GraphRank, no greatest forest. *)
+Theorem C24:2<=length B2 /\ forall b:bool,~(2<=length[b]).
+Admitted.
+Inductive Charge:=Read|Use.
+Definition execute25 (charged:bool)(a:Charge):option bool:=
+ match a with Read=>Some true|Use=>if charged then Some true else None end.
+Theorem C25:execute25 false Use=None /\
+ execute25 false Read=Some true /\ execute25 true Use=Some true.
+Admitted.
+(* C26 three-component triangle of redundant generators (rank 2). *)
+Definition rows27:=[[true;false;false];[false;true;false]].
+Definition next27:=[[false;true;false];[false;false;true]].
+Definition last27:=[[true;false;true]].
+Theorem C27:rank 3 rows27=2 /\ rank 3(rows27++next27)=3 /\
+ rank 3(rows27++next27++last27)=3 /\
+ rank 3 rows27+rank 3 next27+rank 3 last27=5.
+Admitted.
+(* Complete forgetting of ALL old theta-dependent information versus
+   erasing only transcript: operational proof remains a separate goal. *)
+End VIII_Models.

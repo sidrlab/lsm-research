@@ -1,0 +1,99 @@
+{
+  "SURK-III-v1.0/formal/rocq/_CoqProject": [
+    "System.v",
+    "Reach.v",
+    "Simulation.v",
+    "Observation.v",
+    "Abstraction.v",
+    "Product.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-III-v1.0/formal/surk/_CoqProject": [
+    "Reconstruction.v",
+    "Behavior.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-III-v1.0/formal/surk2/_CoqProject": [
+    "Interpretations.v",
+    "Common.v",
+    "Dynamics.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-III-v1.0/formal/surk3/_CoqProject": [
+    "Maps.v",
+    "Logic.v",
+    "Quotient.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-IV-v1.0/formal/_CoqProject": [
+    "Invariant.v",
+    "Factor.v",
+    "Families.v",
+    "Limits.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-V-v1.0/formal/_CoqProject": [
+    "Epistemic.v",
+    "Evidence.v",
+    "Knowledge.v",
+    "Certificates.v",
+    "Futures.v",
+    "Revision.v",
+    "Countermodels.v",
+    "Audit.v"
+  ],
+  "SURK-VI-v1.0/formal/_CoqProject": [
+    "Joint.v",
+    "Additive.v",
+    "Walks.v",
+    "Forest.v",
+    "ForestWalk.v",
+    "Abelian.v",
+    "Coordinates.v",
+    "Basis.v",
+    "Dimension.v",
+    "Spanning.v",
+    "Restriction.v",
+    "Profiles.v",
+    "Examples.v",
+    "Information.v",
+    "Audit.v"
+  ],
+  "SURK-VII-v1.0/formal/_CoqProject": [
+    "Boundaries.v",
+    "CompactBridge.v",
+    "DescriptiveSpec.v",
+    "Extension.v",
+    "ExternalAssembly.v",
+    "ExternalJR.v",
+    "JRReduction.v",
+    "JointApprox.v",
+    "Jump.v",
+    "Language.v",
+    "Levels.v",
+    "Machine.v",
+    "MachineModel.v",
+    "MachineTrace.v",
+    "Representation.v",
+    "Resources.v",
+    "Semantics.v",
+    "Streams.v",
+    "Substitution.v",
+    "Blocks.v",
+    "Numeric.v",
+    "Search.v",
+    "Arithmetic.v",
+    "Interpreter.v",
+    "FormulaFold.v",
+    "Effective.v",
+    "Specialize.v",
+    "Limit.v",
+    "Assembly.v",
+    "C02.v"
+  ]
+}

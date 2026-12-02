@@ -1,0 +1,1015 @@
+(* UNVERIFIED remaining model signatures and direct reuse.
+   Finite graph examples use actual coefficients, not only Betti numbers. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+From SURKVII Require Import Semantics Language Levels C02 Streams Machine Jump.
+Require Import Core Models Choice Linear ExactDynamics GraphFactors Games GraphRank.
+Import ListNotations VIII_Linear.
+Module VIII_ModelBridges.
+(* T11 is two separations, not independence of arbitrary three orders. *)
+Theorem T11:
+ (0<1 /\ VIII_Models.determined(fun b:bool=>b)(fun b=>b) /\
+ ~VIII_Models.determined(fun _:bool=>tt)(fun b=>b)) /\
+ (~(0<0) /\ ~VIII_Models.determined(fun _:bool=>tt)(fun b=>b) /\
+ VIII_Models.determined(fun b:bool=>b)(fun b=>b)).
+Admitted.
+Theorem T27 (a b c:bool):
+ ((if a then 1 else 0)>0<->a=true) /\
+ (VIII_Models.preserve16 b c<->b=true) /\
+ (VIII_Models.determined(VIII_Models.obs16 c)snd<->c=true).
+(* C16 gives all eight flags; additionally C17 below and strict
+   epistemic gain from constant initial observation. *)
+Admitted.
+(* Canonical C06/07 direct reuse. Check qualified imports against VII. *)
+Theorem C06 (D:DecProp):
+ (exists b:stream,names haltset b) /\
+ ~exists b:stream,names haltset b /\ computes empty_oracle(fun n=>bitnum(b n)).
+Admitted.
+Theorem C07:stream_LPO->StableQ full has_one /\ ~LocalQ full has_one.
+Admitted.
+
+(* C17 square with two leaves, one quotient edge for both leaves. *)
+Inductive E17:=E00|E01|E10|E11|Leaf2|Leaf3.
+Inductive Q17:=Q00|Q01|Q10|Q11|LeafQ.
+Definition phi17 e:=match e with
+ | E00=>Q00|E01=>Q01|E10=>Q10|E11=>Q11|_=>LeafQ end.
+Definition right17 e:=match e with E01|E11=>true|_=>false end.
+Definition qright17 e:=match e with Q01|Q11=>true|_=>false end.
+Definition R17 e f:=right17 e=right17 f.
+Definition qR17 e f:=qright17 e=qright17 f.
+Theorem C17_labels:
+ (forall e,right17 e=qright17(phi17 e)) /\
+ (forall e f,R17 e f<->qR17(phi17 e)(phi17 f)) /\
+ (forall q,exists e,phi17 e=q) /\ Leaf2<>Leaf3 /\ phi17 Leaf2=phi17 Leaf3.
+Admitted.
+Section C17Field.
+Context (K:Field).
+Definition z17 (x:E17->F K):Prop:=
+ fadd K(x E00)(x E01)=f0 K /\
+ fadd K(x E10)(x E11)=f0 K /\
+ x Leaf2=f0 K /\ x Leaf3=f0 K /\
+ fadd K(fadd K(x E00)(x E10))(fadd K(x Leaf2)(x Leaf3))=f0 K /\
+ fadd K(x E01)(x E11)=f0 K.
+Definition qz17(x:Q17->F K):Prop:=
+ fadd K(x Q00)(x Q01)=f0 K /\
+ fadd K(x Q10)(x Q11)=f0 K /\
+ x LeafQ=f0 K /\
+ fadd K(fadd K(x Q00)(x Q10))(x LeafQ)=f0 K /\
+ fadd K(x Q01)(x Q11)=f0 K.
+Definition push17(x:E17->F K) q:=match q with
+ | Q00=>x E00|Q01=>x E01|Q10=>x E10|Q11=>x E11
+ | LeafQ=>fadd K(x Leaf2)(x Leaf3)end.
+Definition cycle17 (t:F K) e:=match e with
+ | E00|E11=>t|E01|E10=>fneg K t|_=>f0 K end.
+Theorem C17:
+ (forall t,z17(cycle17 t)) /\
+ (forall x,z17 x->exists t,forall e,x e=cycle17 t e) /\
+ (forall x,z17 x->qz17(push17 x)) /\
+ (forall x y,z17 x->z17 y->
+   (forall q,push17 x q=push17 y q)->forall e,x e=y e) /\
+ (forall y,qz17 y->exists x,z17 x /\ forall q,push17 x q=y q) /\
+ cycle17(f1 K)E00<>f0 K.
+(* Nonzero weight pairing on E00, phase increment and exact future
+   information-state factor still to bridge explicitly. *)
+Admitted.
+(* Explicit weight pullback, pairing and cycle witness.
+   The weight descends because the two merged leaf weights are zero. *)
+Definition weight17 e:=match e with E00=>f1 K|_=>f0 K end.
+Definition qweight17 e:=match e with Q00=>f1 K|_=>f0 K end.
+Definition e17s:=[E00;E01;E10;E11;Leaf2;Leaf3].
+Definition q17s:=[Q00;Q01;Q10;Q11;LeafQ].
+Definition pairing17 (x:E17->F K):=
+ fold_right(fun e a=>fadd K(fmul K(weight17 e)(x e))a)(f0 K)e17s.
+Definition qpairing17 (x:Q17->F K):=
+ fold_right(fun e a=>fadd K(fmul K(qweight17 e)(x e))a)(f0 K)q17s.
+Theorem C17_weight :
+ (forall e,weight17 e=qweight17(phi17 e)) /\
+ (forall x,pairing17 x=qpairing17(push17 x)) /\
+ z17(cycle17(f1 K)) /\ pairing17(cycle17(f1 K))=f1 K /\
+ pairing17(cycle17(f1 K))<>f0 K.
+(* Use field zero multiplication and unit laws, no division or
+   characteristic assumption. For all cycle classes use Dual.T20. *)
+Admitted.
+End C17Field.
+
+(* T27/C17: independent public phase q and fixed edge graph.
+   The only action is increment. Observation and quality are fixed
+   functions, not rewritten metrics. *)
+Definition phase_state17:=(E17*bool)%type.
+Definition phase_target17:=(Q17*bool)%type.
+Definition phase_map17 (s:phase_state17):phase_target17:=(phi17(fst s),snd s).
+Definition phase_meta17 (s:phase_state17):bool*bool:=(snd s,right17(fst s)).
+Definition phase_enabled17 (s:phase_state17)(_:unit):Prop:=snd s=false.
+Definition phase_step17 (s:phase_state17)(_:unit)(z:bool*bool)(t:phase_state17):Prop:=
+ snd s=false /\ t=(fst s,true) /\ z=(true,right17(fst s)).
+Definition phase_meta_q17 (s:phase_target17):bool*bool:=(snd s,qright17(fst s)).
+Definition phase_enabled_q17 (s:phase_target17)(_:unit):Prop:=snd s=false.
+Definition phase_step_q17 (s:phase_target17)(_:unit)(z:bool*bool)(t:phase_target17):Prop:=
+ snd s=false /\ t=(fst s,true) /\ z=(true,qright17(fst s)).
+Theorem C17_phase :
+ (forall t,exists s,phase_map17 s=t) /\
+ (forall s,phase_meta17 s=phase_meta_q17(phase_map17 s)) /\
+ (forall s a,phase_enabled17 s a<->phase_enabled_q17(phase_map17 s)a) /\
+ (forall s a,phase_enabled17 s a->exists z v,phase_step17 s a z v) /\
+ (forall s a z t,
+ (exists v,phase_step17 s a z v /\ phase_map17 v=t) <->
+ phase_step_q17(phase_map17 s)a z t) /\
+ (forall e,phase_enabled17(e,false)tt /\ ~phase_enabled17(e,true)tt) /\
+ (forall e,phase_step17(e,false)tt(true,right17 e)(e,true)).
+(* This is the exact local premise of T21/ExactDynamics. Belief image
+   must lift from EACH representative; H=True in this simple example.
+   Hence depth is 1 before increment, 0 afterwards in both models. *)
+Admitted.
+Theorem C17_leaf_distinction_impossible :
+ ~ (exists t:Q17->bool,forall e,t(phi17 e)=
+    match e with Leaf2=>true|_=>false end).
+Admitted.
+
+Theorem T27_epistemic_expansion :
+ ~VIII_Models.determined(fun _:bool*bool=>tt)snd /\
+ VIII_Models.determined(VIII_Models.obs16 true)snd /\
+ ~VIII_Models.preserve16 false true /\ ~(0<0).
+Admitted.
+
+(* C18/19: local LPO explicit. The new has_one atom is a semantic
+   extension, not an effective decision procedure. *)
+Definition const_obs:Obs stream:=fun _ _=>false.
+Definition with_one (D:DecProp):Obs stream:=
+ fun w n=>match n with 0=>if D(has_one w)then true else false
+ | S k=>w k end.
+Theorem C18 (D:DecProp)(lpo:stream_LPO):
+ StableQ full has_one /\ ~LocalQ full has_one /\
+ FiniteQ(with_one D)has_one /\
+ (forall x y,eqs(full x)(full y)<->eqs(with_one D x)(with_one D y)).
+Admitted.
+Theorem C19 (lpo:stream_LPO):
+ ~FiniteQ const_obs has_one /\ ~FiniteQ full has_one /\
+ ~StableQ const_obs has_one /\ StableQ full has_one /\
+ ~DetQ const_obs has_one /\ DetQ full has_one.
+Admitted.
+
+(* C23 auxiliary four-cycle, explicit edge IDs. Exact forest/rank
+   interface from GraphRank must be used to derive greatest factor. *)
+Inductive P4:=P01|P12|P23|P30.
+Definition all4:=[P01;P12;P23;P30].
+Definition ends4 e:=match e with P01=>(0,1)|P12=>(1,2)|P23=>(2,3)|P30=>(3,0)end.
+Definition eq4:forall a b:P4,{a=b}+{a<>b}.
+Admitted.
+Definition forests4 (L:list P4):=NoDup L /\ (forall p,In p L->In p all4) /\ length L<=3.
+Theorem C23:
+ (forall p,In p all4->forests4(remove eq4 p all4)) /\
+ ~forests4 all4 /\
+ ~(exists L,forests4 L /\ forall M,forests4 M->forall p,In p M->In p L).
+(* Derive this forest predicate from actual connectivity of ends4 and
+   identify graph of components with four original disjoint edges. *)
+Admitted.
+(* C26 overlapping triangle: 3 distinct pair generators, same quotient
+   as two generators. On three original isolated components H=L. *)
+Definition tri_pairs:=[(0,1);(1,2);(0,2)].
+Definition tri_generators:=[(0,1);(1,2)].
+Inductive tri_conn (L:list(nat*nat)):nat->nat->Prop:=
+ | t_refl:forall x,tri_conn L x x
+ | t_edge:forall x y,In(x,y)L->tri_conn L x y
+ | t_sym:forall x y,tri_conn L x y->tri_conn L y x
+ | t_trans:forall x y z,tri_conn L x y->tri_conn L y z->tri_conn L x z.
+Theorem C26:
+ (forall x y,tri_conn tri_pairs x y<->tri_conn tri_generators x y) /\
+ (forall x y,x<3->y<3->tri_conn tri_pairs x y) /\
+ length tri_pairs=3 /\ length tri_generators=2.
+(* Actual graph with one marked same-side vertex per component;
+   derive r_H=r_L=2 and exact T35 contract, not T32 forest condition. *)
+Admitted.
+(* PD-36: actual retained-edge models, not an abstract rank oracle.
+   All finite enumeration/decision and proof obligations below are holes
+   until mechanization. Use the elaborated GraphFactors interface. *)
+Module GF := VIII_GraphFactors.
+
+Module Actual23.
+Inductive V23 := L23_0|L23_1|L23_2|L23_3|R23_0|R23_1|R23_2|R23_3.
+Inductive E23 := E23_0|E23_1|E23_2|E23_3.
+Inductive P23 := P23_0|P23_1|P23_2|P23_3.
+Definition vs23 := [L23_0;L23_1;L23_2;L23_3;R23_0;R23_1;R23_2;R23_3].
+Definition es23 := [E23_0;E23_1;E23_2;E23_3].
+Definition stock23 := [P23_0;P23_1;P23_2;P23_3].
+Definition ends23 (e:E23) : V23*V23 :=
+ match e with | E23_0 => (L23_0,R23_0)
+ | E23_1 => (L23_1,R23_1)
+ | E23_2 => (L23_2,R23_2)
+ | E23_3 => (L23_3,R23_3) end.
+Definition pair23 (p:P23) : V23*V23 :=
+ match p with | P23_0 => (L23_0,L23_1)
+ | P23_1 => (R23_1,R23_3)
+ | P23_2 => (L23_3,L23_2)
+ | P23_3 => (R23_2,R23_0) end.
+Definition side23 (v:V23) : bool :=
+ match v with L23_0|L23_1|L23_2|L23_3=>false | _=>true end.
+Definition eqV23 : forall x y:V23,{x=y}+{x<>y}. Admitted.
+Definition eqP23 : forall x y:P23,{x=y}+{x<>y}. Admitted.
+Lemma vs_nd23 : NoDup vs23. Admitted.
+Lemma vs_all23 : forall v:V23,In v vs23. Admitted.
+Lemma es_nd23 : NoDup es23. Admitted.
+Lemma es_all23 : forall e:E23,In e es23. Admitted.
+Lemma stock_nd23 : NoDup stock23. Admitted.
+Lemma oriented23 : forall e,side23(fst(ends23 e))=false /\
+ side23(snd(ends23 e))=true. Admitted.
+Lemma pair_valid23 : forall p,In p stock23 ->
+ fst(pair23 p)<>snd(pair23 p) /\ side23(fst(pair23 p))=side23(snd(pair23 p)).
+Admitted.
+(* Trivial local semantic profile; identity transitions, all labels constant.
+   Edges remain indexed by E23; quotient acts on vertices only. *)
+Definition rel23 (_:list V23) : Prop := True.
+Definition meta23 (_:V23) : unit := tt.
+Definition enable23 (_:V23)(_:unit) : Prop := True.
+Definition step23 (v:V23)(_:unit)(_:unit)(w:V23) : Prop := v=w.
+Definition allowed23 := @GF.allowed P23 stock23.
+Definition q23 := @GF.quotient V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition h23 := @GF.rH V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition l23 := @GF.rL V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition coarse23 := @GF.coarser V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition same23 := @GF.equal_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition full23 (K:Field) := @GF.full_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 K.
+Lemma profile23 : @GF.LocalStructure V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23.
+(* Enumerate vertices/edges/pairs; identity step lifts from each representative. *)
+Admitted.
+Definition maximal23 (K:Field) := @GF.maximal_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 K.
+Definition drop23 p := remove eqP23 p stock23.
+Lemma C23_disjoint : @GF.disjoint V23 P23 pair23 stock23.
+Admitted.
+Lemma C23_actual_ranks : forall X,allowed23 X ->
+ h23 X=length X /\ l23 X=Nat.min 3 (length X).
+(* Four disjoint support edges, H a matching, L a four-cycle.
+   Enumerate all subsets or use connectivity with explicit endpoints;
+   the ranks are actual GF counts, not assigned numerals. *)
+Admitted.
+Theorem C23_actual (K:Field) :
+ (forall X,allowed23 X -> (full23 K X <-> length X<=3)) /\
+ ~full23 K stock23 /\
+ (forall p,In p stock23 -> maximal23 K (drop23 p)) /\
+ (forall p q,In p stock23 -> In q stock23 -> p<>q ->
+   ~same23 (drop23 p) (drop23 q)) /\
+ (forall X,maximal23 K X -> exists p,In p stock23 /\ same23 X (drop23 p)) /\
+ ~(exists X,allowed23 X /\ full23 K X /\
+   forall Y,allowed23 Y -> full23 K Y -> coarse23 Y X).
+(* Apply T32 using profile23/disjoint, then distinct kernels on each
+   matching pair. No greatest element since every singleton is exact. *)
+Admitted.
+Definition weight23 (X:list P23) := length X. (* all weights = 1 *)
+Theorem C23_optimal (K:Field) : forall p,In p stock23 ->
+ allowed23 (drop23 p) /\ full23 K (drop23 p) /\ weight23(drop23 p)=3 /\
+ forall X,allowed23 X -> full23 K X -> weight23 X<=weight23(drop23 p).
+Admitted.
+Theorem C23_deleted_stock (K:Field) : forall p,In p stock23 ->
+ allowed23(drop23 p) /\ full23 K(drop23 p) /\
+ (forall X,NoDup X -> (forall q,In q X->In q(drop23 p)) ->
+  full23 K X /\ coarse23 X (drop23 p)) /\
+ (forall X,NoDup X -> (forall q,In q X->In q(drop23 p)) ->
+  full23 K X ->
+  (forall Y,NoDup Y -> (forall q,In q Y->In q(drop23 p)) ->
+   full23 K Y -> coarse23 Y X) -> same23 X(drop23 p)).
+(* Deleting a permitted generator restricts the same quotient family;
+   unique greatest factor means equality of induced equivalences. *)
+Admitted.
+End Actual23.
+
+Module Actual26.
+Inductive V26 := L26_0|L26_1|L26_2|R26_0|R26_1|R26_2.
+Inductive E26 := E26_0|E26_1|E26_2.
+Inductive P26 := P26_0|P26_1|P26_2.
+Definition vs26 := [L26_0;L26_1;L26_2;R26_0;R26_1;R26_2].
+Definition es26 := [E26_0;E26_1;E26_2].
+Definition stock26 := [P26_0;P26_1;P26_2].
+Definition ends26 (e:E26) : V26*V26 :=
+ match e with | E26_0 => (L26_0,R26_0)
+ | E26_1 => (L26_1,R26_1)
+ | E26_2 => (L26_2,R26_2) end.
+Definition pair26 (p:P26) : V26*V26 :=
+ match p with | P26_0 => (L26_0,L26_1)
+ | P26_1 => (L26_1,L26_2)
+ | P26_2 => (L26_0,L26_2) end.
+Definition side26 (v:V26) : bool :=
+ match v with L26_0|L26_1|L26_2=>false | _=>true end.
+Definition eqV26 : forall x y:V26,{x=y}+{x<>y}. Admitted.
+Definition eqP26 : forall x y:P26,{x=y}+{x<>y}. Admitted.
+Lemma vs_nd26 : NoDup vs26. Admitted.
+Lemma vs_all26 : forall v:V26,In v vs26. Admitted.
+Lemma es_nd26 : NoDup es26. Admitted.
+Lemma es_all26 : forall e:E26,In e es26. Admitted.
+Lemma stock_nd26 : NoDup stock26. Admitted.
+Lemma oriented26 : forall e,side26(fst(ends26 e))=false /\
+ side26(snd(ends26 e))=true. Admitted.
+Lemma pair_valid26 : forall p,In p stock26 ->
+ fst(pair26 p)<>snd(pair26 p) /\ side26(fst(pair26 p))=side26(snd(pair26 p)).
+Admitted.
+(* Trivial local semantic profile; identity transitions, all labels constant.
+   Edges remain indexed by E26; quotient acts on vertices only. *)
+Definition rel26 (_:list V26) : Prop := True.
+Definition meta26 (_:V26) : unit := tt.
+Definition enable26 (_:V26)(_:unit) : Prop := True.
+Definition step26 (v:V26)(_:unit)(_:unit)(w:V26) : Prop := v=w.
+Definition allowed26 := @GF.allowed P26 stock26.
+Definition q26 := @GF.quotient V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition h26 := @GF.rH V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition l26 := @GF.rL V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition coarse26 := @GF.coarser V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition same26 := @GF.equal_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition full26 (K:Field) := @GF.full_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 K.
+Lemma profile26 : @GF.LocalStructure V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26.
+(* Enumerate vertices/edges/pairs; identity step lifts from each representative. *)
+Admitted.
+Definition maximal26 (K:Field) := @GF.maximal_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 K.
+Definition drop26 p := remove eqP26 p stock26.
+Lemma C26_overlapping : ~ @GF.disjoint V26 P26 pair26 stock26.
+Admitted.
+Lemma C26_actual_ranks : forall X,allowed26 X ->
+ h26 X=Nat.min 2 (length X) /\ l26 X=Nat.min 2 (length X).
+(* H triangle plus three isolated right endpoints; L triangle. *)
+Admitted.
+Theorem C26_actual (K:Field) :
+ h26 stock26=2 /\ l26 stock26=2 /\ length stock26=3 /\
+ full26 K stock26 /\
+ (forall X,allowed26 X -> full26 K X /\ coarse26 X stock26) /\
+ (forall p,In p stock26 -> length(drop26 p)=2 /\
+   full26 K(drop26 p) /\ same26 (drop26 p) stock26) /\
+ ~(@GF.disjoint V26 P26 pair26 stock26).
+(* T35, not T32: the redundant third generator leaves the quotient
+   invariant. Every two-edge spanning path induces the same kernel. *)
+Admitted.
+End Actual26.
+
+
+(* PD-38 actual graph quotients use finite masks, not predicate equality.
+   No new model with assigned ranks. These definitions are candidates. *)
+Module FB := VIII_FiniteBeliefs.
+
+Module Finite23.
+Import Actual23.
+Definition reps23 (X:list P23) := @FB.reps V23 vs23 eqV23 (q23 X).
+Definition image23 (X:list P23) := @FB.push_id V23 vs23 eqV23 (q23 X).
+Definition post23 := @FB.id_post V23 vs23 eqV23.
+Definition postq23 (X:list P23) := @FB.id_postq V23 vs23 eqV23 (q23 X).
+Definition next23 := @FB.id_next V23 vs23 eqV23.
+Definition nextq23 (X:list P23) := @FB.id_nextq V23 vs23 eqV23 (q23 X).
+Lemma actual_step23:forall w a z v,
+ enable23 w a /\ step23 w a z v <->
+ @FB.id_enabled V23 w a=true /\ @FB.id_step V23 eqV23 w a z v=true.
+Admitted.
+Definition H23 (D:FB.Mask(length vs23)) := FB.nonempty vs23 D.
+Definition Hq23 X (D:FB.Mask(length(reps23 X))) := FB.nonempty(reps23 X)D.
+Definition Accept23 (_:list(unit*unit))(D:FB.Mask(length vs23))(_:unit)(_:unit):Prop := H23 D.
+Definition Acceptq23 X (_:list(unit*unit))(D:FB.Mask(length(reps23 X)))(_:unit)(_:unit):Prop := Hq23 X D.
+Theorem C23_finite_semantics : forall X:list P23,allowed23 X ->
+ (forall E,exists D,image23 X D=E) /\
+ (forall D,H23 D<->Hq23 X(image23 X D)) /\
+ (forall D a z,image23 X(post23 D a z)=postq23 X(image23 X D)a z) /\
+ (forall D a E,nextq23 X(image23 X D)a E<->
+     exists D',next23 D a D' /\ image23 X D'=E) /\
+ (forall hist D a cert,Accept23 hist D a cert<->
+    Acceptq23 X hist(image23 X D)a cert).
+(* Use identity_transport; actual_step ties the masks to the original
+   constant-label transitions. Both public translators are identity.
+   Full T21 game/trace and cycle-weight-class correspondence follow
+   as separate bridge obligations, not assumed by this theorem. *)
+Admitted.
+
+(* PD-39: actual game carriers and T21/T18 iteration targets.
+   All masks enumerated; H excludes empty states, Next excludes empty posts. *)
+Definition game_states23 := FB.masks(length vs23).
+Definition game_statesq23 X := FB.masks(length(reps23 X)).
+Definition safe23 (_:FB.Mask(length vs23))(_:unit):Prop := True.
+Definition progress23 (_:FB.Mask(length vs23))(_:unit):Prop := False.
+Definition safeq23 X (_:FB.Mask(length(reps23 X)))(_:unit):Prop := True.
+Definition progressq23 X (_:FB.Mask(length(reps23 X)))(_:unit):Prop := False.
+Definition gameR23 := @VIII_Games.R1 (FB.Mask(length vs23)) unit H23 progress23 next23.
+Definition gameRq23 X := @VIII_Games.R2 (FB.Mask(length(reps23 X))) unit (Hq23 X) (progressq23 X) (nextq23 X).
+Definition gameW23 := @VIII_Games.outer1 (FB.Mask(length vs23)) unit H23 next23 safe23 progress23.
+Definition gameWq23 X := @VIII_Games.outer2 (FB.Mask(length(reps23 X))) unit (Hq23 X) (nextq23 X) (safeq23 X) (progressq23 X).
+Definition game_bound23 X := Nat.max(length game_states23)(length(game_statesq23 X)).
+Theorem C23_game_transfer X:allowed23 X->
+ (forall k D,gameR23 k D<->gameRq23 X k(image23 X D)) /\
+ (forall m k D,gameW23 m k D<->gameWq23 X m k(image23 X D)) /\
+ (forall D,gameR23 0 D<->H23 D) /\
+ (forall k D,~gameR23 (S k) D) /\
+ (forall D,~gameW23 (game_bound23 X) (game_bound23 X) D).
+(* Apply T21_horizon/T21_buchi_iter via C23_finite_semantics, unit
+   action bijection and exact safe/progress. FiniteGameProfile from
+   masks_cover/masks_nodup, decisions by finite membership/eq mask.
+   H excludes empty masks. T18 stabilizes at common positive bound;
+   progress=false implies no recurrent progress, not deadlock. *)
+Admitted.
+
+
+(* PD-40: explicit identity-game decisions and concrete public traces. *)
+Definition Hdec23 : forall D:FB.Mask(length vs23),{H23 D}+{~H23 D}.
+Admitted.
+Definition Hdecq23 X : forall D:FB.Mask(length(reps23 X)),{Hq23 X D}+{~Hq23 X D}.
+Admitted.
+Definition nextdec23 : forall D a E,{next23 D a E}+{~next23 D a E}.
+(* Unit label, unique post, decidable masks and nonempty. *)
+Admitted.
+Definition nextdecq23 X : forall D a E,{nextq23 X D a E}+{~nextq23 X D a E}.
+Admitted.
+Definition trace23 := @VIII_FiniteTrace.trace1 V23 unit unit vs23
+ (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Definition traceq23 X := @VIII_FiniteTrace.trace2 V23 V23 unit unit vs23 (reps23 X) eqV23 (q23 X)
+ (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Theorem C23_trace_transfer X:allowed23 X->
+ forall D h E,traceq23 X(image23 X D)h E<->
+ exists D',trace23 D h D' /\ image23 X D'=E.
+Admitted.
+(* Retained edge weights: explicit source and quotient potential class
+   on actual original endpoints. Verify equality with GF.weight_eq
+   using complete es enumeration, not a new weight carrier. *)
+Definition weights23 (K:Field) := E23->F K.
+Definition weightclass23 (K:Field)(f:V23->V23)(w u:weights23 K):Prop :=
+ exists p:V23->F K,forall e:E23,
+ fadd K(w e)(fneg K(u e))=
+ fadd K(p(f(snd(ends23 e))))(fneg K(p(f(fst(ends23 e))))).
+Definition weight_exact23 (K:Field)(X:list P23):Prop :=
+ forall w u:weights23 K,
+ weightclass23 K(fun v=>v)w u<->weightclass23 K(q23 X)w u.
+Theorem C23_weight_bridge (K:Field) X:allowed23 X->
+ (full23 K X<->weight_exact23 K X).
+(* GF.retained_weight_iso + generated local saturation/stability.
+   For C23 full stock the extra cycle is detected by indicator gradient;
+   for C26 all selected subsets remain forests on retained edges. *)
+Admitted.
+Definition contract23 (K:Field)(X:list P23):Prop :=
+ full23 K X /\ weight_exact23 K X /\
+ (forall D,H23 D<->Hq23 X(image23 X D)) /\
+ (forall D h E,traceq23 X(image23 X D)h E<->
+      exists D',trace23 D h D' /\ image23 X D'=E) /\
+ (forall hist D a cert,Accept23 hist D a cert<->
+      Acceptq23 X hist(image23 X D)a cert) /\
+ (forall k D,gameR23 k D<->gameRq23 X k(image23 X D)) /\
+ (forall m k D,gameW23 m k D<->gameWq23 X m k(image23 X D)).
+Theorem C23_contract (K:Field) X:allowed23 X->
+ (contract23 K X<->length X<=3).
+(* Combine concrete rank/factor model, trace transfer, weight bridge,
+   exact finite semantics and game transfer. No arbitrary graph
+   compression or nonconstant certificate contract inferred. *)
+Admitted.
+
+
+(* PD-41: actual T18 profile and its policy-winning predicate.
+   The transfer iteration is not itself a winning-strategy definition. *)
+Definition actions23:list unit := [tt].
+Definition safe_dec23:forall D a,{safe23 D a}+{~safe23 D a}.
+Admitted.
+Definition progress_dec23:forall D a,{progress23 D a}+{~progress23 D a}.
+Admitted.
+Definition safe_decq23 X:forall D a,{safeq23 X D a}+{~safeq23 X D a}.
+Admitted.
+Definition progress_decq23 X:forall D a,{progressq23 X D a}+{~progressq23 X D a}.
+Admitted.
+Definition profile_game23: @VIII_Games.FiniteGameProfile
+ (FB.Mask(length vs23)) unit game_states23 actions23
+ H23 safe23 progress23 next23.
+(* Construct record with FB.masks_cover, FB.masks_nodup, unit
+   coverage, Hdec, safe_dec, progress_dec, nextdec. *)
+Admitted.
+Definition profile_gameq23 X: @VIII_Games.FiniteGameProfile
+ (FB.Mask(length(reps23 X))) unit (game_statesq23 X) actions23
+ (Hq23 X) (safeq23 X) (progressq23 X) (nextq23 X).
+Admitted.
+Definition win23:= @VIII_Games.buchi_win (FB.Mask(length vs23)) unit H23 safe23 progress23 next23.
+Definition winq23 X:= @VIII_Games.buchi_win (FB.Mask(length(reps23 X))) unit
+ (Hq23 X) (safeq23 X) (progressq23 X) (nextq23 X).
+Definition fixedW23:= @VIII_Games.W (FB.Mask(length vs23)) unit game_states23 H23 safe23 progress23 next23.
+Definition fixedWq23 X:= @VIII_Games.W (FB.Mask(length(reps23 X))) unit (game_statesq23 X)
+ (Hq23 X) (safeq23 X) (progressq23 X) (nextq23 X).
+Theorem C23_actual_buchi X:allowed23 X->
+ (forall D,fixedW23 D<->win23 D) /\
+ (forall E,fixedWq23 X E<->winq23 X E) /\
+ (forall D,win23 D<->winq23 X(image23 X D)) /\
+ (forall D,~win23 D) /\
+ (forall E,~winq23 X E).
+(* Apply actual T18 with both profiles and progress subset safe
+   (vacuous). For comparison with common-bound iterations, every
+   Pre progress Z is false; Pre safe empty is false because a
+   successor is required. Thus inner from empty stays empty at
+   every n; outer at every positive n is empty. Source and target
+   enumerations are nonempty (contain at least all-false mask).
+   Direct policy check: if H then constant infinite self-loop
+   is realized, but no progress; if not H, initial prefix fails.
+   Distinguish safe infinite continuation from winning Büchi. *)
+Admitted.
+Definition terminal23 (_:FB.Mask(length vs23)):unit:=tt.
+Definition terminalq23 X (_:FB.Mask(length(reps23 X))):unit:=tt.
+Definition publicGood23 (D:FB.Mask(length vs23))(a:unit):Prop :=
+ @FB.common V23 unit vs23 (@FB.id_enabled V23) D a.
+Definition publicGoodq23 X (D:FB.Mask(length(reps23 X)))(a:unit):Prop :=
+ @FB.commonq V23 V23 unit vs23 (reps23 X) eqV23 (q23 X) (@FB.id_enabled V23) D a.
+Theorem C23_metadata X:allowed23 X->
+ (forall D,terminal23 D=terminalq23 X(image23 X D)) /\
+ (forall D a,publicGood23 D a<->publicGoodq23 X(image23 X D)a) /\
+ (forall D a,safe23 D a<->safeq23 X(image23 X D)a) /\
+ (forall D a,progress23 D a<->progressq23 X(image23 X D)a).
+(* Good is constant true (common enabled); progress false is a
+   separate event label. The earlier gameR is the strict-progress
+   horizon, not the horizon for arbitrary Good moves. *)
+Admitted.
+Definition goodR23:= @VIII_Games.R1 (FB.Mask(length vs23)) unit H23 publicGood23 next23.
+Definition goodRq23 X:= @VIII_Games.R2 (FB.Mask(length(reps23 X))) unit (Hq23 X) (publicGoodq23 X) (nextq23 X).
+Theorem C23_good_horizon X:allowed23 X->
+ (forall k D,goodR23 k D<->goodRq23 X k(image23 X D)) /\
+ (forall k D,goodR23 k D<->H23 D).
+(* T21 with Good, not progress. Identity gives a realized loop
+   exactly for nonempty beliefs. No strict-improvement claim. *)
+Admitted.
+Definition final_contract23 (K:Field)(X:list P23):Prop :=
+ contract23 K X /\
+ (forall E,exists D,image23 X D=E) /\
+ (forall D a z,image23 X(post23 D a z)=postq23 X(image23 X D)a z) /\
+ (forall D a E,nextq23 X(image23 X D)a E<->
+    exists D',next23 D a D' /\ image23 X D'=E) /\
+ (forall D,terminal23 D=terminalq23 X(image23 X D)) /\
+ (forall D a,publicGood23 D a<->publicGoodq23 X(image23 X D)a) /\
+ (forall D a,safe23 D a<->safeq23 X(image23 X D)a) /\
+ (forall D a,progress23 D a<->progressq23 X(image23 X D)a) /\
+ (forall k D,goodR23 k D<->goodRq23 X k(image23 X D)) /\
+ (forall D,win23 D<->winq23 X(image23 X D)).
+Theorem C23_final_contract (K:Field) X:allowed23 X->
+ (final_contract23 K X<->length X<=3).
+(* Compose earlier concrete interfaces. Final refers only to the
+   candidate conjunction, not to proof or source-equivalence closure. *)
+Admitted.
+
+
+(* PD-42: author C23 clauses on the combined semantic contract,
+   not merely the structural/cycle fragment. Generator costs in nat
+   are distinct from arbitrary-field interaction cochains. *)
+Definition maximal_final23 (K:Field)(X:list P23):Prop :=
+ allowed23 X /\ final_contract23 K X /\
+ forall Y,allowed23 Y->final_contract23 K Y->
+ coarse23 X Y->coarse23 Y X.
+Theorem C23_full_maximal (K:Field):
+ (forall p,In p stock23->maximal_final23 K(drop23 p)) /\
+ (forall p q,In p stock23->In q stock23->p<>q->
+   ~same23(drop23 p)(drop23 q)) /\
+ (forall X,maximal_final23 K X->
+   exists p,In p stock23 /\ same23 X(drop23 p)) /\
+ ~ (exists X,allowed23 X /\ final_contract23 K X /\
+      forall Y,allowed23 Y->final_contract23 K Y->coarse23 Y X).
+(* Substitute final_contract iff full on allowed stocks, then C23_actual.
+   Equality and maximality refer to induced quotient equivalence,
+   not list order. *)
+Admitted.
+Definition equal_cost23 (w:nat)(X:list P23):nat :=
+ fold_right(fun _ n=>w+n)0 X.
+Theorem C23_full_equal_positive_optima (K:Field)(w:nat):0<w->
+ (forall X,allowed23 X->final_contract23 K X->
+   (length X=3 <->
+     forall Y,allowed23 Y->final_contract23 K Y->
+       equal_cost23 w Y<=equal_cost23 w X)) /\
+ (forall p,In p stock23->
+   allowed23(drop23 p) /\ final_contract23 K(drop23 p) /\
+   equal_cost23 w(drop23 p)=3*w).
+(* Sum is w*length, strictly increasing at w>0. Every compatible
+   proper subset extends to a triple. Nat is a specialization:
+   arbitrary equal positive additive weights follow by ordered
+   scalar multiplication by naturals; general T33 is separate. *)
+Admitted.
+Definition allowed_deleted23 (p:P23)(X:list P23):Prop :=
+ NoDup X /\ forall q,In q X->In q(drop23 p).
+Theorem C23_full_deleted (K:Field) p:In p stock23->
+ allowed_deleted23 p(drop23 p) /\ final_contract23 K(drop23 p) /\
+ (forall X,allowed_deleted23 p X->
+   final_contract23 K X /\ coarse23 X(drop23 p)) /\
+ (forall X,allowed_deleted23 p X->final_contract23 K X->
+   (forall Y,allowed_deleted23 p Y->final_contract23 K Y->coarse23 Y X)->
+   same23 X(drop23 p)).
+(* The permitted stock is restricted, not the original physical
+   graph. The greatest quotient is unique up to equal_factor. *)
+Admitted.
+
+
+(* PD-46: instantiate the actual generic GF contract, not a new
+   rank-only predicate. Explicit proof-design Section arguments follow
+   the PD-45 Check output; the excess arguments are not mathematical
+   hypotheses of the concrete model. *)
+Definition eqEdge23 : forall e d:E23,{e=d}+{e<>d}.
+Admitted.
+Lemma ndyn23:forall v a,enable23 v a->exists z w,step23 v a z w.
+(* Choose tt and v. *)
+Admitted.
+Lemma stable_one23:forall p,In p stock23->
+ @GF.stable V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 meta23 enable23 step23 [p].
+(* For equal q images, identity successors have the same class. *)
+Admitted.
+Lemma sat_one23:forall p,In p stock23->
+ @GF.saturated V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 [p].
+(* Constant True relation, independently of cycles. *)
+Admitted.
+Definition op_general23: @GF.OperationalProfile V23 unit unit unit
+ enable23 step23 [tt] [tt] (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
+(* Coverage of unit; identity step reflects equality, progress implies
+   safety vacuously. *)
+Admitted.
+Definition generic_full23 (K:Field) :=
+ @GF.full_contract V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false) unit unit (fun _=>tt) (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genQ23 := @GF.QCarrier V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition genMap23 (K:Field) := @GF.qmap V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
+Definition genRepr23 := @GF.qrepr V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition genEnum23 (K:Field) := @GF.qenum V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
+Definition genDec23 (K:Field) := @GF.qdec V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
+Definition genImage23 (K:Field) := @GF.pushB V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
+Definition genPost23 (K:Field) := @GF.postB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Definition genNext23 (K:Field) := @GF.nextB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Definition genTrace23 (K:Field) := @GF.traceB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Definition genH23 (K:Field) := @GF.H2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (fun _:unit=>true).
+Definition genGood23 (K:Field) := @GF.good2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (fun (_ _:unit)=>true).
+Definition genSafe23 (K:Field) := @GF.safe2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (fun (_ _:unit)=>true).
+Definition genProgress23 (K:Field) := @GF.progress2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (fun (_ _:unit)=>false).
+Definition genAccept23 (K:Field) := @GF.accept2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genHorizon23 (K:Field) := @GF.horizon2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true).
+Definition genWin23 (K:Field) := @GF.win2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
+Definition genCertTrace23 (K:Field) := @GF.cert_trace2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition forgetMask23 (K:Field)(X:list P23) :=
+ @FB.push (genQ23 X) V23 (genEnum23 K X) (reps23 X) eqV23(genRepr23 X).
+Definition restoreMask23 (K:Field)(X:list P23) :=
+ @FB.push V23 (genQ23 X) (reps23 X) (genEnum23 K X)(genDec23 K X)(genMap23 K X).
+Definition modelCertTrace23 (X:list P23) :=
+ @GF.protocol_run unit unit (FB.Mask(length(reps23 X))) unit
+ (Hq23 X)(publicGoodq23 X)(Acceptq23 X)(postq23 X).
+Lemma C23_generic_mask_iso (K:Field) X:allowed23 X->
+ (forall D,restoreMask23 K X(forgetMask23 K X D)=D) /\
+ (forall E,forgetMask23 K X(restoreMask23 K X E)=E) /\
+ (forall A,forgetMask23 K X(genImage23 K X A)=image23 X A).
+(* genRepr and genMap are inverse on enumerated fixed points; prove
+   range exact and composition by mask extensionality on NoDup lists.
+   Do not cast masks using merely equal cardinalities. *)
+Admitted.
+Theorem C23_generic_semantic_bridge (K:Field) X:allowed23 X->
+ (forall D a z,forgetMask23 K X(genPost23 K X D a z)=
+  postq23 X(forgetMask23 K X D)a z) /\
+ (forall D a E,genNext23 K X D a E<->
+  nextq23 X(forgetMask23 K X D)a(forgetMask23 K X E)) /\
+ (forall D h E,genTrace23 K X D h E<->
+  traceq23 X(forgetMask23 K X D)h(forgetMask23 K X E)) /\
+ (forall D,genH23 K X D<->Hq23 X(forgetMask23 K X D)) /\
+ (forall D a,genGood23 K X D a<->publicGoodq23 X(forgetMask23 K X D)a) /\
+ (forall D a,genSafe23 K X D a<->safeq23 X(forgetMask23 K X D)a) /\
+ (forall D a,genH23 K X D->(genProgress23 K X D a<->
+  progressq23 X(forgetMask23 K X D)a)) /\
+ (forall h D a c,genAccept23 K X h D a c<->
+  Acceptq23 X h(forgetMask23 K X D)a c) /\
+ (forall h D tr E,genCertTrace23 K X h D tr E<->
+  modelCertTrace23 X h(forgetMask23 K X D)tr(forgetMask23 K X E)) /\
+ (forall k D,genHorizon23 K X k D<->goodRq23 X k(forgetMask23 K X D)) /\
+ (forall D,genWin23 K X D<->winq23 X(forgetMask23 K X D)).
+(* Identity-step semantics: actual mask post is a self-loop; all
+   nonempty masks have Good/safe, no strict progress. Empty mask is
+   NOT H; generic universal progress is vacuously true there, whereas
+   the old model sets progress=false. Restrict raw progress reflection
+   to H, then use H-guarded game predecessors/policies (no empty state
+   is viable). Do not assert unconditional equality of progress.
+   Exact certificate traces by induction on the word with common
+   enabled, acceptance and nonempty endpoints. *)
+Admitted.
+Theorem C23_generic_full_bridge (K:Field) X:allowed23 X->
+ (generic_full23 K X<->final_contract23 K X).
+(* Instantiate T35_full_local/T32_full_local using profile, op and
+   eqEdge. Compare actual rank with C23_actual_ranks, but also prove
+   the mask/semantic bridge above to rule out a numerical-only match.
+   Cycle/weight classes are literally the same retained edge IDs.
+   For the concrete model all other clauses are realized independently
+   by identity transitions and constant local labels. *)
+Admitted.
+
+
+(* PD-47: the full generic C23 contract and the same ordered additive
+   weight interface as T33. This is not a cost monoid with max as sum. *)
+Section OrderedC23.
+Context {W:Type}.
+Variable wz:W.
+Variable wadd:W->W->W.
+Variable wle:W->W->Prop.
+Variable w:W.
+Definition equal_ordered23 (X:list P23):W :=
+ fold_right(fun _ s=>wadd w s)wz X.
+Theorem C23_generic_ordered_optima (K:Field)
+ (laws:@VIII_GraphRank.WeightLaws W wz wadd wle)
+ (positive:@VIII_GraphRank.wstrict W wle wz w):
+ (forall X,allowed23 X->generic_full23 K X->
+   (length X=3 <->
+     forall Y,allowed23 Y->generic_full23 K Y->
+       wle(equal_ordered23 Y)(equal_ordered23 X))) /\
+ (forall p,In p stock23->
+   allowed23(drop23 p) /\ generic_full23 K(drop23 p) /\
+   equal_ordered23(drop23 p)=wadd w(wadd w(wadd w wz))).
+(* Convert to the actual generic full bridge and rank criterion.
+   Three generators form every maximum; strict translation gives
+   strict increase of the n-fold sum, independent of field K. *)
+Admitted.
+End OrderedC23.
+
+End Finite23.
+
+
+Module Finite26.
+Import Actual26.
+Definition reps26 (X:list P26) := @FB.reps V26 vs26 eqV26 (q26 X).
+Definition image26 (X:list P26) := @FB.push_id V26 vs26 eqV26 (q26 X).
+Definition post26 := @FB.id_post V26 vs26 eqV26.
+Definition postq26 (X:list P26) := @FB.id_postq V26 vs26 eqV26 (q26 X).
+Definition next26 := @FB.id_next V26 vs26 eqV26.
+Definition nextq26 (X:list P26) := @FB.id_nextq V26 vs26 eqV26 (q26 X).
+Lemma actual_step26:forall w a z v,
+ enable26 w a /\ step26 w a z v <->
+ @FB.id_enabled V26 w a=true /\ @FB.id_step V26 eqV26 w a z v=true.
+Admitted.
+Definition H26 (D:FB.Mask(length vs26)) := FB.nonempty vs26 D.
+Definition Hq26 X (D:FB.Mask(length(reps26 X))) := FB.nonempty(reps26 X)D.
+Definition Accept26 (_:list(unit*unit))(D:FB.Mask(length vs26))(_:unit)(_:unit):Prop := H26 D.
+Definition Acceptq26 X (_:list(unit*unit))(D:FB.Mask(length(reps26 X)))(_:unit)(_:unit):Prop := Hq26 X D.
+Theorem C26_finite_semantics : forall X:list P26,allowed26 X ->
+ (forall E,exists D,image26 X D=E) /\
+ (forall D,H26 D<->Hq26 X(image26 X D)) /\
+ (forall D a z,image26 X(post26 D a z)=postq26 X(image26 X D)a z) /\
+ (forall D a E,nextq26 X(image26 X D)a E<->
+     exists D',next26 D a D' /\ image26 X D'=E) /\
+ (forall hist D a cert,Accept26 hist D a cert<->
+    Acceptq26 X hist(image26 X D)a cert).
+(* Use identity_transport; actual_step ties the masks to the original
+   constant-label transitions. Both public translators are identity.
+   Full T21 game/trace and cycle-weight-class correspondence follow
+   as separate bridge obligations, not assumed by this theorem. *)
+Admitted.
+
+(* PD-39: actual game carriers and T21/T18 iteration targets.
+   All masks enumerated; H excludes empty states, Next excludes empty posts. *)
+Definition game_states26 := FB.masks(length vs26).
+Definition game_statesq26 X := FB.masks(length(reps26 X)).
+Definition safe26 (_:FB.Mask(length vs26))(_:unit):Prop := True.
+Definition progress26 (_:FB.Mask(length vs26))(_:unit):Prop := False.
+Definition safeq26 X (_:FB.Mask(length(reps26 X)))(_:unit):Prop := True.
+Definition progressq26 X (_:FB.Mask(length(reps26 X)))(_:unit):Prop := False.
+Definition gameR26 := @VIII_Games.R1 (FB.Mask(length vs26)) unit H26 progress26 next26.
+Definition gameRq26 X := @VIII_Games.R2 (FB.Mask(length(reps26 X))) unit (Hq26 X) (progressq26 X) (nextq26 X).
+Definition gameW26 := @VIII_Games.outer1 (FB.Mask(length vs26)) unit H26 next26 safe26 progress26.
+Definition gameWq26 X := @VIII_Games.outer2 (FB.Mask(length(reps26 X))) unit (Hq26 X) (nextq26 X) (safeq26 X) (progressq26 X).
+Definition game_bound26 X := Nat.max(length game_states26)(length(game_statesq26 X)).
+Theorem C26_game_transfer X:allowed26 X->
+ (forall k D,gameR26 k D<->gameRq26 X k(image26 X D)) /\
+ (forall m k D,gameW26 m k D<->gameWq26 X m k(image26 X D)) /\
+ (forall D,gameR26 0 D<->H26 D) /\
+ (forall k D,~gameR26 (S k) D) /\
+ (forall D,~gameW26 (game_bound26 X) (game_bound26 X) D).
+(* Apply T21_horizon/T21_buchi_iter via C26_finite_semantics, unit
+   action bijection and exact safe/progress. FiniteGameProfile from
+   masks_cover/masks_nodup, decisions by finite membership/eq mask.
+   H excludes empty masks. T18 stabilizes at common positive bound;
+   progress=false implies no recurrent progress, not deadlock. *)
+Admitted.
+
+
+(* PD-40: explicit identity-game decisions and concrete public traces. *)
+Definition Hdec26 : forall D:FB.Mask(length vs26),{H26 D}+{~H26 D}.
+Admitted.
+Definition Hdecq26 X : forall D:FB.Mask(length(reps26 X)),{Hq26 X D}+{~Hq26 X D}.
+Admitted.
+Definition nextdec26 : forall D a E,{next26 D a E}+{~next26 D a E}.
+(* Unit label, unique post, decidable masks and nonempty. *)
+Admitted.
+Definition nextdecq26 X : forall D a E,{nextq26 X D a E}+{~nextq26 X D a E}.
+Admitted.
+Definition trace26 := @VIII_FiniteTrace.trace1 V26 unit unit vs26
+ (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Definition traceq26 X := @VIII_FiniteTrace.trace2 V26 V26 unit unit vs26 (reps26 X) eqV26 (q26 X)
+ (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Theorem C26_trace_transfer X:allowed26 X->
+ forall D h E,traceq26 X(image26 X D)h E<->
+ exists D',trace26 D h D' /\ image26 X D'=E.
+Admitted.
+(* Retained edge weights: explicit source and quotient potential class
+   on actual original endpoints. Verify equality with GF.weight_eq
+   using complete es enumeration, not a new weight carrier. *)
+Definition weights26 (K:Field) := E26->F K.
+Definition weightclass26 (K:Field)(f:V26->V26)(w u:weights26 K):Prop :=
+ exists p:V26->F K,forall e:E26,
+ fadd K(w e)(fneg K(u e))=
+ fadd K(p(f(snd(ends26 e))))(fneg K(p(f(fst(ends26 e))))).
+Definition weight_exact26 (K:Field)(X:list P26):Prop :=
+ forall w u:weights26 K,
+ weightclass26 K(fun v=>v)w u<->weightclass26 K(q26 X)w u.
+Theorem C26_weight_bridge (K:Field) X:allowed26 X->
+ (full26 K X<->weight_exact26 K X).
+(* GF.retained_weight_iso + generated local saturation/stability.
+   For C23 full stock the extra cycle is detected by indicator gradient;
+   for C26 all selected subsets remain forests on retained edges. *)
+Admitted.
+Definition contract26 (K:Field)(X:list P26):Prop :=
+ full26 K X /\ weight_exact26 K X /\
+ (forall D,H26 D<->Hq26 X(image26 X D)) /\
+ (forall D h E,traceq26 X(image26 X D)h E<->
+      exists D',trace26 D h D' /\ image26 X D'=E) /\
+ (forall hist D a cert,Accept26 hist D a cert<->
+      Acceptq26 X hist(image26 X D)a cert) /\
+ (forall k D,gameR26 k D<->gameRq26 X k(image26 X D)) /\
+ (forall m k D,gameW26 m k D<->gameWq26 X m k(image26 X D)).
+Theorem C26_contract (K:Field) X:allowed26 X->
+ (contract26 K X<->True).
+(* Combine concrete rank/factor model, trace transfer, weight bridge,
+   exact finite semantics and game transfer. No arbitrary graph
+   compression or nonconstant certificate contract inferred. *)
+Admitted.
+
+
+(* PD-41: actual T18 profile and its policy-winning predicate.
+   The transfer iteration is not itself a winning-strategy definition. *)
+Definition actions26:list unit := [tt].
+Definition safe_dec26:forall D a,{safe26 D a}+{~safe26 D a}.
+Admitted.
+Definition progress_dec26:forall D a,{progress26 D a}+{~progress26 D a}.
+Admitted.
+Definition safe_decq26 X:forall D a,{safeq26 X D a}+{~safeq26 X D a}.
+Admitted.
+Definition progress_decq26 X:forall D a,{progressq26 X D a}+{~progressq26 X D a}.
+Admitted.
+Definition profile_game26: @VIII_Games.FiniteGameProfile
+ (FB.Mask(length vs26)) unit game_states26 actions26
+ H26 safe26 progress26 next26.
+(* Construct record with FB.masks_cover, FB.masks_nodup, unit
+   coverage, Hdec, safe_dec, progress_dec, nextdec. *)
+Admitted.
+Definition profile_gameq26 X: @VIII_Games.FiniteGameProfile
+ (FB.Mask(length(reps26 X))) unit (game_statesq26 X) actions26
+ (Hq26 X) (safeq26 X) (progressq26 X) (nextq26 X).
+Admitted.
+Definition win26:= @VIII_Games.buchi_win (FB.Mask(length vs26)) unit H26 safe26 progress26 next26.
+Definition winq26 X:= @VIII_Games.buchi_win (FB.Mask(length(reps26 X))) unit
+ (Hq26 X) (safeq26 X) (progressq26 X) (nextq26 X).
+Definition fixedW26:= @VIII_Games.W (FB.Mask(length vs26)) unit game_states26 H26 safe26 progress26 next26.
+Definition fixedWq26 X:= @VIII_Games.W (FB.Mask(length(reps26 X))) unit (game_statesq26 X)
+ (Hq26 X) (safeq26 X) (progressq26 X) (nextq26 X).
+Theorem C26_actual_buchi X:allowed26 X->
+ (forall D,fixedW26 D<->win26 D) /\
+ (forall E,fixedWq26 X E<->winq26 X E) /\
+ (forall D,win26 D<->winq26 X(image26 X D)) /\
+ (forall D,~win26 D) /\
+ (forall E,~winq26 X E).
+(* Apply actual T18 with both profiles and progress subset safe
+   (vacuous). For comparison with common-bound iterations, every
+   Pre progress Z is false; Pre safe empty is false because a
+   successor is required. Thus inner from empty stays empty at
+   every n; outer at every positive n is empty. Source and target
+   enumerations are nonempty (contain at least all-false mask).
+   Direct policy check: if H then constant infinite self-loop
+   is realized, but no progress; if not H, initial prefix fails.
+   Distinguish safe infinite continuation from winning Büchi. *)
+Admitted.
+Definition terminal26 (_:FB.Mask(length vs26)):unit:=tt.
+Definition terminalq26 X (_:FB.Mask(length(reps26 X))):unit:=tt.
+Definition publicGood26 (D:FB.Mask(length vs26))(a:unit):Prop :=
+ @FB.common V26 unit vs26 (@FB.id_enabled V26) D a.
+Definition publicGoodq26 X (D:FB.Mask(length(reps26 X)))(a:unit):Prop :=
+ @FB.commonq V26 V26 unit vs26 (reps26 X) eqV26 (q26 X) (@FB.id_enabled V26) D a.
+Theorem C26_metadata X:allowed26 X->
+ (forall D,terminal26 D=terminalq26 X(image26 X D)) /\
+ (forall D a,publicGood26 D a<->publicGoodq26 X(image26 X D)a) /\
+ (forall D a,safe26 D a<->safeq26 X(image26 X D)a) /\
+ (forall D a,progress26 D a<->progressq26 X(image26 X D)a).
+(* Good is constant true (common enabled); progress false is a
+   separate event label. The earlier gameR is the strict-progress
+   horizon, not the horizon for arbitrary Good moves. *)
+Admitted.
+Definition goodR26:= @VIII_Games.R1 (FB.Mask(length vs26)) unit H26 publicGood26 next26.
+Definition goodRq26 X:= @VIII_Games.R2 (FB.Mask(length(reps26 X))) unit (Hq26 X) (publicGoodq26 X) (nextq26 X).
+Theorem C26_good_horizon X:allowed26 X->
+ (forall k D,goodR26 k D<->goodRq26 X k(image26 X D)) /\
+ (forall k D,goodR26 k D<->H26 D).
+(* T21 with Good, not progress. Identity gives a realized loop
+   exactly for nonempty beliefs. No strict-improvement claim. *)
+Admitted.
+Definition final_contract26 (K:Field)(X:list P26):Prop :=
+ contract26 K X /\
+ (forall E,exists D,image26 X D=E) /\
+ (forall D a z,image26 X(post26 D a z)=postq26 X(image26 X D)a z) /\
+ (forall D a E,nextq26 X(image26 X D)a E<->
+    exists D',next26 D a D' /\ image26 X D'=E) /\
+ (forall D,terminal26 D=terminalq26 X(image26 X D)) /\
+ (forall D a,publicGood26 D a<->publicGoodq26 X(image26 X D)a) /\
+ (forall D a,safe26 D a<->safeq26 X(image26 X D)a) /\
+ (forall D a,progress26 D a<->progressq26 X(image26 X D)a) /\
+ (forall k D,goodR26 k D<->goodRq26 X k(image26 X D)) /\
+ (forall D,win26 D<->winq26 X(image26 X D)).
+Theorem C26_final_contract (K:Field) X:allowed26 X->
+ (final_contract26 K X<->True).
+(* Compose earlier concrete interfaces. Final refers only to the
+   candidate conjunction, not to proof or source-equivalence closure. *)
+Admitted.
+
+
+(* PD-42: complete C26 source clauses on the combined contract. *)
+Theorem C26_full_redundant (K:Field):
+ allowed26 stock26 /\ h26 stock26=2 /\ l26 stock26=2 /\
+ length stock26=3 /\ final_contract26 K stock26 /\
+ (forall X,allowed26 X->final_contract26 K X /\ coarse26 X stock26) /\
+ (forall p,In p stock26->
+   allowed26(drop26 p) /\ length(drop26 p)=2 /\
+   final_contract26 K(drop26 p) /\ same26(drop26 p)stock26) /\
+ (forall X,allowed26 X->final_contract26 K X->
+    (forall Y,allowed26 Y->final_contract26 K Y->coarse26 Y X)->
+     same26 X stock26) /\
+ ~(@GF.disjoint V26 P26 pair26 stock26).
+(* C26_actual and C26_final_contract, mutual coarsening for unique
+   greatest equivalence; third generator changes no quotient.
+   L is a triangle but the actual retained-edge quotient is a star. *)
+Admitted.
+
+
+(* PD-46: instantiate the actual generic GF contract, not a new
+   rank-only predicate. Explicit proof-design Section arguments follow
+   the PD-45 Check output; the excess arguments are not mathematical
+   hypotheses of the concrete model. *)
+Definition eqEdge26 : forall e d:E26,{e=d}+{e<>d}.
+Admitted.
+Lemma ndyn26:forall v a,enable26 v a->exists z w,step26 v a z w.
+(* Choose tt and v. *)
+Admitted.
+Lemma stable_one26:forall p,In p stock26->
+ @GF.stable V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 meta26 enable26 step26 [p].
+(* For equal q images, identity successors have the same class. *)
+Admitted.
+Lemma sat_one26:forall p,In p stock26->
+ @GF.saturated V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 [p].
+(* Constant True relation, independently of cycles. *)
+Admitted.
+Definition op_general26: @GF.OperationalProfile V26 unit unit unit
+ enable26 step26 [tt] [tt] (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
+(* Coverage of unit; identity step reflects equality, progress implies
+   safety vacuously. *)
+Admitted.
+Definition generic_full26 (K:Field) :=
+ @GF.full_contract V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false) unit unit (fun _=>tt) (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genQ26 := @GF.QCarrier V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition genMap26 (K:Field) := @GF.qmap V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
+Definition genRepr26 := @GF.qrepr V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition genEnum26 (K:Field) := @GF.qenum V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
+Definition genDec26 (K:Field) := @GF.qdec V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
+Definition genImage26 (K:Field) := @GF.pushB V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
+Definition genPost26 (K:Field) := @GF.postB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Definition genNext26 (K:Field) := @GF.nextB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Definition genTrace26 (K:Field) := @GF.traceB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Definition genH26 (K:Field) := @GF.H2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (fun _:unit=>true).
+Definition genGood26 (K:Field) := @GF.good2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (fun (_ _:unit)=>true).
+Definition genSafe26 (K:Field) := @GF.safe2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (fun (_ _:unit)=>true).
+Definition genProgress26 (K:Field) := @GF.progress2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (fun (_ _:unit)=>false).
+Definition genAccept26 (K:Field) := @GF.accept2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genHorizon26 (K:Field) := @GF.horizon2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true).
+Definition genWin26 (K:Field) := @GF.win2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
+Definition genCertTrace26 (K:Field) := @GF.cert_trace2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition forgetMask26 (K:Field)(X:list P26) :=
+ @FB.push (genQ26 X) V26 (genEnum26 K X) (reps26 X) eqV26(genRepr26 X).
+Definition restoreMask26 (K:Field)(X:list P26) :=
+ @FB.push V26 (genQ26 X) (reps26 X) (genEnum26 K X)(genDec26 K X)(genMap26 K X).
+Definition modelCertTrace26 (X:list P26) :=
+ @GF.protocol_run unit unit (FB.Mask(length(reps26 X))) unit
+ (Hq26 X)(publicGoodq26 X)(Acceptq26 X)(postq26 X).
+Lemma C26_generic_mask_iso (K:Field) X:allowed26 X->
+ (forall D,restoreMask26 K X(forgetMask26 K X D)=D) /\
+ (forall E,forgetMask26 K X(restoreMask26 K X E)=E) /\
+ (forall A,forgetMask26 K X(genImage26 K X A)=image26 X A).
+(* genRepr and genMap are inverse on enumerated fixed points; prove
+   range exact and composition by mask extensionality on NoDup lists.
+   Do not cast masks using merely equal cardinalities. *)
+Admitted.
+Theorem C26_generic_semantic_bridge (K:Field) X:allowed26 X->
+ (forall D a z,forgetMask26 K X(genPost26 K X D a z)=
+  postq26 X(forgetMask26 K X D)a z) /\
+ (forall D a E,genNext26 K X D a E<->
+  nextq26 X(forgetMask26 K X D)a(forgetMask26 K X E)) /\
+ (forall D h E,genTrace26 K X D h E<->
+  traceq26 X(forgetMask26 K X D)h(forgetMask26 K X E)) /\
+ (forall D,genH26 K X D<->Hq26 X(forgetMask26 K X D)) /\
+ (forall D a,genGood26 K X D a<->publicGoodq26 X(forgetMask26 K X D)a) /\
+ (forall D a,genSafe26 K X D a<->safeq26 X(forgetMask26 K X D)a) /\
+ (forall D a,genH26 K X D->(genProgress26 K X D a<->
+  progressq26 X(forgetMask26 K X D)a)) /\
+ (forall h D a c,genAccept26 K X h D a c<->
+  Acceptq26 X h(forgetMask26 K X D)a c) /\
+ (forall h D tr E,genCertTrace26 K X h D tr E<->
+  modelCertTrace26 X h(forgetMask26 K X D)tr(forgetMask26 K X E)) /\
+ (forall k D,genHorizon26 K X k D<->goodRq26 X k(forgetMask26 K X D)) /\
+ (forall D,genWin26 K X D<->winq26 X(forgetMask26 K X D)).
+(* Identity-step semantics: actual mask post is a self-loop; all
+   nonempty masks have Good/safe, no strict progress. Empty mask is
+   NOT H; generic universal progress is vacuously true there, whereas
+   the old model sets progress=false. Restrict raw progress reflection
+   to H, then use H-guarded game predecessors/policies (no empty state
+   is viable). Do not assert unconditional equality of progress.
+   Exact certificate traces by induction on the word with common
+   enabled, acceptance and nonempty endpoints. *)
+Admitted.
+Theorem C26_generic_full_bridge (K:Field) X:allowed26 X->
+ (generic_full26 K X<->final_contract26 K X).
+(* Instantiate T35_full_local/T32_full_local using profile, op and
+   eqEdge. Compare actual rank with C26_actual_ranks, but also prove
+   the mask/semantic bridge above to rule out a numerical-only match.
+   Cycle/weight classes are literally the same retained edge IDs.
+   For the concrete model all other clauses are realized independently
+   by identity transitions and constant local labels. *)
+Admitted.
+
+End Finite26.
+
+End VIII_ModelBridges.

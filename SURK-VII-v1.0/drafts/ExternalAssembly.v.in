@@ -1,0 +1,15 @@
+(* UNVERIFIED TEMPLATE — AS01. Last module only after independent audits. *)
+From SURKVII Require Import CompactBridge Machine ExternalJR ExternalShoenfield.
+Set Universe Polymorphism.
+(* VII-AS01-01 *)
+Theorem t09_with_verified_jr {W} (a q : Obs W) :
+  DecProp -> CountChoice -> DepChoice -> SigmaCompact a ->
+  (agrees_level StableQ a (tagged a q) <-> joint a q).
+(* Assemble ONLY after the external chain is closed and audited. *)
+Admitted.
+
+(* VII-AS01-02 *)
+Theorem c10_with_verified_jumps : DecProp ->
+  (effectiveS singletonObs haltset /\ ~ relative_decides empty_oracle haltset) /\
+  (LocalQ singletonObs jump2 /\ ~ effectiveS singletonObs jump2).
+Admitted.

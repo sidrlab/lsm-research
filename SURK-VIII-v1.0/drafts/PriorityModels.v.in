@@ -1,0 +1,147 @@
+(* UNVERIFIED. C28--C33. C28 is a concrete semantic mechanism,
+   not an assumption that every physically valid construction exists. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Require Import F2 Synthesis.
+Import ListNotations VIII_F2 VIII_Synthesis.
+Module VIII_PriorityModels.
+Definition Node:=list bool.
+Definition Structure:=Node->bool.
+Definition EvalWorld:=Node->bool.
+Definition child (v:Node)(b:bool):=v++[b].
+Fixpoint visit (theta:Structure) j:Node:=
+ match j with 0=>[]|S k=>let v:=visit theta k in child v(theta v)end.
+Definition visited theta k:=map(visit theta)(seq 0 k).
+Definition readout theta v p (x:EvalWorld):bool:=
+ if Bool.eqb p(theta v) then x v else false.
+Definition next_calibration theta v p:option bool:=
+ if Bool.eqb p(theta v) then Some(theta(child v p))else None.
+(* Full public state contains exactly current node, available calibration
+   and installed head addresses. No hidden access to theta. *)
+Record State:=st{node:Node; calibration:option bool; installed:list Node}.
+Definition initial (theta:Structure):=st[](Some(theta []))[].
+Definition mount theta (s:State)(p:bool):option State:=
+ if Bool.eqb p(theta(node s))
+ then Some(st(child(node s)p)(next_calibration theta(node s)p)
+              (installed s++[node s]))
+ else None.
+Definition public_policy s:=calibration s.
+Definition step theta s:=
+ match public_policy s with Some b=>mount theta s b|None=>None end.
+Fixpoint run theta k:option State:=
+ match k with 0=>Some(initial theta)|S j=>
+ match run theta j with Some s=>step theta s|None=>None end end.
+Definition eval_profile (s:State)(x:EvalWorld):=map x(installed s).
+Lemma visit_length theta j:length(visit theta j)=j.
+Admitted.
+Lemma visited_nd theta k:NoDup(visited theta k).
+Admitted.
+Theorem C28_single_policy theta k:
+ run theta k=Some(st(visit theta k)(Some(theta(visit theta k)))(visited theta k)).
+(* Same policy for all k, not forall k exists separate policy. Countable
+   substrate: finite word addresses. Physical supply of a head per step,
+   initial root calibration and grammar axioms are explicit assumptions
+   of this model; add resource record and finite-budget impossibility. *)
+Admitted.
+Theorem C28_channel_correct theta v p:
+ (forall x,readout theta v p x=x v)<->p=theta v.
+Admitted.
+Theorem C28_profile_full theta k (y:list bool):length y=k->
+ exists x:EvalWorld,map x(visited theta k)=y.
+(* Finite assignment on NoDup addresses; extend default false. *)
+Admitted.
+Theorem C28_strict theta k:
+ exists x y:EvalWorld,map x(visited theta k)=map y(visited theta k) /\
+ x(visit theta k)<>y(visit theta k).
+Admitted.
+Definition ablate (s:State):State:=st(node s)None(installed s).
+Definition next_code_correct (theta:Structure) (s:State) (p:bool):=p=theta(node s).
+Theorem C28_ablation:
+ exists t u:Structure,exists s s',
+ run t 1=Some s /\ run u 1=Some s' /\
+ ablate s=ablate s' /\
+ (forall x,eval_profile s x=eval_profile s' x) /\
+ ~(exists p,next_code_correct t s p /\ next_code_correct u s' p).
+(* Same root bit, opposite chosen child's bit; retain first readout.
+   Bridge separately: old square + one new leaf per mount preserves
+   H1 via explicit chain map, not inferred from cardinality. *)
+Admitted.
+(* R2 fixed complete catalog: 2^k traces; distinguish catalog from
+   reconfigurable circuits. Do not generalize to all grammars. *)
+Theorem C28_paths k (w:Node):length w=k->
+ exists theta:Structure,visit theta k=w.
+Admitted.
+Definition e1:row:=[true;false].
+Definition e2:row:=[false;true].
+Definition target29:=[true;true].
+Theorem C29:
+ rank 2[target29]=1 /\
+ ~span 2[e1]target29 /\ ~span 2[e2]target29 /\
+ span 2[e1;e2]target29 /\
+ ~span 2[e2]e1.
+(* T37 two-stage policy bridge: first W1=0, A=e1, later B=e2;
+   total 2 for xor target, variant target e1 total 1 but early 1. *)
+Admitted.
+Definition correct30 (theta:bool*bool)(p:bool):=p=fst theta.
+Theorem C30:
+ (forall theta,correct30 theta(fst theta)) /\
+ (exists t u:bool*bool,t<>u /\ fst t=fst u) /\
+ ~(exists p,forall theta,correct30 theta p) /\
+ (exists p:bool,forall theta:bool*bool,(fun _ _=>True)theta p).
+Admitted.
+(* C31 actual chains: two disjoint edges + square -> two parallel
+   edges + square -> single edge + square. F2 coordinate cycle basis
+   model of chain spaces; then bridge to arbitrary field and exact
+   dynamics, atomic versus intermediate contract. *)
+Definition old_cycle31:row:=[false;false;true;true;true;true].
+Definition parallel31:row:=[true;true;false;false;false;false].
+Definition merge_edges31 (v:row):row:=
+ xorb(nth 0 v false)(nth 1 v false)::skipn 2 v.
+Theorem C31:
+ rank 6[old_cycle31]=1 /\ rank 6[old_cycle31;parallel31]=2 /\
+ merge_edges31 parallel31=zero 5 /\
+ merge_edges31 old_cycle31<>zero 5.
+Admitted.
+(* C32 exact public game, two root choices; no information after
+   cheap construction, expensive construction exposes calibration. *)
+Inductive State32:=Root|Cheap|Expensive|Known(b:bool)|Done32.
+Inductive Act32:=MakeCheap|MakeExpensive|Read32|Finish(b:bool).
+Definition transition32 theta s a:option(State32*nat):=
+ match s,a with
+ | Root,MakeCheap=>Some(Cheap,1)
+ | Root,MakeExpensive=>Some(Expensive,2)
+ | Expensive,Read32=>Some(Known theta,1)
+ | Known b,Finish p=>if Bool.eqb b p then Some(Done32,1)else None
+ | Cheap,Finish p=>if Bool.eqb theta p then Some(Done32,1)else None
+ | _,_=>None end.
+(* Exact public observation is resulting state; successful Finish
+   cannot be tested on one theta and retried. Admissible on all. *)
+Definition I32:=list bool.
+Definition adm32 s I a:=forall b,In b I->transition32 b s a<>None.
+Definition actions32:=[MakeCheap;MakeExpensive;Read32;Finish false;Finish true].
+Theorem C32_cheap_dead:forall a,In a actions32->~adm32 Cheap[false;true]a.
+Admitted.
+Theorem C32:transition32 false Root MakeCheap=Some(Cheap,1) /\
+ (forall b,transition32 b Root MakeExpensive=Some(Expensive,2) /\
+ transition32 b Expensive Read32=Some(Known b,1) /\
+ transition32 b(Known b)(Finish b)=Some(Done32,1)).
+Admitted.
+(* Need exact T39 value proof horizon1=1, horizon2=4, with Goal
+   expressed by achieved growth not by number of elementary actions. *)
+Definition I33a:=[(false,2);(true,0)].
+Definition I33b:=[(false,0);(true,2)].
+Definition future33 (w:bool):=if w then 2 else 0.
+Definition maxcost (I:list(bool*nat)):=fold_right Nat.max 0(map snd I).
+Definition pay33 (I:list(bool*nat)):=map(fun p=>(fst p,snd p+future33(fst p)))I.
+Theorem C33:map fst I33a=map fst I33b /\ maxcost I33a=maxcost I33b /\
+ maxcost(pay33 I33a)=2 /\ maxcost(pay33 I33b)=4.
+Admitted.
+(* CE05-E: same ell, different terminal collective lower bound.
+   Full T39 model must reject compression unless goal_ell. *)
+Definition IEA:=[(false,2)].
+Definition IEB:=[(false,0);(false,2)].
+Definition goalE (I:list(bool*nat)):=forall w d,In(w,d)I->1<=d.
+Definition ellE (I:list(bool*nat)) (w:bool):=fold_right Nat.max 0
+ (map snd(filter(fun p=>Bool.eqb(fst p)w)I)).
+Theorem CE05_E:(forall w,ellE IEA w=ellE IEB w) /\ goalE IEA /\ ~goalE IEB.
+Admitted.
+End VIII_PriorityModels.

@@ -1,0 +1,10 @@
+# PD-17 — operational access-loss regressions
+
+Status DRAFT / OPEN. Source: review CE05-A/C, COUNTERMODELS C29/C30. AccessRegression.v.in is a separate concrete public history model with exact posterior and common-code contract. Its compatibility with LinearAccess / T03 must be checked; no new accepted theorem.
+
+- CE05-A: actual three-stage access and signature schedule. Offline reference policy can depend on branch parameter (still reads b for its certificate); one common policy reads u and v before first mount, b later. Lower and upper minimax signatures 3 and early count 2. Proof obligation: split actual first prefix, replay opposite b, use absence of future u/v access and common-code contract. Do not infer global optimum from rank of individual trace.
+- CE05-C: finite-support worlds and queries, all coordinates before first mount, only zero afterwards; finite horizon policies prefetch k−1 coordinate bits. Infinite policy definition requires finite realized prefix of each length for every world, not a family of stopping policies. No-single-policy signature uses finite-support toggle and deterministic prefix replay. Does not contradict C28.
+- C29: actual two-stage access switch, explicit policies for sum target and lost first bit. Exact counts 2 with prefix [1,2], or 1 with prefix [1,1]; lower bound on early readings. Independent x/readout and leaf-graph bridge via C28 remains.
+- C30: common-code criterion on cells, nonidentifiability of second bit, alternative grammar with zero reads. Distinguish necessary property of θ and full θ identification; no application of unique-signature T37 to both-correct profile.
+
+New helper signatures: replay, prefix split, run comparability, transcript inclusion; separate finite and infinite horizon quantifiers. No mechanization, no compiled Rocq. All 72 canonical IDs still registered; CE05-A–E now have candidate operational/algebraic statements; full semantic and type validation still OPEN. Next: consolidate project ledgers and verify protected tree; then complete remaining source-equivalence and reuse audit. SHA: commit introducing this file.

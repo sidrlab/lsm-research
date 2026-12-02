@@ -1,0 +1,65 @@
+(* UNVERIFIED TEMPLATE — XSH, XJUMP. Machine.v exposes just the two contracts.
+   Neither this file nor its unfinished declarations is imported there. *)
+From SURKVII Require Import MachineModel.
+Import ListNotations.
+Set Universe Polymorphism.
+(* VII-XSH-01 *)
+Lemma fuel_monotone n m o e x y : n <= m ->
+  run n o e x = Some y -> run m o e x = Some y.
+Admitted.
+(* VII-XSH-02 *)
+Lemma oracle_run_ext n x y e i : eqs x y -> run n x e i = run n y e i.
+Admitted.
+(* VII-XSH-03 *)
+Lemma finite_oracle_trace n o e x y : run n o e x = Some y ->
+  exists js : list nat, forall v : stream,
+    (forall j, In j js -> v j = o j) -> run n v e x = Some y.
+(* Generalize to run_from and record an index only at an oracle instruction. *)
+Admitted.
+Definition Kstage (n e : nat) :=
+  match run n empty_oracle e e with Some _ => true | None => false end.
+(* VII-XSH-04 *)
+Lemma finite_halting_approx (o : stream) : names haltset o -> forall js : list nat,
+  exists N, forall n, N <= n -> forall j, In j js -> Kstage n j = o j.
+(* Induct on js, maximizing the finitely many halting computation lengths. *)
+Admitted.
+(* VII-XSH-05 *)
+Lemma parameterized_change_search (z : nat -> nat -> bool) :
+  computes empty_oracle (fun i => let '(s,x) := unpack i in bitnum (z s x)) ->
+  exists idx : nat -> nat -> nat,
+    computes empty_oracle (fun i => let '(s,x) := unpack i in idx s x) /\
+    forall s x, haltset (idx s x) <-> exists t, s <= t /\ z t x <> z s x.
+(* Compile a search program with two fixed literals, ignoring its run-time input.
+   Prove correctness of literal loading, sequencing, branching and the interpreter. *)
+Admitted.
+(* VII-XSH-06 *)
+Lemma limit_to_halting_oracle : DecProp -> forall P : Pred nat,
+  limit_num P -> reduces P haltset.
+(* Implement effective parameterization: given e,x,s produce the index of a
+   search for a later change of z(-,x) from stage s. The halting oracle
+   identifies a final stage. Require a proof that the generated code runs
+   the stated search, including diagonal input convention. *)
+Admitted.
+(* VII-XSH-07 *)
+Lemma halting_oracle_to_limit : DecProp -> forall P : Pred nat,
+  reduces P haltset -> limit_num P.
+(* Finite stage approximation to K from bounded run; use it for at most
+   n steps of the oracle decider. Default on timeout. A true halting run
+   asks only finitely many questions; after those answers settle, the
+   same trace and output are seen. Give a single program on pack(n,x). *)
+Admitted.
+(* VII-XSH-08 *)
+Theorem shoenfield_independent : DecProp -> ShoenfieldLimit.
+Admitted.
+(* VII-XSH-09 *)
+Lemma diagonal_wrapper : forall e, exists d, forall o x,
+  (exists t, run t o e x = Some 0) <-> (exists t v, run t o d x = Some v).
+(* e is run on x. Return immediately on zero, loop otherwise. Plug x=d.
+   The wrapper shares its input and oracle with the simulated decider. *)
+Admitted.
+(* VII-XSH-10 *)
+Theorem jump_strict_independent : JumpSeparation.
+(* Compile the opposite self-application on a claimed total decider: halt
+   on predicted divergence and loop on predicted termination, using the SAME
+   oracle. Compile a parametric wrapper; show exact halting equivalence. *)
+Admitted.

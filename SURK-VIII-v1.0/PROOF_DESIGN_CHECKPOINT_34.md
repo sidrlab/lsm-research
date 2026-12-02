@@ -1,0 +1,26 @@
+# PD-34 — machine assumption inventory and scope-premise audit
+
+Status PARTIAL DESIGN / OPEN. Parent f979f194b1268a9eff87d366bfff4821b23ea2a1. Frozen theory 590bb0a94ff5c229951c226dfa107bc867215564; protected base e50316ac87f0ae76c7fa4695bbc3b7faacf8e879.
+
+Diagnostic [46790072493](https://github.com/sidrlab/lsm-research/actions/runs/46790072493), job 143149951260, diagnostic SHA 020b986a1736cda2c032cbc4569bb6f8a86f82d6: SUCCESS. Canonical CI [46790072387](https://github.com/sidrlab/lsm-research/actions/runs/46790072387): SUCCESS. The actual diagnostic ZIP [15560801955](https://github.com/sidrlab/lsm-research/actions/runs/46790072493/artifacts/15560801955) downloaded through GitHub; SHA-256 recomputed as 6899327fa5e5c29b3a90b29305a0925e6c1494674a0b12eb6b3425a9b74e92f2, matching upload log. Its scope.txt identifies the exact parent design SHA and diagnostic SHA. Archive read only with auxiliary Python for inventory reconciliation (no local Rocq, no local repository edits). All actual compilation and queries performed in GitHub Actions.
+
+## E2 evidence on parent snapshot
+- 33/33 draft modules, 1326 unique source-spelled constant declarations with Check and Print Assumptions output; 848 tagged def, 478 prf by .glob. Print Module succeeded for all 33.
+- 714 closed-reported (all def), 612 open (478 prf, 134 def).
+- 500 distinct assumed constants; all 500 are source-explicit Admitted holes, including 22 admitted definitions. No other assumption names in the 1326 reports. 500 open contexts include their own admitted declaration; 112 are dependent-only. This does not prove logical consistency, theorem truth or absence of future external dependencies.
+- Independent byte-offset comparison: strip nested comments preserving bytes, scan source declaration command names (including declarations following a period on the same line), reconcile against inventory offsets. 1326 matched, 0 missing/extra within scanned declaration kinds. Match each Admitted command to immediately preceding inventoried declaration by offset: exact set equality with 500 self-assumed constants. Parse assumption names from nonindented entries of Print Assumptions; all sets subsets of that exact admitted set. No additional assumption name detected. Inductives/records themselves are in module outputs, not this constant count. Not a general Rocq parser. No new proof certificate.
+- E2 machine inventory/classification PASS on parent, rerun after candidate changes. E3 not closed.
+
+## E3 sample: T15/T19/T21
+Frozen FOUNDATIONS.md §§5–7 and §11 plus §14: local classical/choice premises, inherited contract, exact image transfer; no global choice or LPO. Inspect actual Check outputs for eight T15 declarations, T19_down, T21_horizon and T21_buchi_iter. No omitted listed premises in those sampled signatures. Contrary to earlier risk of omitted Section hypotheses, these admitted declarations carry redundant Section hypotheses as well as explicitly repeated premises.
+
+| Actual declaration | Machine-observed issue | Repair / remaining semantic work |
+|---|---|---|
+| Choice.T15_D/F/C/S/chain/compact/countable/finite_image | two identical enumeration premises | remove unused Section enumU, retain explicit enumerates and local DecProp; actual generalized signatures to recheck. S uses uniform closed components; source F_sigma equivalence and countable/finite collapse still require proofs and adapter audit. |
+| Games.T19_down | duplicated nonempty-valid, subclosure, heredity and simulation | remove unused Section copies; retain all four explicit hypotheses and valid E premise. Source minimal bad-area hypergraph, fixed-action upward closure, countermodel C11 and certified restriction transfer remain separate obligations. |
+| Games.T21_horizon | duplicate state surjection, action surjection/injection and H/G/N exactness | remove unused Section copies; retain all six explicit premises including action bijection and exact successor image. |
+| Games.T21_buchi_iter | inherited H/G/N and map premises plus explicit safe/progress premises; extraneous G1/G2 for pure finite-iteration lemma | remove unused Section copies; retain explicit onto_actions, H_exact, Safe_exact, Progress_exact, N_exact. Pure iteration lemma needs only those conditions; canonical T21 still requires its stated state surjection and action bijection via T21_horizon, and common finite stabilization/actual belief and certificate bridges are OPEN. |
+
+Source search on these two modules: removed hypothesis names occur only at their declarations. Static scan of all 33 sources found no calls of the eleven named T15/T19/T21 statements outside their declarations. Other generalized signatures in these scopes may become less redundant; inspect next actual outputs before accepting. No proof bodies changed. Explicit premises remain local; no new global axiom. This is candidate signature cleanup, not accepted equivalence proof. T15 minimal logical strength and remaining duplicate premises in other sections not exhaustively audited.
+
+O-ELAB remains OPEN pending fresh exact-snapshot E1/E2, remaining E3 and signature comparison. O-REUSE, C23/C26 and full clause audit OPEN. 72 author IDs / 33 templates; 801 prior accepted proofs unchanged by design, no new proofs certified. H09/N01/N04 OPEN, H10/H10-L unchanged. No mechanization or merge. 

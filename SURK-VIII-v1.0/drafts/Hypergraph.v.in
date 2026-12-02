@@ -1,0 +1,223 @@
+(* UNVERIFIED. T04, T13, T14; finite extensional sets and tests. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Bool.Bool Lia.
+Require Import Cost.
+Import ListNotations.
+Module HC:=VIII_Cost.
+Set Universe Polymorphism.
+Module VIII_Hypergraph.
+Definition incl {X}(A B:list X):=forall x,In x A->In x B.
+Definition eqset {X}(A B:list X):=incl A B /\ incl B A.
+Fixpoint subsets {X}(xs:list X):list(list X):=
+ match xs with []=>[[]] | a::tl=>let s:=subsets tl in s++map(cons a)s end.
+Section Finite.
+Context {W U:Type}(worlds:list W)(actions:list U)(G:W->U->Prop).
+Hypothesis ndW:NoDup worlds.
+Hypothesis ndU:NoDup actions.
+Hypothesis nonW:worlds<>[].
+Hypothesis nonU:actions<>[].
+Hypothesis allU:forall u,In u actions.
+Variable eqW:forall x y:W,{x=y}+{x<>y}.
+Variable eqU:forall x y:U,{x=y}+{x<>y}.
+Variable decG:forall w u,{G w u}+{~G w u}.
+(* Essential finite hypotheses must survive Section generalization.
+   This profile records the source's finite decidable setting; proof-level
+   minimization of the individual premises remains a separate task. *)
+Record FiniteProfile : Type := {
+ fp_ndW : NoDup worlds;
+ fp_ndU : NoDup actions;
+ fp_nonW : worlds<>[];
+ fp_nonU : actions<>[];
+ fp_allU : forall u,In u actions;
+ fp_eqW : forall x y:W,{x=y}+{x<>y};
+ fp_eqU : forall x y:U,{x=y}+{x<>y};
+ fp_decG : forall w u,{G w u}+{~G w u}
+}.
+Definition common (D:list W)u:=forall w,In w D->G w u.
+Definition good_cell D:=exists u,common D u.
+Definition bad D:=D<>[] /\ ~good_cell D.
+Definition proper (E D:list W):=incl E D /\ ~incl D E.
+Definition minbad D:=NoDup D /\ incl D worlds /\ bad D /\
+ forall E:list W,NoDup E->E<>[]->proper E D->good_cell E.
+Lemma subsets_complete (finite:FiniteProfile) D:NoDup D->incl D worlds->
+ exists E,In E(subsets worlds)/\eqset E D.
+Admitted.
+Lemma bad_minimum (finite:FiniteProfile) D:NoDup D->incl D worlds->bad D->
+ exists E,minbad E /\ incl E D.
+Admitted.
+Theorem T04_hypergraph (finite:FiniteProfile) D:NoDup D->D<>[]->incl D worlds->
+ (good_cell D <-> forall E,minbad E->~incl E D).
+Admitted.
+Definition individually:=forall w,In w worlds->exists u,G w u.
+Theorem T04_no_singletons:individually->forall E,minbad E->2<=length E.
+Admitted.
+Definition monochrome (f:W->nat)(E:list W):=
+ exists c,forall w,In w E->f w=c.
+Definition colouring m (f:W->nat):=
+ (forall w,In w worlds->f w<m)/\
+ forall E,minbad E->~monochrome f E.
+Definition cover (L:list U):=
+ forall w,In w worlds->exists u,In u L /\ G w u.
+Definition colour_policy m (f:W->nat)(d:nat->U):=
+ (forall w,In w worlds->f w<m /\ G w(d(f w))).
+Theorem T13_partition (finite:FiniteProfile) m f:
+ (exists d,colour_policy m f d)<->colouring m f.
+(* finite table for each realized color; default from nonU *)
+Admitted.
+Theorem T13_cover (finite:FiniteProfile) m:
+ (exists f,colouring m f)<->exists L:list U,length L<=m /\ cover L.
+(* From coloring use image of finite policy; from cover first good index.
+   This equivalence of all bounds establishes equality of all three minima. *)
+Admitted.
+(* Exact attained minimum, rather than equality of undefined minima.
+   No full cover is claimed if a singleton is incompatible. *)
+Theorem T13_minimum (finite:FiniteProfile):individually->
+ exists k:nat,
+ (exists f,colouring k f) /\
+ (exists L:list U,length L=k /\ cover L) /\
+ (forall m,(exists f,colouring m f)->k<=m) /\
+ (forall L:list U,cover L->k<=length L).
+Admitted.
+Section Old.
+Context {O:Type}(old:W->O)(eqO:forall x y:O,{x=y}+{x<>y}).
+Definition old_cell z:=filter(fun w=>if eqO(old w)z then true else false)worlds.
+Definition extra_policy m f d:=
+ forall w,In w worlds->f w<m /\ G w(d(old w)(f w)).
+Theorem T13_old (finite:FiniteProfile) m:
+ (exists f:W->nat,exists d:O->nat->U,extra_policy m f d)<->
+ forall z,old_cell z<>[]->
+ exists L:list U,length L<=m /\
+ forall w,In w(old_cell z)->exists u,In u L /\ G w u.
+(* finite old image; reuse same extra alphabet, not sum of cell minima *)
+Admitted.
+Context {Test:Type}(Result:Test->Type)(test:forall j,W->Result j).
+Definition neweq (js:list Test) w v:=
+ old w=old v /\ forall j,In j js->test j w=test j v.
+Definition test_good js:=forall w,In w worlds->
+ exists u,forall v,In v worlds->neweq js w v->G v u.
+Definition oldmono E:=exists z,forall w,In w E->old w=z.
+Definition splits j E:=exists w v,In w E /\ In v E /\ test j w<>test j v.
+Theorem T14_test_cover (finite:FiniteProfile)
+ (eqResult:forall j (x y:Result j),{x=y}+{x<>y}) js:
+ test_good js<->
+ forall E,minbad E->oldmono E->exists j,In j js /\ splits j E.
+(* For reverse, any bad realized cell has minbad E. Forward,
+   non-splitting all selected tests yields a monochrome bad cell.
+   Use local classical logic or explicit finite result equality. *)
+Admitted.
+(* An exact static library; tests may not be repeated and no
+   adaptive execution or physical availability is inferred. *)
+Definition library_selection (library js:list Test):=
+ NoDup js /\ incl js library.
+Definition edge_cover (js:list Test):=
+ forall E,minbad E->oldmono E->exists j,In j js /\ splits j E.
+Definition test_price (K:HC.Cost)(price:Test->HC.C K)(js:list Test):=
+ HC.sum K (map price js).
+Theorem T14_weighted_budget (finite:FiniteProfile)
+ (eqResult:forall j (x y:Result j),{x=y}+{x<>y})
+ (K:HC.Cost)(price:Test->HC.C K) library b:
+ (exists js,library_selection library js /\ test_good js /\
+    HC.cl K (test_price K price js) b)
+ <->
+ (exists js,library_selection library js /\ edge_cover js /\
+    HC.cl K (test_price K price js) b).
+Admitted.
+Theorem T14_weighted_minimum (finite:FiniteProfile)
+ (eqResult:forall j (x y:Result j),{x=y}+{x<>y})
+ (eqTest:forall x y:Test,{x=y}+{x<>y})
+ (K:HC.Cost)(order:HC.dec_order K)(price:Test->HC.C K) library:
+ (exists js,library_selection library js /\ edge_cover js)->
+ exists js,library_selection library js /\ test_good js /\ edge_cover js /\
+ (forall ks,library_selection library ks->test_good ks->
+   HC.cl K (test_price K price js) (test_price K price ks)) /\
+ (forall ks,library_selection library ks->edge_cover ks->
+   HC.cl K (test_price K price js) (test_price K price ks)).
+Admitted.
+End Old.
+
+Definition gprofile w:=map(fun u=>if decG w u then true else false)actions.
+Definition good_count w:=length(filter(fun u=>if decG w u then true else false)actions).
+Definition profile_eq_dec : forall x y:list bool,{x=y}+{x<>y}.
+Admitted.
+Definition profile_count u:=
+ length(nodup profile_eq_dec
+  (map gprofile(filter(fun w=>if decG w u then true else false)worlds))).
+Theorem T14_private (finite:FiniteProfile) E:minbad E->2<=length E->
+ exists f:W->U,
+ (forall w,In w E->~G w(f w) /\
+    forall v,In v E->v<>w->G v(f w)) /\
+ (forall w v,In w E->In v E->f w=f v->w=v).
+Admitted.
+Theorem T14_arity (finite:FiniteProfile) E:minbad E->length E<=length actions.
+Admitted.
+Theorem T14_strength (finite:FiniteProfile) E:minbad E->2<=length E->
+ (forall w,In w E->length E<=S(good_count w)) /\
+ (exists u,length E<=S(profile_count u)) /\
+ NoDup(map gprofile E).
+(* Stronger pointwise G-count, private witnesses, distinct profiles.
+   Derive bound using max over worlds/actions; singleton separately. *)
+Admitted.
+End Finite.
+Theorem T14_sharp m:2<=m->
+ let B:=seq 0 m in
+ (forall u,In u B->exists w,In w B /\ w=u) /\
+ (forall w,In w B->exists u,In u B /\ u<>w) /\
+ (forall E:list nat,E<>[]->incl E B->~incl B E->
+  exists u,In u B /\ forall w,In w E->u<>w) /\
+ ~(exists u,In u B /\ forall w,In w B->u<>w).
+Admitted.
+Theorem T14_countable_failure:
+ (forall E:list nat,exists u,forall w,In w E->w<=u) /\
+ ~(exists u,forall w:nat,w<=u).
+Admitted.
+(* Compact action-space profile: use finite subcover of open
+   complements. Index W may be infinite; no selector conclusion. *)
+Section Compact.
+Context {W U:Type}(G:W->U->Prop)(Open:(U->Prop)->Prop).
+Variable B:W->Prop.
+Hypothesis closedG:forall w,B w->Open(fun u=>~G w u).
+Hypothesis compact:
+ forall (I:Type)(P:I->Prop)(O:I->U->Prop),
+ (forall i,P i->Open(O i))->
+ (forall u,exists i,P i /\ O i u)->
+ exists L:list I,(forall i,In i L->P i)/\
+ forall u,exists i,In i L /\ O i u.
+Variable em:forall P:Prop,P\/~P.
+Theorem T14_compact
+ (inhabitedU:exists u:U,True)
+ (closed_complements:forall w,B w->Open(fun u=>~G w u))
+ (finite_subcover:
+ forall (I:Type)(P:I->Prop)(O:I->U->Prop),
+ (forall i,P i->Open(O i))->
+ (forall u,exists i,P i /\ O i u)->
+ exists L:list I,(forall i,In i L->P i)/\
+ forall u,exists i,In i L /\ O i u)
+ (classical_local:forall P:Prop,P\/~P):
+ ~(exists u,forall w,B w->G w u)->
+ exists L:list W,(forall w,In w L->B w)/\
+ ~(exists u,forall w,In w L->G w u).
+Admitted.
+End Compact.
+Section Realize.
+Context {W:Type}(B:list W)(E:list(list W)).
+Hypothesis ndB:NoDup B.
+Hypothesis edges_valid:forall e,In e E->NoDup e /\ incl e B /\ 2<=length e.
+Hypothesis antichain:forall e f,In e E->In f E->incl e f->eqset e f.
+Definition indep D:=incl D B /\ forall e,In e E->~incl e D.
+Definition maximal D:=indep D /\ forall D',indep D'->incl D D'->incl D' D.
+Definition Action:={D:list W|maximal D}.
+Definition G w(a:Action):=In w(proj1_sig a).
+Theorem T14_realize
+ (eqW:forall x y:W,{x=y}+{x<>y}) (nd:NoDup B) D:NoDup D->incl D B->
+ (indep D <-> exists a:Action,forall w,In w D->G w a).
+(* Finite extension to maximal independent subset; local finite
+   decisions of membership/equality needed, add explicit eqW. *)
+Admitted.
+Theorem T14_realize_edges
+ (eqW:forall x y:W,{x=y}+{x<>y}) (nd:NoDup B)
+ (valid_edges:forall e,In e E->NoDup e /\ incl e B /\ 2<=length e)
+ (anti:forall e f,In e E->In f E->incl e f->eqset e f) D:NoDup D->D<>[]->incl D B->
+ ((~indep D /\ forall F,NoDup F->incl F D->~incl D F->indep F)
+ <->exists e,In e E /\ eqset D e).
+Admitted.
+End Realize.
+End VIII_Hypergraph.

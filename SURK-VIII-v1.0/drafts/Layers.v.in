@@ -1,0 +1,48 @@
+(* UNVERIFIED T26, based on fixed benchmark and actual transitions. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+From SURKVII Require Import Semantics.
+Require Import Choice Core.
+Import ListNotations VIII_Choice VIII_Core.
+Set Universe Polymorphism.
+Module VIII_Layers.
+Section Model.
+Context {Omega Mechanism World Act:Type}.
+Variable language:Mechanism->Obs Omega.
+Variable benchmark:Pred(Pred Omega).
+Definition leK m n:=forall l p,benchmark p->know l(language m)p->know l(language n)p.
+Definition ltK m n:=leK m n /\
+ exists l p,benchmark p /\ know l(language n)p /\ ~know l(language m)p.
+Variable mechanism:World->Mechanism.
+Variable step:World->Act->World->Prop.
+Variable J:World->Prop.
+Variable preserved:World->Act->World->Prop.
+Definition LayerGood w a:=(exists v,step w a v) /\
+ forall v,step w a v->J v /\ ltK(mechanism w)(mechanism v) /\ preserved w a v.
+(* preserved includes independently specified nondecrease of Q,
+   exact chosen R, future tests and cycles only when contract requires. *)
+Theorem T26_trans m n p:ltK m n->ltK n p->ltK m p.
+Admitted.
+(* Reuse Core.T03, Hypergraph.T13/T14, Games.R, Strategic.T22
+   by instantiation, after proving their local hypotheses;
+   no axiom claiming existence of LayerGood. *)
+Variable ps:list(Pred Omega).
+Hypothesis ndP:NoDup ps.
+Hypothesis enumP:forall p,benchmark p<->In p ps.
+Variable decKnow:forall l m p,{know l(language m)p}+{~know l(language m)p}.
+Definition levels:list Level:=[F;C;S;D].
+Definition rank m:=length(filter(fun lp=>if decKnow(fst lp)m(snd lp)
+  then true else false)(flat_map(fun l=>map(fun p=>(l,p))ps)levels)).
+Lemma rank_bound m:rank m<=4*length ps.
+Admitted.
+Lemma rank_strict (covers:forall p,benchmark p<->In p ps) m n:ltK m n->rank m<rank n.
+Admitted.
+Theorem T26_bound (covers:forall p,benchmark p<->In p ps)
+ (unique:NoDup ps) (path:nat->Mechanism) k:
+ (forall i,i<k->ltK(path i)(path(i+1)))->
+ k<=4*length ps-rank(path 0).
+Admitted.
+(* If Ω finite and P full, use T24 kernel inclusion and count realized
+   equivalence classes (finite representation) for sharper
+   |Ω|-initial_cells. Add safe monotone steps and progress bound. *)
+End Model.
+End VIII_Layers.

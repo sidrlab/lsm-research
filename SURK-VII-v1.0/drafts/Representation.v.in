@@ -1,0 +1,58 @@
+(* UNVERIFIED TEMPLATE — B01. Old source modules stay byte-identical. *)
+From SURKVII Require Export Levels.
+From Stdlib Require Import QArith.QArith.
+Set Universe Polymorphism.
+Definition onto {W V} (pi : W -> V) := forall v, exists w, pi w = v.
+Definition pulls {W V} (pi : W -> V) (a : Obs W) (b : Obs V) :=
+  forall w, eqs (a w) (b (pi w)).
+(* VII-B01-01 *)
+Theorem t12_pullback {W V} (pi : W -> V) (a : Obs W) (b : Obs V) (P : Pred V) :
+  onto pi -> pulls pi a b ->
+  (FiniteQ b P <-> FiniteQ a (fun w => P (pi w))) /\
+  (LocalQ b P <-> LocalQ a (fun w => P (pi w))) /\
+  (StableQ b P <-> StableQ a (fun w => P (pi w))) /\
+  (DetQ b P <-> DetQ a (fun w => P (pi w))).
+(* Use the SAME formula/sequence both ways. For reverse Local/Det obtain
+   preimages inside Prop; never construct a section pi in Type. *)
+Admitted.
+Definition pairWorld := (bool * bool)%type.
+Definition leftObs : Obs pairWorld := fun w _ => fst w.
+(* VII-B01-02 *)
+Theorem c11_structure :
+  pulls (@fst bool bool) leftObs (fun b : bool => fun _ => b) /\
+  onto (@fst bool bool) /\
+  ~ (exists R : bool -> bool -> Prop, forall w v : pairWorld,
+       (snd w = true <-> R (fst w) (fst v))).
+(* Worlds (false,false), (false,true) project alike; R on their images
+   cannot give both truth values, even for fixed second argument. *)
+Admitted.
+Definition diagonal (w : pairWorld) := fst w = snd w.
+Definition anti (w : pairWorld) := fst w <> snd w.
+Definition Image {X Y} (f : X -> Y) (P : Pred X) : Pred Y :=
+  fun y => exists x, P x /\ f x = y.
+Definition when_zero (P : Pred pairWorld) : Pred pairWorld := fun w => P w /\ snd w = false.
+(* VII-B01-03 *)
+Theorem c12_future :
+  sameP (Image (@fst bool bool) diagonal) (Image (@fst bool bool) anti) /\
+  sameP (Image (@snd bool bool) diagonal) (Image (@snd bool bool) anti) /\
+  ~ sameP (Image (@fst bool bool) (when_zero diagonal))
+          (Image (@fst bool bool) (when_zero anti)).
+Admitted.
+Definition qprod (u v : bool) : Q := if andb u v then 1%Q else 0%Q.
+Definition qzero (_ _ : bool) : Q := 0%Q.
+Definition mixed (f : bool -> bool -> Q) : Q :=
+  (f false false - f false true - f true false + f true true)%Q.
+Definition square : Obs pairWorld := fun w i => if Nat.even i then fst w else snd w.
+Definition square_add (E : Pred pairWorld) (f : bool -> bool -> Q) :=
+  exists l r : bool -> Q, forall u v, E (u,v) -> Qeq (f u v) (l u + r v)%Q.
+Definition without11 (w : pairWorld) := andb (fst w) (snd w) = false.
+(* VII-B01-04 *)
+Theorem c13_cycle : DecProp ->
+  (forall P : Pred pairWorld, FiniteQ square P /\ LocalQ square P /\
+    StableQ square P /\ DetQ square P) /\
+  Qeq (mixed qprod) 1%Q /\ Qeq (mixed qzero) 0%Q /\
+  ~ square_add whole qprod /\ square_add whole qzero /\ square_add without11 qprod.
+(* The interface square is shared definitionally by both weight assignments,
+   hence all four classes coincide. Alternating sum cancels row/column
+   terms, and removing (true,true) leaves zero weight on every edge. *)
+Admitted.

@@ -1,0 +1,83 @@
+(* UNVERIFIED TEMPLATE — L01. Each unfinished goal is local to this draft.
+   Number atoms from zero. No equality of streams or functions is required. *)
+From Stdlib Require Export Lists.List Bool.Bool Arith.PeanoNat.
+Import ListNotations.
+Set Universe Polymorphism.
+
+Definition stream := nat -> bool.
+Definition Obs (W : Type) := W -> stream.
+Definition Pred (W : Type) := W -> Prop.
+Definition full : Obs stream := fun x => x.
+Definition eqs (x y : stream) := forall i, x i = y i.
+Definition pref (m : nat) (x y : stream) := forall i, i < m -> x i = y i.
+Definition inclP {W} (U V : Pred W) := forall w, U w -> V w.
+Definition sameP {W} (U V : Pred W) := forall w, U w <-> V w.
+Definition whole {W : Type} : Pred W := fun _ => True.
+Definition negP {W} (P : Pred W) : Pred W := fun w => ~ P w.
+Definition atomP {W} (a : Obs W) k : Pred W := fun w => a w k = true.
+Definition cylinder (u : list bool) (x : stream) :=
+  forall i, i < length u -> x i = nth i u false.
+Definition prefix_word (m : nat) (x : stream) := map x (seq 0 m).
+Definition DecProp := forall P : Prop, {P} + {~ P}.
+Definition CountChoice := forall (T : Type) (R : nat -> T -> Prop),
+  (forall i, exists t, R i t) -> exists f : nat -> T, forall i, R i (f i).
+
+Inductive form : Type :=
+| Lit (b : bool) | Var (i : nat) | Neg (p : form)
+| Con (p q : form) | Dis (p q : form).
+Definition matrix := nat -> nat -> form.
+Fixpoint ev (p : form) (x : stream) : bool :=
+  match p with
+  | Lit b => b | Var i => x i | Neg h => negb (ev h x)
+  | Con h j => andb (ev h x) (ev j x)
+  | Dis h j => orb (ev h x) (ev j x) end.
+Fixpoint vars (p : form) : list nat :=
+  match p with Lit _ => [] | Var i => [i] | Neg h => vars h
+  | Con h j | Dis h j => vars h ++ vars j end.
+Fixpoint subst (s : nat -> form) (p : form) : form :=
+  match p with Lit b => Lit b | Var i => s i | Neg h => Neg (subst s h)
+  | Con h j => Con (subst s h) (subst s j)
+  | Dis h j => Dis (subst s h) (subst s j) end.
+Definition oldidx (k : nat) := 2*k.
+Definition newidx (k : nat) := S (oldidx k).
+Fixpoint slot (i : nat) : (nat + nat)%type :=
+  match i with 0 => inl 0 | S j =>
+    match slot j with inl k => inr k | inr k => inl (S k) end end.
+Definition tagged {W} (a q : Obs W) : Obs W := fun w i =>
+  match slot i with inl j => a w j | inr k => q w k end.
+Definition newvars (p : form) : list nat := flat_map
+  (fun i => match slot i with inl _ => [] | inr k => [k] end) (vars p).
+Definition horizon (p : form) := fold_right Nat.max 0 (map S (vars p)).
+Definition schedule m p := fold_right Nat.max m (newvars p).
+Definition replace_new (row : nat -> form) (p : form) :=
+  subst (fun i => match slot i with inl j => Var j | inr k => row k end) p.
+
+(* VII-L01-01 *)
+Lemma slots k : slot (oldidx k) = inl k /\ slot (newidx k) = inr k.
+(* Induct on k, unfold the two successive slots. *)
+Admitted.
+(* VII-L01-02 *)
+Lemma ev_local p x y : (forall i, In i (vars p) -> x i = y i) -> ev p x = ev p y.
+(* Structural induction; use in_or_app at binary nodes. *)
+Admitted.
+(* VII-L01-03 *)
+Lemma ev_subst s p x : ev (subst s p) x = ev p (fun i => ev (s i) x).
+Admitted.
+(* VII-L01-04 *)
+Lemma finite_horizon p x y : pref (horizon p) x y -> ev p x = ev p y.
+Admitted.
+(* VII-L01-05 *)
+Lemma table_formula n (table : list bool -> bool) :
+  exists p, forall x, ev p x = table (prefix_word n x).
+(* Enumerate the 2^n words. A row is a conjunction of literals; empty row = true. *)
+Admitted.
+(* VII-L01-06 *)
+Lemma schedule_bounds m p : m <= schedule m p /\
+  forall k, In k (newvars p) -> k <= schedule m p.
+Admitted.
+(* VII-L01-07 *)
+Lemma replace_correct {W} (a q : Obs W) w row p :
+  (forall k, In k (newvars p) -> ev (row k) (a w) = q w k) ->
+  ev (replace_new row p) (a w) = ev p (tagged a q w).
+(* Do not require correctness for an atom absent from p. *)
+Admitted.

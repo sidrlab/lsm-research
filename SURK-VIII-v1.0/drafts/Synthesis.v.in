@@ -1,0 +1,138 @@
+(* UNVERIFIED. T30, T31, T36 proof design. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Require Import F2.
+Import VIII_F2 ListNotations.
+Module VIII_Synthesis.
+Inductive Tree:=Leaf(bool_result:bool)|Ask(a:row)(l r:Tree).
+Fixpoint eval t x:=match t with
+| Leaf b=>b | Ask a l r=>if dot a x then eval r x else eval l x end.
+Fixpoint depth t:=match t with
+| Leaf _=>0 | Ask _ l r=>S(Nat.max(depth l)(depth r)) end.
+Fixpoint allowed (S:list row) t:=match t with
+| Leaf _=>True | Ask a l r=>In a S /\ allowed S l /\ allowed S r end.
+Fixpoint zeros_path t:=match t with
+| Leaf _=>[] | Ask a l _=>a::zeros_path l end.
+Definition solves n S b f:=exists t,allowed S t /\ depth t<=b /\
+ forall x,valid n x->eval t x=f x.
+Definition sum_rows n L:=fold_right xorv(zero n)L.
+Lemma zero_path_sound n S t x:
+ valid_rows n S->valid n x->allowed S t->
+ (forall a,In a(zeros_path t)->dot a x=false)->
+ eval t x=eval t(zero n).
+Admitted.
+Lemma span_sum_short n S v:valid_rows n S->span n S v->
+ exists L,Forall(fun a=>In a S)L /\ length L<=length S /\ sum_rows n L=v.
+Admitted.
+Theorem T30 n S b v:valid_rows n S->valid n v->
+ (solves n S b(dot v)<->exists L,Forall(fun a=>In a S)L /\
+ length L<=b /\ sum_rows n L=v).
+Admitted.
+Theorem T30_mono n S T b f:(forall a,In a S->In a T)->
+ solves n S b f->solves n T b f.
+Admitted.
+Theorem T30_strict_one n S v:valid_rows n S->valid n v->
+ (solves n(v::S)1(dot v) /\ ~solves n S 1(dot v))<->
+ (v<>zero n /\ ~In v S).
+Admitted.
+Definition unit n i:=map(fun j=>Nat.eqb i j)(seq 0 n).
+Definition units n:=map(unit n)(seq 0 n).
+Lemma full_basis n:forall v,valid n v->span n(units n)v.
+Admitted.
+(* Full semantic D/F/C/S profile for finite n: explicit translation of
+   finite coordinate evaluation into Choice; not inferred from P1. *)
+Inductive Circuit:=Input(nat_index:nat)|Zero|Xor(l r:Circuit).
+Fixpoint circuit_eval c x:=match c with
+| Input i=>nth i x false | Zero=>false
+| Xor l r=>xorb(circuit_eval l x)(circuit_eval r x)end.
+Definition compile_row (v:row):=
+ fold_right(fun (p:nat*bool) c=>if snd p then Xor(Input(fst p))c else c)Zero
+ (combine(seq 0(length v))v).
+Lemma compile_correct n v x:valid n v->valid n x->
+ circuit_eval(compile_row v)x=dot v x.
+Admitted.
+(* Calibration tree returns a row to install. This is NOT an evaluation tree. *)
+Inductive Cal:=Guess(row_value:row)|Measure(a:row)(l r:Cal).
+Fixpoint guess c theta:=match c with
+| Guess v=>v | Measure a l r=>if dot a theta then guess r theta else guess l theta end.
+Fixpoint cal_depth c:=match c with
+| Guess _=>0 | Measure _ l r=>S(Nat.max(cal_depth l)(cal_depth r))end.
+Fixpoint cal_cost c theta:=match c with
+| Guess _=>0 | Measure a l r=>S(if dot a theta then cal_cost r theta else cal_cost l theta)end.
+Fixpoint cal_rows c theta:=match c with
+| Guess _=>[] | Measure a l r=>a::(if dot a theta then cal_rows r theta else cal_rows l theta)end.
+Fixpoint valid_cal n c:=match c with
+| Guess v=>valid n v | Measure a l r=>valid n a /\ valid_cal n l /\ valid_cal n r end.
+Definition calibrates n M c:=valid_cal n c /\ forall v,In v M->guess c v=v.
+Definition budget_cal M c b:=forall v,In v M->cal_cost c v<=b.
+Lemma identification_count n M c b:NoDup M->valid_rows n M->
+ calibrates n M c->budget_cal M c b->length M<=2^b.
+(* Count realized leaves, not maximal depth on unrealized branches. *)
+Admitted.
+Theorem T31_stage n M:NoDup M->M<>[]->valid_rows n M->
+ (exists c,calibrates n M c /\ budget_cal M c n) /\
+ (forall c b,calibrates n M c->budget_cal M c b->length M<=2^b).
+Admitted.
+Definition candidates n S:=filter(fun v=>negb(contains v(zero n::S)))(words n).
+Lemma candidate_count n S:NoDup S->valid_rows n S->~In(zero n)S->
+ length(candidates n S)=2^n-1-length S.
+Admitted.
+(* Independent targets picked after the public prefix. Strategy may depend
+   on earlier chosen interfaces; no hidden target before calibration. *)
+Inductive Schedule:=Done|Stage(c:Cal)(next:row->Schedule).
+Fixpoint schedule_ok n k old p {struct k}:=match k,p with
+| 0,Done=>True
+| S j,Stage c next=>candidates n old<>[] /\ calibrates n(candidates n old)c /\
+ forall theta,In theta(candidates n old)->schedule_ok n j(theta::old)(next theta)
+| _,_=>False end.
+Fixpoint total_bound n k old p a c b {struct k}:=match k,p with
+| 0,Done=>True
+| S j,Stage t next=>forall theta,In theta(candidates n old)->
+ exists rem, a*cal_cost t theta+c+rem<=b /\
+ total_bound n j(theta::old)(next theta)a c rem
+| _,_=>False end.
+Theorem T31_budget_nat n k a c b slots:
+ 4<=n->0<k->0<a->2^n-n-k>2^(n-1)->
+ ((k<=slots /\ exists p,schedule_ok n k(units n)p /\
+ total_bound n k(units n)p a c b)<->k<=slots /\ k*(n*a+c)<=b).
+(* Lower: successive adversarial targets realizing at least n readings.
+   Upper: read n units, compile and mount exactly once. Natural price
+   specialization only; general ordered additive money profile in Cost. *)
+Admitted.
+Theorem T31_ablation n M:
+ valid_rows n M->(exists x y,In x M /\ In y M /\ x<>y)->
+ ~exists c,calibrates n M c /\ budget_cal M c 0.
+Admitted.
+(* T31 further goals: restricted query alphabet iff signatures injective;
+   affine dimension exact minimum; amortization over N evaluations;
+   explicit independent hardware grammar and generalized cost domain. *)
+
+(* T36: general transcript-dependent public targets, full query access.
+   T37 specialization cannot replace this history-dependent theorem. *)
+Definition Transcript:=list(row*bool).
+Definition matches theta tr:=forall a b,In(a,b)tr->dot a theta=b.
+Definition rows_of (tr:Transcript):=map fst tr.
+Definition learns n tr targets:=sub n targets(rows_of tr).
+Lemma T36_necessary n tr targets theta:
+ valid n theta->valid_rows n(rows_of tr)->valid_rows n targets->matches theta tr->
+ (forall v a,valid n v->matches v tr->In a targets->dot a v=dot a theta)->
+ learns n tr targets.
+(* separation witness translates theta by annihilating vector. *)
+Admitted.
+Theorem T36_rank_lower n tr targets theta:
+ valid n theta->valid_rows n(rows_of tr)->valid_rows n targets->matches theta tr->
+ (forall v a,valid n v->matches v tr->In a targets->dot a v=dot a theta)->
+ rank n targets<=length tr.
+Admitted.
+Theorem T36_extension n old new:
+ valid_rows n old->valid_rows n new->independent n old->
+ exists added,Forall(fun a=>In a new)added /\ independent n(old++added) /\
+ eqspan n(old++added)(old++new) /\
+ length added=rank n(old++new)-rank n old.
+Admitted.
+(* Remaining T36: operational run with public L_i revealed after completed
+   mounting, one causal policy with prefix equality; tag rows (1,1,L_iθ)
+   on disjoint blocks, prove nonzero/new and actual circuit, old P1
+   preserved. Global minimax only fixed or mandatory signature paths;
+   do NOT claim optimum for arbitrary query-history-dependent L_i.
+   Affine restriction to basis of V is separate explicit isomorphism. *)
+End VIII_Synthesis.

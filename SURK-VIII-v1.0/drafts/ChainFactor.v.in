@@ -1,0 +1,133 @@
+(* UNVERIFIED. General graph chain square, T38.
+   Exact sequence independent of finite-dimensional rank arithmetic. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+Require Import Linear.
+Import ListNotations VIII_Linear.
+Set Universe Polymorphism.
+Module VIII_ChainFactor.
+Section Square.
+Context {K:Field} {X0 X1 Y0 Y1:Space K}.
+Variable d:Hom X1 X0.
+Variable d':Hom Y1 Y0.
+Variable E:Hom X1 Y1.
+Variable Vmap:Hom X0 Y0.
+Hypothesis Eonto:onto E.
+Hypothesis Vonto:onto Vmap.
+Hypothesis commute:forall x,app d'(app E x)=app Vmap(app d x).
+Definition Z:=ker d.
+Definition Z':=ker d'.
+Definition A:=ker E.
+Definition B:=meet(image d(all X1))(ker Vmap).
+Definition C:=image d A.
+Definition lost:=meet Z A.
+Definition old_image:=image E Z.
+Definition cycle_iso:=inject_on E Z /\ eqsub old_image Z'.
+Definition lift_boundary z b :=
+ exists x,app E x=z /\ app d x=b.
+(* T38 exact sequence in arbitrary dimension. No dim differences here. *)
+Lemma C_in_B:inc C B.
+Admitted.
+Lemma cycles_map:inc old_image Z'.
+Admitted.
+Lemma loss_kernel x: (Z x /\ app E x=v0 Y1)<->lost x.
+Admitted.
+Lemma lift_total z:Z' z->exists b,B b /\ lift_boundary z b.
+Admitted.
+Lemma lift_in_B z b:Z' z->lift_boundary z b->B b.
+Admitted.
+Lemma lift_unique_mod z b b':lift_boundary z b->lift_boundary z b'->
+ C(minus X0 b b').
+Admitted.
+Lemma lift_surj b:B b->exists z,Z' z /\ lift_boundary z b.
+Admitted.
+Lemma lift_linear_add z z' b b':lift_boundary z b->lift_boundary z' b'->
+ lift_boundary(va Y1 z z')(va X0 b b').
+Admitted.
+Lemma lift_linear_scale c z b:lift_boundary z b->lift_boundary(sm Y1 c z)(sm X0 c b).
+Admitted.
+Lemma exact_middle z:Z' z->
+ (old_image z <-> exists b,lift_boundary z b /\ C b).
+Admitted.
+(* Quotient graph is bijective up to both equivalence relations:
+   Z'/im(E|Z) ≅ B/C. No actual primitive quotient required. *)
+Theorem T38_cokernel_graph z1 z2 b1 b2:
+ Z' z1->Z' z2->lift_boundary z1 b1->lift_boundary z2 b2->
+ (old_image(minus Y1 z1 z2)<->C(minus X0 b1 b2)).
+Admitted.
+Theorem T38_iso_iff:
+ cycle_iso <-> eqsub lost(only0 X1) /\ eqsub B C.
+Admitted.
+(* R05-01: require explicit finite-dimensional chain spaces before
+   arithmetic, not merely equal infinite cardinal dimensions. *)
+Theorem T38_defects a b c dm dp beta beta':
+ finite_dim X0->finite_dim X1->finite_dim Y0->finite_dim Y1->
+ has_dim X1 A a->has_dim X0 B b->has_dim X0 C c->
+ has_dim X1 lost dm->quot_dim Y1 Z' old_image dp->
+ has_dim X1 Z beta->has_dim Y1 Z' beta'->
+ dm=a-c /\ dp=b-c /\ beta'+dm=beta+dp /\
+ (cycle_iso <-> dm=0 /\ dp=0).
+(* Need quotient-graph transport of relative bases; rank-nullity
+   for d restricted to A and E restricted to Z. Derive c<=a,b before
+   nat subtraction. Balanced beta equation equals signed difference. *)
+Admitted.
+(* PD-16: existence of finite dimensions is a separate local classical
+   obligation, not a hidden inference from supplied numerical witnesses. *)
+Lemma T38_dimensions_exist :
+ (forall P:Prop,P\/~P) ->
+ finite_dim X0 -> finite_dim X1 -> finite_dim Y0 -> finite_dim Y1 ->
+ exists a b c dm dp beta beta',
+ has_dim X1 A a /\ has_dim X0 B b /\ has_dim X0 C c /\
+ has_dim X1 lost dm /\ quot_dim Y1 Z' old_image dp /\
+ has_dim X1 Z beta /\ has_dim Y1 Z' beta'.
+(* Use closed subspaces, explicit local EM, sub_dim_exists, extend
+   old_image basis to Z'. Quotient lifts from basis complement. *)
+Admitted.
+End Square.
+
+(* Bridge from actual graph support. A graph edge is not automatically
+   a state, a vector map is not automatically a physical graph quotient. *)
+Record GraphChains (K:Field) := {
+ Vert:Type; Edge:Type;
+ verts:list Vert; edges:list Edge;
+ verts_nd:NoDup verts; edges_nd:NoDup edges;
+ verts_all:forall v,In v verts; edges_all:forall e,In e edges;
+ src:Edge->Vert; dst:Edge->Vert;
+ C0:Space K; C1:Space K;
+ vb:Vert->V C0; eb:Edge->V C1;
+ v_basis:is_basis C0(all C0)(map vb verts);
+ e_basis:is_basis C1(all C1)(map eb edges);
+ boundary:Hom C1 C0;
+ boundary_edge:forall e,app boundary(eb e)=minus C0(vb(dst e))(vb(src e))
+}.
+(* Future bridge: actual vertex and edge maps preserve orientation and
+   basis images, induce onto Hom, commute. Connect VI fundamental chord
+   chart and weight class duality, no identification H^1=H_1 by fiat. *)
+
+Section Composition.
+Context {K:Field} {Z0 Z1 Z2:Space K}.
+Variable g1:Hom Z0 Z1.
+Variable g2:Hom Z1 Z2.
+Definition g21:=comp g2 g1.
+Definition I1:=image g1(all Z0).
+Definition I2:=image g2(all Z1).
+Definition I21:=image g21(all Z0).
+Definition direct_sum_mid:=
+ eqsub(plus_sub I1(ker g2))(all Z1) /\
+ eqsub(meet I1(ker g2))(only0 Z1).
+Theorem T38_comp_kernel a b c:
+ finite_dim Z0->finite_dim Z1->finite_dim Z2->
+ has_dim Z0(ker g1)a->has_dim Z1(meet I1(ker g2))b->
+ has_dim Z0(ker g21)c -> c=a+b.
+Admitted.
+Theorem T38_comp_coker a b c:
+ finite_dim Z0->finite_dim Z1->finite_dim Z2->
+ quot_dim Z2(all Z2)I2 a->
+ quot_dim Z1(all Z1)(plus_sub I1(ker g2))b->
+ quot_dim Z2(all Z2)I21 c->c=a+b.
+Admitted.
+Theorem T38_comp_iso:
+ (inject_on g21(all Z0) /\ onto g21)<->
+ inject_on g1(all Z0) /\ onto g2 /\ direct_sum_mid.
+Admitted.
+End Composition.
+End VIII_ChainFactor.

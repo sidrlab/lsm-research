@@ -1,0 +1,167 @@
+(* PD-24. UNVERIFIED model bridges. All goals are design holes, outside
+   the registered corpus. Local finite decisions only. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Require Import Games Cost CostGame CostModels Repair F2 Synthesis SequentialSynthesis Models.
+Import ListNotations.
+Module VIII_LateModels.
+Module G := VIII_Games.
+Module K := VIII_Cost.
+Module CG := VIII_CostGame.
+Module CM := VIII_CostModels.
+Module F := VIII_F2.
+Module S := VIII_Synthesis.
+Module Q := VIII_SequentialSynthesis.
+Module M := VIII_Models.
+Module R := VIII_Repair.
+
+(* C24: actual public posterior of a binary measurement; the collective
+   constraint is evaluated BEFORE changing phase, not waived at the leaf. *)
+Inductive A24 := Measure24.
+Definition all24 (w:bool) : Prop := True.
+Definition single24 (z:bool)(w:bool) : Prop := w=z.
+Definition valid24 (D:bool->Prop) := exists w,D w.
+Definition H24 (D:bool->Prop) := exists x y,D x /\ D y /\ x<>y.
+Definition good24 (_:bool)(_:A24) : Prop := True.
+Definition next24 (D:bool->Prop)(_ :A24)(E:bool->Prop) :=
+ exists z,D z /\ forall w,E w <-> D w /\ w=z.
+Definition R24 k D :=
+ @G.R_belief bool A24 valid24 H24 good24 next24 k D.
+Theorem C24_actual :
+ R24 0 all24 /\ ~R24 1 all24 /\
+ (forall z,next24 all24 Measure24 (single24 z)) /\
+ (forall E,next24 all24 Measure24 E -> valid24 E /\ ~H24 E) /\
+ (forall E,next24 all24 Measure24 E -> forall x y,E x -> E y -> x=y).
+(* Two distinct initial worlds; each of the two authentic outcomes has
+   exactly one compatible world. Common Good does not imply collective
+   admissibility. R_belief 1 fails on its actual successors. *)
+Admitted.
+
+(* C25: the read carries a constant symbol, but changes the public
+   executor state. The hidden world is retained. Positive charge is
+   accounted in the same T39 Bellman evaluator. *)
+Inductive P25 := Off25 | On25 | Done25.
+Inductive A25 := Read25 | Use25.
+Definition actions25 := [Read25;Use25].
+Definition out25 (read_cost use_cost:nat) (s:P25) (w:bool)
+ (_:nat) (a:A25) : list (unit*(bool*nat)) :=
+ match s,a with
+ | Off25,Read25 => [(tt,(w,read_cost))]
+ | On25,Use25 => [(tt,(w,use_cost))]
+ | _,_ => []
+ end.
+Definition next25 s a (_:unit) :=
+ match s,a with Off25,Read25=>On25 | On25,Use25=>Done25 | _,_=>s end.
+Definition accept25 (_:P25)(_:list(bool*nat))(_:A25):Prop := True.
+Definition goal25 s (_:list(bool*nat)) := s=Done25.
+Definition goal25b s := match s with Done25=>true|_=>false end.
+Lemma goal25_reflect s I : goal25b s=true <-> goal25 s I.
+Admitted.
+Definition dgoal25 s I := CM.from_bool (goal25 s I) (goal25b s) (goal25_reflect s I).
+Definition adm25 r u s (I:list(bool*nat)) a :=
+ accept25 s I a /\ I<>[] /\ forall w d,In(w,d)I -> out25 r u s w d a<>[].
+Definition adm25b r u s (I:list(bool*nat)) a :=
+ andb (CM.nonemptyb I)
+ (forallb (fun wd=>CM.nonemptyb(out25 r u s (fst wd) (snd wd) a)) I).
+Lemma adm25_reflect r u s I a : adm25b r u s I a=true <-> adm25 r u s I a.
+Admitted.
+Definition dadm25 r u s I a := CM.from_bool (adm25 r u s I a)
+ (adm25b r u s I a) (adm25_reflect r u s I a).
+Definition I25 := [(false,0);(true,0)].
+Definition value25 r u stock n s I :=
+ @CG.J K.NatCost K.nat_dec P25 bool A25 unit CM.eq_unit stock
+ (out25 r u) next25 accept25 goal25 0 dgoal25 (dadm25 r u) n s I.
+Definition upd25 r u s I a :=
+ @CG.update K.NatCost P25 bool A25 unit CM.eq_unit (out25 r u) s I a tt.
+Definition obs25 (_:unit)(_ :bool) := tt.
+Theorem C25_dynamic r u :
+ (forall a:A25,In a actions25) /\
+ (forall n,n<2 -> value25 r u actions25 n Off25 I25=None) /\
+ (forall n,2<=n -> value25 r u actions25 n Off25 I25=Some(r+u)) /\
+ (forall n,value25 r u [Use25] n Off25 I25=None) /\
+ upd25 r u Off25 I25 Read25=[(false,r);(true,r)] /\
+ next25 Off25 Read25 tt=On25 /\
+ (forall x y:bool,obs25 tt x=obs25 tt y) /\
+ ~ @R.splits bool unit unit obs25 [false;true] tt.
+(* Last clause is the static T23 split predicate; do not infer that the
+   dynamic read can be pruned. The smaller action stock is an ablation,
+   not an application of the ActionComplete theorem to an incomplete stock. *)
+Admitted.
+
+(* C27: exact target maps of the frozen source. Distinguish a fresh
+   theta-independent policy from a policy with readable old code. *)
+Definition e1 := S.unit 3 0.
+Definition e2 := S.unit 3 1.
+Definition e3 := S.unit 3 2.
+Definition L1 := [e1;e2].
+Definition L2 := [e2;e3].
+Definition L3 := [F.xorv e1 e3].
+Definition targets := [L1;L2;L3].
+Definition dims := [2;2;1].
+Definition V := S.units 3.
+Definition theta_ok theta := F.valid 3 theta.
+Definition stage_ok L t theta :=
+ let '(tr,s):=Q.read_tree t theta in
+ F.valid_rows 3 (S.rows_of tr) /\ S.matches theta tr /\ s=Q.signature L theta.
+Definition reads t theta := length(fst(Q.read_tree t theta)).
+Definition fresh_correct L (t:Q.SynTree) :=
+ forall theta,theta_ok theta -> stage_ok L t theta.
+Theorem C27_fresh_stage L t :
+ F.valid_rows 3 L -> fresh_correct L t ->
+ forall theta,theta_ok theta -> F.rank 3 L<=reads t theta.
+(* On each realized branch, replay on the affine coset annihilating
+   logged rows. All target rows are in its orthogonal complement;
+   hence rank <= number of reads on THAT branch. No max/min swap. *)
+Admitted.
+Definition reset_correct (t1 t2 t3:Q.SynTree) :=
+ fresh_correct L1 t1 /\ fresh_correct L2 t2 /\ fresh_correct L3 t3.
+Theorem C27_all_trace_erasure :
+ (forall t1 t2 t3,reset_correct t1 t2 t3 ->
+   forall theta,theta_ok theta ->
+    5<=reads t1 theta+reads t2 theta+reads t3 theta) /\
+ (exists t1 t2 t3,reset_correct t1 t2 t3 /\
+   forall theta,theta_ok theta ->
+    reads t1 theta=2 /\ reads t2 theta=2 /\ reads t3 theta=1).
+(* Reset means that the next stage's entire accessible initial
+   information, not merely transcript, is independent of theta:
+   one fixed tree per stage. No code, metadata, prior theta-dependent
+   decision or accessible behavior remains. Independent public constants
+   are harmless. This is a specified ablation, not a physical erasure theorem. *)
+Admitted.
+Definition code1 theta := Q.signature L1 theta.
+Definition code2 theta := Q.signature L2 theta.
+Definition code_history (j:nat) theta :=
+ map (fun L=>Q.signature L theta) (firstn j targets).
+Definition code_correct j L (p:list(list bool)->Q.SynTree) :=
+ forall theta,theta_ok theta -> stage_ok L (p(code_history j theta)) theta.
+Theorem C27_readable_code :
+ (forall p,code_correct 1 L2 p ->
+  forall theta,theta_ok theta -> 1<=reads (p(code_history 1 theta)) theta) /\
+ (exists p,code_correct 1 L2 p /\
+  forall theta,theta_ok theta -> reads (p(code_history 1 theta)) theta=1) /\
+ (exists p,code_correct 2 L3 p /\
+  forall theta,theta_ok theta -> reads (p(code_history 2 theta)) theta=0).
+(* Code history is an explicitly authorized, freely readable side
+   channel in this ablation. For stage 2, flip theta3 and keep code1.
+   For stage 3, the first two codes determine theta1 and theta3.
+   If reading code is charged, add that price; not a free physical act. *)
+Admitted.
+Theorem C27_reference :
+ let reveal:=Q.fixed_reveal targets in
+ let p:=Q.reference 3 (F.zero 3) V in
+ Q.wins 3 (F.zero 3) V dims reveal p /\
+ (forall theta,theta_ok theta ->
+  let h1:=Q.trace 1 reveal p theta in
+  let h2:=Q.trace 2 reveal p theta in
+  let h3:=Q.trace 3 reveal p theta in
+  Q.hrank V h1=2 /\ Q.hrank V h2=3 /\ Q.hrank V h3=3 /\
+  Q.hcount h1=2 /\ Q.hcount h2=3 /\ Q.hcount h3=3 /\
+  Q.prefix_price K.NatCost 1 [1;1;1] h3=6) /\
+ (forall b slots,
+ (exists p',Q.budget K.NatCost 3 (F.zero 3) V dims reveal p' 1 0 b [1;1;1] slots)
+ <-> 3<=slots /\ 6<=b).
+(* T36 prefix exactness + fixed-target minimax; all worlds are affine
+   members. T36_mount_bridge supplies the three strict P1 lifts on
+   disjoint blocks. Physical code readability/erasure is an explicit
+   contract. The full semantic D of the evaluation basis is unchanged. *)
+Admitted.
+End VIII_LateModels.

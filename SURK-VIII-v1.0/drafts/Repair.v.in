@@ -1,0 +1,66 @@
+(* UNVERIFIED T23. Static exact tests, positive cost, separate future
+   resources. Finite recursion on number of possible worlds. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+Require Import Cost.
+Import ListNotations VIII_Cost.
+Set Universe Polymorphism.
+Module VIII_Repair.
+Section Model.
+Context (K:Cost)(D:dec_order K){World Test Obs:Type}.
+Variable eqZ:forall x y:Obs,{x=y}+{x<>y}.
+Variable tests:list Test.
+Hypothesis allTests:forall t,In t tests.
+Variable answer:Test->World->Obs.
+Variable price:Test->C K.
+Hypothesis positive:forall t,strict K(cz K)(price t).
+Variable Goal:list World->Prop.
+Variable decGoal:forall B,{Goal B}+{~Goal B}.
+Definition cell B t z:=filter(fun w=>if eqZ(answer t w)z then true else false)B.
+Definition labels B t:=map(answer t)B.
+Definition splits B t:=
+ exists w v,In w B /\ In v B /\ answer t w<>answer t v.
+Variable decSplit:forall B t,{splits B t}+{~splits B t}.
+Definition branch B:=filter(fun t=>if decSplit B t then true else false)tests.
+Definition plus_cost c (v:ECost K):=match v with None=>None|Some b=>Some(ca K c b)end.
+Fixpoint J(n:nat) B:ECost K:=
+ if decGoal B then Some(cz K) else
+ match n with 0=>None|S j=>
+ emin_list K D(map(fun t=>plus_cost(price t)
+ (emax_list K D(map(fun z=>J j(cell B t z))(labels B t))))(branch B))
+ end.
+Definition repair B:=J(length B)B.
+Inductive Plan:=Stop|Read(t:Test)(cont:Obs->Plan).
+Fixpoint bounded (n:nat)(p:Plan) B b:Prop:=
+ match p with
+ | Stop=>Goal B
+ | Read t cont=>match n with 0=>False|S j=>
+ exists rem,cl K(ca K(price t)rem)b /\
+ forall z,In z(labels B t)->bounded j(cont z)(cell B t z)rem
+ end end.
+(* With nonempty B, every realized split cell smaller.
+   Bound equivalence under finite plan semantics; prune constant tests
+   and stop early at Goal. B unchanged extensionally. *)
+Hypothesis Goal_ext:forall B B',(forall w,In w B<->In w B')->(Goal B<->Goal B').
+Lemma split_smaller B t z:NoDup B->splits B t->In z(labels B t)->
+ cell B t z<>[] /\ length(cell B t z)<length B.
+Admitted.
+Theorem T23_exact (covers:forall t,In t tests)
+ (positive_price:forall t,strict K(cz K)(price t))
+ (ext:forall B B',(forall w,In w B<->In w B')->(Goal B<->Goal B')) B b:NoDup B->B<>[]->
+ (ele K(repair B)(Some b)<->exists n p,bounded n p B b).
+(* Need verify bounded uses one common residual rem for all branches:
+   exactly the worst-case residual; choose max of finite branch bounds.
+   If price is arbitrary nonnegative monoid, avoid subtraction. *)
+Admitted.
+Theorem T23_recurrence (covers:forall t,In t tests)
+ (positive_price:forall t,strict K(cz K)(price t))
+ (ext:forall B B',(forall w,In w B<->In w B')->(Goal B<->Goal B')) B:NoDup B->B<>[]->~Goal B->
+ repair B=emin_list K D(map(fun t=>plus_cost(price t)
+  (emax_list K D(map(fun z=>repair(cell B t z))(labels B t))))(branch B)).
+Admitted.
+(* Attainment follows from finite extrema and exact bound equivalence.
+   Add terminal worst-cost witness, monotonicity in horizon/area when
+   Goal hereditary and all static permissions retained. No dynamics
+   or resource-changing test in this module (C25). *)
+End Model.
+End VIII_Repair.

@@ -1,0 +1,55 @@
+(* UNVERIFIED proof design. T20: finite dimensional duality and descent.
+   Work with functions on cycle subspaces, pointwise equality, no quotient axiom. *)
+From Stdlib Require Import Lists.List.
+Require Import Linear ChainFactor.
+Import VIII_Linear VIII_ChainFactor ListNotations.
+Section Dual.
+Context {K:Field} {X Y:Space K}.
+Variable P:subspace X. Variable Q:subspace Y.
+Hypothesis Pc:closed X P. Hypothesis Qc:closed Y Q.
+Variable g:Hom X Y.
+Hypothesis maps:forall x,P x->Q(app g x).
+Hypothesis fdX:finite_dim X. Hypothesis fdY:finite_dim Y.
+(* Local classical profile, not global axiom. Can later eliminate for
+   explicit finite bases/decidable coefficient systems. *)
+Definition LocalEM:=forall A:Prop,A\/~A.
+Definition linear_on {Z:Space K}(R:subspace Z)(f:V Z->F K):Prop :=
+ f(v0 Z)=f0 K /\
+ (forall a b,R a->R b->f(va Z a b)=fadd K(f a)(f b)) /\
+ (forall c a,R a->f(sm Z c a)=fmul K c(f a)).
+Definition equal_on {Z:Space K}(R:subspace Z)(f h:V Z->F K):Prop :=
+ forall x,R x->f x=h x.
+Definition pull (h:V Y->F K) x:=h(app g x).
+Definition descends f:=exists h,linear_on Q h /\ equal_on P f(pull h).
+Definition pull_inj:=forall f h,linear_on Q f->linear_on Q h->
+ equal_on P(pull f)(pull h)->equal_on Q f h.
+Definition onto_cycles:=forall y,Q y->exists x,P x /\ app g x=y.
+Lemma dual_separation (Z:Space K)(R S:subspace Z) x:
+ LocalEM->finite_dim Z->closed Z R->closed Z S->inc S R->R x->~S x->
+ exists f,linear_on R f /\ (forall y,S y->f y=f0 K) /\ f x=f1 K.
+Admitted.
+Theorem T20_pull_injective:LocalEM->(pull_inj<->onto_cycles).
+Admitted.
+Theorem T20_descent f:LocalEM->linear_on P f->
+ (descends f<->forall x,P x->app g x=v0 Y->f x=f0 K).
+(* Factor on image, extend basis. Total functions outside subspace need
+   an explicit extension construction; do not infer function from Prop. *)
+Admitted.
+Theorem T20_all_descend:LocalEM->
+ ((forall f,linear_on P f->descends f)<->inject_on g P).
+Admitted.
+Theorem T20_dual_iso:LocalEM->
+ ((pull_inj /\ forall f,linear_on P f->descends f)<->
+ (onto_cycles /\ inject_on g P)).
+Admitted.
+Theorem T20_extensions f h h':
+ linear_on Q h->linear_on Q h'->equal_on P f(pull h)->
+ (equal_on P f(pull h')<->equal_on P(pull h)(pull h')).
+Admitted.
+End Dual.
+(* Additional obligations: pair actual edge weights with cycles,
+   annihilator of ker boundary = image transpose; identify SURK-VI
+   weight classes with dual of cycles and prove naturality of pullback.
+   Pointwise exact weight factorization implies class descent, converse
+   not required. Restricted subspace injectivity iff intersect kernel=0.
+   These bridges are not premises of an asserted completed VIII-T20. *)

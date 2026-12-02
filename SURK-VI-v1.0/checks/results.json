@@ -1,0 +1,10 @@
+{
+  "verticesPerPart": 3,
+  "weightedSupports": 19683,
+  "nonadditive": 11040,
+  "nonadditiveWithoutRectangleWitness": 264,
+  "restrictionPairs": 19683,
+  "edgeAdditions": 2304,
+  "maxBeta": 4,
+  "discrepancies": 0
+}

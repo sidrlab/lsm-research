@@ -1,0 +1,46 @@
+(* UNVERIFIED TEMPLATE — A02, A03. Effective transfers and conditional consequences. *)
+From SURKVII Require Export MachineModel Substitution.
+Set Universe Polymorphism.
+(* VII-A02-01 *)
+Lemma simulation_compiler f h : effective_matrix f -> seqcomputable h ->
+  seqcomputable (simulate f h).
+(* Prove closure on THIS machine by constructing register programs for decoding,
+   syntax traversal, bounded search, schedule and re-encoding. Termination
+   comes from valid formula input and total generators. An arbitrary semantic
+   function nat -> nat by itself is not a program. *)
+Admitted.
+(* VII-A02-02 *)
+Lemma old_syntax_compiler h : seqcomputable h ->
+  seqcomputable (fun n => subst (fun i => Var (oldidx i)) (h n)).
+Admitted.
+(* VII-A02-03 *)
+Theorem t10_effective {W} (a q : Obs W) f :
+  good a q f -> effective_matrix f -> agrees_level effectiveS a (tagged a q).
+Admitted.
+(* VII-A02-04 *)
+Theorem t11_singletons P : LocalQ singletonObs P /\
+  (effectiveS singletonObs P <-> limit_num P).
+(* Forward: evaluate generated formula on the decidable singleton bits.
+   Backward: on stage n compute z(n,e) for e<=n and emit finite disjunction. *)
+Admitted.
+(* VII-A02-05 *)
+Theorem c10_conditional : DecProp -> ShoenfieldLimit -> JumpSeparation ->
+  (effectiveS singletonObs haltset /\ ~ relative_decides empty_oracle haltset) /\
+  (LocalQ singletonObs jump2 /\ ~ effectiveS singletonObs jump2).
+(* Supply names using DecProp. Reflexively reduce haltset to itself by one
+   oracle call. Prove extensionality of jump and reductions in names before
+   diagonalizing at any oracle naming haltset. T11 never needs Shoenfield. *)
+Admitted.
+
+(* VII-A02-06 *)
+Theorem t11_shoenfield_conditional P : ShoenfieldLimit ->
+  (effectiveS singletonObs P <-> reduces P haltset).
+Admitted.
+(* VII-A02-07 *)
+Theorem c10_no_computable_modulus : JumpSeparation ->
+  forall (z : nat -> nat -> bool) (m : nat -> nat),
+  computes empty_oracle (fun i => let '(n,e) := unpack i in bitnum (z n e)) ->
+  computes empty_oracle m ->
+  ~ (forall e n, m e <= n -> (z n e = true <-> haltset e)).
+(* Evaluate z(m(e),e); compile this composition to an ordinary total decider. *)
+Admitted.

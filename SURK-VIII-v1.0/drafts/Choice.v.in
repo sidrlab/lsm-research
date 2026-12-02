@@ -1,0 +1,225 @@
+(* UNVERIFIED T15/T16/T24/T25/T28/T29. Preserve pointwise eqs of VII.
+   All classical descriptions and countable choices are local. *)
+From Stdlib Require Import Lists.List Arith.PeanoNat Lia.
+From SURKVII Require Import Levels Streams C02 Extension.
+Import ListNotations.
+Set Universe Polymorphism.
+Module VIII_Choice.
+Inductive Level:=F|C|S|D.
+Definition know {W}(l:Level)(a:Obs W)(P:Pred W):Prop:=
+ match l with F=>FiniteQ a P | C=>LocalQ a P | S=>StableQ a P | D=>DetQ a P end.
+Section Sel.
+Context {W U:Type}(a:Obs W)(Good:W->U->Prop).
+Definition robust w u:=forall v,eqs(a w)(a v)->Good v u.
+Definition good_selector(d:W->U):=forall w,Good w(d w).
+Definition Table:=(nat*(list bool->U))%type.
+Definition eval_table(t:Table)w:=snd t(prefix_word(fst t)(a w)).
+Definition has_level l (d:W->U):Prop:=
+ match l with
+ | F=>exists t:Table,forall w,eval_table t w=d w
+ | C=>forall w,exists n,forall v,pref n(a w)(a v)->d w=d v
+ | S=>exists h:nat->Table,forall w,exists N,forall n,N<=n->eval_table(h n)w=d w
+ | D=>forall w v,eqs(a w)(a v)->d w=d v
+ end.
+Definition Sel l:=exists d,good_selector d /\ has_level l d.
+Variable code:nat->U.
+(* Enumeration is a theorem-local premise below, not a duplicated Section hypothesis. *)
+(* Finite U: use repeated default outside the finite list; least-index
+   construction needs enumeration and nonempty U, not global choice. *)
+(* All semantic choice premises appear explicitly in statement binders. *)
+Theorem T15_D (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel D<->forall w,exists u,robust w u.
+Admitted.
+Theorem T15_F (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel F<->
+ exists n,forall w,exists u,forall v,pref n(a w)(a v)->Good v u.
+Admitted.
+Theorem T15_C (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel C<->
+ forall w,exists n u,forall v,pref n(a w)(a v)->Good v u.
+Admitted.
+Definition closed_cover :=
+ exists L:nat->nat->Pred W,
+ (forall i j,ClosedQ a(L i j)) /\
+ (forall i j w,L i j w->robust w(code i)) /\
+ forall w,exists i j,L i j w.
+Theorem T15_S (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel S<->closed_cover.
+(* Enumerate labelled closed components by Cantor pairing. First
+   compatible component along a growing prefix; local DecProp.
+   For a non-injective enumeration, choose a least index per u;
+   check closedness of layers. Uniform components equivalent to
+   per-code F_sigma cover with explicit local CountChoice or via
+   direct construction from stable tables. *)
+Admitted.
+Theorem T15_chain (enumerates:forall u,exists i,code i=u) (D0:DecProp):(Sel F->Sel C)/\(Sel C->Sel S)/\(Sel S->Sel D).
+Admitted.
+Theorem T15_compact (enumerates:forall u,exists i,code i=u) (D0:DecProp):Compact a whole->(Sel F<->Sel C).
+Admitted.
+Theorem T15_countable (enumerates:forall u,exists i,code i=u) (D0:DecProp):
+ (exists enum:nat->stream,forall w,exists i,eqs(enum i)(a w))->
+ (Sel S<->Sel D).
+Admitted.
+Theorem T15_finite_image (enumerates:forall u,exists i,code i=u) (D0:DecProp):
+ (exists xs:list stream,forall w,exists x,In x xs /\ eqs x(a w))->
+ (Sel D->Sel F).
+Admitted.
+(* T16: no recognition of all robust-action predicates is necessary. *)
+Theorem T16_always u:(forall w,Good w u)->Sel F.
+Admitted.
+Section Indicators.
+Variable us:list U.
+(* Nonempty finite stock, coverage and equality appear in the relevant theorem binders. *)
+Theorem T16_indicators (inhabitedU:us<>[]) (covers:forall u,In u us)
+ (equalU:forall u v:U,{u=v}+{u<>v}) (D0:DecProp) l:
+ (forall w,exists u,robust w u)->
+ (forall u,know l a(fun w=>robust w u))->Sel l.
+(* F combine finite tables; C max local prefixes; S finite max of
+   convergence bounds; D saturation; choose first true. *)
+Admitted.
+Theorem indicators_of_selector (equalU:forall u v:U,{u=v}+{u<>v}) l d:
+ has_level l d->forall u,know l a(fun w=>d w=u).
+Admitted.
+Theorem selector_of_indicators (inhabitedU:us<>[]) (covers:forall u,In u us)
+ (equalU:forall u v:U,{u=v}+{u<>v}) (D0:DecProp) l d:
+ (forall u,know l a(fun w=>d w=u))->has_level l d.
+Admitted.
+End Indicators.
+(* Countable stable profile: uniform array of finite formulas, not
+   forall i exists stream without a choice/representation argument. *)
+Theorem T16_countable_S (D0:DecProp) (h:nat->nat->form):
+ (forall w,exists i,robust w(code i))->
+ (forall i w,exists N,forall n,N<=n->
+   (ev(h n i)(a w)=true<->robust w(code i)))->
+ Sel S.
+Admitted.
+End Sel.
+
+Definition included {W} l (a b:Obs W):=
+ forall P,know l a P->know l b P.
+Definition profile_le {W}(a b:Obs W):=forall l,included l a b.
+Definition profile_lt {W}(a b:Obs W):=
+ profile_le a b /\ exists l P,know l b P /\ ~know l a P.
+Theorem T24 {W} (classical:DecProp) l (a b:Obs W):
+ included l a b <->
+ forall (U:Type)(us:list U),us<>[]->
+ (forall u,In u us)->(forall u v:U,{u=v}+{u<>v})->
+ forall G:W->U->Prop,Sel a G l->Sel b G l.
+(* Binary unique action for reverse; indicator reconstruction for
+   forward. Sel's signature determined by actual generalized variables,
+   audit elaboration before promotion. For restricted P require all
+   indicator questions in P, do not claim unrestricted equivalence. *)
+Admitted.
+Theorem T24_D_kernel {W}(a b:Obs W):
+ included D a b <-> forall w v,eqs(b w)(b v)->eqs(a w)(a v).
+(* Use A-atom as witness (or predicate of A-cell). *)
+Admitted.
+Theorem T24_finite {W}(classical:DecProp)(ws:list W)(allW:forall w,In w ws)(a b:Obs W):
+ profile_le a b<->forall w v,eqs(b w)(b v)->eqs(a w)(a v).
+Admitted.
+
+(* T28: exact full-profile order, with finite translation witnesses.
+   Existing SURKVII.Extension and Substitution are the bridge. *)
+Definition translates {W}(a b:Obs W)(tr:nat->form):=
+ forall k w,ev(tr k)(b w)=a w k.
+Theorem T28_F_translate {W}(a b:Obs W):
+ (exists tr,translates a b tr)->profile_le a b.
+(* Substitute into each formula; C: finite set of horizons;
+   S: substitute each existing formula; D: equality of atom values. *)
+Admitted.
+Theorem T28_F_atoms {W}(classical:DecProp)(a b:Obs W):
+ (forall k,FiniteQ b(atomP a k))->exists tr,translates a b tr.
+(* Enumerate formula codes; least correct code under local classical.
+   Alternative conditional variant: local CountChoice. *)
+Admitted.
+Theorem T28_order {W}(classical:DecProp)(a b:Obs W):
+ (profile_le a b<->included F a b)/\
+ (included F a b<->forall k,FiniteQ b(atomP a k)).
+Admitted.
+Theorem T28_strict {W}(classical:DecProp)(a b:Obs W):
+ profile_lt a b<->included F a b /\ exists P,FiniteQ b P /\ ~FiniteQ a P.
+Admitted.
+Theorem T28_C {W}(classical:DecProp)(CC:CountChoice)(a b:Obs W):
+ (included C a b<->forall k,LocalQ b(atomP a k)) /\
+ (included C a b->included S a b /\ included D a b).
+(* Local prefixes → continuous lift on realized image; pull back
+   relative closed/sigma, use VII RDelta equivalence. CountChoice is
+   explicit and only used where uniform witnesses are needed. *)
+Admitted.
+
+Section Internal.
+Context {W State:Type}(a:Obs W)(init:stream->State)(advance:nat->State->State).
+(* Extensionality of initial memory is explicit in the two theorem binders. *)
+Fixpoint internal n x:=match n with 0=>init x | Datatypes.S k=>advance k(internal k x)end.
+Variable output:nat->State->bool.
+Definition new_test n w:=output n(internal n(a w)).
+Theorem T25_closed (ext:forall x y,eqs x y->init x=init y):
+ forall w v,eqs(a w)(a v)->forall n,new_test n w=new_test n v.
+Admitted.
+Theorem T25_no_D_gain (ext:forall x y,eqs x y->init x=init y):
+ included D (tagged a (fun w n=>new_test n w)) a /\
+ included D a(tagged a(fun w n=>new_test n w)).
+Admitted.
+End Internal.
+
+(* T29: finite execution per input, possibly unbounded uniform depth. *)
+Section Program.
+Context {W State:Type}(a:Obs W)(start:State).
+Inductive Instruction:=Halt(bool_result:bool)|Query(i:nat)(cont:bool->State).
+Variable instr:State->Instruction.
+Fixpoint execute fuel s (x:stream):option bool:=
+ match fuel with 0=>None | Datatypes.S n=>match instr s with
+ | Halt b=>Some b | Query i k=>execute n(k(x i))x end end.
+(* Termination on the realized image is explicit in T29_local/compact.
+   The execution lemmas themselves do not require totality. *)
+Definition P w:=exists n,execute n start(a w)=Some true.
+Lemma execution_stable n s x b:execute n s x=Some b->
+ forall m,n<=m->execute m s x=Some b.
+Admitted.
+Lemma finite_transcript n s x b:execute n s x=Some b->
+ exists m,forall y,pref m x y->execute n s y=Some b.
+Admitted.
+Theorem T29_local (terminates:forall w,exists n b,execute n start(a w)=Some b):LocalQ a P.
+Admitted.
+Theorem T29_compact(classical:DecProp)
+ (terminates:forall w,exists n b,execute n start(a w)=Some b):Compact a whole->FiniteQ a P.
+Admitted.
+End Program.
+(* Family of total programs: every added atom LocalQ, T28_C => no
+   C/S/D gain; compactness => every atom FiniteQ => no F gain.
+   Noncompact counterexample use Streams.c01_first_gap, construct
+   first-one parity program explicitly; no uniform effective bound. *)
+(* Explicit bridges for the family-level clauses of T25/T29. The same
+   old language is retained by tagged; no additional world-dependent
+   initial program parameters or hidden input are allowed. *)
+Theorem T25_finite_family {W} (classical:DecProp) (a b:Obs W):
+ (forall j,FiniteQ a(atomP b j))->
+ profile_le (tagged a b) a /\ profile_le a (tagged a b).
+(* T28_F_atoms/order: even tagged atoms are old, odd atoms are finite
+   translations of new tests. No bound uniform in j or effective
+   translation is asserted. *)
+Admitted.
+
+Definition family_realizes {W State:Type} (a b:Obs W)
+ (starts:nat->State)(programs:nat->State->@Instruction State):Prop :=
+ forall j w,exists n,
+ @execute State (programs j) n (starts j) (a w)=Some(b w j).
+
+Lemma T29_family_atoms {W State:Type} (a b:Obs W)
+ (starts:nat->State)(programs:nat->State->@Instruction State):
+ family_realizes a b starts programs ->
+ forall j,LocalQ a(atomP b j).
+(* Deterministic replay of each terminating computation, with the
+   same program and initial state for every world. Extend fuel to a
+   common maximum if comparing two witnesses; use execution_stable. *)
+Admitted.
+
+Theorem T29_family {W State:Type} (classical:DecProp)(CC:CountChoice)
+ (a b:Obs W)(starts:nat->State)(programs:nat->State->@Instruction State):
+ family_realizes a b starts programs ->
+ (forall l, l<>F ->
+    included l (tagged a b) a /\ included l a (tagged a b)) /\
+ (Compact a whole ->
+    profile_le (tagged a b) a /\ profile_le a (tagged a b)).
+(* T29_family_atoms + T28_C for C/S/D; compactness and the protected
+   VII local-to-finite theorem for each atom, then T25_finite_family.
+   Local classical/choice hypotheses explicit; no global choice,
+   no claim of effective uniform depth or physical realization. *)
+Admitted.
+End VIII_Choice.

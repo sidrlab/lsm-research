@@ -1,0 +1,68 @@
+(* UNVERIFIED review regressions. Not new author C numbers. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Require Import F2.
+Import ListNotations VIII_F2.
+Module VIII_ReviewModels.
+Definition b:row:=[true;false;false].
+Definition u:row:=[false;true;false].
+Definition v:row:=[false;false;true].
+Definition A1:=[u;v].
+Definition A2:=[b].
+Definition need3 theta:=if dot b theta then v else u.
+Definition offline theta:=[need3 theta;b].
+Theorem CE05_A_offline theta:valid 3 theta->
+ rank 3(offline theta)=2 /\ span 3(offline theta)(need3 theta) /\ span 3(offline theta)b.
+Admitted.
+(* Any realized early transcript is independent of hidden branch b.
+   If a fixed early row space supports all possible later targets, it
+   must contain both u,v. Need replay lemma for adaptive early policy. *)
+Theorem CE05_A_early Q:valid_rows 3 Q->sub 3 Q A1->
+ (forall theta,valid 3 theta->span 3(Q++A2)(need3 theta))->
+ 2<=rank 3 Q.
+Admitted.
+Theorem CE05_A_replay Q theta:valid_rows 3 Q->sub 3 Q A1->valid 3 theta->
+ exists theta',valid 3 theta' /\
+ (forall a,In a Q->dot a theta'=dot a theta) /\
+ dot b theta'<>dot b theta.
+Admitted.
+Definition A1B:=[b;u].
+Definition A2B:=[xorv b v;xorv u v].
+Definition Ua:=[v;b].
+Definition Ub:=[v;u].
+Definition Ustar:=[v].
+Definition feasibleB U:=sub 3 Ustar U /\
+ sub 3 Ustar(inter 3 A1B U++inter 3 A2B U).
+Theorem CE05_B:feasibleB Ua /\ feasibleB Ub /\
+ ~feasibleB Ustar /\ rank 3 Ua=2 /\ rank 3 Ub=2 /\
+ eqspan 3(inter 3 Ua Ub)Ustar.
+Admitted.
+Theorem CE05_B_minimal U:valid_rows 3 U->feasibleB U->2<=rank 3 U.
+Admitted.
+Theorem CE05_B_no_least:
+ ~exists U,valid_rows 3 U /\ feasibleB U /\
+ forall X,valid_rows 3 X->feasibleB X->sub 3 U X.
+Admitted.
+(* Countably many coordinates, unknown finite support; each row finite
+   support. Lists allow repeated coordinates, parity handles cancellation. *)
+Definition support:=list nat.
+Definition theta_eval (theta:support) i:=Nat.odd(length(filter(Nat.eqb i)theta)).
+Definition measure (a theta:support):=fold_right xorb false(map(theta_eval theta)a).
+Definition unit_row (i:nat):support:=[i].
+Definition consistent Q t s:=forall a,In a Q->measure a t=measure a s.
+Theorem CE05_C_finite k:
+ exists Q:list support,forall t s,consistent Q t s->
+ forall i,i<k->theta_eval t i=theta_eval s i.
+Admitted.
+Theorem CE05_C_missed (Q:list support) t:
+ exists i s,consistent Q t s /\ theta_eval t i<>theta_eval s i.
+(* i outside finite concatenated supports; toggle that coordinate.
+   Lift to nonanticipating finite first-stage transcript and all future
+   signatures after A closes; no infinite pre-mount query block. *)
+Admitted.
+(* CE05-D: actual countable chain construction. Countable direct sum,
+   not full product; basis labels two-edge branches indexed by nat plus
+   four old square edges. Define finite linear combinations and boundary
+   E,V; exhibit each independent A and C family and nonzero square cycle.
+   Cannot conclude lost kernel=0 from equality of infinite cardinals.
+   Exact sequence general theorem remains appropriate. OPEN signature. *)
+End VIII_ReviewModels.
