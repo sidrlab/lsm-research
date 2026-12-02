@@ -581,6 +581,100 @@ Theorem C23_full_deleted (K:Field) p:In p stock23->
    graph. The greatest quotient is unique up to equal_factor. *)
 Admitted.
 
+
+(* PD-46: instantiate the actual generic GF contract, not a new
+   rank-only predicate. Explicit proof-design Section arguments follow
+   the PD-45 Check output; the excess arguments are not mathematical
+   hypotheses of the concrete model. *)
+Definition eqEdge23 : forall e d:E23,{e=d}+{e<>d}.
+Admitted.
+Lemma ndyn23:forall v a,enable23 v a->exists z w,step23 v a z w.
+(* Choose tt and v. *)
+Admitted.
+Lemma stable_one23:forall p,In p stock23->
+ @GF.stable V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 meta23 enable23 step23 [p].
+(* For equal q images, identity successors have the same class. *)
+Admitted.
+Lemma sat_one23:forall p,In p stock23->
+ @GF.saturated V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 [p].
+(* Constant True relation, independently of cycles. *)
+Admitted.
+Definition op_general23: @GF.OperationalProfile V23 unit unit unit
+ enable23 step23 [tt] [tt] (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
+(* Coverage of unit; identity step reflects equality, progress implies
+   safety vacuously. *)
+Admitted.
+Definition generic_full23 (K:Field) :=
+ @GF.full_contract V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false) unit unit (fun _=>tt) (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genQ23 := @GF.QCarrier V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition genMap23 (K:Field) := @GF.qmap V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
+Definition genRepr23 := @GF.qrepr V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition genEnum23 (K:Field) := @GF.qenum V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
+Definition genDec23 (K:Field) := @GF.qdec V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
+Definition genImage23 (K:Field) := @GF.pushB V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
+Definition genPost23 (K:Field) := @GF.postB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Definition genNext23 (K:Field) := @GF.nextB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Definition genTrace23 (K:Field) := @GF.traceB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Definition genH23 (K:Field) := @GF.H2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (fun _:unit=>true).
+Definition genGood23 (K:Field) := @GF.good2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (fun (_ _:unit)=>true).
+Definition genSafe23 (K:Field) := @GF.safe2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (fun (_ _:unit)=>true).
+Definition genProgress23 (K:Field) := @GF.progress2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (fun (_ _:unit)=>false).
+Definition genAccept23 (K:Field) := @GF.accept2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genHorizon23 (K:Field) := @GF.horizon2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true).
+Definition genWin23 (K:Field) := @GF.win2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
+Definition genCertTrace23 (K:Field) := @GF.cert_trace2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition forgetMask23 (K:Field)(X:list P23) :=
+ @FB.push (genQ23 X) V23 (genEnum23 K X) (reps23 X) eqV23(genRepr23 X).
+Definition restoreMask23 (K:Field)(X:list P23) :=
+ @FB.push V23 (genQ23 X) (reps23 X) (genEnum23 K X)(genDec23 K X)(genMap23 K X).
+Definition modelCertTrace23 (X:list P23) :=
+ @GF.protocol_run unit unit (FB.Mask(length(reps23 X))) unit
+ (Hq23 X)(publicGoodq23 X)(Acceptq23 X)(postq23 X).
+Lemma C23_generic_mask_iso (K:Field) X:allowed23 X->
+ (forall D,restoreMask23 K X(forgetMask23 K X D)=D) /\
+ (forall E,forgetMask23 K X(restoreMask23 K X E)=E) /\
+ (forall A,forgetMask23 K X(genImage23 K X A)=image23 X A).
+(* genRepr and genMap are inverse on enumerated fixed points; prove
+   range exact and composition by mask extensionality on NoDup lists.
+   Do not cast masks using merely equal cardinalities. *)
+Admitted.
+Theorem C23_generic_semantic_bridge (K:Field) X:allowed23 X->
+ (forall D a z,forgetMask23 K X(genPost23 K X D a z)=
+  postq23 X(forgetMask23 K X D)a z) /\
+ (forall D a E,genNext23 K X D a E<->
+  nextq23 X(forgetMask23 K X D)a(forgetMask23 K X E)) /\
+ (forall D h E,genTrace23 K X D h E<->
+  traceq23 X(forgetMask23 K X D)h(forgetMask23 K X E)) /\
+ (forall D,genH23 K X D<->Hq23 X(forgetMask23 K X D)) /\
+ (forall D a,genGood23 K X D a<->publicGoodq23 X(forgetMask23 K X D)a) /\
+ (forall D a,genSafe23 K X D a<->safeq23 X(forgetMask23 K X D)a) /\
+ (forall D a,genH23 K X D->(genProgress23 K X D a<->
+  progressq23 X(forgetMask23 K X D)a)) /\
+ (forall h D a c,genAccept23 K X h D a c<->
+  Acceptq23 X h(forgetMask23 K X D)a c) /\
+ (forall h D tr E,genCertTrace23 K X h D tr E<->
+  modelCertTrace23 X h(forgetMask23 K X D)tr(forgetMask23 K X E)) /\
+ (forall k D,genHorizon23 K X k D<->goodRq23 X k(forgetMask23 K X D)) /\
+ (forall D,genWin23 K X D<->winq23 X(forgetMask23 K X D)).
+(* Identity-step semantics: actual mask post is a self-loop; all
+   nonempty masks have Good/safe, no strict progress. Empty mask is
+   NOT H; generic universal progress is vacuously true there, whereas
+   the old model sets progress=false. Restrict raw progress reflection
+   to H, then use H-guarded game predecessors/policies (no empty state
+   is viable). Do not assert unconditional equality of progress.
+   Exact certificate traces by induction on the word with common
+   enabled, acceptance and nonempty endpoints. *)
+Admitted.
+Theorem C23_generic_full_bridge (K:Field) X:allowed23 X->
+ (generic_full23 K X<->final_contract23 K X).
+(* Instantiate T35_full_local/T32_full_local using profile, op and
+   eqEdge. Compare actual rank with C23_actual_ranks, but also prove
+   the mask/semantic bridge above to rule out a numerical-only match.
+   Cycle/weight classes are literally the same retained edge IDs.
+   For the concrete model all other clauses are realized independently
+   by identity transitions and constant local labels. *)
+Admitted.
+
 End Finite23.
 
 
@@ -793,6 +887,100 @@ Theorem C26_full_redundant (K:Field):
 (* C26_actual and C26_final_contract, mutual coarsening for unique
    greatest equivalence; third generator changes no quotient.
    L is a triangle but the actual retained-edge quotient is a star. *)
+Admitted.
+
+
+(* PD-46: instantiate the actual generic GF contract, not a new
+   rank-only predicate. Explicit proof-design Section arguments follow
+   the PD-45 Check output; the excess arguments are not mathematical
+   hypotheses of the concrete model. *)
+Definition eqEdge26 : forall e d:E26,{e=d}+{e<>d}.
+Admitted.
+Lemma ndyn26:forall v a,enable26 v a->exists z w,step26 v a z w.
+(* Choose tt and v. *)
+Admitted.
+Lemma stable_one26:forall p,In p stock26->
+ @GF.stable V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 meta26 enable26 step26 [p].
+(* For equal q images, identity successors have the same class. *)
+Admitted.
+Lemma sat_one26:forall p,In p stock26->
+ @GF.saturated V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 [p].
+(* Constant True relation, independently of cycles. *)
+Admitted.
+Definition op_general26: @GF.OperationalProfile V26 unit unit unit
+ enable26 step26 [tt] [tt] (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
+(* Coverage of unit; identity step reflects equality, progress implies
+   safety vacuously. *)
+Admitted.
+Definition generic_full26 (K:Field) :=
+ @GF.full_contract V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false) unit unit (fun _=>tt) (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genQ26 := @GF.QCarrier V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition genMap26 (K:Field) := @GF.qmap V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
+Definition genRepr26 := @GF.qrepr V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition genEnum26 (K:Field) := @GF.qenum V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
+Definition genDec26 (K:Field) := @GF.qdec V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
+Definition genImage26 (K:Field) := @GF.pushB V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
+Definition genPost26 (K:Field) := @GF.postB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Definition genNext26 (K:Field) := @GF.nextB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Definition genTrace26 (K:Field) := @GF.traceB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Definition genH26 (K:Field) := @GF.H2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (fun _:unit=>true).
+Definition genGood26 (K:Field) := @GF.good2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (fun (_ _:unit)=>true).
+Definition genSafe26 (K:Field) := @GF.safe2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (fun (_ _:unit)=>true).
+Definition genProgress26 (K:Field) := @GF.progress2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (fun (_ _:unit)=>false).
+Definition genAccept26 (K:Field) := @GF.accept2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genHorizon26 (K:Field) := @GF.horizon2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true).
+Definition genWin26 (K:Field) := @GF.win2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
+Definition genCertTrace26 (K:Field) := @GF.cert_trace2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition forgetMask26 (K:Field)(X:list P26) :=
+ @FB.push (genQ26 X) V26 (genEnum26 K X) (reps26 X) eqV26(genRepr26 X).
+Definition restoreMask26 (K:Field)(X:list P26) :=
+ @FB.push V26 (genQ26 X) (reps26 X) (genEnum26 K X)(genDec26 K X)(genMap26 K X).
+Definition modelCertTrace26 (X:list P26) :=
+ @GF.protocol_run unit unit (FB.Mask(length(reps26 X))) unit
+ (Hq26 X)(publicGoodq26 X)(Acceptq26 X)(postq26 X).
+Lemma C26_generic_mask_iso (K:Field) X:allowed26 X->
+ (forall D,restoreMask26 K X(forgetMask26 K X D)=D) /\
+ (forall E,forgetMask26 K X(restoreMask26 K X E)=E) /\
+ (forall A,forgetMask26 K X(genImage26 K X A)=image26 X A).
+(* genRepr and genMap are inverse on enumerated fixed points; prove
+   range exact and composition by mask extensionality on NoDup lists.
+   Do not cast masks using merely equal cardinalities. *)
+Admitted.
+Theorem C26_generic_semantic_bridge (K:Field) X:allowed26 X->
+ (forall D a z,forgetMask26 K X(genPost26 K X D a z)=
+  postq26 X(forgetMask26 K X D)a z) /\
+ (forall D a E,genNext26 K X D a E<->
+  nextq26 X(forgetMask26 K X D)a(forgetMask26 K X E)) /\
+ (forall D h E,genTrace26 K X D h E<->
+  traceq26 X(forgetMask26 K X D)h(forgetMask26 K X E)) /\
+ (forall D,genH26 K X D<->Hq26 X(forgetMask26 K X D)) /\
+ (forall D a,genGood26 K X D a<->publicGoodq26 X(forgetMask26 K X D)a) /\
+ (forall D a,genSafe26 K X D a<->safeq26 X(forgetMask26 K X D)a) /\
+ (forall D a,genH26 K X D->(genProgress26 K X D a<->
+  progressq26 X(forgetMask26 K X D)a)) /\
+ (forall h D a c,genAccept26 K X h D a c<->
+  Acceptq26 X h(forgetMask26 K X D)a c) /\
+ (forall h D tr E,genCertTrace26 K X h D tr E<->
+  modelCertTrace26 X h(forgetMask26 K X D)tr(forgetMask26 K X E)) /\
+ (forall k D,genHorizon26 K X k D<->goodRq26 X k(forgetMask26 K X D)) /\
+ (forall D,genWin26 K X D<->winq26 X(forgetMask26 K X D)).
+(* Identity-step semantics: actual mask post is a self-loop; all
+   nonempty masks have Good/safe, no strict progress. Empty mask is
+   NOT H; generic universal progress is vacuously true there, whereas
+   the old model sets progress=false. Restrict raw progress reflection
+   to H, then use H-guarded game predecessors/policies (no empty state
+   is viable). Do not assert unconditional equality of progress.
+   Exact certificate traces by induction on the word with common
+   enabled, acceptance and nonempty endpoints. *)
+Admitted.
+Theorem C26_generic_full_bridge (K:Field) X:allowed26 X->
+ (generic_full26 K X<->final_contract26 K X).
+(* Instantiate T35_full_local/T32_full_local using profile, op and
+   eqEdge. Compare actual rank with C26_actual_ranks, but also prove
+   the mask/semantic bridge above to rule out a numerical-only match.
+   Cycle/weight classes are literally the same retained edge IDs.
+   For the concrete model all other clauses are realized independently
+   by identity transitions and constant local labels. *)
 Admitted.
 
 End Finite26.

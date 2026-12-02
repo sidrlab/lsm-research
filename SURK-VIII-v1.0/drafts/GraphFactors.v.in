@@ -730,6 +730,36 @@ Theorem T35_full_greatest_is_M0 (local:LocalStructure)(op:OperationalProfile)
  greatest_full X->equal_factor X M0.
 Admitted.
 
+
+(* PD-46: intermediate certificate transports are compositions of
+   the explicit source-to-factor translators, not newly selected
+   representative-dependent translators. *)
+Definition relative_certificate_exact (X Y:list P):Prop :=
+ (forall h D a c,FB.nonempty(qenum X)D->acceptT X h D a c->
+    acceptT Y h(betweenB X Y D)a(toCert h a(fromCert h a c))) /\
+ (forall h D a c,FB.nonempty(qenum X)D->acceptT Y h(betweenB X Y D)a c->
+    acceptT X h D a(toCert h a(fromCert h a c))).
+Definition relative_translated_protocol (X Y:list P):Prop :=
+ (forall h D tr E,translated_runT X h D tr E->
+    translated_runT Y h(betweenB X Y D)
+      (translate_trace (fun hist a c=>toCert hist a(fromCert hist a c))h tr)
+      (betweenB X Y E)) /\
+ (forall h D tr E,translated_runT Y h(betweenB X Y D)tr E->
+    exists D',translated_runT X h D
+      (translate_trace (fun hist a c=>toCert hist a(fromCert hist a c))h tr)D' /\
+      betweenB X Y D'=E).
+Theorem relative_certified_generated X Y:
+ coarser X Y->certified_contract X->certified_contract Y->
+ relative_contract X Y /\ relative_certificate_exact X Y /\
+ relative_translated_protocol X Y.
+(* Use an original preimage of the intermediate nonempty mask,
+   not an input to the translators. Back-translate to the source
+   then forward to the other quotient on the same normalized history.
+   Forward and reverse use the same composition only because the
+   target certificate type and translator functions are shared here.
+   No inverse identity of payloads or equality of arbitrary codes. *)
+Admitted.
+
 End GeneralContract.
 
 End Finite.
