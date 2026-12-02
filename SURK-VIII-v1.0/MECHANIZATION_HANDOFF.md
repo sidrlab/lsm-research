@@ -76,3 +76,6 @@ All 33 templates elaborate in isolated Rocq 9.3.0 on PD-32, diagnostic 467876398
 
 ## PD-34 delta (OPEN)
 Parent PD-33 E2 inventory complete for scanned constants: 1326 queried, 500 explicitly admitted names, 112 dependent-only open, 714 closed-reported definitions. No outside assumption names observed. See PD-34 for candidate scope-premise cleanup in Choice/Games; E3 and full mathematical coverage remain OPEN. Repeat diagnostics on exact PD-34; do not enter mechanization.
+
+## PD-35 delta (OPEN)
+T25/T29 family-level signatures now proposed in Choice (see PD-35). No proof accepted. PD-34 diagnostic pending at last check; rerun exact PD-35 snapshot and compare generalized signatures and assumptions. E3 and source equivalence still OPEN. Do not enter mechanization.

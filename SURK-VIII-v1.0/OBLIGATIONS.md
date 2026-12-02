@@ -197,3 +197,6 @@ Diagnostic 46787639851 PASS: 33/33 templates elaborate with holes. O-ELAB E1 PAS
 
 ## PD-34 delta (OPEN)
 PD-33 actual diagnostic artifact 15560801955 verified by SHA-256: 1326 constants reconciled with source, 714 closed-reported, 612 open, 500 explicitly admitted assumption names, 112 dependent-only, no other names. Candidate removal of redundant Section premises for T15/T19/T21; explicit hypotheses retained. E1/E2 rerun required on PD-34, E3 still OPEN. O-REUSE and C23/C26 OPEN.
+
+## PD-35 delta (OPEN)
+Choice T16/T25/T29 redundant Section premises removed; explicit premises retained. T25_finite_family and T29_family_atoms/family add candidate family-level clauses, with fixed per-test program realization and explicit local DecProp/CountChoice. Expected +4 constants/+3 holes; not yet machine observed. E1/E2/E3 recheck required; O-REUSE, C23/C26 and full source audit OPEN.

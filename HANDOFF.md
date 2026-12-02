@@ -1,5 +1,7 @@
 # Передача исследования ChatGPT
 
+**PD-35 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_35.md). Choice scope hygiene T16/T25/T29; new T25_finite_family, T29_family_atoms, T29_family with explicit realization and local logical premises. PD-34 diagnostics were still in progress at last check. Candidate signatures require exact-snapshot CI. O-ELAB/O-REUSE/C23/C26 remain OPEN. No mechanization.
+
 **PD-34 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_34.md). Parent E1/E2 PASS: 1326 source constants, 714 closed-reported, 612 open; exactly 500 explicit Admitted holes, 112 dependent-only, no other assumption names. Candidate duplicate Section-premise cleanup in Choice/Games (T15/T19/T21); rerun exact snapshot. E3/O-ELAB/O-REUSE and C23/C26 remain OPEN. No mechanization.
 
 **PD-33 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_33.md). All 33 draft modules elaborate with holes on exact PD-32 snapshot; isolated and canonical CI PASS. O-ELAB E1 PASS, generalized types/universes/assumptions and premise correspondence still OPEN. No proof accepted. Next diagnostic signature inventory; then C23/C26, O-REUSE and full clause audit.
