@@ -1,0 +1,171 @@
+{
+ "edges": {
+  "AccessRegression": [
+   "F2",
+   "ReviewModels"
+  ],
+  "C28Operational": [
+   "F2",
+   "Cost",
+   "PriorityModels"
+  ],
+  "C28Semantic": [
+   "F2",
+   "Choice",
+   "C28Operational",
+   "AccessRegression"
+  ],
+  "C31Graph": [
+   "Linear",
+   "FiniteSupport"
+  ],
+  "ChainFactor": [
+   "Linear"
+  ],
+  "Choice": [],
+  "Core": [],
+  "Cost": [],
+  "CostGame": [
+   "Cost"
+  ],
+  "CostModels": [
+   "Cost",
+   "CostGame",
+   "PriorityModels"
+  ],
+  "Dual": [
+   "Linear",
+   "ChainFactor"
+  ],
+  "EarlyModels": [
+   "Core",
+   "Models",
+   "F2",
+   "Choice",
+   "Layers",
+   "Hypergraph",
+   "Repair",
+   "Cost"
+  ],
+  "EdgePackets": [
+   "Linear",
+   "Cost"
+  ],
+  "ExactDynamics": [
+   "Cost"
+  ],
+  "F2": [],
+  "FiniteSupport": [
+   "Linear"
+  ],
+  "Games": [],
+  "GraphChainBridge": [
+   "Linear",
+   "ChainFactor",
+   "ExactDynamics"
+  ],
+  "GraphFactors": [
+   "Linear",
+   "ExactDynamics",
+   "Games",
+   "GraphRank"
+  ],
+  "GraphRank": [],
+  "Hypergraph": [
+   "Cost"
+  ],
+  "LateModels": [
+   "Games",
+   "Cost",
+   "CostGame",
+   "CostModels",
+   "Repair",
+   "F2",
+   "Synthesis",
+   "SequentialSynthesis",
+   "Models"
+  ],
+  "Layers": [
+   "Choice",
+   "Core"
+  ],
+  "Linear": [],
+  "LinearAccess": [
+   "F2",
+   "Cost"
+  ],
+  "ModelBridges": [
+   "Core",
+   "Models",
+   "Choice",
+   "Linear",
+   "ExactDynamics",
+   "GraphFactors",
+   "Games",
+   "GraphRank"
+  ],
+  "Models": [
+   "F2",
+   "Synthesis"
+  ],
+  "PriorityModels": [
+   "F2",
+   "Synthesis"
+  ],
+  "Repair": [
+   "Cost"
+  ],
+  "ReviewModels": [
+   "F2"
+  ],
+  "SequentialSynthesis": [
+   "F2",
+   "Synthesis",
+   "Cost"
+  ],
+  "Strategic": [],
+  "Synthesis": [
+   "F2"
+  ]
+ },
+ "topological": [
+  "F2",
+  "ReviewModels",
+  "AccessRegression",
+  "Cost",
+  "Synthesis",
+  "PriorityModels",
+  "C28Operational",
+  "Choice",
+  "C28Semantic",
+  "Linear",
+  "FiniteSupport",
+  "C31Graph",
+  "ChainFactor",
+  "Core",
+  "CostGame",
+  "CostModels",
+  "Dual",
+  "Models",
+  "Layers",
+  "Hypergraph",
+  "Repair",
+  "EarlyModels",
+  "EdgePackets",
+  "ExactDynamics",
+  "Games",
+  "GraphChainBridge",
+  "GraphRank",
+  "GraphFactors",
+  "SequentialSynthesis",
+  "LateModels",
+  "LinearAccess",
+  "ModelBridges",
+  "Strategic"
+ ],
+ "cycle": null,
+ "kernel_bypass_tokens": [
+  "GraphFactors:Hypothesis=10",
+  "GraphRank:Hypothesis=2"
+ ]
+}
