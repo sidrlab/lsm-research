@@ -12,19 +12,15 @@ Fixpoint iter {A}(n:nat)(f:Pred A->Pred A)(P:Pred A):Pred A:=
  match n with 0=>P | S k=>f(iter k f P) end.
 Section Finite.
 Context {State Act:Type}(ss:list State)(us:list Act).
-Hypothesis allS:forall s,In s ss.
-Hypothesis ndS:NoDup ss.
-Hypothesis allU:forall u,In u us.
-Variable eqS:forall s t:State,{s=t}+{s<>t}.
-Variable eqU:forall a b:Act,{a=b}+{a<>b}.
+(* PD-FINAL Block B: allS/ndS/allU/decSafe/decProgress/decN superseded by
+   the FiniteGameProfile/FiniteProgressProfile records below; decGoal/
+   decAllowed by ReachProfile; progress_safe by T18's explicit
+   included_progress argument. eqS/eqU deleted: no statement in this
+   section needs decidable equality of states or actions. *)
 Variable H:Pred State.
 Variable safe progress:State->Act->Prop.
-Hypothesis progress_safe:forall s a,progress s a->safe s a.
 Variable N:State->Act->State->Prop.
 Variable decH:forall s,{H s}+{~H s}.
-Variable decSafe:forall s a,{safe s a}+{~safe s a}.
-Variable decProgress:forall s a,{progress s a}+{~progress s a}.
-Variable decN:forall s a t,{N s a t}+{~N s a t}.
 Definition enabled (A:State->Act->Prop)s a:=
  A s a /\ exists t,N s a t.
 Definition Pre A (P:Pred State):Pred State:=fun s=>
@@ -106,14 +102,11 @@ Admitted.
 Section Actual.
 Context {World Q:Type}(contains:State->World->Prop)(q:World->Q)(lt:Q->Q->Prop).
 Variable real_step:World->Act->World->Prop.
-Hypothesis realized:forall s,H s->exists w,contains s w.
-Hypothesis lift:forall s a w,contains s w->enabled progress s a->
- exists t v,N s a t /\ contains t v /\ real_step w a v.
-Hypothesis strict_step:forall w a v,real_step w a v->lt(q w)(q v).
+(* PD-FINAL Block B: realized/lift/strict_step/allW/decContains/decReal
+   deleted; T17_no_infinite restates them verbatim as explicit arguments
+   (inhabited_actual/actual_lift/actual_strict/coverW/contains_dec/
+   real_dec). *)
 Variable ws:list World.
-Hypothesis allW:forall w,In w ws.
-Variable decContains:forall s w,{contains s w}+{~contains s w}.
-Variable decReal:forall w a v,{real_step w a v}+{~real_step w a v}.
 Theorem T17_no_infinite (finite:FiniteProgressProfile)
  (coverW:forall w,In w ws)
  (contains_dec:forall s w,{contains s w}+{~contains s w})
@@ -129,9 +122,8 @@ Admitted.
    (nondecreasing) and progress (strict), not necessarily every safe move. *)
 Variable rank:State->nat.
 Variable bound:nat.
-Hypothesis rank_bounded:forall s,H s->rank s<=bound.
-Hypothesis safe_mono:forall s a t,safe s a->N s a t->rank s<=rank t.
-Hypothesis progress_strict:forall s a t,progress s a->N s a t->rank s<rank t.
+(* PD-FINAL Block B: rank_bounded/safe_mono/progress_strict deleted;
+   T18_bounded restates them as bounded_rank/mono_rank/strict_rank. *)
 Theorem T18_bounded (finite:FiniteGameProfile)
  (included_progress:forall s a,progress s a->safe s a)
  (bounded_rank:forall s,H s->rank s<=bound)
@@ -144,8 +136,7 @@ End Actual.
    included independently in goal and permitted predecessors. *)
 Variable Goal:Pred State.
 Variable step_allowed:State->Act->Prop.
-Variable decGoal:forall s,{Goal s}+{~Goal s}.
-Variable decAllowed:forall s a,{step_allowed s a}+{~step_allowed s a}.
+(* PD-FINAL Block B: decGoal/decAllowed superseded by ReachProfile. *)
 Definition A34 n:=iter n(fun X=>union Goal(Pre step_allowed X))(fun _=>False).
 Definition attractor:=A34(length ss).
 Record ReachProfile : Type := {

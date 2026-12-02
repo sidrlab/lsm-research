@@ -1,0 +1,515 @@
+{
+ "file": "Core.v.in",
+ "module": "VIII_Core",
+ "sections": [
+  {
+   "name": "Observation",
+   "line": 44
+  },
+  {
+   "name": "Chain",
+   "line": 140
+  },
+  {
+   "name": "Futures",
+   "line": 166
+  },
+  {
+   "name": "Transport",
+   "line": 176
+  },
+  {
+   "name": "Game",
+   "line": 212
+  }
+ ],
+ "binders": [
+  {
+   "section": "Chain",
+   "line": 141,
+   "text": "Context {W Q:Type} (J:Pred W) (q:W->Q) (lt:Q->Q->Prop).",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Transport",
+   "line": 177,
+   "text": "Context {W W' O U U':Type} (B:Pred W) (D:Pred W') (f:W->W') (g:U->U') (o:W->O) (o':W'->O) (G:W->U->Prop) (G':W'->U'->Prop).",
+   "kind": "Context",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "Pred",
+   "section": "",
+   "line": 12,
+   "statement": "Definition Pred (A:Type) := A -> Prop.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "inc",
+   "section": "",
+   "line": 13,
+   "statement": "Definition inc {A} (B D:Pred A) := forall w, B w -> D w.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "same",
+   "section": "",
+   "line": 14,
+   "statement": "Definition same {A} (B D:Pred A) := forall w, B w <-> D w.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "nonempty",
+   "section": "",
+   "line": 15,
+   "statement": "Definition nonempty {A} (B:Pred A) := exists w, B w.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "finite",
+   "section": "",
+   "line": 16,
+   "statement": "Definition finite {A} (B:Pred A) := exists l:list A, NoDup l /\\ forall x, B x <-> In x l.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Cell",
+   "section": "",
+   "line": 17,
+   "statement": "Definition Cell {W O} (B:Pred W) (o:W->O) z w := B w /\\ o w=z.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "realized",
+   "section": "",
+   "line": 18,
+   "statement": "Definition realized {W O} (B:Pred W) (o:W->O) := {z:O | nonempty (Cell B o z)}.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "common",
+   "section": "",
+   "line": 19,
+   "statement": "Definition common {W U} (Good:W->U->Prop) (B:Pred W) u := forall w, B w -> Good w u.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "symbol_ext",
+   "section": "",
+   "line": 20,
+   "statement": "Definition symbol_ext {W O U} (B:Pred W) (o:W->O) (d:realized B o->U) := forall z z',proj1_sig z=proj1_sig z'->d z=d z'.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "PolicyOK",
+   "section": "",
+   "line": 23,
+   "statement": "Definition PolicyOK {W O U} (B:Pred W) (o:W->O) (Good:W->U->Prop) (d:realized B o -> U) := symbol_ext B o d /\\ forall z, common Good (Cell B o (proj1_sig z)) (d z).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "observed_symbol",
+   "section": "",
+   "line": 26,
+   "statement": "Definition observed_symbol {W O} (B:Pred W) (o:W->O) (w:W) (hw:B w) : realized B o := exist _ (o w) (ex_intro _ w (conj hw eq_refl)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Record",
+   "name": "Contract",
+   "section": "",
+   "line": 32,
+   "statement": "Record Contract (W U Q:Type) := { step : W -> U -> W -> Prop; invariant : Pred W; quality : W -> Q; better : Q -> Q -> Prop }. Definition good {W U Q} (c:Contract W U Q) w u := (exists v, step _ _ _ c w u v) /\\ forall v, step _ _ _ c w u v -> (invariant _ _ _ c w -> invariant _ _ _ c v) /\\ better _ _ _ c (quality _ _ _ c w) (quality _ _ _ c v).  Definition factor_graph (z:realized B o) v := exists w, Cell B o (proj1_sig z) w /\\ t w=v. Definition determined := forall w v, B w -> B v -> o w=o v -> t w=t v. (* T01. Restrict W to sig B, transport GSF.T03_graph via image. Theorem T01_graph : determined <-> forall z, exists! v, factor_graph z v.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T01_decoder",
+   "section": "Observation",
+   "line": 53,
+   "statement": "Theorem T01_decoder (describe:forall R:Z->Prop, (exists! v,R v) -> {v:Z | R v}) : determined <-> exists d:realized B o->Z, forall z w, Cell B o (proj1_sig z) w -> d z=t w.",
+   "admitted": "Admitted",
+   "ids": [
+    "T01"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T01_factive",
+   "section": "Observation",
+   "line": 58,
+   "statement": "Theorem T01_factive (w:W) (P:Pred W) : B w -> (forall v,Cell B o (o w) v -> P v) -> P w.",
+   "admitted": "Admitted",
+   "ids": [
+    "T01"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T02_kernel",
+   "section": "Observation",
+   "line": 62,
+   "statement": "Theorem T02_kernel {A:Type} (h:O->A) w v : (o w,h(o w))=(o v,h(o v)) <-> o w=o v.",
+   "admitted": "Admitted",
+   "ids": [
+    "T02"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T02_cells",
+   "section": "Observation",
+   "line": 65,
+   "statement": "Theorem T02_cells {A:Type} (h:O->A) z : same (Cell B o z) (Cell B (fun w=>(o w,h(o w))) (z,h z)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T02"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T02_determined",
+   "section": "Observation",
+   "line": 68,
+   "statement": "Theorem T02_determined {A:Type} (h:O->A) : determined <-> forall w v,B w -> B v -> (o w,h(o w))=(o v,h(o v)) -> t w=t v.",
+   "admitted": "Admitted",
+   "ids": [
+    "T02"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T02_common",
+   "section": "Observation",
+   "line": 72,
+   "statement": "Theorem T02_common {A:Type} (h:O->A) z u : common G (Cell B o z) u <-> common G (Cell B (fun w=>(o w,h(o w))) (z,h z)) u.",
+   "admitted": "Admitted",
+   "ids": [
+    "T02"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T03_selector",
+   "section": "Observation",
+   "line": 77,
+   "statement": "Theorem T03_selector : (exists d:realized B o->U,symbol_ext B o d /\\ forall w (hw:B w),G w (d(observed_symbol B o w hw))) <-> exists d,PolicyOK B o G d.",
+   "admitted": "Admitted",
+   "ids": [
+    "T03"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T03_necessary",
+   "section": "Observation",
+   "line": 82,
+   "statement": "Theorem T03_necessary : (exists d,PolicyOK B o G d) -> forall z:realized B o,exists u,common G (Cell B o (proj1_sig z)) u.",
+   "admitted": "Admitted",
+   "ids": [
+    "T03"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "selector_graph",
+   "section": "Observation",
+   "line": 88,
+   "statement": "Definition selector_graph (g:O->U->Prop) := forall z,nonempty (Cell B o z)-> (exists! u,g z u) /\\ forall u,g z u->common G (Cell B o z) u.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T03_graph",
+   "section": "Observation",
+   "line": 91,
+   "statement": "Theorem T03_graph (describe:forall R:U->Prop,(exists! u,R u)->{u:U | R u}) : (exists g,selector_graph g)<->exists d,PolicyOK B o G d.",
+   "admitted": "Admitted",
+   "ids": [
+    "T03"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T03_finite",
+   "section": "Observation",
+   "line": 97,
+   "statement": "Theorem T03_finite (ws:list W) (us:list U) (enumB:forall w,B w <-> In w ws) (enumU:forall u,In u us) (eqO:forall x y:O,{x=y}+{x<>y}) (decG:forall w u,{G w u}+{~G w u}) : (forall z:realized B o, exists u,common G (Cell B o (proj1_sig z)) u) <-> exists d,PolicyOK B o G d.",
+   "admitted": "Admitted",
+   "ids": [
+    "T03"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T03_choice",
+   "section": "Observation",
+   "line": 105,
+   "statement": "Theorem T03_choice (pick:forall z:realized B o, {u:U | common G (Cell B o (proj1_sig z)) u}) (ext:forall z z',proj1_sig z=proj1_sig z' -> proj1_sig (pick z)=proj1_sig (pick z')) : exists d, PolicyOK B o G d.",
+   "admitted": "Admitted",
+   "ids": [
+    "T03"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T03_certified",
+   "section": "Observation",
+   "line": 112,
+   "statement": "Theorem T03_certified (sound:forall D u p,Accept D u p -> common G D u) : (exists d:realized B o -> U*P,symbol_ext B o d /\\ forall z,Accept (Cell B o (proj1_sig z)) (fst(d z)) (snd(d z))) -> exists d,PolicyOK B o G d.",
+   "admitted": "Admitted",
+   "ids": [
+    "T03"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T03_certificate_selector",
+   "section": "Observation",
+   "line": 120,
+   "statement": "Theorem T03_certificate_selector (pairs:list(U*P)) (enum:forall a,In a pairs) (decA:forall z a,{Accept (Cell B o z) (fst a) (snd a)}+ {~Accept (Cell B o z) (fst a) (snd a)}) : (forall z:realized B o,exists u p,Accept (Cell B o (proj1_sig z)) u p) <-> (exists d:realized B o -> U*P,symbol_ext B o d /\\ forall z,Accept (Cell B o (proj1_sig z)) (fst(d z)) (snd(d z))).",
+   "admitted": "Admitted",
+   "ids": [
+    "T03"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T04_mono",
+   "section": "",
+   "line": 131,
+   "statement": "Theorem T04_mono {W U} (G:W->U->Prop) (B D:Pred W) : inc D B -> inc (common G B) (common G D).",
+   "admitted": "Admitted",
+   "ids": [
+    "T04"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T04_new",
+   "section": "",
+   "line": 134,
+   "statement": "Theorem T04_new {W U} (G:W->U->Prop) (B D:Pred W) (em:forall P:Prop,P\\/~P) : (exists u,common G D u /\\ ~common G B u) <-> exists u w,common G D u /\\ B w /\\ ~G w u.",
+   "admitted": "Admitted",
+   "ids": [
+    "T04"
+   ]
+  },
+  {
+   "kind": "Inductive",
+   "name": "chain",
+   "section": "Chain",
+   "line": 143,
+   "statement": "Inductive chain:W->list W->W->Prop := | chain_nil:forall w,chain w [] w | chain_cons:forall w v l x,transition w v -> chain v l x -> chain w (v::l) x. Theorem T05 (trans:forall a b c,lt a b -> lt b c -> lt a c) (local:forall w v,transition w v -> (J w -> J v) /\\ lt (q w) (q v)) w l v : chain w l v -> J w -> J v /\\ (l<>[] -> lt (q w) (q v)).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T10_nodup",
+   "section": "Chain",
+   "line": 151,
+   "statement": "Theorem T10_nodup (trans:forall a b c,lt a b -> lt b c -> lt a c) (irrefl:forall x,~lt x x) (local:forall w v,transition w v -> lt (q w) (q v)) w l v : chain w l v -> NoDup (map q (w::l)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T10"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T10_bound",
+   "section": "Chain",
+   "line": 155,
+   "statement": "Theorem T10_bound (qs:list Q) (nd:NoDup qs) (all:forall x,In x qs) (trans:forall a b c,lt a b -> lt b c -> lt a c) (irrefl:forall x,~lt x x) (local:forall w v,transition w v -> lt (q w) (q v)) w l v : chain w l v -> length l <= length qs - 1.",
+   "admitted": "Admitted",
+   "ids": [
+    "T10"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T10_wf",
+   "section": "Chain",
+   "line": 160,
+   "statement": "Theorem T10_wf (rank:W->Q) (wf:well_founded lt) (decrease:forall w v,transition w v -> lt (rank v) (rank w)) : ~exists path:nat->W,forall n,transition (path n) (path (S n)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T10"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "joint_image",
+   "section": "Futures",
+   "line": 168,
+   "statement": "Definition joint_image E (x:T*R) := exists w,E w /\\ (t w,r w)=x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cond_image",
+   "section": "Futures",
+   "line": 169,
+   "statement": "Definition cond_image E (H:Pred R) v := exists w,E w /\\ H(r w) /\\ t w=v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T06",
+   "section": "Futures",
+   "line": 172,
+   "statement": "Theorem T06 : same (joint_image B) (joint_image D) <-> forall H:Pred R,same (cond_image B H) (cond_image D H).",
+   "admitted": "Admitted",
+   "ids": [
+    "T06"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T07",
+   "section": "Transport",
+   "line": 180,
+   "statement": "Theorem T07 (maps:forall w,B w -> D(f w)) (onto:forall v,D v -> exists w,B w /\\ f w=v) (obs:forall w,B w -> o'(f w)=o w) (exact:forall w u,B w -> (G w u <-> G'(f w)(g u))) z u : common G (Cell B o z) u <-> common G' (Cell D o' z) (g u).",
+   "admitted": "Admitted",
+   "ids": [
+    "T07"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T08_semantic",
+   "section": "",
+   "line": 192,
+   "statement": "Theorem T08_semantic (D:DecProp) : exists b:stream,names haltset b /\\ forall c:stream,names haltset c -> forall n,c n=b n.",
+   "admitted": "Admitted",
+   "ids": [
+    "T08"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T08_not_effective",
+   "section": "",
+   "line": 196,
+   "statement": "Theorem T08_not_effective : ~exists b:stream,names haltset b /\\ computes empty_oracle (fun n=>bitnum (b n)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T08"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T08_search",
+   "section": "",
+   "line": 201,
+   "statement": "Theorem T08_search {U P:Type} (enum:nat->U*P) (accept:U*P->bool) : (exists k,accept(enum k)=true) -> exists k,accept(enum k)=true /\\ forall j,j<k -> accept(enum j)=false.",
+   "admitted": "Admitted",
+   "ids": [
+    "T08"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T09",
+   "section": "",
+   "line": 207,
+   "statement": "Theorem T09 : stream_LPO -> StableQ full has_one /\\ ~LocalQ full has_one.",
+   "admitted": "Admitted",
+   "ids": [
+    "T09"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T09_strength",
+   "section": "",
+   "line": 209,
+   "statement": "Theorem T09_strength : (StableQ full has_one /\\ ~LocalQ full has_one) <-> stream_LPO.",
+   "admitted": "Admitted",
+   "ids": [
+    "T09"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "eligible",
+   "section": "Game",
+   "line": 214,
+   "statement": "Definition eligible s u := G s u /\\ nonempty (N s u).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "R",
+   "section": "Game",
+   "line": 215,
+   "statement": "Fixpoint R (k:nat) (s:State) : Prop := match k with | 0 => H s | S k' => H s /\\ exists u,eligible s u /\\ forall v,N s u v -> R k' v end. (* S is an exact sufficient code, with realized observation incorporated. Definition policy := list State -> U. Fixpoint wins (k:nat) (p:policy) (hist:list State) (s:State) : Prop := match k with | 0 => H s | S k' => H s /\\ eligible s (p(hist++[s])) /\\ forall v,N s (p(hist++[s])) v -> wins k' p (hist++[s]) v end. Theorem T12_sound k p hist s : wins k p hist s -> R k s.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T12_complete_finite",
+   "section": "Game",
+   "line": 234,
+   "statement": "Theorem T12_complete_finite (ss:list State) (us:list U) (allS:forall s,In s ss) (allU:forall u,In u us) (default:U) (decH:forall s,{H s}+{~H s}) (decG:forall s u,{G s u}+{~G s u}) (decN:forall s u v,{N s u v}+{~N s u v}) k s : R k s <-> exists p:policy,wins k p [] s.",
+   "admitted": "Admitted",
+   "ids": [
+    "T12"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "optional_policy",
+   "section": "Game",
+   "line": 242,
+   "statement": "Definition optional_policy := list State->option U.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "optional_wins",
+   "section": "Game",
+   "line": 243,
+   "statement": "Fixpoint optional_wins (k:nat) (p:optional_policy) (hist:list State) (s:State) : Prop := match k with | 0=>H s | S j=>H s /\\ exists u,p(hist++[s])=Some u /\\ eligible s u /\\ forall v,N s u v->optional_wins j p (hist++[s]) v end. Theorem T12_optional_finite (ss:list State) (us:list U) (allS:forall s,In s ss) (allU:forall u,In u us) (decH:forall s,{H s}+{~H s}) (decG:forall s u,{G s u}+{~G s u}) (decN:forall s u v,{N s u v}+{~N s u v}) k s : R k s <-> exists p:optional_policy,optional_wins k p [] s.",
+   "admitted": "Admitted",
+   "ids": []
+  }
+ ],
+ "counts": {
+  "declarations": 46,
+  "admitted": 30,
+  "admit": 0
+ }
+}

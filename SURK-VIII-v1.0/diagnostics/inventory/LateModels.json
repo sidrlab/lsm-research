@@ -1,0 +1,329 @@
+{
+ "file": "LateModels.v.in",
+ "module": "VIII_LateModels",
+ "sections": [],
+ "binders": [],
+ "declarations": [
+  {
+   "kind": "Inductive",
+   "name": "A24",
+   "section": "",
+   "line": 19,
+   "statement": "Inductive A24 := Measure24. Definition all24 (w:bool) : Prop := True. Definition single24 (z:bool)(w:bool) : Prop := w=z. Definition valid24 (D:bool->Prop) := exists w,D w. Definition H24 (D:bool->Prop) := exists x y,D x /\\ D y /\\ x<>y. Definition good24 (_:bool)(_:A24) : Prop := True. Definition next24 (D:bool->Prop)(_ :A24)(E:bool->Prop) := exists z,D z /\\ forall w,E w <-> D w /\\ w=z. Definition R24 k D := @G.R_belief bool A24 valid24 H24 good24 next24 k D. Theorem C24_actual : R24 0 all24 /\\ ~R24 1 all24 /\\ (forall z,next24 all24 Measure24 (single24 z)) /\\ (forall E,next24 all24 Measure24 E -> valid24 E /\\ ~H24 E) /\\ (forall E,next24 all24 Measure24 E -> forall x y,E x -> E y -> x=y). (* Two distinct initial worlds; each of the two authentic outcomes has Admitted.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "P25",
+   "section": "",
+   "line": 42,
+   "statement": "Inductive P25 := Off25 | On25 | Done25. Inductive A25 := Read25 | Use25. Definition actions25 := [Read25;Use25]. Definition out25 (read_cost use_cost:nat) (s:P25) (w:bool) (_:nat) (a:A25) : list (unit*(bool*nat)) := match s,a with | Off25,Read25 => [(tt,(w,read_cost))] | On25,Use25 => [(tt,(w,use_cost))] | _,_ => [] end. Definition next25 s a (_:unit) := match s,a with Off25,Read25=>On25 | On25,Use25=>Done25 | _,_=>s end. Definition accept25 (_:P25)(_:list(bool*nat))(_:A25):Prop := True. Definition goal25 s (_:list(bool*nat)) := s=Done25. Definition goal25b s := match s with Done25=>true|_=>false end. Lemma goal25_reflect s I : goal25b s=true <-> goal25 s I.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dgoal25",
+   "section": "",
+   "line": 59,
+   "statement": "Definition dgoal25 s I := CM.from_bool (goal25 s I) (goal25b s) (goal25_reflect s I).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "adm25",
+   "section": "",
+   "line": 60,
+   "statement": "Definition adm25 r u s (I:list(bool*nat)) a := accept25 s I a /\\ I<>[] /\\ forall w d,In(w,d)I -> out25 r u s w d a<>[].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "adm25b",
+   "section": "",
+   "line": 62,
+   "statement": "Definition adm25b r u s (I:list(bool*nat)) a := andb (CM.nonemptyb I) (forallb (fun wd=>CM.nonemptyb(out25 r u s (fst wd) (snd wd) a)) I).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "adm25_reflect",
+   "section": "",
+   "line": 65,
+   "statement": "Lemma adm25_reflect r u s I a : adm25b r u s I a=true <-> adm25 r u s I a.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dadm25",
+   "section": "",
+   "line": 67,
+   "statement": "Definition dadm25 r u s I a := CM.from_bool (adm25 r u s I a) (adm25b r u s I a) (adm25_reflect r u s I a).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "I25",
+   "section": "",
+   "line": 69,
+   "statement": "Definition I25 := [(false,0);(true,0)].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "value25",
+   "section": "",
+   "line": 70,
+   "statement": "Definition value25 r u stock n s I := @CG.J K.NatCost K.nat_dec P25 bool A25 unit CM.eq_unit stock (out25 r u) next25 accept25 goal25 0 dgoal25 (dadm25 r u) n s I.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "upd25",
+   "section": "",
+   "line": 73,
+   "statement": "Definition upd25 r u s I a := @CG.update K.NatCost P25 bool A25 unit CM.eq_unit (out25 r u) s I a tt.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "obs25",
+   "section": "",
+   "line": 75,
+   "statement": "Definition obs25 (_:unit)(_ :bool) := tt.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C25_dynamic",
+   "section": "",
+   "line": 76,
+   "statement": "Theorem C25_dynamic r u : (forall a:A25,In a actions25) /\\ (forall n,n<2 -> value25 r u actions25 n Off25 I25=None) /\\ (forall n,2<=n -> value25 r u actions25 n Off25 I25=Some(r+u)) /\\ (forall n,value25 r u [Use25] n Off25 I25=None) /\\ upd25 r u Off25 I25 Read25=[(false,r);(true,r)] /\\ next25 Off25 Read25 tt=On25 /\\ (forall x y:bool,obs25 tt x=obs25 tt y) /\\ ~ @R.splits bool unit unit obs25 [false;true] tt.",
+   "admitted": "Admitted",
+   "ids": [
+    "C25"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "e1",
+   "section": "",
+   "line": 92,
+   "statement": "Definition e1 := S.unit 3 0.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "e2",
+   "section": "",
+   "line": 93,
+   "statement": "Definition e2 := S.unit 3 1.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "e3",
+   "section": "",
+   "line": 94,
+   "statement": "Definition e3 := S.unit 3 2.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "L1",
+   "section": "",
+   "line": 95,
+   "statement": "Definition L1 := [e1;e2].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "L2",
+   "section": "",
+   "line": 96,
+   "statement": "Definition L2 := [e2;e3].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "L3",
+   "section": "",
+   "line": 97,
+   "statement": "Definition L3 := [F.xorv e1 e3].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "targets",
+   "section": "",
+   "line": 98,
+   "statement": "Definition targets := [L1;L2;L3].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dims",
+   "section": "",
+   "line": 99,
+   "statement": "Definition dims := [2;2;1].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "V",
+   "section": "",
+   "line": 100,
+   "statement": "Definition V := S.units 3.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "theta_ok",
+   "section": "",
+   "line": 101,
+   "statement": "Definition theta_ok theta := F.valid 3 theta.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "stage_ok",
+   "section": "",
+   "line": 102,
+   "statement": "Definition stage_ok L t theta := let '(tr,s):=Q.read_tree t theta in F.valid_rows 3 (S.rows_of tr) /\\ S.matches theta tr /\\ s=Q.signature L theta.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "reads",
+   "section": "",
+   "line": 105,
+   "statement": "Definition reads t theta := length(fst(Q.read_tree t theta)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "fresh_correct",
+   "section": "",
+   "line": 106,
+   "statement": "Definition fresh_correct L (t:Q.SynTree) := forall theta,theta_ok theta -> stage_ok L t theta.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C27_fresh_stage",
+   "section": "",
+   "line": 108,
+   "statement": "Theorem C27_fresh_stage L t : F.valid_rows 3 L -> fresh_correct L t -> forall theta,theta_ok theta -> F.rank 3 L<=reads t theta.",
+   "admitted": "Admitted",
+   "ids": [
+    "C27"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "reset_correct",
+   "section": "",
+   "line": 115,
+   "statement": "Definition reset_correct (t1 t2 t3:Q.SynTree) := fresh_correct L1 t1 /\\ fresh_correct L2 t2 /\\ fresh_correct L3 t3.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C27_all_trace_erasure",
+   "section": "",
+   "line": 117,
+   "statement": "Theorem C27_all_trace_erasure : (forall t1 t2 t3,reset_correct t1 t2 t3 -> forall theta,theta_ok theta -> 5<=reads t1 theta+reads t2 theta+reads t3 theta) /\\ (exists t1 t2 t3,reset_correct t1 t2 t3 /\\ forall theta,theta_ok theta -> reads t1 theta=2 /\\ reads t2 theta=2 /\\ reads t3 theta=1).",
+   "admitted": "Admitted",
+   "ids": [
+    "C27"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "code1",
+   "section": "",
+   "line": 130,
+   "statement": "Definition code1 theta := Q.signature L1 theta.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "code2",
+   "section": "",
+   "line": 131,
+   "statement": "Definition code2 theta := Q.signature L2 theta.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "code_history",
+   "section": "",
+   "line": 132,
+   "statement": "Definition code_history (j:nat) theta := map (fun L=>Q.signature L theta) (firstn j targets).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "code_correct",
+   "section": "",
+   "line": 134,
+   "statement": "Definition code_correct j L (p:list(list bool)->Q.SynTree) := forall theta,theta_ok theta -> stage_ok L (p(code_history j theta)) theta.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C27_readable_code",
+   "section": "",
+   "line": 136,
+   "statement": "Theorem C27_readable_code : (forall p,code_correct 1 L2 p -> forall theta,theta_ok theta -> 1<=reads (p(code_history 1 theta)) theta) /\\ (exists p,code_correct 1 L2 p /\\ forall theta,theta_ok theta -> reads (p(code_history 1 theta)) theta=1) /\\ (exists p,code_correct 2 L3 p /\\ forall theta,theta_ok theta -> reads (p(code_history 2 theta)) theta=0).",
+   "admitted": "Admitted",
+   "ids": [
+    "C27"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C27_reference",
+   "section": "",
+   "line": 148,
+   "statement": "Theorem C27_reference : let reveal:=Q.fixed_reveal targets in let p:=Q.reference 3 (F.zero 3) V in Q.wins 3 (F.zero 3) V dims reveal p /\\ (forall theta,theta_ok theta -> let h1:=Q.trace 1 reveal p theta in let h2:=Q.trace 2 reveal p theta in let h3:=Q.trace 3 reveal p theta in Q.hrank V h1=2 /\\ Q.hrank V h2=3 /\\ Q.hrank V h3=3 /\\ Q.hcount h1=2 /\\ Q.hcount h2=3 /\\ Q.hcount h3=3 /\\ Q.prefix_price K.NatCost 1 [1;1;1] h3=6) /\\ (forall b slots, (exists p',Q.budget K.NatCost 3 (F.zero 3) V dims reveal p' 1 0 b [1;1;1] slots) <-> 3<=slots /\\ 6<=b).",
+   "admitted": "Admitted",
+   "ids": [
+    "C27"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 34,
+  "admitted": 8,
+  "admit": 0
+ }
+}

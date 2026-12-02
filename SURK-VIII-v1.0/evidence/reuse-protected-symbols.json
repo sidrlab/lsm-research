@@ -1,0 +1,424 @@
+{
+ "protected_sha": "e50316ac87f0ae76c7fa4695bbc3b7faacf8e879",
+ "report": [
+  {
+   "path": "SURK-III-v1.0/formal/rocq/Observation.v",
+   "exists": true,
+   "symbols": {
+    "T03_graph": [
+     {
+      "line": 11,
+      "kind": "Theorem",
+      "statement": "Theorem T03_graph : respects_kernel <-> forall y, exists! z, graph y z."
+     }
+    ],
+    "T03_function": [
+     {
+      "line": 42,
+      "kind": "Theorem",
+      "statement": "Theorem T03_function (describe : forall R : Z -> Prop, (exists! z, R z) -> {z : Z | R z}) : respects_kernel <-> exists h : image -> Z, factors h /\\ forall g, factors g -> forall y, h y = g y."
+     }
+    ],
+    "factor_necessary": [
+     {
+      "line": 34,
+      "kind": "Theorem",
+      "statement": "Theorem factor_necessary : (exists h, factors h) -> respects_kernel."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-III-v1.0/formal/surk2/Interpretations.v",
+   "exists": true,
+   "symbols": {
+    "ker": [
+     {
+      "line": 2,
+      "kind": "Definition",
+      "statement": "Definition ker {X Y : Type} (i : X -> Y) (x y : X) : Prop := i x = i y."
+     }
+    ],
+    "joint_kernel": [
+     {
+      "line": 18,
+      "kind": "Theorem",
+      "statement": "Theorem joint_kernel (i : X -> A) (j : X -> B) x y : ker (joint i j) x y <-> ker i x y /\\ ker j x y."
+     }
+    ],
+    "joint_redundant": [
+     {
+      "line": 37,
+      "kind": "Theorem",
+      "statement": "Theorem joint_redundant (i : X -> A) (j : X -> B) : refines i j <-> refines i (joint i j)."
+     }
+    ],
+    "refines": [
+     {
+      "line": 3,
+      "kind": "Definition",
+      "statement": "Definition refines {X A B : Type} (i : X -> A) (j : X -> B) : Prop := forall x y, ker i x y -> ker j x y."
+     }
+    ],
+    "stable_refinement": [
+     {
+      "line": 34,
+      "kind": "Theorem",
+      "statement": "Theorem stable_refinement (i : X -> A) (j : X -> B) (P : X -> Prop) : refines i j -> stable (ker j) P -> stable (ker i) P."
+     }
+    ],
+    "postprocess_loss": [
+     {
+      "line": 16,
+      "kind": "Theorem",
+      "statement": "Theorem postprocess_loss (i : X -> A) (f : A -> B) : refines i (fun x => f (i x))."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-IV-v1.0/formal/Factor.v",
+   "exists": true,
+   "symbols": {
+    "tuple_kernel": [
+     {
+      "line": 74,
+      "kind": "Lemma",
+      "statement": "Lemma tuple_kernel xs ys : Forall2 (kernel q) xs ys <-> map q xs = map q ys."
+     }
+    ],
+    "tuple_exact_factor": [
+     {
+      "line": 83,
+      "kind": "Theorem",
+      "statement": "Theorem tuple_exact_factor (R : list X -> Prop) : (forall xs ys, Forall2 (kernel q) xs ys -> (R xs <-> R ys)) <-> exists S : list Q -> Prop, forall xs, R xs <-> S (map q xs)."
+     }
+    ],
+    "tuple_factor_unique": [
+     {
+      "line": 118,
+      "kind": "Theorem",
+      "statement": "Theorem tuple_factor_unique {X Q} (q : X -> Q) (R : list X -> Prop) (S T : list Q -> Prop) : (forall u, exists x, q x = u) -> (forall xs, R xs <-> S (map q xs)) -> (forall xs, R xs <-> T (map q xs)) -> forall us, S us <-> T us."
+     }
+    ],
+    "binary_exact_factor": [
+     {
+      "line": 98,
+      "kind": "Theorem",
+      "statement": "Theorem binary_exact_factor R : sat (kernel q) R <-> exists S, exact_binary R S."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-V-v1.0/formal/Futures.v",
+   "exists": true,
+   "symbols": {
+    "family_joint_queries": [
+     {
+      "line": 43,
+      "kind": "Theorem",
+      "statement": "Theorem family_joint_queries B D : (matches B D /\\ matches D B) <-> forall H, (forall v w, agrees v w -> H w -> H v) -> same (image t (upd B H)) (image t (upd D H))."
+     }
+    ],
+    "family_future_equivalence": [
+     {
+      "line": 22,
+      "kind": "Theorem",
+      "statement": "Theorem family_future_equivalence B D : (matches B D /\\ matches D B) <-> forall tests, same (image t (upd B (restrict_by tests))) (image t (upd D (restrict_by tests)))."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-V-v1.0/formal/Certificates.v",
+   "exists": true,
+   "symbols": {
+    "minimum_cost_selection": [
+     {
+      "line": 131,
+      "kind": "Theorem",
+      "statement": "Theorem minimum_cost_selection (valid : list I -> Prop) stock : (forall s, valid s \\/ ~ valid s) -> (exists s, In s (selections stock) /\\ valid s) -> exists s, In s (selections stock) /\\ valid s /\\ forall u, In u (selections stock) -> valid u -> total_cost s <= total_cost u."
+     }
+    ],
+    "finite_minimal_cover": [
+     {
+      "line": 63,
+      "kind": "Theorem",
+      "statement": "Theorem finite_minimal_cover (eqI : forall i j : I, {i = j} + {i <> j}) (worlds : list W) s : (forall w, B w -> In w worlds) -> (forall w, B w \\/ ~ B w) -> (forall w, P (t w) \\/ ~ P (t w)) -> (forall i w, C i w \\/ ~ C i w) -> (minimal_cover s <-> cover s /\\ private_witnesses s)."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-V-v1.0/formal/Reconstruction.v",
+   "exists": false,
+   "symbols": {},
+   "error": "missing at protected SHA"
+  },
+  {
+   "path": "SURK-V-v1.0/formal/Behavior.v",
+   "exists": false,
+   "symbols": {},
+   "error": "missing at protected SHA"
+  },
+  {
+   "path": "SURK-VI-v1.0/formal/Dimension.v",
+   "exists": true,
+   "symbols": {
+    "fundamental_chord_basis": [
+     {
+      "line": 46,
+      "kind": "Theorem",
+      "statement": "Theorem fundamental_chord_basis E s : spans src dst E s -> NoDup E -> quotient_basis E s (chord_basis s)."
+     }
+    ],
+    "quotient_dimension": [
+     {
+      "line": 55,
+      "kind": "Theorem",
+      "statement": "Theorem quotient_dimension vs E : NoDup vs -> NoDup E -> endpoints_in src dst vs E -> let s := scan veq src dst vs E in quotient_basis E s (chord_basis s) /\\ length (chord_basis s) = length E + length (roots s) - length vs."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-VI-v1.0/formal/Restriction.v",
+   "exists": true,
+   "symbols": {
+    "restriction_kernel_dimension": [
+     {
+      "line": 270,
+      "kind": "Theorem",
+      "statement": "Theorem restriction_kernel_dimension vs E old (nd : NoDup E) : NoDup vs -> endpoints_in src dst vs E -> NoDup old -> incl old E -> let rank := beta veq src dst vs in rank old <= rank E /\\ exists big new (nested : nested_forests src dst E old big (scan veq src dst vs old) new), let extend := kernel_fill veq ieq alg nested nd in let basis := unit_family zero one ieq extend new in"
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-VI-v1.0/formal/Abelian.v",
+   "exists": true,
+   "symbols": {
+    "abelian_exact_iff_closed": [
+     {
+      "line": 68,
+      "kind": "Theorem",
+      "statement": "Theorem abelian_exact_iff_closed E F : exact src dst difference E F <-> closed_sums_zero src dst z add neg E F."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-VI-v1.0/formal/Coordinates.v",
+   "exists": true,
+   "symbols": {
+    "chart_class": [
+     {
+      "line": 75,
+      "kind": "Theorem",
+      "statement": "Theorem chart_class E s F G : spans src dst E s -> (congruent E F G <-> forall e, In e (chords s) -> chart (trees s) F e = chart (trees s) G e)."
+     }
+    ],
+    "chart_onto": [
+     {
+      "line": 130,
+      "kind": "Theorem",
+      "statement": "Theorem chart_onto E s h : spans src dst E s -> NoDup E -> forall e, In e (chords s) -> chart (trees s) (fill (chords s) h) e = h e."
+     }
+    ],
+    "ring_theory": []
+   }
+  },
+  {
+   "path": "SURK-VI-v1.0/formal/Forest.v",
+   "exists": true,
+   "symbols": {
+    "scan": [
+     {
+      "line": 38,
+      "kind": "Fixpoint",
+      "statement": "Fixpoint scan (vertices : list V) (edges : list I) := match edges with | [] => State (fun x => x) [] [] vertices | e :: tail => insert_edge (scan vertices tail) e end."
+     }
+    ],
+    "scan_spans": [
+     {
+      "line": 55,
+      "kind": "Theorem",
+      "statement": "Theorem scan_spans vertices E : spans E (scan vertices E)."
+     }
+    ],
+    "same_component": [
+     {
+      "line": 84,
+      "kind": "Lemma",
+      "statement": "Lemma same_component vertices E x y : root (scan vertices E) x = root (scan vertices E) y <-> linked E x y."
+     }
+    ],
+    "scan_counts": [
+     {
+      "line": 117,
+      "kind": "Theorem",
+      "statement": "Theorem scan_counts vs E : NoDup vs -> endpoints_in vs E -> counted vs E (scan vs E)."
+     }
+    ],
+    "beta": [
+     {
+      "line": 138,
+      "kind": "Definition",
+      "statement": "Definition beta vs E := length (chords (scan vs E))."
+     }
+    ],
+    "cycle_dimension_count": [
+     {
+      "line": 140,
+      "kind": "Theorem",
+      "statement": "Theorem cycle_dimension_count vs E : NoDup vs -> endpoints_in vs E -> beta vs E = length E + length (roots (scan vs E)) - length vs."
+     }
+    ],
+    "chords": [],
+    "trees": []
+   }
+  },
+  {
+   "path": "SURK-VI-v1.0/formal/ForestWalk.v",
+   "exists": true,
+   "symbols": {
+    "spans_return_route": [
+     {
+      "line": 39,
+      "kind": "Lemma",
+      "statement": "Lemma spans_return_route E s : spans src dst E s -> forall e, In e E -> connected src dst (trees s) (dst e) (src e)."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-VI-v1.0/formal/Walks.v",
+   "exists": true,
+   "symbols": {
+    "route": [
+     {
+      "line": 9,
+      "kind": "Inductive",
+      "statement": "Inductive route (E : list I) : V -> list (I * bool) -> V -> Prop := | route_nil x : route E x [] x | route_fwd e z tail : In e E -> route E (dst e) tail z -> route E (src e) ((e,true) :: tail) z | route_bwd e z tail : In e E -> route E (src e) tail z -> route E (dst e) ((e,false) :: tail) z."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-VII-v1.0/formal/C02.v",
+   "exists": true,
+   "symbols": {
+    "c02_event_with_lpo": [
+     {
+      "line": 38,
+      "kind": "Theorem",
+      "statement": "Theorem c02_event_with_lpo : stream_LPO -> StableQ full has_one /\\ ~ LocalQ full has_one."
+     }
+    ],
+    "c02_original_iff_lpo": [
+     {
+      "line": 42,
+      "kind": "Theorem",
+      "statement": "Theorem c02_original_iff_lpo : (StableQ full has_one /\\ ~ LocalQ full has_one) <-> stream_LPO."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-VII-v1.0/formal/Jump.v",
+   "exists": true,
+   "symbols": {
+    "jump_strict_independent": [
+     {
+      "line": 244,
+      "kind": "Theorem",
+      "statement": "Theorem jump_strict_independent : JumpSeparation."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-VII-v1.0/formal/Machine.v",
+   "exists": true,
+   "symbols": {
+    "haltset_not_decidable": [
+     {
+      "line": 80,
+      "kind": "Lemma",
+      "statement": "Lemma haltset_not_decidable : JumpSeparation -> ~ relative_decides empty_oracle haltset."
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-VII-v1.0/formal/Resources.v",
+   "exists": true,
+   "symbols": {
+    "parity_tree_spec": [
+     {
+      "line": 47,
+      "kind": "Lemma",
+      "statement": "Lemma parity_tree_spec n k b x : answer (parity_tree n k b) x = xorb b (fold_right xorb false (map x (seq k n))) /\\ length (trace (parity_tree n k b) x) = n."
+     }
+    ],
+    "parity_lower": [
+     {
+      "line": 57,
+      "kind": "Lemma",
+      "statement": "Lemma parity_lower {W} d (a : Obs W) (H : forall w i, i < d -> exists v, eqs (a v) (flip_at (a w) i)) t : (forall w, answer t (a w) = parity d (a w)) -> forall w, d <= length (trace t (a w))."
+     }
+    ],
+    "c08_finite_queries": [
+     {
+      "line": 211,
+      "kind": "Theorem",
+      "statement": "Theorem c08_finite_queries d : 0 < d -> (forall t, (forall w, answer t (wordObs d w) = wordParity d w 0) -> forall w, d <= length (trace t (wordObs d w))) /\\ (exists t, forall w, answer t (wordObs d w) = wordParity d w 0 /\\ length (trace t (wordObs d w)) = d) /\\ (exists t, forall w, answer t (tagged (wordObs d) (wordParity d) w) = wordParity d w 0 /\\ length (trace t (tagged (wordObs d) (wordParity"
+     }
+    ]
+   }
+  },
+  {
+   "path": "SURK-VII-v1.0/formal/Levels.v",
+   "exists": true,
+   "symbols": {
+    "t01_full": [
+     {
+      "line": 157,
+      "kind": "Theorem",
+      "statement": "Theorem t01_full {W} (a : Obs W) P : DetQ a P <-> exists U : Pred stream, (forall x y, eqs x y -> (U x <-> U y)) /\\ forall w, P w <-> U (a w)."
+     }
+    ],
+    "t01_chain": [
+     {
+      "line": 184,
+      "kind": "Theorem",
+      "statement": "Theorem t01_chain {W} (a : Obs W) (P : Pred W) : DecProp -> (FiniteQ a P -> LocalQ a P) /\\ (LocalQ a P -> StableQ a P) /\\ (StableQ a P -> DetQ a P)."
+     }
+    ],
+    "t01_stable": [
+     {
+      "line": 151,
+      "kind": "Theorem",
+      "statement": "Theorem t01_stable {W} (a : Obs W) P : DecProp -> (StableQ a P <-> RDelta a whole P)."
+     }
+    ],
+    "t02_compact": [
+     {
+      "line": 274,
+      "kind": "Theorem",
+      "statement": "Theorem t02_compact {W} (a : Obs W) : DecProp -> Compact a whole -> forall P, LocalQ a P <-> FiniteQ a P."
+     }
+    ],
+    "t02_countable": [
+     {
+      "line": 293,
+      "kind": "Theorem",
+      "statement": "Theorem t02_countable {W} (a : Obs W) : DecProp -> (exists e : nat -> stream, forall w, exists n, eqs (e n) (a w)) -> forall P, StableQ a P <-> DetQ a P."
+     }
+    ]
+   }
+  }
+ ],
+ "missing": 5
+}

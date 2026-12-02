@@ -26,8 +26,8 @@ Admitted.
    by instantiation, after proving their local hypotheses;
    no axiom claiming existence of LayerGood. *)
 Variable ps:list(Pred Omega).
-Hypothesis ndP:NoDup ps.
-Hypothesis enumP:forall p,benchmark p<->In p ps.
+(* PD-FINAL Block B: ndP/enumP deleted; rank_strict and T26_bound take
+   covers/unique as explicit arguments. *)
 Variable decKnow:forall l m p,{know l(language m)p}+{~know l(language m)p}.
 Definition levels:list Level:=[F;C;S;D].
 Definition rank m:=length(filter(fun lp=>if decKnow(fst lp)m(snd lp)

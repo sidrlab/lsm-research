@@ -7,7 +7,8 @@ Section Graph.
 Context {V E:Type}.
 Variable veq:forall x y:V,{x=y}+{x<>y}.
 Variable vertices:list V.
-Hypothesis vertices_nd:NoDup vertices.
+(* PD-FINAL Block B: vertices_nd deleted; rank_add and the T33 theorems
+   take NoDup vertices as explicit arguments. *)
 Hypothesis vertices_all:forall x,In x vertices.
 Variable ends:E->V*V.
 Inductive conn (S:list E):V->V->Prop:=

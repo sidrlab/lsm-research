@@ -1,0 +1,311 @@
+{
+ "file": "ChainFactor.v.in",
+ "module": "VIII_ChainFactor",
+ "sections": [
+  {
+   "name": "Square",
+   "line": 8
+  },
+  {
+   "name": "Composition",
+   "line": 108
+  }
+ ],
+ "binders": [
+  {
+   "section": "Square",
+   "line": 9,
+   "text": "Context {K:Field} {X0 X1 Y0 Y1:Space K}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Square",
+   "line": 10,
+   "text": "Variable d:Hom X1 X0.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Square",
+   "line": 11,
+   "text": "Variable d':Hom Y1 Y0.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Square",
+   "line": 12,
+   "text": "Variable E:Hom X1 Y1.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Composition",
+   "line": 109,
+   "text": "Context {K:Field} {Z0 Z1 Z2:Space K}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Composition",
+   "line": 110,
+   "text": "Variable g1:Hom Z0 Z1.",
+   "kind": "Variable",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "Z",
+   "section": "Square",
+   "line": 18,
+   "statement": "Definition Z:=ker d.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Z'",
+   "section": "Square",
+   "line": 19,
+   "statement": "Definition Z':=ker d'.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "A",
+   "section": "Square",
+   "line": 20,
+   "statement": "Definition A:=ker E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "B",
+   "section": "Square",
+   "line": 21,
+   "statement": "Definition B:=meet(image d(all X1))(ker Vmap).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "C",
+   "section": "Square",
+   "line": 22,
+   "statement": "Definition C:=image d A.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "lost",
+   "section": "Square",
+   "line": 23,
+   "statement": "Definition lost:=meet Z A.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "old_image",
+   "section": "Square",
+   "line": 24,
+   "statement": "Definition old_image:=image E Z.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cycle_iso",
+   "section": "Square",
+   "line": 25,
+   "statement": "Definition cycle_iso:=inject_on E Z /\\ eqsub old_image Z'.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "lift_boundary",
+   "section": "Square",
+   "line": 26,
+   "statement": "Definition lift_boundary z b := exists x,app E x=z /\\ app d x=b.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "C_in_B",
+   "section": "Square",
+   "line": 29,
+   "statement": "Lemma C_in_B (commute:forall x,app d'(app E x)=app Vmap(app d x)):inc C B.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "cycles_map",
+   "section": "Square",
+   "line": 31,
+   "statement": "Lemma cycles_map (commute:forall x,app d'(app E x)=app Vmap(app d x)):inc old_image Z'.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "loss_kernel",
+   "section": "Square",
+   "line": 33,
+   "statement": "Lemma loss_kernel x: (Z x /\\ app E x=v0 Y1)<->lost x.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "lift_total",
+   "section": "Square",
+   "line": 35,
+   "statement": "Lemma lift_total (Eonto:onto E) (commute:forall x,app d'(app E x)=app Vmap(app d x)) z:Z' z->exists b,B b /\\ lift_boundary z b.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "lift_in_B",
+   "section": "Square",
+   "line": 37,
+   "statement": "Lemma lift_in_B (commute:forall x,app d'(app E x)=app Vmap(app d x)) z b:Z' z->lift_boundary z b->B b.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "lift_unique_mod",
+   "section": "Square",
+   "line": 39,
+   "statement": "Lemma lift_unique_mod z b b':lift_boundary z b->lift_boundary z b'-> C(minus X0 b b').",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "lift_surj",
+   "section": "Square",
+   "line": 42,
+   "statement": "Lemma lift_surj (commute:forall x,app d'(app E x)=app Vmap(app d x)) b:B b->exists z,Z' z /\\ lift_boundary z b.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "lift_linear_add",
+   "section": "Square",
+   "line": 44,
+   "statement": "Lemma lift_linear_add z z' b b':lift_boundary z b->lift_boundary z' b'-> lift_boundary(va Y1 z z')(va X0 b b').",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "lift_linear_scale",
+   "section": "Square",
+   "line": 47,
+   "statement": "Lemma lift_linear_scale c z b:lift_boundary z b->lift_boundary(sm Y1 c z)(sm X0 c b).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "exact_middle",
+   "section": "Square",
+   "line": 49,
+   "statement": "Lemma exact_middle z:Z' z-> (old_image z <-> exists b,lift_boundary z b /\\ C b).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_cokernel_graph",
+   "section": "Square",
+   "line": 54,
+   "statement": "Theorem T38_cokernel_graph z1 z2 b1 b2: Z' z1->Z' z2->lift_boundary z1 b1->lift_boundary z2 b2-> (old_image(minus Y1 z1 z2)<->C(minus X0 b1 b2)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_iso_iff",
+   "section": "Square",
+   "line": 58,
+   "statement": "Theorem T38_iso_iff (Eonto:onto E) (commute:forall x,app d'(app E x)=app Vmap(app d x)): cycle_iso <-> eqsub lost(only0 X1) /\\ eqsub B C.",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_defects",
+   "section": "Square",
+   "line": 63,
+   "statement": "Theorem T38_defects (Eonto:onto E) (commute:forall x,app d'(app E x)=app Vmap(app d x)) a b c dm dp beta beta': finite_dim X0->finite_dim X1->finite_dim Y0->finite_dim Y1-> has_dim X1 A a->has_dim X0 B b->has_dim X0 C c-> has_dim X1 lost dm->quot_dim Y1 Z' old_image dp-> has_dim X1 Z beta->has_dim Y1 Z' beta'-> dm=a-c /\\ dp=b-c /\\ beta'+dm=beta+dp /\\ (cycle_iso <-> dm=0 /\\ dp=0).",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Lemma",
+   "name": "T38_dimensions_exist",
+   "section": "Square",
+   "line": 77,
+   "statement": "Lemma T38_dimensions_exist : (forall P:Prop,P\\/~P) -> finite_dim X0 -> finite_dim X1 -> finite_dim Y0 -> finite_dim Y1 -> exists a b c dm dp beta beta', has_dim X1 A a /\\ has_dim X0 B b /\\ has_dim X0 C c /\\ has_dim X1 lost dm /\\ quot_dim Y1 Z' old_image dp /\\ has_dim X1 Z beta /\\ has_dim Y1 Z' beta'.",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Record",
+   "name": "GraphChains",
+   "section": "",
+   "line": 91,
+   "statement": "Record GraphChains (K:Field) := { Vert:Type; Edge:Type; verts:list Vert; edges:list Edge; verts_nd:NoDup verts; edges_nd:NoDup edges; verts_all:forall v,In v verts; edges_all:forall e,In e edges; src:Edge->Vert; dst:Edge->Vert; C0:Space K; C1:Space K; vb:Vert->V C0; eb:Edge->V C1; v_basis:is_basis C0(all C0)(map vb verts); e_basis:is_basis C1(all C1)(map eb edges); boundary:Hom C1 C0; boundary_edge:forall e,app boundary(eb e)=minus C0(vb(dst e))(vb(src e)) }. (* Future bridge: actual vertex and edge maps preserve orientation and  Definition g21:=comp g2 g1. Definition I1:=image g1(all Z0). Definition I2:=image g2(all Z1). Definition I21:=image g21(all Z0). Definition direct_sum_mid:= eqsub(plus_sub I1(ker g2))(all Z1) /\\ eqsub(meet I1(ker g2))(only0 Z1). Theorem T38_comp_kernel a b c: finite_dim Z0->finite_dim Z1->finite_dim Z2-> has_dim Z0(ker g1)a->has_dim Z1(meet I1(ker g2))b-> has_dim Z0(ker g21)c -> c=a+b.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_comp_coker",
+   "section": "Composition",
+   "line": 124,
+   "statement": "Theorem T38_comp_coker a b c: finite_dim Z0->finite_dim Z1->finite_dim Z2-> quot_dim Z2(all Z2)I2 a-> quot_dim Z1(all Z1)(plus_sub I1(ker g2))b-> quot_dim Z2(all Z2)I21 c->c=a+b.",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_comp_iso",
+   "section": "Composition",
+   "line": 130,
+   "statement": "Theorem T38_comp_iso: (inject_on g21(all Z0) /\\ onto g21)<-> inject_on g1(all Z0) /\\ onto g2 /\\ direct_sum_mid.",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 26,
+  "admitted": 17,
+  "admit": 0
+ }
+}

@@ -1,0 +1,507 @@
+{
+ "file": "Games.v.in",
+ "module": "VIII_Games",
+ "sections": [
+  {
+   "name": "Finite",
+   "line": 13
+  },
+  {
+   "name": "Actual",
+   "line": 102
+  },
+  {
+   "name": "Hereditary",
+   "line": 179
+  },
+  {
+   "name": "Transfer",
+   "line": 209
+  }
+ ],
+ "binders": [
+  {
+   "section": "Finite",
+   "line": 14,
+   "text": "Context {State Act:Type}(ss:list State)(us:list Act).",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Finite",
+   "line": 20,
+   "text": "Variable H:Pred State.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Finite",
+   "line": 21,
+   "text": "Variable safe progress:State->Act->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Finite",
+   "line": 22,
+   "text": "Variable N:State->Act->State->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Finite/Actual",
+   "line": 103,
+   "text": "Context {World Q:Type}(contains:State->World->Prop)(q:World->Q)(lt:Q->Q->Prop).",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Finite/Actual",
+   "line": 104,
+   "text": "Variable real_step:World->Act->World->Prop. (* PD-FINAL Block B: realized/lift/strict_step/allW/decContains/decReal",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Finite/Actual",
+   "line": 123,
+   "text": "Variable rank:State->nat.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Finite",
+   "line": 137,
+   "text": "Variable Goal:Pred State.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Hereditary",
+   "line": 183,
+   "text": "Variable valid:Belief->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Hereditary",
+   "line": 184,
+   "text": "Variable H:Belief->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Hereditary",
+   "line": 185,
+   "text": "Variable G:World->Act->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Transfer",
+   "line": 210,
+   "text": "Context {S1 S2 U1 U2:Type}(q:S1->S2)(g:U1->U2). (* State/action map hypotheses belong to each explicit theorem. *)",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Transfer",
+   "line": 212,
+   "text": "Variables H1:S1->Prop. Variables H2:S2->Prop.",
+   "kind": "Variables",
+   "generalized": null
+  },
+  {
+   "section": "Transfer",
+   "line": 213,
+   "text": "Variables G1:S1->U1->Prop. Variables G2:S2->U2->Prop.",
+   "kind": "Variables",
+   "generalized": null
+  },
+  {
+   "section": "Transfer",
+   "line": 231,
+   "text": "Variables Safe1 Progress1:S1->U1->Prop.",
+   "kind": "Variables",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "Pred",
+   "section": "",
+   "line": 7,
+   "statement": "Definition Pred (A:Type):=A->Prop.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "incl",
+   "section": "",
+   "line": 8,
+   "statement": "Definition incl {A}(P Q:Pred A):=forall a,P a->Q a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "same",
+   "section": "",
+   "line": 9,
+   "statement": "Definition same {A}(P Q:Pred A):=forall a,P a<->Q a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "union",
+   "section": "",
+   "line": 10,
+   "statement": "Definition union {A}(P Q:Pred A):Pred A:=fun a=>P a\\/Q a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "iter",
+   "section": "",
+   "line": 11,
+   "statement": "Fixpoint iter {A}(n:nat)(f:Pred A->Pred A)(P:Pred A):Pred A:= match n with 0=>P | S k=>f(iter k f P) end. (* PD-FINAL Block B: allS/ndS/allU/decSafe/decProgress/decN superseded by Definition enabled (A:State->Act->Prop)s a:= A s a /\\ exists t,N s a t. Definition Pre A (P:Pred State):Pred State:=fun s=> H s /\\ exists a,enabled A s a /\\ forall t,N s a t->P t. Definition R k:=iter k(Pre progress)H. (* A finite list is not an enumeration unless it covers the carrier. Record FiniteGameProfile : Type := { fg_states : forall s,In s ss; fg_state_nodup : NoDup ss; fg_actions : forall a,In a us; fg_h : forall s,{H s}+{~H s}; fg_safe : forall s a,{safe s a}+{~safe s a}; fg_progress : forall s a,{progress s a}+{~progress s a}; fg_next : forall s a t,{N s a t}+{~N s a t} }. Record FiniteProgressProfile : Type := { fp_states : forall s,In s ss; fp_state_nodup : NoDup ss; fp_actions : forall a,In a us; fp_progress : forall s a,{progress s a}+{~progress s a}; fp_next : forall s a t,{N s a t}+{~N s a t} }. (* hcount already uses decH explicitly, so it need not be duplicated Lemma pre_mono A P Q:incl P Q->incl(Pre A P)(Pre A Q).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "pre_ext",
+   "section": "Finite",
+   "line": 52,
+   "statement": "Lemma pre_ext A P Q:same P Q->same(Pre A P)(Pre A Q).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T17_decreasing",
+   "section": "Finite",
+   "line": 54,
+   "statement": "Theorem T17_decreasing k:incl(R(S k))(R k).",
+   "admitted": "Admitted",
+   "ids": [
+    "T17"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "hcount",
+   "section": "Finite",
+   "line": 56,
+   "statement": "Definition hcount:=length(filter(fun s=>if decH s then true else false)ss).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T17_stabilizes",
+   "section": "Finite",
+   "line": 57,
+   "statement": "Theorem T17_stabilizes (finite:FiniteProgressProfile):exists k,k<=hcount /\\ same(R k)(R(S k)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T17"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T17_stable_at_bound",
+   "section": "Finite",
+   "line": 59,
+   "statement": "Theorem T17_stable_at_bound (finite:FiniteProgressProfile):same(R hcount)(R(S hcount)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T17"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "finite_depth",
+   "section": "Finite",
+   "line": 61,
+   "statement": "Definition finite_depth s d:=R d s /\\ ~R(S d)s.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "infinite_depth",
+   "section": "Finite",
+   "line": 62,
+   "statement": "Definition infinite_depth s:=forall k,R k s.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T17_depth",
+   "section": "Finite",
+   "line": 63,
+   "statement": "Theorem T17_depth (finite:FiniteProgressProfile) (dh:forall s,{H s}+{~H s}) s d:0<d->finite_depth s d-> exists a,enabled progress s a /\\ (forall t,N s a t->R(d-1)t) /\\ (exists t,N s a t /\\ ~R d t) /\\ forall b,enabled progress s b->exists t,N s b t /\\ ~R d t.",
+   "admitted": "Admitted",
+   "ids": [
+    "T17"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "Policy",
+   "section": "Finite",
+   "line": 72,
+   "statement": "Definition Policy:=list State->Act.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "reachable",
+   "section": "Finite",
+   "line": 73,
+   "statement": "Inductive reachable (p:Policy)(s:State):list State->Prop:= | reach_start:reachable p s [s] | reach_more:forall h t v,reachable p s h-> last h s=t->N t(p h)v->reachable p s(h++[v]). Definition safe_every_prefix p s:= forall h,reachable p s h->H(last h s)/\\enabled safe(last h s)(p h). Definition follows p s (f:nat->State):= f 0=s /\\ forall i,N(f i)(p(map f(seq 0(S i))))(f(S i)). Definition recurrent p (f:nat->State):= forall n,exists i,n<=i /\\ progress(f i)(p(map f(seq 0(S i)))). Definition buchi_win s:=exists p,safe_every_prefix p s /\\ forall f,follows p s f->recurrent p f. Definition inner Z:=iter(length ss)(fun Y=>union(Pre progress Z)(Pre safe Y))(fun _=>False). Definition W:=iter(length ss)inner(fun _=>True). Theorem T18_inner_fixed (finite:FiniteGameProfile) (Z:Pred State) (decZ:forall s,{Z s}+{~Z s}):same(inner Z)(union(Pre progress Z)(Pre safe(inner Z))).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T18_outer_fixed",
+   "section": "Finite",
+   "line": 90,
+   "statement": "Theorem T18_outer_fixed (finite:FiniteGameProfile):same W(inner W).",
+   "admitted": "Admitted",
+   "ids": [
+    "T18"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T18",
+   "section": "Finite",
+   "line": 92,
+   "statement": "Theorem T18 (finite:FiniteGameProfile) (included_progress:forall s a,progress s a->safe s a):forall s,W s<->buchi_win s.",
+   "admitted": "Admitted",
+   "ids": [
+    "T18"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T17_no_infinite",
+   "section": "Finite/Actual",
+   "line": 110,
+   "statement": "Theorem T17_no_infinite (finite:FiniteProgressProfile) (coverW:forall w,In w ws) (contains_dec:forall s w,{contains s w}+{~contains s w}) (real_dec:forall w a v,{real_step w a v}+{~real_step w a v}) (inhabited_actual:forall s,H s->exists w,contains s w) (actual_lift:forall s a w,contains s w->enabled progress s a-> exists t v,N s a t /\\ contains t v /\\ real_step w a v) (actual_strict:forall w a v,real_step w a v->lt(q w)(q v)): (~exists f:nat->World,forall i,lt(q(f i))(q(f(S i))))-> forall s,~R hcount s.",
+   "admitted": "Admitted",
+   "ids": [
+    "T17"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T18_bounded",
+   "section": "Finite/Actual",
+   "line": 127,
+   "statement": "Theorem T18_bounded (finite:FiniteGameProfile) (included_progress:forall s a,progress s a->safe s a) (bounded_rank:forall s,H s->rank s<=bound) (mono_rank:forall s a t,safe s a->N s a t->rank s<=rank t) (strict_rank:forall s a t,progress s a->N s a t->rank s<rank t):forall s,~W s.",
+   "admitted": "Admitted",
+   "ids": [
+    "T18"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "A34",
+   "section": "Finite",
+   "line": 140,
+   "statement": "Definition A34 n:=iter n(fun X=>union Goal(Pre step_allowed X))(fun _=>False).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "attractor",
+   "section": "Finite",
+   "line": 141,
+   "statement": "Definition attractor:=A34(length ss).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Record",
+   "name": "ReachProfile",
+   "section": "Finite",
+   "line": 142,
+   "statement": "Record ReachProfile : Type := { rg_states : forall s,In s ss; rg_state_nodup : NoDup ss; rg_actions : forall a,In a us; rg_h : forall s,{H s}+{~H s}; rg_goal : forall s,{Goal s}+{~Goal s}; rg_allowed : forall s a,{step_allowed s a}+{~step_allowed s a}; rg_next : forall s a t,{N s a t}+{~N s a t} }. Theorem T34_fixed (finite:ReachProfile):same attractor(union Goal(Pre step_allowed attractor)).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "reach_goal",
+   "section": "Finite",
+   "line": 153,
+   "statement": "Fixpoint reach_goal (n:nat)s:Prop:= Goal s \\/ match n with 0=>False | S k=>Pre step_allowed(reach_goal k)s end. Theorem T34_rank n:forall s,A34(S n)s<->reach_goal n s.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "StopPolicy",
+   "section": "Finite",
+   "line": 159,
+   "statement": "Definition StopPolicy:=list State->option Act.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "pre_goal_path",
+   "section": "Finite",
+   "line": 160,
+   "statement": "Inductive pre_goal_path(p:StopPolicy)(s:State):list State->Prop:= | pg_start:pre_goal_path p s [s] | pg_more:forall h t a v,pre_goal_path p s h->last h s=t-> ~Goal t->p h=Some a->N t a v->pre_goal_path p s(h++[v]). Definition avoids_goal p s (f:nat->State):= f 0=s /\\ (forall i,~Goal(f i)) /\\ forall i,exists a,p(map f(seq 0(S i)))=Some a /\\ N(f i)a(f(S i)). Definition win34 s:=exists p:StopPolicy, (forall h,pre_goal_path p s h->~Goal(last h s)-> H(last h s)/\\exists a,p h=Some a /\\ enabled step_allowed(last h s)a) /\\ ~exists f,avoids_goal p s f. Theorem T34 (finite:ReachProfile):forall s,attractor s<->win34 s.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T34_goal_stop",
+   "section": "Finite",
+   "line": 173,
+   "statement": "Theorem T34_goal_stop s:Goal s->win34 s.",
+   "admitted": "Admitted",
+   "ids": [
+    "T34"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "Belief",
+   "section": "Hereditary",
+   "line": 181,
+   "statement": "Definition Belief:=World->Prop.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "nonempty",
+   "section": "Hereditary",
+   "line": 182,
+   "statement": "Definition nonempty (D:Belief):=exists w,D w.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "common",
+   "section": "Hereditary",
+   "line": 187,
+   "statement": "Definition common D a:=forall w,D w->G w a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "possible",
+   "section": "Hereditary",
+   "line": 188,
+   "statement": "Definition possible D a:=exists E,Next D a E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "R_belief",
+   "section": "Hereditary",
+   "line": 189,
+   "statement": "Fixpoint R_belief (k:nat)(D:Belief):Prop:= match k with 0=>valid D /\\ H D | S j=>valid D /\\ H D /\\ exists a,common D a /\\ possible D a /\\ forall E,Next D a E->R_belief j E end. (* Closure and simulation premises are explicit in T19_down. *) Theorem T19_down (nonempty_valid:forall D,valid D->nonempty D) (sub_closed:forall D E,valid D->nonempty E->incl E D->valid E) (hereditary:forall D E,valid D->valid E->incl E D->H D->H E) (simulation:forall D E a,valid D->valid E->incl E D->common D a->possible D a-> possible E a /\\ forall E',Next E a E'->valid E' /\\ exists D',Next D a D' /\\ incl E' D') k D E: valid E->incl E D->R_belief k D->R_belief k E.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "R1",
+   "section": "Transfer",
+   "line": 216,
+   "statement": "Fixpoint R1 k s:=match k with 0=>H1 s | S j=>H1 s /\\ exists u,G1 s u /\\ (exists t,N1 s u t) /\\ forall t,N1 s u t->R1 j t end. Fixpoint R2 k s:=match k with 0=>H2 s | S j=>H2 s /\\ exists u,G2 s u /\\ (exists t,N2 s u t) /\\ forall t,N2 s u t->R2 j t end. Theorem T21_horizon (onto_states:forall v,exists s,q s=v) (onto_actions:forall v,exists u,g u=v) (inject_actions:forall u v,g u=g v->u=v) (H_exact:forall s,H1 s<->H2(q s)) (G_exact:forall s u,G1 s u<->G2(q s)(g u)) (N_exact:forall s u v,N2(q s)(g u)v<-> exists t,N1 s u t /\\ q t=v) k s:R1 k s<->R2 k(q s).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "pre1",
+   "section": "Transfer",
+   "line": 233,
+   "statement": "Definition pre1 A (X:Pred S1):Pred S1:=fun s=> H1 s /\\ exists a,A s a /\\ (exists t,N1 s a t) /\\ forall t,N1 s a t->X t.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "pre2",
+   "section": "Transfer",
+   "line": 235,
+   "statement": "Definition pre2 A (X:Pred S2):Pred S2:=fun s=> H2 s /\\ exists a,A s a /\\ (exists t,N2 s a t) /\\ forall t,N2 s a t->X t.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "inner1",
+   "section": "Transfer",
+   "line": 237,
+   "statement": "Definition inner1 m Z:=iter m(fun Y=>union(pre1 Progress1 Z)(pre1 Safe1 Y))(fun _=>False).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "inner2",
+   "section": "Transfer",
+   "line": 238,
+   "statement": "Definition inner2 m Z:=iter m(fun Y=>union(pre2 Progress2 Z)(pre2 Safe2 Y))(fun _=>False).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "outer1",
+   "section": "Transfer",
+   "line": 239,
+   "statement": "Definition outer1 m n:=iter n(inner1 m)(fun _=>True).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "outer2",
+   "section": "Transfer",
+   "line": 240,
+   "statement": "Definition outer2 m n:=iter n(inner2 m)(fun _=>True).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T21_buchi_iter",
+   "section": "Transfer",
+   "line": 241,
+   "statement": "Theorem T21_buchi_iter (onto_actions:forall v,exists u,g u=v) (H_exact:forall s,H1 s<->H2(q s)) (Safe_exact:forall s u,Safe1 s u<->Safe2(q s)(g u)) (Progress_exact:forall s u,Progress1 s u<->Progress2(q s)(g u)) (N_exact:forall s u v,N2(q s)(g u)v<-> exists t,N1 s u t /\\ q t=v) m n s: outer1 m n s<->outer2 m n(q s).",
+   "admitted": "Admitted",
+   "ids": [
+    "T21"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 39,
+  "admitted": 18,
+  "admit": 0
+ }
+}

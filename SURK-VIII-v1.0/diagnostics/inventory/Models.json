@@ -1,0 +1,416 @@
+{
+ "file": "Models.v.in",
+ "module": "VIII_Models",
+ "sections": [],
+ "binders": [],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "B2",
+   "section": "",
+   "line": 7,
+   "statement": "Definition B2:=[false;true].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "good1",
+   "section": "",
+   "line": 8,
+   "statement": "Definition good1 (w a:bool):Prop:=w=a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C01",
+   "section": "",
+   "line": 9,
+   "statement": "Theorem C01:(forall w,exists a,good1 w a) /\\ ~(exists a,forall w,good1 w a) /\\ (exists f:bool->bool,forall w,good1 w(f w)).",
+   "admitted": "Admitted",
+   "ids": [
+    "C01"
+   ]
+  },
+  {
+   "kind": "Inductive",
+   "name": "Three",
+   "section": "",
+   "line": 12,
+   "statement": "Inductive Three:=A|B|C. Definition good2 w a:=match w,a with A,A|B,B|C,C=>False|_,_=>True end. Theorem C02:(forall w v,exists a,good2 w a /\\ good2 v a) /\\ ~(exists a,forall w,good2 w a) /\\ exists f:Three->bool,exists p:bool->Three,forall w,good2 w(p(f w)).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C03",
+   "section": "",
+   "line": 18,
+   "statement": "Theorem C03 {Y:Type}(h:Datatypes.unit->Y): (forall x y:bool,((fun _:bool=>tt)x,h tt)=((fun _:bool=>tt)y,h tt)) /\\ (exists x y:bool,x<>y /\\ (fun _=>tt)x=(fun _=>tt)y).",
+   "admitted": "Admitted",
+   "ids": [
+    "C03"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "determined",
+   "section": "",
+   "line": 22,
+   "statement": "Definition determined {W O T:Type}(o:W->O)(t:W->T):= forall x y,o x=o y->t x=t y.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C04",
+   "section": "",
+   "line": 24,
+   "statement": "Theorem C04:(0<1)%Q /\\ determined(fun b:bool=>b)(fun b=>b) /\\ ~determined(fun _:bool=>tt)(fun b=>b).",
+   "admitted": "Admitted",
+   "ids": [
+    "C04"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C05",
+   "section": "",
+   "line": 27,
+   "statement": "Theorem C05:~(0<0)%Q /\\ ~determined(fun _:bool=>tt)(fun b=>b) /\\ determined(fun b:bool=>b)(fun b=>b).",
+   "admitted": "Admitted",
+   "ids": [
+    "C05"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "qseq",
+   "section": "",
+   "line": 31,
+   "statement": "Definition qseq (n:nat):Q:=(1-(1#(Pos.of_nat(2^n))))%Q.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C08",
+   "section": "",
+   "line": 32,
+   "statement": "Theorem C08:forall n,(qseq n<qseq(S n))%Q /\\ (qseq n<1)%Q.",
+   "admitted": "Admitted",
+   "ids": [
+    "C08"
+   ]
+  },
+  {
+   "kind": "Inductive",
+   "name": "Mode",
+   "section": "",
+   "line": 38,
+   "statement": "Inductive Mode:=Init|Kept|Blind|Finished. Inductive Act9:=Keep|Forget|GuessBit(b:bool). Definition world9:=(bool*Mode)%type. Definition good9 (w:world9)(a:Act9):Prop:= match snd w,a with | Init,Keep|Init,Forget=>True | Kept,GuessBit b|Blind,GuessBit b=>fst w=b | _,_=>False end. Definition trans9 (w:world9)(a:Act9):world9:= (fst w,match a with Keep=>Kept|Forget=>Blind|GuessBit _=>Finished end). Definition obs9 (w:world9):option bool:= match snd w with Kept=>Some(fst w)|_=>None end. Definition common9 (m:Mode):=exists a,forall b,good9(b,m)a. Theorem C09:common9 Init /\\ ~(common9 Blind) /\\ (forall b,good9 (b,Kept)(GuessBit b)) /\\ ~common9 Finished /\\ (forall b,obs9(trans9(b,Init)Keep)=Some b /\\ obs9(trans9(b,Init)Forget)=None).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C10",
+   "section": "",
+   "line": 57,
+   "statement": "Theorem C10:(exists w:bool, (fun _:bool=>True) w /\\ ~(fun _:bool=>False)w).",
+   "admitted": "Admitted",
+   "ids": [
+    "C10"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "H11",
+   "section": "",
+   "line": 60,
+   "statement": "Definition H11 (r:nat) (D:list nat):=(length D<=r)%nat.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C11",
+   "section": "",
+   "line": 61,
+   "statement": "Theorem C11 r: ~H11 r(seq 0(S r)) /\\ forall D,NoDup D->(forall x,In x D->In x(seq 0(S r)))-> (exists x,In x(seq 0(S r)) /\\ ~In x D)->H11 r D.",
+   "admitted": "Admitted",
+   "ids": [
+    "C11"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "good12",
+   "section": "",
+   "line": 67,
+   "statement": "Definition good12 (w:Three)(first second:bool):Prop:= match w,first with | A,_=>second=false | B,false=>True | B,true=>second=true | C,false=>second=true | C,true=>second=false end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C12",
+   "section": "",
+   "line": 74,
+   "statement": "Theorem C12: (forall w v,exists a b,good12 w a b /\\ good12 v a b) /\\ ~(exists a b,forall w,good12 w a b).",
+   "admitted": "Admitted",
+   "ids": [
+    "C12"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "worlds13",
+   "section": "",
+   "line": 79,
+   "statement": "Definition worlds13:=[(false,false);(false,true);(true,false);(true,true)].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "tests13",
+   "section": "",
+   "line": 80,
+   "statement": "Definition tests13:list nat:=[0;1;2].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "test13",
+   "section": "",
+   "line": 81,
+   "statement": "Definition test13 j (w:bool*bool):bool:= match j with 0=>fst w|1=>andb(negb(fst w))(snd w)|_=>andb(fst w)(snd w)end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "sig13",
+   "section": "",
+   "line": 83,
+   "statement": "Definition sig13 L w:=map(fun j=>test13 j w)L.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "adaptive13",
+   "section": "",
+   "line": 84,
+   "statement": "Definition adaptive13 w:=(test13 0 w,if test13 0 w then test13 2 w else test13 1 w).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C13",
+   "section": "",
+   "line": 85,
+   "statement": "Theorem C13: (forall L,NoDup L->(forall j,In j L->In j tests13)->length L<3-> exists w v,In w worlds13 /\\ In v worlds13 /\\ w<>v /\\ sig13 L w=sig13 L v) /\\ (forall w,adaptive13 w=w).",
+   "admitted": "Admitted",
+   "ids": [
+    "C13"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "prefix_profile",
+   "section": "",
+   "line": 90,
+   "statement": "Definition prefix_profile j (x:row):=firstn j x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C14_profiles",
+   "section": "",
+   "line": 91,
+   "statement": "Theorem C14_profiles n j:j<=n-> forall v,valid j v->exists x,valid n x /\\ prefix_profile j x=v.",
+   "admitted": "Admitted",
+   "ids": [
+    "C14"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "access15",
+   "section": "",
+   "line": 96,
+   "statement": "Definition access15 (m:bool)(x:bool):option bool:=if m then Some x else None.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "transition15",
+   "section": "",
+   "line": 97,
+   "statement": "Definition transition15 (_ _:bool):Prop:=False.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C15",
+   "section": "",
+   "line": 98,
+   "statement": "Theorem C15: ~determined(access15 false)(fun x=>x) /\\ determined(access15 true)(fun x=>x) /\\ ~(exists target,transition15 false target /\\ target=true).",
+   "admitted": "Admitted",
+   "ids": [
+    "C15"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "project16",
+   "section": "",
+   "line": 104,
+   "statement": "Definition project16 (b c:bool) (w:bool*bool):option bool*option bool:= (if b then Some(fst w) else None,if c then Some(snd w) else None).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "obs16",
+   "section": "",
+   "line": 106,
+   "statement": "Definition obs16 (c:bool) (w:bool*bool):option bool:=if c then Some(snd w)else None.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "preserve16",
+   "section": "",
+   "line": 107,
+   "statement": "Definition preserve16 b c:=forall w v,project16 b c w=project16 b c v->fst w=fst v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C16",
+   "section": "",
+   "line": 108,
+   "statement": "Theorem C16 (a b c:bool): (((if a then 1 else 0)>0)%Q<->a=true) /\\ (preserve16 b c<->b=true) /\\ (determined(obs16 c)snd<->c=true).",
+   "admitted": "Admitted",
+   "ids": [
+    "C16"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "pair_row",
+   "section": "",
+   "line": 115,
+   "statement": "Definition pair_row:row:=[true;true;false;false].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C20",
+   "section": "",
+   "line": 116,
+   "statement": "Theorem C20: ~solves 4 (units 4)1(dot pair_row) /\\ solves 4 (units 4)2(dot pair_row) /\\ solves 4 (pair_row::units 4)1(dot pair_row).",
+   "admitted": "Admitted",
+   "ids": [
+    "C20"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C21",
+   "section": "",
+   "line": 121,
+   "statement": "Theorem C21:length(candidates 4(units 4))=11 /\\ (forall theta,In theta(candidates 4(units 4))-> length(candidates 4(theta::units 4))=10).",
+   "admitted": "Admitted",
+   "ids": [
+    "C21"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C22",
+   "section": "",
+   "line": 125,
+   "statement": "Theorem C22: ~(exists p,schedule_ok 4 1(units 4)p /\\ total_bound 4 1(units 4)p 1 1 4) /\\ (exists p,schedule_ok 4 1(units 4)p /\\ total_bound 4 1(units 4)p 1 1 5) /\\ ~(exists p,schedule_ok 4 2(units 4)p /\\ total_bound 4 2(units 4)p 1 1 5).",
+   "admitted": "Admitted",
+   "ids": [
+    "C22"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C24",
+   "section": "",
+   "line": 131,
+   "statement": "Theorem C24:2<=length B2 /\\ forall b:bool,~(2<=length[b]).",
+   "admitted": "Admitted",
+   "ids": [
+    "C24"
+   ]
+  },
+  {
+   "kind": "Inductive",
+   "name": "Charge",
+   "section": "",
+   "line": 133,
+   "statement": "Inductive Charge:=Read|Use. Definition execute25 (charged:bool)(a:Charge):option bool:= match a with Read=>Some true|Use=>if charged then Some true else None end. Theorem C25:execute25 false Use=None /\\ execute25 false Read=Some true /\\ execute25 true Use=Some true.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "rows27",
+   "section": "",
+   "line": 140,
+   "statement": "Definition rows27:=[[true;false;false];[false;true;false]].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "next27",
+   "section": "",
+   "line": 141,
+   "statement": "Definition next27:=[[false;true;false];[false;false;true]].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "last27",
+   "section": "",
+   "line": 142,
+   "statement": "Definition last27:=[[true;false;true]].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C27",
+   "section": "",
+   "line": 143,
+   "statement": "Theorem C27:rank 3 rows27=2 /\\ rank 3(rows27++next27)=3 /\\ rank 3(rows27++next27++last27)=3 /\\ rank 3 rows27+rank 3 next27+rank 3 last27=5.",
+   "admitted": "Admitted",
+   "ids": [
+    "C27"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 41,
+  "admitted": 20,
+  "admit": 0
+ }
+}

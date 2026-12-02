@@ -9,10 +9,10 @@ Section Model.
 Context (K:Cost)(D:dec_order K){World Test Obs:Type}.
 Variable eqZ:forall x y:Obs,{x=y}+{x<>y}.
 Variable tests:list Test.
-Hypothesis allTests:forall t,In t tests.
+(* PD-FINAL Block B: allTests/positive deleted; both T23 theorems take
+   covers and positive_price as explicit arguments. *)
 Variable answer:Test->World->Obs.
 Variable price:Test->C K.
-Hypothesis positive:forall t,strict K(cz K)(price t).
 Variable Goal:list World->Prop.
 Variable decGoal:forall B,{Goal B}+{~Goal B}.
 Definition cell B t z:=filter(fun w=>if eqZ(answer t w)z then true else false)B.
@@ -40,7 +40,8 @@ Fixpoint bounded (n:nat)(p:Plan) B b:Prop:=
 (* With nonempty B, every realized split cell smaller.
    Bound equivalence under finite plan semantics; prune constant tests
    and stop early at Goal. B unchanged extensionally. *)
-Hypothesis Goal_ext:forall B B',(forall w,In w B<->In w B')->(Goal B<->Goal B').
+(* PD-FINAL Block B: Goal_ext deleted; both T23 theorems take ext
+   explicitly. *)
 Lemma split_smaller B t z:NoDup B->splits B t->In z(labels B t)->
  cell B t z<>[] /\ length(cell B t z)<length B.
 Admitted.

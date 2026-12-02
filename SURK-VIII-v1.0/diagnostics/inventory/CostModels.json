@@ -1,0 +1,530 @@
+{
+ "file": "CostModels.v.in",
+ "module": "VIII_CostModels",
+ "sections": [],
+ "binders": [],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "eq_bool",
+   "section": "",
+   "line": 8,
+   "statement": "Definition eq_bool : forall x y:bool,{x=y}+{x<>y} := Bool.bool_dec.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "neq_bool_false",
+   "section": "",
+   "line": 9,
+   "statement": "Lemma neq_bool_false : false<>true. Admitted.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "from_bool",
+   "section": "",
+   "line": 10,
+   "statement": "Definition from_bool (P:Prop)(b:bool)(H:b=true<->P) : {P}+{~P}:= match b as b' return (b'=true<->P)->{P}+{~P} with | true=>fun E=>left(proj1 E eq_refl) | false=>fun E=>right(fun p=>neq_bool_false(proj2 E p)) end H.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "nonemptyb",
+   "section": "",
+   "line": 15,
+   "statement": "Definition nonemptyb {A:Type}(xs:list A):bool := match xs with []=>false|_=>true end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "nonemptyb_spec",
+   "section": "",
+   "line": 17,
+   "statement": "Lemma nonemptyb_spec {A}(xs:list A):nonemptyb xs=true<->xs<>[].",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eq32",
+   "section": "",
+   "line": 22,
+   "statement": "Definition eq32 : forall x y:State32,{x=y}+{x<>y}.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "out32",
+   "section": "",
+   "line": 25,
+   "statement": "Definition out32 (s:State32)(theta:bool)(_d:nat)(a:Act32) : list(State32*(bool*nat)) := match transition32 theta s a with | Some(s',c)=>[(s',(theta,c))] | None=>[] end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "next32",
+   "section": "",
+   "line": 31,
+   "statement": "Definition next32 (_:State32)(_:Act32)(z:State32):=z.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "accept32",
+   "section": "",
+   "line": 32,
+   "statement": "Definition accept32 (_:State32)(_:list(bool*nat))(_:Act32):Prop:=True.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "progress32",
+   "section": "",
+   "line": 33,
+   "statement": "Definition progress32 s:=match s with Root=>0|Done32=>2|_=>1 end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "goal32",
+   "section": "",
+   "line": 34,
+   "statement": "Definition goal32 h (s:State32)(_:list(bool*nat)) := Nat.leb h(progress32 s)=true.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "goal32_reflect",
+   "section": "",
+   "line": 36,
+   "statement": "Lemma goal32_reflect h s I:Nat.leb h(progress32 s)=true<->goal32 h s I.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dgoal32",
+   "section": "",
+   "line": 38,
+   "statement": "Definition dgoal32 h s I := from_bool(goal32 h s I) (Nat.leb h(progress32 s))(goal32_reflect h s I).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "adm32_exact",
+   "section": "",
+   "line": 40,
+   "statement": "Definition adm32_exact s (I:list(bool*nat)) a := accept32 s I a /\\ I<>[] /\\ forall w d,In(w,d)I->out32 s w d a<>[].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "adm32b",
+   "section": "",
+   "line": 43,
+   "statement": "Definition adm32b s I a := andb(nonemptyb I) (forallb(fun wd=>nonemptyb(out32 s(fst wd)(snd wd)a))I).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "adm32_reflect",
+   "section": "",
+   "line": 46,
+   "statement": "Lemma adm32_reflect s I a:adm32b s I a=true<->adm32_exact s I a.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dadm32",
+   "section": "",
+   "line": 48,
+   "statement": "Definition dadm32 s I a := from_bool(adm32_exact s I a) (adm32b s I a)(adm32_reflect s I a).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "value32",
+   "section": "",
+   "line": 50,
+   "statement": "Definition value32 h n s I := @J NatCost nat_dec State32 bool Act32 State32 eq32 actions32 out32 next32 accept32 (goal32 h) 0 (dgoal32 h) dadm32 n s I.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "initial32",
+   "section": "",
+   "line": 53,
+   "statement": "Definition initial32:=[(false,0);(true,0)].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "C32_actions_complete",
+   "section": "",
+   "line": 54,
+   "statement": "Lemma C32_actions_complete:forall a:Act32,In a actions32.",
+   "admitted": "Admitted",
+   "ids": [
+    "C32"
+   ]
+  },
+  {
+   "kind": "Lemma",
+   "name": "C32_cheap_no_second",
+   "section": "",
+   "line": 56,
+   "statement": "Lemma C32_cheap_no_second: forall a,~adm32_exact Cheap[(false,1);(true,1)]a.",
+   "admitted": "Admitted",
+   "ids": [
+    "C32"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C32_value_one",
+   "section": "",
+   "line": 59,
+   "statement": "Theorem C32_value_one n:1<=n->value32 1 n Root initial32=Some 1.",
+   "admitted": "Admitted",
+   "ids": [
+    "C32"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C32_value_two",
+   "section": "",
+   "line": 61,
+   "statement": "Theorem C32_value_two n:3<=n->value32 2 n Root initial32=Some 4.",
+   "admitted": "Admitted",
+   "ids": [
+    "C32"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C32_action_limit",
+   "section": "",
+   "line": 63,
+   "statement": "Theorem C32_action_limit n:n<3->value32 2 n Root initial32=None.",
+   "admitted": "Admitted",
+   "ids": [
+    "C32"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "eval32",
+   "section": "",
+   "line": 67,
+   "statement": "Definition eval32 s (x:bool*bool):list bool := match s with Root=>[]|Done32=>[fst x;snd x]|_=>[fst x]end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C32_profile_equal",
+   "section": "",
+   "line": 69,
+   "statement": "Theorem C32_profile_equal: forall x,eval32 Cheap x=eval32 Expensive x.",
+   "admitted": "Admitted",
+   "ids": [
+    "C32"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C32_profile_growth",
+   "section": "",
+   "line": 72,
+   "statement": "Theorem C32_profile_growth: (exists x y:bool*bool,eval32 Root x=eval32 Root y /\\ eval32 Cheap x<>eval32 Cheap y) /\\ (exists x y:bool*bool,eval32 Expensive x=eval32 Expensive y /\\ eval32 Done32 x<>eval32 Done32 y).",
+   "admitted": "Admitted",
+   "ids": [
+    "C32"
+   ]
+  },
+  {
+   "kind": "Inductive",
+   "name": "Phase33",
+   "section": "",
+   "line": 81,
+   "statement": "Inductive Phase33:=Start33|Middle33|End33. Inductive Act33:=PayA|PayB|Last33. Definition acts33:=[PayA;PayB;Last33]. Definition out33 (s:Phase33) (theta:bool) (_d:nat) (a:Act33) : list(unit*(bool*nat)):= match s,a with | Start33,PayA=>[(tt,(theta,if theta then 0 else 2))] | Start33,PayB=>[(tt,(theta,if theta then 2 else 0))] | Middle33,Last33=>[(tt,(theta,future33 theta))] | _,_=>[] end. Definition next33 s (_:Act33)(_:unit):= match s with Start33=>Middle33|Middle33=>End33|End33=>End33 end. Definition eq_unit:forall x y:unit,{x=y}+{x<>y}.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "accept33",
+   "section": "",
+   "line": 95,
+   "statement": "Definition accept33 (_:Phase33)(_:list(bool*nat))(_:Act33):Prop:=True.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "goal33",
+   "section": "",
+   "line": 96,
+   "statement": "Definition goal33 s (_:list(bool*nat)):=match s with End33=>True|_=>False end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "goal33b",
+   "section": "",
+   "line": 97,
+   "statement": "Definition goal33b s:=match s with End33=>true|_=>false end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "goal33_reflect",
+   "section": "",
+   "line": 98,
+   "statement": "Lemma goal33_reflect s I:goal33b s=true<->goal33 s I.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dgoal33",
+   "section": "",
+   "line": 100,
+   "statement": "Definition dgoal33 s I := from_bool(goal33 s I)(goal33b s)(goal33_reflect s I).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "adm33_exact",
+   "section": "",
+   "line": 101,
+   "statement": "Definition adm33_exact s (I:list(bool*nat)) a := accept33 s I a /\\ I<>[] /\\ forall w d,In(w,d)I->out33 s w d a<>[].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "adm33b",
+   "section": "",
+   "line": 103,
+   "statement": "Definition adm33b s I a := andb(nonemptyb I) (forallb(fun wd=>nonemptyb(out33 s(fst wd)(snd wd)a))I).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "adm33_reflect",
+   "section": "",
+   "line": 105,
+   "statement": "Lemma adm33_reflect s I a:adm33b s I a=true<->adm33_exact s I a.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dadm33",
+   "section": "",
+   "line": 107,
+   "statement": "Definition dadm33 s I a := from_bool(adm33_exact s I a) (adm33b s I a)(adm33_reflect s I a).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "value33",
+   "section": "",
+   "line": 109,
+   "statement": "Definition value33 n s I := @J NatCost nat_dec Phase33 bool Act33 unit eq_unit acts33 out33 next33 accept33 goal33 0 dgoal33 dadm33 n s I.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "upd33",
+   "section": "",
+   "line": 112,
+   "statement": "Definition upd33 s I a := @update NatCost Phase33 bool Act33 unit eq_unit out33 s I a tt.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "C33_actions_complete",
+   "section": "",
+   "line": 114,
+   "statement": "Lemma C33_actions_complete:forall a:Act33,In a acts33.",
+   "admitted": "Admitted",
+   "ids": [
+    "C33"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C33_reached",
+   "section": "",
+   "line": 116,
+   "statement": "Theorem C33_reached : upd33 Start33 initial32 PayA=I33a /\\ upd33 Start33 initial32 PayB=I33b /\\ next33 Start33 PayA tt=next33 Start33 PayB tt.",
+   "admitted": "Admitted",
+   "ids": [
+    "C33"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C33_values",
+   "section": "",
+   "line": 121,
+   "statement": "Theorem C33_values : map fst I33a=map fst I33b /\\ maxcost I33a=maxcost I33b /\\ value33 1 Middle33 I33a=Some 2 /\\ value33 1 Middle33 I33b=Some 4 /\\ value33 2 Start33 initial32=Some 2.",
+   "admitted": "Admitted",
+   "ids": [
+    "C33"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "outE",
+   "section": "",
+   "line": 131,
+   "statement": "Definition outE (_:unit)(_w:bool)(_d:nat)(_:unit) :list(unit*(bool*nat)):=[].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "nextE",
+   "section": "",
+   "line": 133,
+   "statement": "Definition nextE (_ _:unit)(_:unit):=tt.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "acceptE",
+   "section": "",
+   "line": 134,
+   "statement": "Definition acceptE (_:unit)(_:list(bool*nat))(_:unit):Prop:=False.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "goalE'",
+   "section": "",
+   "line": 135,
+   "statement": "Definition goalE' (_:unit)(I:list(bool*nat)):=goalE I.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "goalEb",
+   "section": "",
+   "line": 136,
+   "statement": "Definition goalEb (I:list(bool*nat)):=forallb(fun wd=>Nat.leb 1(snd wd))I.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "goalE_reflect",
+   "section": "",
+   "line": 137,
+   "statement": "Lemma goalE_reflect I:goalEb I=true<->goalE I.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dgoalE",
+   "section": "",
+   "line": 139,
+   "statement": "Definition dgoalE s I := from_bool(goalE' s I)(goalEb I)(goalE_reflect I).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "admE",
+   "section": "",
+   "line": 140,
+   "statement": "Definition admE s (I:list(bool*nat)) a := acceptE s I a /\\ I<>[] /\\ forall w d,In(w,d)I->outE s w d a<>[].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "admE_reflect",
+   "section": "",
+   "line": 142,
+   "statement": "Lemma admE_reflect s I a:false=true<->admE s I a.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dadmE",
+   "section": "",
+   "line": 144,
+   "statement": "Definition dadmE s I a := from_bool(admE s I a)false(admE_reflect s I a).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "valueE",
+   "section": "",
+   "line": 145,
+   "statement": "Definition valueE n I := @J NatCost nat_dec unit bool unit unit eq_unit [tt] outE nextE acceptE goalE' 0 dgoalE dadmE n tt I.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "ell_nat",
+   "section": "",
+   "line": 148,
+   "statement": "Definition ell_nat (I:list(bool*nat)) w := @ell NatCost nat_dec bool eq_bool I w.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_E_value",
+   "section": "",
+   "line": 150,
+   "statement": "Theorem CE05_E_value : (forall w,ell_nat IEA w=ell_nat IEB w) /\\ goalE IEA /\\ ~goalE IEB /\\ valueE 0 IEA=Some 2 /\\ valueE 0 IEB=None.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_E"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 55,
+  "admitted": 20,
+  "admit": 0
+ }
+}

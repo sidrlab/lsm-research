@@ -1,0 +1,160 @@
+{
+ "file": "Dual.v.in",
+ "module": null,
+ "sections": [
+  {
+   "name": "Dual",
+   "line": 6
+  }
+ ],
+ "binders": [
+  {
+   "section": "Dual",
+   "line": 7,
+   "text": "Context {K:Field} {X Y:Space K}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Dual",
+   "line": 8,
+   "text": "Variable P:subspace X. Variable Q:subspace Y.",
+   "kind": "Variable",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "LocalEM",
+   "section": "Dual",
+   "line": 16,
+   "statement": "Definition LocalEM:=forall A:Prop,A\\/~A.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "linear_on",
+   "section": "Dual",
+   "line": 17,
+   "statement": "Definition linear_on {Z:Space K}(R:subspace Z)(f:V Z->F K):Prop := f(v0 Z)=f0 K /\\ (forall a b,R a->R b->f(va Z a b)=fadd K(f a)(f b)) /\\ (forall c a,R a->f(sm Z c a)=fmul K c(f a)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "equal_on",
+   "section": "Dual",
+   "line": 21,
+   "statement": "Definition equal_on {Z:Space K}(R:subspace Z)(f h:V Z->F K):Prop := forall x,R x->f x=h x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "pull",
+   "section": "Dual",
+   "line": 23,
+   "statement": "Definition pull (h:V Y->F K) x:=h(app g x).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "descends",
+   "section": "Dual",
+   "line": 24,
+   "statement": "Definition descends f:=exists h,linear_on Q h /\\ equal_on P f(pull h).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "pull_inj",
+   "section": "Dual",
+   "line": 25,
+   "statement": "Definition pull_inj:=forall f h,linear_on Q f->linear_on Q h-> equal_on P(pull f)(pull h)->equal_on Q f h.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "onto_cycles",
+   "section": "Dual",
+   "line": 27,
+   "statement": "Definition onto_cycles:=forall y,Q y->exists x,P x /\\ app g x=y.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "dual_separation",
+   "section": "Dual",
+   "line": 28,
+   "statement": "Lemma dual_separation (Z:Space K)(R S:subspace Z) x: LocalEM->finite_dim Z->closed Z R->closed Z S->inc S R->R x->~S x-> exists f,linear_on R f /\\ (forall y,S y->f y=f0 K) /\\ f x=f1 K.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T20_pull_injective",
+   "section": "Dual",
+   "line": 32,
+   "statement": "Theorem T20_pull_injective (maps:forall x,P x->Q(app g x)) (Pc:closed X P) (Qc:closed Y Q): LocalEM->finite_dim Y->(pull_inj<->onto_cycles).",
+   "admitted": "Admitted",
+   "ids": [
+    "T20"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T20_descent",
+   "section": "Dual",
+   "line": 35,
+   "statement": "Theorem T20_descent f (maps:forall x,P x->Q(app g x)) (Pc:closed X P): LocalEM->finite_dim Y->linear_on P f-> (descends f<->forall x,P x->app g x=v0 Y->f x=f0 K).",
+   "admitted": "Admitted",
+   "ids": [
+    "T20"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T20_all_descend",
+   "section": "Dual",
+   "line": 41,
+   "statement": "Theorem T20_all_descend (maps:forall x,P x->Q(app g x)) (Pc:closed X P): LocalEM->finite_dim X->finite_dim Y-> ((forall f,linear_on P f->descends f)<->inject_on g P).",
+   "admitted": "Admitted",
+   "ids": [
+    "T20"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T20_dual_iso",
+   "section": "Dual",
+   "line": 45,
+   "statement": "Theorem T20_dual_iso (maps:forall x,P x->Q(app g x)) (Pc:closed X P) (Qc:closed Y Q): LocalEM->finite_dim X->finite_dim Y-> ((pull_inj /\\ forall f,linear_on P f->descends f)<-> (onto_cycles /\\ inject_on g P)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T20"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T20_extensions",
+   "section": "Dual",
+   "line": 50,
+   "statement": "Theorem T20_extensions f h h': linear_on Q h->linear_on Q h'->equal_on P f(pull h)-> (equal_on P f(pull h')<->equal_on P(pull h)(pull h')).",
+   "admitted": "Admitted",
+   "ids": [
+    "T20"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 13,
+  "admitted": 6,
+  "admit": 0
+ }
+}

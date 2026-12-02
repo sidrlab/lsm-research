@@ -1,0 +1,483 @@
+{
+ "file": "FiniteSupport.v.in",
+ "module": "VIII_C28Graph",
+ "sections": [
+  {
+   "name": "Chains",
+   "line": 7
+  },
+  {
+   "name": "FieldModel",
+   "line": 57
+  },
+  {
+   "name": "FieldModel",
+   "line": 125
+  }
+ ],
+ "binders": [
+  {
+   "section": "Chains",
+   "line": 8,
+   "text": "Context (K:Field) {I J:Type}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Chains",
+   "line": 9,
+   "text": "Variable eqI:forall x y:I,{x=y}+{x<>y}.",
+   "kind": "Variable",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "Chain",
+   "section": "Chains",
+   "line": 11,
+   "statement": "Definition Chain I:=list(I*F K).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "coeff",
+   "section": "Chains",
+   "line": 12,
+   "statement": "Definition coeff (x:Chain I) i := fold_right(fun p a=>if eqI(fst p)i then fadd K(snd p)a else a)(f0 K)x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "same",
+   "section": "Chains",
+   "line": 14,
+   "statement": "Definition same (x y:Chain I):=forall i,coeff x i=coeff y i.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "zero_chain",
+   "section": "Chains",
+   "line": 15,
+   "statement": "Definition zero_chain (x:Chain I):=forall i,coeff x i=f0 K.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "neg_chain",
+   "section": "Chains",
+   "line": 16,
+   "statement": "Definition neg_chain (x:Chain I):=map(fun p=>(fst p,fneg K(snd p)))x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "scale",
+   "section": "Chains",
+   "line": 17,
+   "statement": "Definition scale (c:F K)(x:Chain I):=map(fun p=>(fst p,fmul K c(snd p)))x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "push",
+   "section": "Chains",
+   "line": 18,
+   "statement": "Definition push (f:I->J)(x:Chain I):Chain J:=map(fun p=>(f(fst p),snd p))x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "boundary",
+   "section": "Chains",
+   "line": 19,
+   "statement": "Definition boundary (ends:I->J*J)(x:Chain I):Chain J := flat_map(fun p=>[(snd(ends(fst p)),snd p); (fst(ends(fst p)),fneg K(snd p))])x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "push_ext",
+   "section": "Chains",
+   "line": 22,
+   "statement": "Lemma push_ext f x y:same x y-> forall j, fold_right(fun p a=>if eqJ(fst p)j then fadd K(snd p)a else a)(f0 K)(push f x)= fold_right(fun p a=>if eqJ(fst p)j then fadd K(snd p)a else a)(f0 K)(push f y).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "E0",
+   "section": "",
+   "line": 34,
+   "statement": "Inductive E0:=L(n:nat)|R(n:nat)|S00|S01|S10|S11. Inductive V0:=Base(n:nat)|LeafL(n:nat)|LeafR(n:nat)|Square(left:bool)(index:bool). Inductive E1:=Single(n:nat)|SquareEdge. Inductive V1:=BaseQ(n:nat)|LeafQ(n:nat)|SquareSide(left:bool). Definition end0 e:=match e with | L n=>(Base n,LeafL n)|R n=>(Base n,LeafR n) | S00=>(Square true false,Square false false) | S01=>(Square true false,Square false true) | S10=>(Square true true,Square false false) | S11=>(Square true true,Square false true)end. Definition end1 e:=match e with Single n=>(BaseQ n,LeafQ n) | SquareEdge=>(SquareSide true,SquareSide false)end. Definition emap e:=match e with L n|R n=>Single n|_=>SquareEdge end. Definition vmap v:=match v with Base n=>BaseQ n|LeafL n|LeafR n=>LeafQ n | Square b _=>SquareSide b end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqE0",
+   "section": "",
+   "line": 49,
+   "statement": "Definition eqE0:forall x y:E0,{x=y}+{x<>y}. Admitted.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqE1",
+   "section": "",
+   "line": 50,
+   "statement": "Definition eqE1:forall x y:E1,{x=y}+{x<>y}. Admitted.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqV0",
+   "section": "",
+   "line": 51,
+   "statement": "Definition eqV0:forall x y:V0,{x=y}+{x<>y}. Admitted.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqV1",
+   "section": "",
+   "line": 52,
+   "statement": "Definition eqV1:forall x y:V1,{x=y}+{x<>y}. Admitted.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "maps_surj",
+   "section": "",
+   "line": 53,
+   "statement": "Theorem maps_surj: (forall e,exists x,emap x=e) /\\ (forall v,exists x,vmap x=v) /\\ forall e,end1(emap e)=(vmap(fst(end0 e)),vmap(snd(end0 e))).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "C0",
+   "section": "FieldModel",
+   "line": 59,
+   "statement": "Definition C0:=list(E0*F K).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "D0",
+   "section": "FieldModel",
+   "line": 60,
+   "statement": "Definition D0:=list(V0*F K).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cE0",
+   "section": "FieldModel",
+   "line": 61,
+   "statement": "Definition cE0:=@coeff K E0 eqE0.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cE1",
+   "section": "FieldModel",
+   "line": 62,
+   "statement": "Definition cE1:=@coeff K E1 eqE1.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cV0",
+   "section": "FieldModel",
+   "line": 63,
+   "statement": "Definition cV0:=@coeff K V0 eqV0.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cV1",
+   "section": "FieldModel",
+   "line": 64,
+   "statement": "Definition cV1:=@coeff K V1 eqV1.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "pushE",
+   "section": "FieldModel",
+   "line": 65,
+   "statement": "Definition pushE (x:C0):=map(fun p=>(emap(fst p),snd p))x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "pushV",
+   "section": "FieldModel",
+   "line": 66,
+   "statement": "Definition pushV (x:D0):=map(fun p=>(vmap(fst p),snd p))x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "bd0",
+   "section": "FieldModel",
+   "line": 67,
+   "statement": "Definition bd0 (x:C0):D0:= flat_map(fun p=>[(snd(end0(fst p)),snd p); (fst(end0(fst p)),fneg K(snd p))])x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "bd1",
+   "section": "FieldModel",
+   "line": 70,
+   "statement": "Definition bd1 (x:list(E1*F K)):= flat_map(fun p=>[(snd(end1(fst p)),snd p); (fst(end1(fst p)),fneg K(snd p))])x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "A",
+   "section": "FieldModel",
+   "line": 73,
+   "statement": "Definition A (x:C0):=forall e,cE1(pushE x)e=f0 K.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Z",
+   "section": "FieldModel",
+   "line": 74,
+   "statement": "Definition Z (x:C0):=forall v,cV0(bd0 x)v=f0 K.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Csub",
+   "section": "FieldModel",
+   "line": 75,
+   "statement": "Definition Csub (y:D0):=exists x,A x /\\ forall v,cV0 y v=cV0(bd0 x)v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "diff",
+   "section": "FieldModel",
+   "line": 76,
+   "statement": "Definition diff a b : C0 :=[(a,f1 K);(b,fneg K(f1 K))].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "a_basis",
+   "section": "FieldModel",
+   "line": 77,
+   "statement": "Definition a_basis n:=match n with | 0=>diff S01 S00 | 1=>diff S10 S00 | 2=>diff S11 S00 | S(S(S k))=>diff (L k)(R k) end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "c_basis",
+   "section": "FieldModel",
+   "line": 81,
+   "statement": "Definition c_basis n:=match n with | 0=>bd0(diff S01 S00)|1=>bd0(diff S10 S00) | S(S k)=>bd0(diff(L k)(R k))end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "linA",
+   "section": "FieldModel",
+   "line": 84,
+   "statement": "Definition linA (terms:list(nat*F K)):C0 := flat_map(fun p=>map(fun q=>(fst q,fmul K(snd p)(snd q)))(a_basis(fst p)))terms.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "linC",
+   "section": "FieldModel",
+   "line": 86,
+   "statement": "Definition linC (terms:list(nat*F K)):D0 := flat_map(fun p=>map(fun q=>(fst q,fmul K(snd p)(snd q)))(c_basis(fst p)))terms.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_D_commute",
+   "section": "FieldModel",
+   "line": 88,
+   "statement": "Theorem CE05_D_commute x : forall v,cV1(bd1(pushE x))v=cV1(pushV(bd0 x))v.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_D"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_D_A_basis",
+   "section": "FieldModel",
+   "line": 91,
+   "statement": "Theorem CE05_D_A_basis : (forall n,A(a_basis n)) /\\ (forall x,A x->exists t,forall e,cE0(linA t)e=cE0 x e) /\\ forall t,NoDup(map fst t)->(forall e,cE0(linA t)e=f0 K)-> forall n c,In(n,c)t->c=f0 K.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_D"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_D_C_basis",
+   "section": "FieldModel",
+   "line": 97,
+   "statement": "Theorem CE05_D_C_basis : (forall n,Csub(c_basis n)) /\\ (forall x,Csub x->exists t,forall v,cV0(linC t)v=cV0 x v) /\\ forall t,NoDup(map fst t)->(forall v,cV0(linC t)v=f0 K)-> forall n c,In(n,c)t->c=f0 K.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_D"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "square_cycle",
+   "section": "FieldModel",
+   "line": 106,
+   "statement": "Definition square_cycle:C0:= [(S00,f1 K);(S01,fneg K(f1 K));(S10,fneg K(f1 K));(S11,f1 K)].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_D_lost",
+   "section": "FieldModel",
+   "line": 108,
+   "statement": "Theorem CE05_D_lost: A square_cycle /\\ Z square_cycle /\\ cE0 square_cycle S00<>f0 K.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_D"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "Node",
+   "section": "",
+   "line": 116,
+   "statement": "Definition Node:=list bool.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "Vertex",
+   "section": "",
+   "line": 117,
+   "statement": "Inductive Vertex:=Old(n:nat)|Site(v:Node)|Head(v:Node). Inductive Edge:=Square(n:nat)|Leaf(v:Node). Definition ends e:=match e with | Square n=>match n with 0=>(Old 0,Old 2)|1=>(Old 0,Old 3) |2=>(Old 1,Old 2)|_=>(Old 1,Old 3)end | Leaf v=>(Site v,Head v)end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqV",
+   "section": "",
+   "line": 123,
+   "statement": "Definition eqV:forall x y:Vertex,{x=y}+{x<>y}. Admitted.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqE",
+   "section": "",
+   "line": 124,
+   "statement": "Definition eqE:forall x y:Edge,{x=y}+{x<>y}. Admitted.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cE",
+   "section": "FieldModel",
+   "line": 127,
+   "statement": "Definition cE:=@coeff K Edge eqE.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cV",
+   "section": "FieldModel",
+   "line": 128,
+   "statement": "Definition cV:=@coeff K Vertex eqV.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "support",
+   "section": "FieldModel",
+   "line": 129,
+   "statement": "Definition support visits (x:list(Edge*F K)):= forall e,~In e(map Square(seq 0 4)++map Leaf visits)->cE x e=f0 K.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "bd",
+   "section": "FieldModel",
+   "line": 131,
+   "statement": "Definition bd x:=flat_map(fun p=>[(snd(ends(fst p)),snd p); (fst(ends(fst p)),fneg K(snd p))])x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cyc",
+   "section": "FieldModel",
+   "line": 133,
+   "statement": "Definition cyc visits x:=support visits x /\\ forall v,cV(bd x)v=f0 K.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_H1",
+   "section": "FieldModel",
+   "line": 134,
+   "statement": "Theorem C28_H1 visits x: NoDup visits -> (cyc visits x<->cyc [] x).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 48,
+  "admitted": 7,
+  "admit": 0
+ }
+}

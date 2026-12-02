@@ -11,13 +11,9 @@ Fixpoint subsets {X}(xs:list X):list(list X):=
  match xs with []=>[[]] | a::tl=>let s:=subsets tl in s++map(cons a)s end.
 Section Finite.
 Context {W U:Type}(worlds:list W)(actions:list U)(G:W->U->Prop).
-Hypothesis ndW:NoDup worlds.
-Hypothesis ndU:NoDup actions.
-Hypothesis nonW:worlds<>[].
-Hypothesis nonU:actions<>[].
-Hypothesis allU:forall u,In u actions.
-Variable eqW:forall x y:W,{x=y}+{x<>y}.
-Variable eqU:forall x y:U,{x=y}+{x<>y}.
+(* PD-FINAL Block B: ndW/ndU/nonW/nonU/allU/eqW/eqU deleted; the
+   FiniteProfile record below is their explicit carrier ("essential
+   finite hypotheses must survive Section generalization"). *)
 Variable decG:forall w u,{G w u}+{~G w u}.
 (* Essential finite hypotheses must survive Section generalization.
    This profile records the source's finite decidable setting; proof-level
@@ -174,14 +170,9 @@ Admitted.
 Section Compact.
 Context {W U:Type}(G:W->U->Prop)(Open:(U->Prop)->Prop).
 Variable B:W->Prop.
-Hypothesis closedG:forall w,B w->Open(fun u=>~G w u).
-Hypothesis compact:
- forall (I:Type)(P:I->Prop)(O:I->U->Prop),
- (forall i,P i->Open(O i))->
- (forall u,exists i,P i /\ O i u)->
- exists L:list I,(forall i,In i L->P i)/\
- forall u,exists i,In i L /\ O i u.
-Variable em:forall P:Prop,P\/~P.
+(* PD-FINAL Block B: closedG/compact/em deleted; T14_compact restates
+   them verbatim as its explicit arguments closed_complements,
+   finite_subcover and classical_local. *)
 Theorem T14_compact
  (inhabitedU:exists u:U,True)
  (closed_complements:forall w,B w->Open(fun u=>~G w u))
@@ -199,9 +190,8 @@ Admitted.
 End Compact.
 Section Realize.
 Context {W:Type}(B:list W)(E:list(list W)).
-Hypothesis ndB:NoDup B.
-Hypothesis edges_valid:forall e,In e E->NoDup e /\ incl e B /\ 2<=length e.
-Hypothesis antichain:forall e f,In e E->In f E->incl e f->eqset e f.
+(* PD-FINAL Block B: ndB/edges_valid/antichain deleted; T14_realize and
+   T14_realize_edges take them as explicit arguments nd/valid_edges/anti. *)
 Definition indep D:=incl D B /\ forall e,In e E->~incl e D.
 Definition maximal D:=indep D /\ forall D',indep D'->incl D D'->incl D' D.
 Definition Action:={D:list W|maximal D}.

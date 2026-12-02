@@ -9,7 +9,8 @@ Module VIII_ExactDynamics.
 Definition same {A}(P Q:A->Prop):=forall a,P a<->Q a.
 Section Relations.
 Context {W Q:Type}(f:W->Q).
-Hypothesis surj:forall q,exists w,f w=q.
+(* PD-FINAL Block B: surj deleted; T38_relation_unique carries the
+   covering premise explicitly (cover). *)
 Variable R:list W->Prop.
 Definition saturated:=forall xs ys,map f xs=map f ys -> (R xs<->R ys).
 Theorem T38_relation:
@@ -26,11 +27,14 @@ End Relations.
 
 Section Dynamic.
 Context {S T Act Label Meta:Type}(q:S->T).
-Hypothesis onto:forall t,exists s,q s=t.
+(* PD-FINAL Block B: onto deleted (T38_semantic_factor takes cover and
+   T38_function_factor takes sectionq explicitly; T38_horizon is
+   pointwise and needs no surjectivity). enabled_nonempty deleted as a
+   section hypothesis; T38_horizon retains it as an explicit
+   author-threaded argument. *)
 Variable meta:S->Meta.
 Variable enabled:S->Act->Prop.
 Variable step:S->Act->Label->S->Prop.
-Hypothesis enabled_nonempty:forall s a,enabled s a->exists z v,step s a z v.
 Definition image_out s a z t:=exists v,step s a z v /\ q v=t.
 Definition stable:=
  forall s u,q s=q u ->
@@ -105,7 +109,8 @@ End Dynamic.
 Section ValueTransfer.
 Context (K:Cost)(D:dec_order K){S T A Z:Type}(q:S->T).
 Variable acts:list A.
-Variable acts_all:forall a,In a acts.
+(* PD-FINAL Block B: acts_all deleted; both bell and bell' enumerate the
+   same acts list, so the value transfer needs no completeness premise. *)
 Variable goal:S->bool.
 Variable goal':T->bool.
 Variable term:S->C K.

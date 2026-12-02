@@ -5,21 +5,17 @@ Set Universe Polymorphism.
 Module VIII_Strategic.
 Section Local.
 Context {World Act Obs:Type}(ws:list World)(us:list Act)(zs:list Obs).
-Hypothesis ndW:NoDup ws.
-Hypothesis ndU:NoDup us.
-Hypothesis ndZ:NoDup zs.
-Hypothesis allW:forall w,In w ws.
-Hypothesis allU:forall a,In a us.
-Hypothesis allZ:forall z,In z zs.
-Hypothesis nonU:us<>[].
-Hypothesis nonZ:zs<>[].
+(* PD-FINAL Block B: ndW/ndU/ndZ/allW/allU/allZ/nonU/nonZ deleted; the
+   T22 theorems take them explicitly (worlds_cover/worlds_unique/
+   actions_cover/actions_unique/symbols_cover/symbols_unique/
+   actions_nonempty/symbols_nonempty; T22_count takes unique_actions). *)
 Variable eqZ:forall x y:Obs,{x=y}+{x<>y}.
 Variable h:World->Prop.
 Variable G:World->Act->Prop.
 Variable T:World->Act->Obs->World->Prop.
 Variable decT:forall w a z v,{T w a z v}+{~T w a z v}.
-Variable decH:forall w,{h w}+{~h w}.
-Variable decG:forall w a,{G w a}+{~G w a}.
+(* PD-FINAL Block B: decH/decG deleted; the T22 equivalence is
+   Prop-level and needs no decision procedures. *)
 Definition Belief:=list World.
 Definition update (D:Belief) a z:=
  filter(fun v=>existsb(fun w=>if decT w a z v then true else false)D)ws.

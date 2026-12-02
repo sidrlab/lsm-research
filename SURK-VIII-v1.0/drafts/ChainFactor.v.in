@@ -11,9 +11,10 @@ Variable d:Hom X1 X0.
 Variable d':Hom Y1 Y0.
 Variable E:Hom X1 Y1.
 Variable Vmap:Hom X0 Y0.
-Hypothesis Eonto:onto E.
-Hypothesis Vonto:onto Vmap.
-Hypothesis commute:forall x,app d'(app E x)=app Vmap(app d x).
+(* PD-FINAL Block B: Eonto/commute are threaded explicitly into exactly
+   the lemmas whose truth needs them (cycles_map needs d'(E x)=Vmap(d x));
+   lift_total/T38_iso_iff/T38_defects need onto E). Vonto deleted: no
+   statement needs it. *)
 Definition Z:=ker d.
 Definition Z':=ker d'.
 Definition A:=ker E.
@@ -25,20 +26,20 @@ Definition cycle_iso:=inject_on E Z /\ eqsub old_image Z'.
 Definition lift_boundary z b :=
  exists x,app E x=z /\ app d x=b.
 (* T38 exact sequence in arbitrary dimension. No dim differences here. *)
-Lemma C_in_B:inc C B.
+Lemma C_in_B (commute:forall x,app d'(app E x)=app Vmap(app d x)):inc C B.
 Admitted.
-Lemma cycles_map:inc old_image Z'.
+Lemma cycles_map (commute:forall x,app d'(app E x)=app Vmap(app d x)):inc old_image Z'.
 Admitted.
 Lemma loss_kernel x: (Z x /\ app E x=v0 Y1)<->lost x.
 Admitted.
-Lemma lift_total z:Z' z->exists b,B b /\ lift_boundary z b.
+Lemma lift_total (Eonto:onto E) (commute:forall x,app d'(app E x)=app Vmap(app d x)) z:Z' z->exists b,B b /\ lift_boundary z b.
 Admitted.
-Lemma lift_in_B z b:Z' z->lift_boundary z b->B b.
+Lemma lift_in_B (commute:forall x,app d'(app E x)=app Vmap(app d x)) z b:Z' z->lift_boundary z b->B b.
 Admitted.
 Lemma lift_unique_mod z b b':lift_boundary z b->lift_boundary z b'->
  C(minus X0 b b').
 Admitted.
-Lemma lift_surj b:B b->exists z,Z' z /\ lift_boundary z b.
+Lemma lift_surj (commute:forall x,app d'(app E x)=app Vmap(app d x)) b:B b->exists z,Z' z /\ lift_boundary z b.
 Admitted.
 Lemma lift_linear_add z z' b b':lift_boundary z b->lift_boundary z' b'->
  lift_boundary(va Y1 z z')(va X0 b b').
@@ -54,12 +55,13 @@ Theorem T38_cokernel_graph z1 z2 b1 b2:
  Z' z1->Z' z2->lift_boundary z1 b1->lift_boundary z2 b2->
  (old_image(minus Y1 z1 z2)<->C(minus X0 b1 b2)).
 Admitted.
-Theorem T38_iso_iff:
+Theorem T38_iso_iff (Eonto:onto E) (commute:forall x,app d'(app E x)=app Vmap(app d x)):
  cycle_iso <-> eqsub lost(only0 X1) /\ eqsub B C.
 Admitted.
 (* R05-01: require explicit finite-dimensional chain spaces before
    arithmetic, not merely equal infinite cardinal dimensions. *)
-Theorem T38_defects a b c dm dp beta beta':
+Theorem T38_defects (Eonto:onto E) (commute:forall x,app d'(app E x)=app Vmap(app d x))
+ a b c dm dp beta beta':
  finite_dim X0->finite_dim X1->finite_dim Y0->finite_dim Y1->
  has_dim X1 A a->has_dim X0 B b->has_dim X0 C c->
  has_dim X1 lost dm->quot_dim Y1 Z' old_image dp->

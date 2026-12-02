@@ -1,0 +1,410 @@
+{
+ "file": "Choice.v.in",
+ "module": "VIII_Choice",
+ "sections": [
+  {
+   "name": "Sel",
+   "line": 11
+  },
+  {
+   "name": "Indicators",
+   "line": 66
+  },
+  {
+   "name": "Internal",
+   "line": 146
+  },
+  {
+   "name": "Program",
+   "line": 162
+  }
+ ],
+ "binders": [
+  {
+   "section": "Sel",
+   "line": 12,
+   "text": "Context {W U:Type}(a:Obs W)(Good:W->U->Prop).",
+   "kind": "Context",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Inductive",
+   "name": "Level",
+   "section": "",
+   "line": 8,
+   "statement": "Inductive Level:=F|C|S|D. Definition know {W}(l:Level)(a:Obs W)(P:Pred W):Prop:= match l with F=>FiniteQ a P | C=>LocalQ a P | S=>StableQ a P | D=>DetQ a P end. Definition robust w u:=forall v,eqs(a w)(a v)->Good v u. Definition good_selector(d:W->U):=forall w,Good w(d w). Definition Table:=(nat*(list bool->U))%type. Definition eval_table(t:Table)w:=snd t(prefix_word(fst t)(a w)). Definition has_level l (d:W->U):Prop:= match l with | F=>exists t:Table,forall w,eval_table t w=d w | C=>forall w,exists n,forall v,pref n(a w)(a v)->d w=d v | S=>exists h:nat->Table,forall w,exists N,forall n,N<=n->eval_table(h n)w=d w | D=>forall w v,eqs(a w)(a v)->d w=d v end. Definition Sel l:=exists d,good_selector d /\\ has_level l d. (* Enumeration is a theorem-local premise below, not a duplicated Section hypothesis. *) (* Finite U: use repeated default outside the finite list; least-index (* All semantic choice premises appear explicitly in statement binders. *) Theorem T15_D (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel D<->forall w,exists u,robust w u.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T15_F",
+   "section": "Sel",
+   "line": 32,
+   "statement": "Theorem T15_F (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel F<-> exists n,forall w,exists u,forall v,pref n(a w)(a v)->Good v u.",
+   "admitted": "Admitted",
+   "ids": [
+    "T15"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T15_C",
+   "section": "Sel",
+   "line": 35,
+   "statement": "Theorem T15_C (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel C<-> forall w,exists n u,forall v,pref n(a w)(a v)->Good v u.",
+   "admitted": "Admitted",
+   "ids": [
+    "T15"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "closed_cover",
+   "section": "Sel",
+   "line": 38,
+   "statement": "Definition closed_cover := exists L:nat->nat->Pred W, (forall i j,ClosedQ a(L i j)) /\\ (forall i j w,L i j w->robust w(code i)) /\\ forall w,exists i j,L i j w.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T15_S",
+   "section": "Sel",
+   "line": 43,
+   "statement": "Theorem T15_S (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel S<->closed_cover.",
+   "admitted": "Admitted",
+   "ids": [
+    "T15"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T15_chain",
+   "section": "Sel",
+   "line": 51,
+   "statement": "Theorem T15_chain (enumerates:forall u,exists i,code i=u) (D0:DecProp):(Sel F->Sel C)/\\(Sel C->Sel S)/\\(Sel S->Sel D).",
+   "admitted": "Admitted",
+   "ids": [
+    "T15"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T15_compact",
+   "section": "Sel",
+   "line": 53,
+   "statement": "Theorem T15_compact (enumerates:forall u,exists i,code i=u) (D0:DecProp):Compact a whole->(Sel F<->Sel C).",
+   "admitted": "Admitted",
+   "ids": [
+    "T15"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T15_countable",
+   "section": "Sel",
+   "line": 55,
+   "statement": "Theorem T15_countable (enumerates:forall u,exists i,code i=u) (D0:DecProp): (exists enum:nat->stream,forall w,exists i,eqs(enum i)(a w))-> (Sel S<->Sel D).",
+   "admitted": "Admitted",
+   "ids": [
+    "T15"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T15_finite_image",
+   "section": "Sel",
+   "line": 59,
+   "statement": "Theorem T15_finite_image (enumerates:forall u,exists i,code i=u) (D0:DecProp): (exists xs:list stream,forall w,exists x,In x xs /\\ eqs x(a w))-> (Sel D->Sel F).",
+   "admitted": "Admitted",
+   "ids": [
+    "T15"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T16_always",
+   "section": "Sel",
+   "line": 64,
+   "statement": "Theorem T16_always u:(forall w,Good w u)->Sel F.",
+   "admitted": "Admitted",
+   "ids": [
+    "T16"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T16_indicators",
+   "section": "Sel/Indicators",
+   "line": 69,
+   "statement": "Theorem T16_indicators (inhabitedU:us<>[]) (covers:forall u,In u us) (equalU:forall u v:U,{u=v}+{u<>v}) (D0:DecProp) l: (forall w,exists u,robust w u)-> (forall u,know l a(fun w=>robust w u))->Sel l.",
+   "admitted": "Admitted",
+   "ids": [
+    "T16"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "indicators_of_selector",
+   "section": "Sel/Indicators",
+   "line": 76,
+   "statement": "Theorem indicators_of_selector (equalU:forall u v:U,{u=v}+{u<>v}) l d: has_level l d->forall u,know l a(fun w=>d w=u).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "selector_of_indicators",
+   "section": "Sel/Indicators",
+   "line": 79,
+   "statement": "Theorem selector_of_indicators (inhabitedU:us<>[]) (covers:forall u,In u us) (equalU:forall u v:U,{u=v}+{u<>v}) (D0:DecProp) l d: (forall u,know l a(fun w=>d w=u))->has_level l d.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T16_countable_S",
+   "section": "Sel",
+   "line": 86,
+   "statement": "Theorem T16_countable_S (D0:DecProp) (h:nat->nat->form): (forall w,exists i,robust w(code i))-> (forall i w,exists N,forall n,N<=n-> (ev(h n i)(a w)=true<->robust w(code i)))-> Sel S.",
+   "admitted": "Admitted",
+   "ids": [
+    "T16"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "included",
+   "section": "",
+   "line": 94,
+   "statement": "Definition included {W} l (a b:Obs W):= forall P,know l a P->know l b P.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "profile_le",
+   "section": "",
+   "line": 96,
+   "statement": "Definition profile_le {W}(a b:Obs W):=forall l,included l a b.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "profile_lt",
+   "section": "",
+   "line": 97,
+   "statement": "Definition profile_lt {W}(a b:Obs W):= profile_le a b /\\ exists l P,know l b P /\\ ~know l a P.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T24",
+   "section": "",
+   "line": 99,
+   "statement": "Theorem T24 {W} (classical:DecProp) l (a b:Obs W): included l a b <-> forall (U:Type)(us:list U),us<>[]-> (forall u,In u us)->(forall u v:U,{u=v}+{u<>v})-> forall G:W->U->Prop,Sel a G l->Sel b G l.",
+   "admitted": "Admitted",
+   "ids": [
+    "T24"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T24_D_kernel",
+   "section": "",
+   "line": 109,
+   "statement": "Theorem T24_D_kernel {W}(a b:Obs W): included D a b <-> forall w v,eqs(b w)(b v)->eqs(a w)(a v).",
+   "admitted": "Admitted",
+   "ids": [
+    "T24"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T24_finite",
+   "section": "",
+   "line": 113,
+   "statement": "Theorem T24_finite {W}(classical:DecProp)(ws:list W)(allW:forall w,In w ws)(a b:Obs W): profile_le a b<->forall w v,eqs(b w)(b v)->eqs(a w)(a v).",
+   "admitted": "Admitted",
+   "ids": [
+    "T24"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "translates",
+   "section": "",
+   "line": 119,
+   "statement": "Definition translates {W}(a b:Obs W)(tr:nat->form):= forall k w,ev(tr k)(b w)=a w k.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T28_F_translate",
+   "section": "",
+   "line": 121,
+   "statement": "Theorem T28_F_translate {W}(a b:Obs W): (exists tr,translates a b tr)->profile_le a b.",
+   "admitted": "Admitted",
+   "ids": [
+    "T28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T28_F_atoms",
+   "section": "",
+   "line": 126,
+   "statement": "Theorem T28_F_atoms {W}(classical:DecProp)(a b:Obs W): (forall k,FiniteQ b(atomP a k))->exists tr,translates a b tr.",
+   "admitted": "Admitted",
+   "ids": [
+    "T28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T28_order",
+   "section": "",
+   "line": 131,
+   "statement": "Theorem T28_order {W}(classical:DecProp)(a b:Obs W): (profile_le a b<->included F a b)/\\ (included F a b<->forall k,FiniteQ b(atomP a k)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T28_strict",
+   "section": "",
+   "line": 135,
+   "statement": "Theorem T28_strict {W}(classical:DecProp)(a b:Obs W): profile_lt a b<->included F a b /\\ exists P,FiniteQ b P /\\ ~FiniteQ a P.",
+   "admitted": "Admitted",
+   "ids": [
+    "T28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T28_C",
+   "section": "",
+   "line": 138,
+   "statement": "Theorem T28_C {W}(classical:DecProp)(CC:CountChoice)(a b:Obs W): (included C a b<->forall k,LocalQ b(atomP a k)) /\\ (included C a b->included S a b /\\ included D a b).",
+   "admitted": "Admitted",
+   "ids": [
+    "T28"
+   ]
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "internal",
+   "section": "Internal",
+   "line": 149,
+   "statement": "Fixpoint internal n x:=match n with 0=>init x | Datatypes.S k=>advance k(internal k x)end. Definition new_test n w:=output n(internal n(a w)). Theorem T25_closed (ext:forall x y,eqs x y->init x=init y): forall w v,eqs(a w)(a v)->forall n,new_test n w=new_test n v.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T25_no_D_gain",
+   "section": "Internal",
+   "line": 155,
+   "statement": "Theorem T25_no_D_gain (ext:forall x y,eqs x y->init x=init y): included D (tagged a (fun w n=>new_test n w)) a /\\ included D a(tagged a(fun w n=>new_test n w)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T25"
+   ]
+  },
+  {
+   "kind": "Inductive",
+   "name": "Instruction",
+   "section": "Program",
+   "line": 164,
+   "statement": "Inductive Instruction:=Halt(bool_result:bool)|Query(i:nat)(cont:bool->State). Fixpoint execute fuel s (x:stream):option bool:= match fuel with 0=>None | Datatypes.S n=>match instr s with | Halt b=>Some b | Query i k=>execute n(k(x i))x end end. (* Termination on the realized image is explicit in T29_local/compact. Definition P w:=exists n,execute n start(a w)=Some true. Lemma execution_stable n s x b:execute n s x=Some b-> forall m,n<=m->execute m s x=Some b.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "finite_transcript",
+   "section": "Program",
+   "line": 175,
+   "statement": "Lemma finite_transcript n s x b:execute n s x=Some b-> exists m,forall y,pref m x y->execute n s y=Some b.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T29_local",
+   "section": "Program",
+   "line": 178,
+   "statement": "Theorem T29_local (terminates:forall w,exists n b,execute n start(a w)=Some b):LocalQ a P.",
+   "admitted": "Admitted",
+   "ids": [
+    "T29"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T29_compact",
+   "section": "Program",
+   "line": 180,
+   "statement": "Theorem T29_compact(classical:DecProp) (terminates:forall w,exists n b,execute n start(a w)=Some b):Compact a whole->FiniteQ a P.",
+   "admitted": "Admitted",
+   "ids": [
+    "T29"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T25_finite_family",
+   "section": "",
+   "line": 191,
+   "statement": "Theorem T25_finite_family {W} (classical:DecProp) (a b:Obs W): (forall j,FiniteQ a(atomP b j))-> profile_le (tagged a b) a /\\ profile_le a (tagged a b).",
+   "admitted": "Admitted",
+   "ids": [
+    "T25"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "family_realizes",
+   "section": "",
+   "line": 199,
+   "statement": "Definition family_realizes {W State:Type} (a b:Obs W) (starts:nat->State)(programs:nat->State->@Instruction State):Prop := forall j w,exists n, @execute State (programs j) n (starts j) (a w)=Some(b w j).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "T29_family_atoms",
+   "section": "",
+   "line": 204,
+   "statement": "Lemma T29_family_atoms {W State:Type} (a b:Obs W) (starts:nat->State)(programs:nat->State->@Instruction State): family_realizes a b starts programs -> forall j,LocalQ a(atomP b j).",
+   "admitted": "Admitted",
+   "ids": [
+    "T29"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T29_family",
+   "section": "",
+   "line": 213,
+   "statement": "Theorem T29_family {W State:Type} (classical:DecProp)(CC:CountChoice) (a b:Obs W)(starts:nat->State)(programs:nat->State->@Instruction State): family_realizes a b starts programs -> (forall l, l<>F -> included l (tagged a b) a /\\ included l a (tagged a b)) /\\ (Compact a whole -> profile_le (tagged a b) a /\\ profile_le a (tagged a b)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T29"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 36,
+  "admitted": 30,
+  "admit": 0
+ }
+}

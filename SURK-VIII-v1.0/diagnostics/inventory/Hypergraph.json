@@ -1,0 +1,466 @@
+{
+ "file": "Hypergraph.v.in",
+ "module": "VIII_Hypergraph",
+ "sections": [
+  {
+   "name": "Finite",
+   "line": 12
+  },
+  {
+   "name": "Old",
+   "line": 76
+  },
+  {
+   "name": "Compact",
+   "line": 170
+  },
+  {
+   "name": "Realize",
+   "line": 191
+  }
+ ],
+ "binders": [
+  {
+   "section": "Finite",
+   "line": 13,
+   "text": "Context {W U:Type}(worlds:list W)(actions:list U)(G:W->U->Prop).",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Compact",
+   "line": 171,
+   "text": "Context {W U:Type}(G:W->U->Prop)(Open:(U->Prop)->Prop).",
+   "kind": "Context",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "incl",
+   "section": "",
+   "line": 8,
+   "statement": "Definition incl {X}(A B:list X):=forall x,In x A->In x B.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqset",
+   "section": "",
+   "line": 9,
+   "statement": "Definition eqset {X}(A B:list X):=incl A B /\\ incl B A.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "subsets",
+   "section": "",
+   "line": 10,
+   "statement": "Fixpoint subsets {X}(xs:list X):list(list X):= match xs with []=>[[]] | a::tl=>let s:=subsets tl in s++map(cons a)s end. (* PD-FINAL Block B: ndW/ndU/nonW/nonU/allU/eqW/eqU deleted; the (* Essential finite hypotheses must survive Section generalization. Record FiniteProfile : Type := { fp_ndW : NoDup worlds; fp_ndU : NoDup actions; fp_nonW : worlds<>[]; fp_nonU : actions<>[]; fp_allU : forall u,In u actions; fp_eqW : forall x y:W,{x=y}+{x<>y}; fp_eqU : forall x y:U,{x=y}+{x<>y}; fp_decG : forall w u,{G w u}+{~G w u} }. Definition common (D:list W)u:=forall w,In w D->G w u. Definition good_cell D:=exists u,common D u. Definition bad D:=D<>[] /\\ ~good_cell D. Definition proper (E D:list W):=incl E D /\\ ~incl D E. Definition minbad D:=NoDup D /\\ incl D worlds /\\ bad D /\\ forall E:list W,NoDup E->E<>[]->proper E D->good_cell E. Lemma subsets_complete (finite:FiniteProfile) D:NoDup D->incl D worlds-> exists E,In E(subsets worlds)/\\eqset E D.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "bad_minimum",
+   "section": "Finite",
+   "line": 40,
+   "statement": "Lemma bad_minimum (finite:FiniteProfile) D:NoDup D->incl D worlds->bad D-> exists E,minbad E /\\ incl E D.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T04_hypergraph",
+   "section": "Finite",
+   "line": 43,
+   "statement": "Theorem T04_hypergraph (finite:FiniteProfile) D:NoDup D->D<>[]->incl D worlds-> (good_cell D <-> forall E,minbad E->~incl E D).",
+   "admitted": "Admitted",
+   "ids": [
+    "T04"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "individually",
+   "section": "Finite",
+   "line": 46,
+   "statement": "Definition individually:=forall w,In w worlds->exists u,G w u.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T04_no_singletons",
+   "section": "Finite",
+   "line": 47,
+   "statement": "Theorem T04_no_singletons:individually->forall E,minbad E->2<=length E.",
+   "admitted": "Admitted",
+   "ids": [
+    "T04"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "monochrome",
+   "section": "Finite",
+   "line": 49,
+   "statement": "Definition monochrome (f:W->nat)(E:list W):= exists c,forall w,In w E->f w=c.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "colouring",
+   "section": "Finite",
+   "line": 51,
+   "statement": "Definition colouring m (f:W->nat):= (forall w,In w worlds->f w<m)/\\ forall E,minbad E->~monochrome f E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cover",
+   "section": "Finite",
+   "line": 54,
+   "statement": "Definition cover (L:list U):= forall w,In w worlds->exists u,In u L /\\ G w u.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "colour_policy",
+   "section": "Finite",
+   "line": 56,
+   "statement": "Definition colour_policy m (f:W->nat)(d:nat->U):= (forall w,In w worlds->f w<m /\\ G w(d(f w))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T13_partition",
+   "section": "Finite",
+   "line": 58,
+   "statement": "Theorem T13_partition (finite:FiniteProfile) m f: (exists d,colour_policy m f d)<->colouring m f.",
+   "admitted": "Admitted",
+   "ids": [
+    "T13"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T13_cover",
+   "section": "Finite",
+   "line": 62,
+   "statement": "Theorem T13_cover (finite:FiniteProfile) m: (exists f,colouring m f)<->exists L:list U,length L<=m /\\ cover L.",
+   "admitted": "Admitted",
+   "ids": [
+    "T13"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T13_minimum",
+   "section": "Finite",
+   "line": 69,
+   "statement": "Theorem T13_minimum (finite:FiniteProfile):individually-> exists k:nat, (exists f,colouring k f) /\\ (exists L:list U,length L=k /\\ cover L) /\\ (forall m,(exists f,colouring m f)->k<=m) /\\ (forall L:list U,cover L->k<=length L).",
+   "admitted": "Admitted",
+   "ids": [
+    "T13"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "old_cell",
+   "section": "Finite/Old",
+   "line": 78,
+   "statement": "Definition old_cell z:=filter(fun w=>if eqO(old w)z then true else false)worlds.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "extra_policy",
+   "section": "Finite/Old",
+   "line": 79,
+   "statement": "Definition extra_policy m f d:= forall w,In w worlds->f w<m /\\ G w(d(old w)(f w)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T13_old",
+   "section": "Finite/Old",
+   "line": 81,
+   "statement": "Theorem T13_old (finite:FiniteProfile) m: (exists f:W->nat,exists d:O->nat->U,extra_policy m f d)<-> forall z,old_cell z<>[]-> exists L:list U,length L<=m /\\ forall w,In w(old_cell z)->exists u,In u L /\\ G w u.",
+   "admitted": "Admitted",
+   "ids": [
+    "T13"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "neweq",
+   "section": "Finite/Old",
+   "line": 89,
+   "statement": "Definition neweq (js:list Test) w v:= old w=old v /\\ forall j,In j js->test j w=test j v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "test_good",
+   "section": "Finite/Old",
+   "line": 91,
+   "statement": "Definition test_good js:=forall w,In w worlds-> exists u,forall v,In v worlds->neweq js w v->G v u.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "oldmono",
+   "section": "Finite/Old",
+   "line": 93,
+   "statement": "Definition oldmono E:=exists z,forall w,In w E->old w=z.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "splits",
+   "section": "Finite/Old",
+   "line": 94,
+   "statement": "Definition splits j E:=exists w v,In w E /\\ In v E /\\ test j w<>test j v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T14_test_cover",
+   "section": "Finite/Old",
+   "line": 95,
+   "statement": "Theorem T14_test_cover (finite:FiniteProfile) (eqResult:forall j (x y:Result j),{x=y}+{x<>y}) js: test_good js<-> forall E,minbad E->oldmono E->exists j,In j js /\\ splits j E.",
+   "admitted": "Admitted",
+   "ids": [
+    "T14"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "library_selection",
+   "section": "Finite/Old",
+   "line": 105,
+   "statement": "Definition library_selection (library js:list Test):= NoDup js /\\ incl js library.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "edge_cover",
+   "section": "Finite/Old",
+   "line": 107,
+   "statement": "Definition edge_cover (js:list Test):= forall E,minbad E->oldmono E->exists j,In j js /\\ splits j E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "test_price",
+   "section": "Finite/Old",
+   "line": 109,
+   "statement": "Definition test_price (K:HC.Cost)(price:Test->HC.C K)(js:list Test):= HC.sum K (map price js).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T14_weighted_budget",
+   "section": "Finite/Old",
+   "line": 111,
+   "statement": "Theorem T14_weighted_budget (finite:FiniteProfile) (eqResult:forall j (x y:Result j),{x=y}+{x<>y}) (K:HC.Cost)(price:Test->HC.C K) library b: (exists js,library_selection library js /\\ test_good js /\\ HC.cl K (test_price K price js) b) <-> (exists js,library_selection library js /\\ edge_cover js /\\ HC.cl K (test_price K price js) b).",
+   "admitted": "Admitted",
+   "ids": [
+    "T14"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T14_weighted_minimum",
+   "section": "Finite/Old",
+   "line": 120,
+   "statement": "Theorem T14_weighted_minimum (finite:FiniteProfile) (eqResult:forall j (x y:Result j),{x=y}+{x<>y}) (eqTest:forall x y:Test,{x=y}+{x<>y}) (K:HC.Cost)(order:HC.dec_order K)(price:Test->HC.C K) library: (exists js,library_selection library js /\\ edge_cover js)-> exists js,library_selection library js /\\ test_good js /\\ edge_cover js /\\ (forall ks,library_selection library ks->test_good ks-> HC.cl K (test_price K price js) (test_price K price ks)) /\\ (forall ks,library_selection library ks->edge_cover ks-> HC.cl K (test_price K price js) (test_price K price ks)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T14"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "gprofile",
+   "section": "Finite",
+   "line": 133,
+   "statement": "Definition gprofile w:=map(fun u=>if decG w u then true else false)actions.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "good_count",
+   "section": "Finite",
+   "line": 134,
+   "statement": "Definition good_count w:=length(filter(fun u=>if decG w u then true else false)actions).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "profile_eq_dec",
+   "section": "Finite",
+   "line": 135,
+   "statement": "Definition profile_eq_dec : forall x y:list bool,{x=y}+{x<>y}.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "profile_count",
+   "section": "Finite",
+   "line": 137,
+   "statement": "Definition profile_count u:= length(nodup profile_eq_dec (map gprofile(filter(fun w=>if decG w u then true else false)worlds))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T14_private",
+   "section": "Finite",
+   "line": 140,
+   "statement": "Theorem T14_private (finite:FiniteProfile) E:minbad E->2<=length E-> exists f:W->U, (forall w,In w E->~G w(f w) /\\ forall v,In v E->v<>w->G v(f w)) /\\ (forall w v,In w E->In v E->f w=f v->w=v).",
+   "admitted": "Admitted",
+   "ids": [
+    "T14"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T14_arity",
+   "section": "Finite",
+   "line": 146,
+   "statement": "Theorem T14_arity (finite:FiniteProfile) E:minbad E->length E<=length actions.",
+   "admitted": "Admitted",
+   "ids": [
+    "T14"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T14_strength",
+   "section": "Finite",
+   "line": 148,
+   "statement": "Theorem T14_strength (finite:FiniteProfile) E:minbad E->2<=length E-> (forall w,In w E->length E<=S(good_count w)) /\\ (exists u,length E<=S(profile_count u)) /\\ NoDup(map gprofile E).",
+   "admitted": "Admitted",
+   "ids": [
+    "T14"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T14_sharp",
+   "section": "",
+   "line": 156,
+   "statement": "Theorem T14_sharp m:2<=m-> let B:=seq 0 m in (forall u,In u B->exists w,In w B /\\ w=u) /\\ (forall w,In w B->exists u,In u B /\\ u<>w) /\\ (forall E:list nat,E<>[]->incl E B->~incl B E-> exists u,In u B /\\ forall w,In w E->u<>w) /\\ ~(exists u,In u B /\\ forall w,In w B->u<>w).",
+   "admitted": "Admitted",
+   "ids": [
+    "T14"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T14_countable_failure",
+   "section": "",
+   "line": 164,
+   "statement": "Theorem T14_countable_failure: (forall E:list nat,exists u,forall w,In w E->w<=u) /\\ ~(exists u,forall w:nat,w<=u).",
+   "admitted": "Admitted",
+   "ids": [
+    "T14"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T14_compact",
+   "section": "Compact",
+   "line": 176,
+   "statement": "Theorem T14_compact (inhabitedU:exists u:U,True) (closed_complements:forall w,B w->Open(fun u=>~G w u)) (finite_subcover: forall (I:Type)(P:I->Prop)(O:I->U->Prop), (forall i,P i->Open(O i))-> (forall u,exists i,P i /\\ O i u)-> exists L:list I,(forall i,In i L->P i)/\\ forall u,exists i,In i L /\\ O i u) (classical_local:forall P:Prop,P\\/~P): ~(exists u,forall w,B w->G w u)-> exists L:list W,(forall w,In w L->B w)/\\ ~(exists u,forall w,In w L->G w u).",
+   "admitted": "Admitted",
+   "ids": [
+    "T14"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "indep",
+   "section": "Realize",
+   "line": 195,
+   "statement": "Definition indep D:=incl D B /\\ forall e,In e E->~incl e D.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "maximal",
+   "section": "Realize",
+   "line": 196,
+   "statement": "Definition maximal D:=indep D /\\ forall D',indep D'->incl D D'->incl D' D.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Action",
+   "section": "Realize",
+   "line": 197,
+   "statement": "Definition Action:={D:list W|maximal D}.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "G",
+   "section": "Realize",
+   "line": 198,
+   "statement": "Definition G w(a:Action):=In w(proj1_sig a).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T14_realize",
+   "section": "Realize",
+   "line": 199,
+   "statement": "Theorem T14_realize (eqW:forall x y:W,{x=y}+{x<>y}) (nd:NoDup B) D:NoDup D->incl D B-> (indep D <-> exists a:Action,forall w,In w D->G w a).",
+   "admitted": "Admitted",
+   "ids": [
+    "T14"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T14_realize_edges",
+   "section": "Realize",
+   "line": 205,
+   "statement": "Theorem T14_realize_edges (eqW:forall x y:W,{x=y}+{x<>y}) (nd:NoDup B) (valid_edges:forall e,In e E->NoDup e /\\ incl e B /\\ 2<=length e) (anti:forall e f,In e E->In f E->incl e f->eqset e f) D:NoDup D->D<>[]->incl D B-> ((~indep D /\\ forall F,NoDup F->incl F D->~incl D F->indep F) <->exists e,In e E /\\ eqset D e).",
+   "admitted": "Admitted",
+   "ids": [
+    "T14"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 43,
+  "admitted": 20,
+  "admit": 0
+ }
+}

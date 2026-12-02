@@ -6,10 +6,13 @@ Import VIII_Linear VIII_ChainFactor ListNotations.
 Section Dual.
 Context {K:Field} {X Y:Space K}.
 Variable P:subspace X. Variable Q:subspace Y.
-Hypothesis Pc:closed X P. Hypothesis Qc:closed Y Q.
 Variable g:Hom X Y.
-Hypothesis maps:forall x,P x->Q(app g x).
-Hypothesis fdX:finite_dim X. Hypothesis fdY:finite_dim Y.
+(* PD-FINAL Block B: the section carried Pc/Qc/maps/fdX/fdY dead (no
+   statement mentioned them), so the admitted signatures silently omitted
+   required premises. Minimal threading: Pc (g(P) is then a subspace) and
+   the finite dimensions each direction uses. maps and Qc are NOT needed:
+   separation against R=all Y yields a globally linear functional, which
+   is linear_on Q for every Q; descent extensions are global as well. *)
 (* Local classical profile, not global axiom. Can later eliminate for
    explicit finite bases/decidable coefficient systems. *)
 Definition LocalEM:=forall A:Prop,A\/~A.
@@ -28,17 +31,21 @@ Lemma dual_separation (Z:Space K)(R S:subspace Z) x:
  LocalEM->finite_dim Z->closed Z R->closed Z S->inc S R->R x->~S x->
  exists f,linear_on R f /\ (forall y,S y->f y=f0 K) /\ f x=f1 K.
 Admitted.
-Theorem T20_pull_injective:LocalEM->(pull_inj<->onto_cycles).
+Theorem T20_pull_injective (Pc:closed X P):
+ LocalEM->finite_dim Y->(pull_inj<->onto_cycles).
 Admitted.
-Theorem T20_descent f:LocalEM->linear_on P f->
+Theorem T20_descent f (Pc:closed X P):
+ LocalEM->finite_dim Y->linear_on P f->
  (descends f<->forall x,P x->app g x=v0 Y->f x=f0 K).
 (* Factor on image, extend basis. Total functions outside subspace need
    an explicit extension construction; do not infer function from Prop. *)
 Admitted.
-Theorem T20_all_descend:LocalEM->
+Theorem T20_all_descend (Pc:closed X P):
+ LocalEM->finite_dim X->finite_dim Y->
  ((forall f,linear_on P f->descends f)<->inject_on g P).
 Admitted.
-Theorem T20_dual_iso:LocalEM->
+Theorem T20_dual_iso (Pc:closed X P):
+ LocalEM->finite_dim X->finite_dim Y->
  ((pull_inj /\ forall f,linear_on P f->descends f)<->
  (onto_cycles /\ inject_on g P)).
 Admitted.

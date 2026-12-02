@@ -1,0 +1,283 @@
+{
+ "file": "F2.v.in",
+ "module": "VIII_F2",
+ "sections": [],
+ "binders": [],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "row",
+   "section": "",
+   "line": 7,
+   "statement": "Definition row := list bool.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "valid",
+   "section": "",
+   "line": 8,
+   "statement": "Definition valid n (x:row) := length x=n.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "valid_rows",
+   "section": "",
+   "line": 9,
+   "statement": "Definition valid_rows n (xs:list row) := Forall (valid n) xs.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "zero",
+   "section": "",
+   "line": 10,
+   "statement": "Definition zero n : row := repeat false n.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "xorv",
+   "section": "",
+   "line": 11,
+   "statement": "Definition xorv (x y:row) : row := map(fun p=>xorb(fst p)(snd p))(combine x y).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dot",
+   "section": "",
+   "line": 12,
+   "statement": "Definition dot (x y:row) : bool := fold_right xorb false (map(fun p=>andb(fst p)(snd p))(combine x y)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "row_eq_dec",
+   "section": "",
+   "line": 14,
+   "statement": "Definition row_eq_dec : forall x y:row,{x=y}+{x<>y}.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "contains",
+   "section": "",
+   "line": 17,
+   "statement": "Definition contains (x:row)(xs:list row) : bool := if in_dec row_eq_dec x xs then true else false.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "words",
+   "section": "",
+   "line": 19,
+   "statement": "Fixpoint words n : list row := match n with 0=>[[]] | S k=>map(cons false)(words k)++map(cons true)(words k) end. Fixpoint span_enum n (xs:list row) : list row := match xs with | []=>[zero n] | a::tl=>let S:=span_enum n tl in S++map(xorv a)S end. Definition span n xs x := In x(span_enum n xs). Definition sub n xs ys := forall x,span n xs x -> span n ys x. Definition eqspan n xs ys := sub n xs ys /\\ sub n ys xs. Definition inter n xs ys := filter(fun x=>contains x(span_enum n ys))(span_enum n xs). Fixpoint extend_basis n (xs acc:list row) : list row := match xs with | []=>acc | x::tl=>if contains x(span_enum n acc) then extend_basis n tl acc else extend_basis n tl(acc++[x]) end. Definition basis n xs := extend_basis n xs []. Definition rank n xs := length(basis n xs). Definition independent n xs := forall i x, nth_error xs i=Some x -> ~span n (firstn i xs) x. Definition pi_rank n B T := rank n(B++T)-rank n B. Definition ann n xs := filter(fun x=>forallb(fun a=>negb(dot a x))xs)(words n). Lemma words_exact n x : In x(words n)<->valid n x.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "words_nodup",
+   "section": "",
+   "line": 48,
+   "statement": "Lemma words_nodup n : NoDup(words n).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "words_card",
+   "section": "",
+   "line": 50,
+   "statement": "Lemma words_card n : length(words n)=2^n.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "dot_add_left",
+   "section": "",
+   "line": 52,
+   "statement": "Lemma dot_add_left n a b x : valid n a -> valid n b -> valid n x -> dot(xorv a b)x=xorb(dot a x)(dot b x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "dot_add_right",
+   "section": "",
+   "line": 55,
+   "statement": "Lemma dot_add_right n a b x : valid n a -> valid n b -> valid n x -> dot x(xorv a b)=xorb(dot x a)(dot x b).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "span_closed",
+   "section": "",
+   "line": 58,
+   "statement": "Lemma span_closed n xs : valid_rows n xs -> valid_rows n(span_enum n xs) /\\ span n xs(zero n) /\\ (forall a b,span n xs a -> span n xs b -> span n xs(xorv a b)).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "span_in",
+   "section": "",
+   "line": 63,
+   "statement": "Lemma span_in n xs x : valid_rows n xs -> In x xs -> span n xs x.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "span_ext",
+   "section": "",
+   "line": 65,
+   "statement": "Lemma span_ext n xs ys : valid_rows n xs -> valid_rows n ys -> (forall x,In x xs -> span n ys x) -> sub n xs ys.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "span_inter",
+   "section": "",
+   "line": 68,
+   "statement": "Lemma span_inter n xs ys x : valid_rows n xs -> valid_rows n ys -> span n (inter n xs ys)x <-> span n xs x /\\ span n ys x.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "basis_spec",
+   "section": "",
+   "line": 71,
+   "statement": "Lemma basis_spec n xs : valid_rows n xs -> valid_rows n(basis n xs) /\\ independent n(basis n xs) /\\ eqspan n xs(basis n xs).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "rank_independent",
+   "section": "",
+   "line": 75,
+   "statement": "Lemma rank_independent n xs : valid_rows n xs -> independent n xs -> rank n xs=length xs.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "rank_le_len",
+   "section": "",
+   "line": 78,
+   "statement": "Lemma rank_le_len n xs : valid_rows n xs -> rank n xs<=length xs.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "rank_mono",
+   "section": "",
+   "line": 80,
+   "statement": "Lemma rank_mono n xs ys : valid_rows n xs -> valid_rows n ys -> sub n xs ys -> rank n xs<=rank n ys.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "same_rank_sub",
+   "section": "",
+   "line": 83,
+   "statement": "Lemma same_rank_sub n xs ys : valid_rows n xs -> valid_rows n ys -> sub n xs ys -> rank n xs=rank n ys -> eqspan n xs ys.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "rank_sum_inter",
+   "section": "",
+   "line": 86,
+   "statement": "Lemma rank_sum_inter n xs ys : valid_rows n xs -> valid_rows n ys -> rank n(xs++ys)+rank n(inter n xs ys)=rank n xs+rank n ys.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "ann_spec",
+   "section": "",
+   "line": 89,
+   "statement": "Lemma ann_spec n xs x : valid_rows n xs -> span n(ann n xs)x <-> valid n x /\\ forall a,span n xs a -> dot a x=false.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "ann_rank",
+   "section": "",
+   "line": 92,
+   "statement": "Lemma ann_rank n xs : valid_rows n xs -> rank n(ann n xs)+rank n xs=n.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "ann_involution",
+   "section": "",
+   "line": 94,
+   "statement": "Lemma ann_involution n xs : valid_rows n xs -> eqspan n(ann n(ann n xs))xs.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "separation",
+   "section": "",
+   "line": 97,
+   "statement": "Lemma separation n xs a : valid_rows n xs -> valid n a -> ~span n xs a -> exists v,valid n v /\\ (forall q,In q xs -> dot q v=false) /\\ dot a v=true.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "relative_basis",
+   "section": "",
+   "line": 102,
+   "statement": "Lemma relative_basis n Q A W : valid_rows n Q -> valid_rows n A -> valid_rows n W -> sub n W(Q++A) -> exists L:list row,valid_rows n L /\\ (forall a,In a L -> span n A a /\\ span n(Q++W)a) /\\ eqspan n(Q++L)(Q++W) /\\ length L=rank n(Q++W)-rank n Q.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "two_stage_lower",
+   "section": "",
+   "line": 111,
+   "statement": "Lemma two_stage_lower n A B W T S : valid_rows n A -> valid_rows n B -> valid_rows n W -> valid_rows n T -> valid_rows n S -> sub n W A -> sub n W T -> sub n T(A++B) -> sub n S A -> sub n W S -> sub n T(S++B) -> rank n S>=rank n W+(pi_rank n B T-pi_rank n B W) /\\ rank n(S++T)>=rank n T+(pi_rank n B T-pi_rank n B(inter n T A)).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "two_stage_construct",
+   "section": "",
+   "line": 119,
+   "statement": "Lemma two_stage_construct n A B W T : valid_rows n A -> valid_rows n B -> valid_rows n W -> valid_rows n T -> sub n W A -> sub n W T -> sub n T(A++B) -> exists L R:list row, valid_rows n L /\\ valid_rows n R /\\ (forall a,In a L -> span n A a) /\\ (forall b,In b R -> span n B b) /\\ independent n L /\\ independent n(L++R) /\\ sub n W L /\\ sub n T(L++R) /\\ length L=rank n W+(pi_rank n B T-pi_rank n B W) /\\ length(L++R)=rank n T+(pi_rank n B T-pi_rank n B(inter n T A)).",
+   "admitted": "Admitted",
+   "ids": []
+  }
+ ],
+ "counts": {
+  "declarations": 30,
+  "admitted": 23,
+  "admit": 0
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "file": "Linear.v.in",
+ "module": "VIII_Linear",
+ "sections": [],
+ "binders": [],
+ "declarations": [
+  {
+   "kind": "Record",
+   "name": "Field",
+   "section": "",
+   "line": 7,
+   "statement": "Record Field := { F : Type; f0 : F; f1:F; fadd:F->F->F; fneg:F->F; fmul:F->F->F; finv:F->F; f01 : f0<>f1; fa0 : forall a,fadd f0 a=a; fac : forall a b,fadd a b=fadd b a; faa : forall a b c,fadd(fadd a b)c=fadd a(fadd b c); fan : forall a,fadd(fneg a)a=f0; fm1 : forall a,fmul f1 a=a; fmc : forall a b,fmul a b=fmul b a; fma : forall a b c,fmul(fmul a b)c=fmul a(fmul b c); fdist : forall a b c,fmul a(fadd b c)=fadd(fmul a b)(fmul a c); fmi : forall a,a<>f0 -> fmul(finv a)a=f1 }. Record Space (K:Field) := { V : Type; v0:V; va:V->V->V; vn:V->V; sm:F K->V->V; va0:forall x,va v0 x=x; vac:forall x y,va x y=va y x; vaa:forall x y z,va(va x y)z=va x(va y z); van:forall x,va(vn x)x=v0; sm1:forall x,sm(f1 K)x=x; sma:forall a b x,sm(fmul K a b)x=sm a(sm b x); smd:forall a b x,sm(fadd K a b)x=va(sm a x)(sm b x); smv:forall a x y,sm a(va x y)=va(sm a x)(sm a y) }. Arguments V {K} _. Arguments v0 {K} _. Arguments va {K} _ _ _. Arguments vn {K} _ _. Arguments sm {K} _ _ _. Definition subspace {K}(X:Space K) := V X->Prop. Definition all {K}(X:Space K) : subspace X := fun _=>True. Definition only0 {K}(X:Space K) : subspace X := fun x=>x=v0 X. Definition inc {K X}(P Q:@subspace K X) := forall x,P x->Q x. Definition eqsub {K X}(P Q:@subspace K X) := forall x,P x<->Q x. Definition meet {K X}(P Q:@subspace K X) : subspace X := fun x=>P x/\\Q x. Definition plus_sub {K X}(P Q:@subspace K X) : subspace X := fun x=>exists a b,P a /\\ Q b /\\ x=va X a b. Definition minus {K}(X:Space K) a b := va X a(vn X b). Record closed {K}(X:Space K)(P:subspace X) : Prop := { zero_in:P(v0 X); plus_in:forall a b,P a->P b->P(va X a b); scale_in:forall c a,P a->P(sm X c a) }. Record Hom {K}(X Y:Space K) := { app:V X->V Y; app_zero:app(v0 X)=v0 Y; app_add:forall a b,app(va X a b)=va Y(app a)(app b); app_scale:forall c a,app(sm X c a)=sm Y c(app a) }. Arguments app {K X Y} _ _. Definition ker {K X Y}(h:@Hom K X Y) : subspace X := fun x=>app h x=v0 Y. Definition image {K X Y}(h:@Hom K X Y)(P:subspace X) : subspace Y := fun y=>exists x,P x /\\ app h x=y. Definition onto {K X Y}(h:@Hom K X Y) := forall y,exists x,app h x=y. Definition inject_on {K X Y}(h:@Hom K X Y)(P:subspace X) := forall a b,P a->P b->app h a=app h b->a=b. Definition comp {K X Y Z}(g:@Hom K Y Z)(f:@Hom K X Y) : Hom X Z. (* compose maps, use app_zero/add/scale. *) Admitted.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "span",
+   "section": "",
+   "line": 68,
+   "statement": "Inductive span {K}(X:Space K)(L:list(V X)) : V X->Prop := | span_zero:span X L(v0 X) | span_gen:forall x,In x L->span X L x | span_add:forall x y,span X L x->span X L y->span X L(va X x y) | span_scale:forall c x,span X L x->span X L(sm X c x). Fixpoint linear_comb {K}(X:Space K)(xs:list(F K*V X)) : V X := match xs with []=>v0 X | (c,x)::tl=>va X(sm X c x)(linear_comb X tl) end. Definition independent {K}(X:Space K)(L:list(V X)) := forall cs:list(F K),length cs=length L -> linear_comb X(combine cs L)=v0 X -> Forall(fun c=>c=f0 K)cs. Definition is_basis {K}(X:Space K)(P:subspace X)(L:list(V X)) := Forall P L /\\ independent X L /\\ eqsub (span X L) P. Definition has_dim {K}(X:Space K)(P:subspace X)n := exists L,is_basis X P L /\\ length L=n. Definition finite_dim {K}(X:Space K) := exists n,has_dim X(all X)n. (* Quotient P/Q, Q⊆P, no primitive quotient type or choice axiom. Definition quot_basis {K}(X:Space K)(P Q:subspace X)(L:list(V X)) := Forall P L /\\ (forall cs:list(F K),length cs=length L -> Q(linear_comb X(combine cs L)) -> Forall(fun c=>c=f0 K)cs) /\\ eqsub(plus_sub Q(span X L))P. Definition quot_dim {K}(X:Space K)(P Q:subspace X)n := exists L,quot_basis X P Q L /\\ length L=n. Lemma span_closed K (X:Space K)L:closed X(span X L).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "span_minimal",
+   "section": "",
+   "line": 94,
+   "statement": "Lemma span_minimal K (X:Space K)P L:closed X P -> Forall P L -> inc(span X L)P.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "span_comb",
+   "section": "",
+   "line": 96,
+   "statement": "Lemma span_comb K(X:Space K)L x: span X L x <-> exists cs:list(F K),length cs=length L /\\ x=linear_comb X(combine cs L).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "hom_neg",
+   "section": "",
+   "line": 100,
+   "statement": "Lemma hom_neg K(X Y:Space K)(h:Hom X Y)x:app h(vn X x)=vn Y(app h x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "closed_ker",
+   "section": "",
+   "line": 102,
+   "statement": "Lemma closed_ker K(X Y:Space K)(h:Hom X Y):closed X(ker h).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "closed_image",
+   "section": "",
+   "line": 104,
+   "statement": "Lemma closed_image K(X Y:Space K)(h:Hom X Y)P:closed X P->closed Y(image h P).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "basis_exchange",
+   "section": "",
+   "line": 106,
+   "statement": "Lemma basis_exchange K(X:Space K)P L M: is_basis X P L -> Forall P M -> independent X M -> length M<=length L.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "dim_unique",
+   "section": "",
+   "line": 111,
+   "statement": "Lemma dim_unique K(X:Space K)P n m:has_dim X P n->has_dim X P m->n=m.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "extend_sub_basis",
+   "section": "",
+   "line": 113,
+   "statement": "Lemma extend_sub_basis K(X:Space K)P Q L: (forall A:Prop,A\\/~A) -> finite_dim X -> closed X P -> closed X Q -> inc P Q -> is_basis X P L -> exists M,is_basis X Q(L++M).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "sub_dim_exists",
+   "section": "",
+   "line": 122,
+   "statement": "Lemma sub_dim_exists K(X:Space K)P: (forall A:Prop,A\\/~A) -> finite_dim X -> closed X P -> exists n,has_dim X P n.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "rank_nullity",
+   "section": "",
+   "line": 129,
+   "statement": "Lemma rank_nullity K(X Y:Space K)(h:Hom X Y)P p a b: closed X P -> has_dim X P p -> has_dim X(meet P(ker h))a -> has_dim Y(image h P)b -> p=a+b.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "quotient_dimension",
+   "section": "",
+   "line": 133,
+   "statement": "Lemma quotient_dimension K(X:Space K)P Q p q t: closed X P -> closed X Q -> inc Q P -> has_dim X P p -> has_dim X Q q -> quot_dim X P Q t -> p=q+t.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "injective_kernel",
+   "section": "",
+   "line": 137,
+   "statement": "Lemma injective_kernel K(X Y:Space K)(h:Hom X Y)P: closed X P -> (inject_on h P <-> eqsub(meet P(ker h))(only0 X)).",
+   "admitted": "Admitted",
+   "ids": []
+  }
+ ],
+ "counts": {
+  "declarations": 14,
+  "admitted": 14,
+  "admit": 0
+ }
+}

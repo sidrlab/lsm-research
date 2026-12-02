@@ -1,0 +1,149 @@
+{
+ "file": "C28Semantic.v.in",
+ "module": "VIII_C28Semantic",
+ "sections": [],
+ "binders": [],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "access",
+   "section": "",
+   "line": 10,
+   "statement": "Definition access (h w:O.Node):Prop:=exists tail,h=w++tail.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "ans",
+   "section": "",
+   "line": 11,
+   "statement": "Definition ans mode (w:O.Node)(theta:O.Theta):bool:=O.signal mode theta w.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "target",
+   "section": "",
+   "line": 12,
+   "statement": "Definition target (h:O.Node)(theta:O.Theta):bool:=theta h.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "valid",
+   "section": "",
+   "line": 13,
+   "statement": "Definition valid (p:O.Profile)(theta:O.Theta):Prop:=O.valid_theta p theta.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "semantic_success",
+   "section": "",
+   "line": 14,
+   "statement": "Definition semantic_success p mode := @R.succeeds O.Theta O.Node (valid p)(ans mode)access target.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "semantic_guarantee",
+   "section": "",
+   "line": 16,
+   "statement": "Definition semantic_guarantee p mode := @R.guaranteed O.Theta O.Node (valid p)(ans mode)access target.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_semantic_lower",
+   "section": "",
+   "line": 18,
+   "statement": "Theorem C28_semantic_lower k P theta f : semantic_success O.Independent O.Live k P theta f -> k<=length(R.readings f).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_semantic_ablation",
+   "section": "",
+   "line": 28,
+   "statement": "Theorem C28_semantic_ablation : ~exists P,semantic_guarantee O.Independent O.CutAfterFirst 2 P.",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "language",
+   "section": "",
+   "line": 34,
+   "statement": "Definition language (theta:O.Theta) (k:nat) : Obs O.Eval := fun x i=>nth i(map x(O.visited theta k))false.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "word_stream",
+   "section": "",
+   "line": 36,
+   "statement": "Definition word_stream(w:list bool):stream:=fun i=>nth i w false.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "C28_realized_finite",
+   "section": "",
+   "line": 37,
+   "statement": "Lemma C28_realized_finite theta k : exists xs:list stream,forall x:O.Eval, exists u,In u xs /\\ eqs u(language theta k x).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Lemma",
+   "name": "C28_kernel_refines",
+   "section": "",
+   "line": 42,
+   "statement": "Lemma C28_kernel_refines theta k : forall x y:O.Eval,eqs(language theta(S k)x)(language theta(S k)y)-> eqs(language theta k x)(language theta k y).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "new_question",
+   "section": "",
+   "line": 46,
+   "statement": "Definition new_question theta k (x:O.Eval):Prop:=x(O.visit theta k)=true.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_profile_growth",
+   "section": "",
+   "line": 47,
+   "statement": "Theorem C28_profile_growth (classical:DecProp) theta k : forall l:VIII_Choice.Level, (forall P:Pred O.Eval,VIII_Choice.know l(language theta k)P-> VIII_Choice.know l(language theta(S k))P) /\\ VIII_Choice.know l(language theta(S k))(new_question theta k) /\\ ~VIII_Choice.know l(language theta k)(new_question theta k).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 14,
+  "admitted": 5,
+  "admit": 0
+ }
+}

@@ -4,12 +4,16 @@ Require Import Linear Cost.
 Import ListNotations VIII_Linear VIII_Cost.
 Section Packet.
 Context {K:Field}{X Y Z:Space K}{E:Type}.
-Hypothesis fX:finite_dim X. Hypothesis fY:finite_dim Y. Hypothesis fZ:finite_dim Z.
 Variable d:Hom X Y. Variable Vmap:Hom Y Z.
 Variable available:list E.
-Hypothesis available_nd:NoDup available.
 Variable col:E->V X.
-Hypothesis aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z.
+(* PD-FINAL Block B: fX/fY/fZ deleted (packet_defect receives has_dim
+   witnesses explicitly; T38_packet_basis needs no finite_dim because the
+   spanning list C S = B forces finiteness). available_nd deleted: NoDup
+   of the greedy accumulator follows from independence (duplicates are
+   dependent). aligned is threaded into packet_defect and T38_packet_exists
+   (direction =>), whose truth needs it: without it C S need not lie in B;
+   T38_packet_optimum derives it from eqsub(C available)B. *)
 Definition A S:=span X(map col S).
 Definition B:=meet(image d(all X))(ker Vmap).
 Definition C S:=span Y(map(fun e=>app d(col e))S).
@@ -17,12 +21,12 @@ Definition allowed S:=NoDup S /\ forall e,In e S->In e available.
 Definition exact_packet S:=eqsub(meet(A S)(ker d))(only0 X) /\ eqsub(C S)B.
 Lemma packet_image S:eqsub(image d(A S))(C S).
 Admitted.
-Lemma packet_defect S h l b lost:
+Lemma packet_defect (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z) S h l b lost:
  allowed S->has_dim X(A S)h->has_dim Y(C S)l->has_dim Y B b->
  has_dim X(meet(A S)(ker d))lost->lost=h-l /\
  (exact_packet S<->h=l /\ l=b).
 Admitted.
-Theorem T38_packet_exists:
+Theorem T38_packet_exists (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z):
  (exists S,allowed S /\ exact_packet S)<->eqsub(C available)B.
 Admitted.
 Theorem T38_packet_basis S:allowed S->exact_packet S->
@@ -39,6 +43,8 @@ Fixpoint greedy S acc:=match S with []=>acc|e::tl=>
 Definition ascending S:=forall i j e f,i<j->nth_error S i=Some e->
  nth_error S j=Some f->cl money(weight e)(weight f).
 Theorem T38_packet_optimum:
+ (* aligned is derivable here: eqsub(C available)B puts every available
+    image in B, hence in ker Vmap. *)
  ascending available->eqsub(C available)B->
  allowed(greedy available[]) /\ exact_packet(greedy available[]) /\
  forall S,allowed S->exact_packet S->cl money(price(greedy available[]))(price S).

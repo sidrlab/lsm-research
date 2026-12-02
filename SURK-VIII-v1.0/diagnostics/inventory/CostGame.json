@@ -1,0 +1,598 @@
+{
+ "file": "CostGame.v.in",
+ "module": "VIII_CostGame",
+ "sections": [
+  {
+   "name": "Model",
+   "line": 8
+  }
+ ],
+ "binders": [
+  {
+   "section": "Model",
+   "line": 9,
+   "text": "Context (K:Cost) (D:dec_order K) {Public World Act Obs:Type}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 10,
+   "text": "Variable eqZ : forall x y:Obs,{x=y}+{x<>y}.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 16,
+   "text": "Variable out : Public->World->C K->Act->list(Obs*(World*C K)). (* out is the entire exact finite outcome relation; no probability.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 20,
+   "text": "Variable nxt : Public->Act->Obs->Public.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 21,
+   "text": "Variable Accept : Public->Info->Act->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 30,
+   "text": "Variable dec_goal : forall s I,{Goal s I}+{~Goal s I}.",
+   "kind": "Variable",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "Info",
+   "section": "Model",
+   "line": 12,
+   "statement": "Definition Info := list(World*C K).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "same_info",
+   "section": "Model",
+   "line": 13,
+   "statement": "Definition same_info (I J:Info) := forall x,In x I <-> In x J.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "ActionComplete",
+   "section": "Model",
+   "line": 15,
+   "statement": "Definition ActionComplete := forall a,In a actions.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "SetExtensional",
+   "section": "Model",
+   "line": 23,
+   "statement": "Definition SetExtensional := (forall s I J a,same_info I J -> (Accept s I a <-> Accept s J a)) /\\ (forall s I J,same_info I J -> (Goal s I <-> Goal s J)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "admissible",
+   "section": "Model",
+   "line": 27,
+   "statement": "Definition admissible s (I:Info) a := Accept s I a /\\ I<>[] /\\ forall w d,In(w,d)I -> out s w d a<>[].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "update",
+   "section": "Model",
+   "line": 32,
+   "statement": "Definition update (s:Public) (I:Info) a z : Info := flat_map (fun wd=> map (fun q=>(fst(snd q),ca K (snd wd) (snd(snd q)))) (filter (fun q=>if eqZ (fst q) z then true else false) (out s (fst wd) (snd wd) a))) I.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "observations",
+   "section": "Model",
+   "line": 37,
+   "statement": "Definition observations s (I:Info) a := flat_map (fun wd=>map fst(out s (fst wd)(snd wd)a)) I.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "valid_actions",
+   "section": "Model",
+   "line": 39,
+   "statement": "Definition valid_actions s I := filter (fun a=>if dec_adm s I a then true else false) actions.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "update_spec",
+   "section": "Model",
+   "line": 41,
+   "statement": "Lemma update_spec s I a z w' d' : In(w',d')(update s I a z) <-> exists w d c,In(w,d)I /\\ In(z,(w',c))(out s w d a) /\\ d'=ca K d c.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "obs_exact",
+   "section": "Model",
+   "line": 45,
+   "statement": "Lemma obs_exact s I a z : In z (observations s I a) <-> update s I a z<>[].",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "admissible_branches",
+   "section": "Model",
+   "line": 47,
+   "statement": "Lemma admissible_branches s I a : admissible s I a -> observations s I a<>[].",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Hist",
+   "section": "Model",
+   "line": 49,
+   "statement": "Definition Hist := list(Act*Obs).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "info_after",
+   "section": "Model",
+   "line": 50,
+   "statement": "Fixpoint info_after s I (h:Hist) : Public*Info := match h with | []=>(s,I) | (a,z)::tl=>info_after (nxt s a z) (update s I a z) tl end. Inductive realizes : Public->(World*C K)->Hist->World*C K->Prop := | realize_nil : forall s wd,realizes s wd [] wd | realize_cons : forall s w d a z v c tl last, In(z,(v,c))(out s w d a) -> realizes (nxt s a z) (v,ca K d c) tl last -> realizes s (w,d) ((a,z)::tl) last. (* T39-A. Same world trajectory carries cumulative cost. *) Theorem T39_history s I h wd : In wd (snd(info_after s I h)) <-> exists start,In start I /\\ realizes s start h wd.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "terminal",
+   "section": "Model",
+   "line": 66,
+   "statement": "Definition terminal (s:Public) (I:Info) := ca K reserve (maximum K D (map snd I)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "J",
+   "section": "Model",
+   "line": 67,
+   "statement": "Fixpoint J (n:nat) s I : ECost K := if dec_goal s I then Some(terminal s I) else match n with | 0=>None | S k=>emin_list K D (map (fun a=>emax_list K D (map (fun z=>J k (nxt s a z) (update s I a z)) (observations s I a))) (valid_actions s I)) end. (* Plans inspect only public observation; action includes concrete cert code. Inductive Plan : Type := | Stop : Plan | Do : Act->(Obs->Plan)->Plan. Fixpoint bounded (n:nat) (p:Plan) s I b {struct n} : Prop := match p with | Stop=>Goal s I /\\ cl K (terminal s I) b | Do a cont=>~Goal s I /\\ admissible s I a /\\ match n with | 0=>False | S k=>forall z,In z (observations s I a) -> bounded k (cont z) (nxt s a z) (update s I a z) b end end. Fixpoint terminal_costs (n:nat) (p:Plan) s I {struct n} : list(C K) := match p with | Stop=>map(fun wd=>ca K reserve(snd wd))I | Do a cont=>match n with | 0=>[] | S k=>flat_map (fun z=>terminal_costs k (cont z) (nxt s a z) (update s I a z)) (observations s I a) end end. (* Finite choice helper: from witnesses in Prop to an Obs-indexed Lemma choose_branches (zs:list Obs) (P:Obs->Plan->Prop) : (forall z,In z zs -> exists p,P z p) -> exists f:Obs->Plan,forall z,In z zs -> P z(f z).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_exact",
+   "section": "Model",
+   "line": 107,
+   "statement": "Theorem T39_exact n s I b : ActionComplete -> I<>[] -> (ele K (J n s I)(Some b) <-> exists p,bounded n p s I b).",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
+   "kind": "Lemma",
+   "name": "bounded_terminal",
+   "section": "Model",
+   "line": 112,
+   "statement": "Lemma bounded_terminal n p s I b : I<>[] -> bounded n p s I b -> terminal_costs n p s I<>[] /\\ forall c,In c (terminal_costs n p s I) -> cl K c b.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "bounded_tight",
+   "section": "Model",
+   "line": 116,
+   "statement": "Lemma bounded_tight n p s I b : I<>[] -> bounded n p s I b -> bounded n p s I (maximum K D (terminal_costs n p s I)).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_attains",
+   "section": "Model",
+   "line": 119,
+   "statement": "Theorem T39_attains n s I b : ActionComplete -> I<>[] -> J n s I=Some b -> exists p,bounded n p s I b /\\ In b (terminal_costs n p s I) /\\ forall b', (exists p',bounded n p' s I b') -> cl K b b'.",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_infinity",
+   "section": "Model",
+   "line": 123,
+   "statement": "Theorem T39_infinity n s I : ActionComplete -> I<>[] -> J n s I=None <-> ~exists b p,bounded n p s I b.",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_prefix_budget",
+   "section": "Model",
+   "line": 129,
+   "statement": "Theorem T39_prefix_budget n p s I b : I<>[] -> bounded n p s I b -> forall w d,In(w,d)I -> cl K (ca K reserve d) b.",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "optmax",
+   "section": "Model",
+   "line": 137,
+   "statement": "Definition optmax (x y:option(C K)) := match x,y with | None,_=>y | _,None=>x | Some a,Some b=>Some(max2 K D a b) end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "omax",
+   "section": "Model",
+   "line": 141,
+   "statement": "Definition omax (xs:list(C K)) := fold_right optmax None (map (@Some (C K)) xs).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "ell",
+   "section": "Model",
+   "line": 143,
+   "statement": "Definition ell (I:Info) w := omax(map snd(filter(fun wd=>if eqW (fst wd) w then true else false)I)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "ell_eq",
+   "section": "Model",
+   "line": 145,
+   "statement": "Definition ell_eq I J := forall w,ell I w=ell J w.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "ell_attained",
+   "section": "Model",
+   "line": 146,
+   "statement": "Lemma ell_attained I w d : ell I w=Some d <-> In(w,d)I /\\ forall d',In(w,d')I -> cl K d' d.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "ell_absent",
+   "section": "Model",
+   "line": 149,
+   "statement": "Lemma ell_absent I w : ell I w=None <-> forall d,~In(w,d)I.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "ell_support",
+   "section": "Model",
+   "line": 151,
+   "statement": "Lemma ell_support I J : ell_eq I J -> forall w,(exists d,In(w,d)I) <-> exists d,In(w,d)J.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "ell_upper",
+   "section": "Model",
+   "line": 154,
+   "statement": "Lemma ell_upper I J (bound:World->C K) : ell_eq I J -> ((forall w d,In(w,d)I -> cl K d(bound w)) <-> (forall w d,In(w,d)J -> cl K d(bound w))).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "ell_terminal",
+   "section": "Model",
+   "line": 158,
+   "statement": "Lemma ell_terminal s I J : ell_eq I J -> terminal s I=terminal s J.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "CostIndependent",
+   "section": "Model",
+   "line": 164,
+   "statement": "Definition CostIndependent := forall s w d a,out s w d a=out0 s w a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "CompressionOK",
+   "section": "Model",
+   "line": 165,
+   "statement": "Definition CompressionOK := CostIndependent /\\ (forall s I J a,ell_eq I J -> (admissible s I a <-> admissible s J a)) /\\ (forall s I J,ell_eq I J -> (Goal s I <-> Goal s J)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "maxplus_candidates",
+   "section": "Model",
+   "line": 169,
+   "statement": "Definition maxplus_candidates s I a z w' : list(C K) := flat_map (fun w=> match ell I w with | None=>[] | Some d=> map(fun q=>ca K d(snd(snd q))) (filter(fun q=>if eqZ(fst q)z then if eqW(fst(snd q))w' then true else false else false) (out0 s w a)) end) (map fst I).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_maxplus",
+   "section": "Model",
+   "line": 178,
+   "statement": "Theorem T39_maxplus s I a z w' : CostIndependent -> ell(update s I a z)w'=omax(maxplus_candidates s I a z w').",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_ell_step",
+   "section": "Model",
+   "line": 181,
+   "statement": "Theorem T39_ell_step s I I' a z : CostIndependent -> ell_eq I I' -> ell_eq(update s I a z)(update s I' a z).",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_ell_value",
+   "section": "Model",
+   "line": 184,
+   "statement": "Theorem T39_ell_value n s I I' : CompressionOK -> I<>[] -> I'<>[] -> ell_eq I I' -> J n s I=J n s I'.",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "Policy",
+   "section": "Model",
+   "line": 198,
+   "statement": "Definition Policy := Hist->option Act.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "public_at",
+   "section": "Model",
+   "line": 199,
+   "statement": "Definition public_at s I h := fst(info_after s I h).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "info_at",
+   "section": "Model",
+   "line": 200,
+   "statement": "Definition info_at s I h := snd(info_after s I h).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "reachable",
+   "section": "Model",
+   "line": 201,
+   "statement": "Inductive reachable (s:Public)(I:Info)(p:Policy) : Hist->Prop := | reach_empty : I<>[] -> reachable s I p [] | reach_append : forall h a z, reachable s I p h -> ~Goal(public_at s I h)(info_at s I h) -> p h=Some a -> admissible(public_at s I h)(info_at s I h)a -> In z(observations(public_at s I h)(info_at s I h)a) -> reachable s I p(h++[(a,z)]). Definition wins_history n s I (p:Policy) b := I<>[] /\\ forall h,reachable s I p h -> length h<=n /\\ (if dec_goal(public_at s I h)(info_at s I h) then p h=None /\\ cl K(terminal(public_at s I h)(info_at s I h))b else length h<n /\\ exists a,p h=Some a /\\ admissible(public_at s I h)(info_at s I h)a). Fixpoint plan_at (p:Plan)(h:Hist) : Plan := match h with | []=>p | (_,z)::tl=>match p with Stop=>Stop|Do a cont=>plan_at(cont z)tl end end. Definition plan_policy p : Policy := fun h=>match plan_at p h with Stop=>None|Do a _=>Some a end. Lemma info_append s I h a z : info_after s I(h++[(a,z)])= (nxt(public_at s I h)a z, update(public_at s I h)(info_at s I h)a z).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "reachable_nonempty",
+   "section": "Model",
+   "line": 230,
+   "statement": "Lemma reachable_nonempty s I p h : reachable s I p h -> info_at s I h<>[].",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "reached_path_exact",
+   "section": "Model",
+   "line": 233,
+   "statement": "Lemma reached_path_exact s I p h wd : reachable s I p h -> (In wd(info_at s I h)<-> exists start,In start I /\\ realizes s start h wd).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "plan_to_policy",
+   "section": "Model",
+   "line": 238,
+   "statement": "Lemma plan_to_policy n s I p b : I<>[] -> bounded n p s I b -> wins_history n s I(plan_policy p)b.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "policy_to_plan",
+   "section": "Model",
+   "line": 241,
+   "statement": "Lemma policy_to_plan n s I p b : wins_history n s I p b -> exists t,bounded n t s I b.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_history_optimum",
+   "section": "Model",
+   "line": 247,
+   "statement": "Theorem T39_history_optimum n s I b : ActionComplete -> I<>[] -> (ele K(J n s I)(Some b)<->exists p,wins_history n s I p b).",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
+   "kind": "Lemma",
+   "name": "reached_can_finish",
+   "section": "Model",
+   "line": 251,
+   "statement": "Lemma reached_can_finish n s I p b h : wins_history n s I p b -> reachable s I p h -> forall wd,In wd(info_at s I h) -> exists tail last, reachable s I p(h++tail) /\\ Goal(public_at s I(h++tail))(info_at s I(h++tail)) /\\ realizes(public_at s I h)wd tail last.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_all_prefix_budget",
+   "section": "Model",
+   "line": 261,
+   "statement": "Theorem T39_all_prefix_budget n s I p b h wd : wins_history n s I p b -> reachable s I p h -> In wd(info_at s I h) -> cl K(ca K reserve(snd wd))b.",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_initial_threshold",
+   "section": "Model",
+   "line": 265,
+   "statement": "Theorem T39_initial_threshold n s I b : ActionComplete -> I<>[] -> (forall w d,In(w,d)I->d=cz K) -> (ele K(J n s I)(Some b)<-> exists p,wins_history n s I p b /\\ forall h wd,reachable s I p h -> In wd(info_at s I h) -> cl K(ca K reserve(snd wd))b).",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
+   "kind": "Lemma",
+   "name": "value_ext",
+   "section": "Model",
+   "line": 274,
+   "statement": "Lemma value_ext n s I I' : SetExtensional -> same_info I I' -> J n s I=J n s I'.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "CostsObserved",
+   "section": "Model",
+   "line": 281,
+   "statement": "Definition CostsObserved := forall s w d a z v c,In(z,(v,c))(out s w d a)-> c=observed_cost s a z.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "uniform",
+   "section": "Model",
+   "line": 284,
+   "statement": "Definition uniform (I:Info) (d:C K) := forall w e,In(w,e)I->e=d.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "add_extended",
+   "section": "Model",
+   "line": 285,
+   "statement": "Definition add_extended c (v:ECost K) := match v with None=>None|Some x=>Some(ca K c x) end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "residual",
+   "section": "Model",
+   "line": 287,
+   "statement": "Fixpoint residual (n:nat)s I : ECost K := if dec_goal s I then Some reserve else match n with 0=>None | S k=> emin_list K D(map(fun a=>emax_list K D (map(fun z=>add_extended(observed_cost s a z) (residual k(nxt s a z)(update s I a z))) (observations s I a)))(valid_actions s I)) end. Lemma observed_update s I a z d : CostsObserved -> uniform I d -> uniform(update s I a z)(ca K d(observed_cost s a z)).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_observed_residual",
+   "section": "Model",
+   "line": 299,
+   "statement": "Theorem T39_observed_residual n s I d : CostsObserved -> I<>[] -> uniform I d -> J n s I=add_extended d(residual n s I).",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "all_terminate",
+   "section": "Model",
+   "line": 308,
+   "statement": "Definition all_terminate s I p := I<>[] /\\ (forall h,reachable s I p h -> if dec_goal(public_at s I h)(info_at s I h) then p h=None else exists a,p h=Some a /\\ admissible(public_at s I h)(info_at s I h)a) /\\ ~exists stream:nat->Act*Obs, forall n,reachable s I p(map stream(seq 0 n)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "FiniteBranchCompact",
+   "section": "Model",
+   "line": 316,
+   "statement": "Definition FiniteBranchCompact := forall s I p,all_terminate s I p -> exists n,forall h,reachable s I p h -> length h<=n.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T39_unbounded_conditional",
+   "section": "Model",
+   "line": 322,
+   "statement": "Theorem T39_unbounded_conditional s I p b : FiniteBranchCompact -> all_terminate s I p -> (forall h,reachable s I p h -> Goal(public_at s I h)(info_at s I h) -> cl K(terminal(public_at s I h)(info_at s I h))b) -> exists n,wins_history n s I p b.",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 57,
+  "admitted": 32,
+  "admit": 0
+ }
+}

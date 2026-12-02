@@ -1,0 +1,1097 @@
+{
+ "file": "ExactDynamics.v.in",
+ "module": "VIII_FiniteTrace",
+ "sections": [
+  {
+   "name": "Relations",
+   "line": 10
+  },
+  {
+   "name": "Dynamic",
+   "line": 28
+  },
+  {
+   "name": "ValueTransfer",
+   "line": 109
+  },
+  {
+   "name": "Image",
+   "line": 156
+  },
+  {
+   "name": "FiniteImage",
+   "line": 282
+  },
+  {
+   "name": "Identity",
+   "line": 345
+  },
+  {
+   "name": "Traces",
+   "line": 383
+  }
+ ],
+ "binders": [
+  {
+   "section": "Relations",
+   "line": 11,
+   "text": "Context {W Q:Type}(f:W->Q). (* PD-FINAL Block B: surj deleted; T38_relation_unique carries the",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Dynamic",
+   "line": 29,
+   "text": "Context {S T Act Label Meta:Type}(q:S->T). (* PD-FINAL Block B: onto deleted (T38_semantic_factor takes cover and",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Dynamic",
+   "line": 35,
+   "text": "Variable meta:S->Meta.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Dynamic",
+   "line": 36,
+   "text": "Variable enabled:S->Act->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Dynamic",
+   "line": 85,
+   "text": "Variable Hm:Meta->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "ValueTransfer",
+   "line": 110,
+   "text": "Context (K:Cost)(D:dec_order K){S T A Z:Type}(q:S->T).",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "ValueTransfer",
+   "line": 111,
+   "text": "Variable acts:list A. (* PD-FINAL Block B: acts_all deleted; both bell and bell' enumerate the",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "ValueTransfer",
+   "line": 114,
+   "text": "Variable goal:S->bool.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "ValueTransfer",
+   "line": 115,
+   "text": "Variable goal':T->bool.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "ValueTransfer",
+   "line": 116,
+   "text": "Variable term:S->C K.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "ValueTransfer",
+   "line": 117,
+   "text": "Variable term':T->C K.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "ValueTransfer",
+   "line": 118,
+   "text": "Variable enabled:S->A->bool.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "ValueTransfer",
+   "line": 119,
+   "text": "Variable enabled':T->A->bool.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "ValueTransfer",
+   "line": 120,
+   "text": "Variable observations:S->A->list Z.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "ValueTransfer",
+   "line": 121,
+   "text": "Variable observations':T->A->list Z.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "ValueTransfer",
+   "line": 122,
+   "text": "Variable next:S->A->Z->S.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Image",
+   "line": 166,
+   "text": "Variables enabled:W->A->Prop.",
+   "kind": "Variables",
+   "generalized": null
+  },
+  {
+   "section": "Image",
+   "line": 193,
+   "text": "Variable h:W->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Image",
+   "line": 200,
+   "text": "Variable H: (W->Prop)->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Image",
+   "line": 207,
+   "text": "Context {Hist Cert CertQ:Type}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Image",
+   "line": 208,
+   "text": "Variable accept:Hist->(W->Prop)->A->Cert->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Image",
+   "line": 209,
+   "text": "Variable acceptQ:Hist->(Q->Prop)->A->CertQ->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Image",
+   "line": 210,
+   "text": "Variable forward:Hist->A->Cert->CertQ.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "FiniteImage",
+   "line": 283,
+   "text": "Context {W Q A Z:Type}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "FiniteImage",
+   "line": 284,
+   "text": "Variables xs:list W.",
+   "kind": "Variables",
+   "generalized": null
+  },
+  {
+   "section": "FiniteImage",
+   "line": 285,
+   "text": "Variables ys:list Q.",
+   "kind": "Variables",
+   "generalized": null
+  },
+  {
+   "section": "FiniteImage",
+   "line": 286,
+   "text": "Variable eqQ:forall x y:Q,{x=y}+{x<>y}.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "FiniteImage",
+   "line": 301,
+   "text": "Variables enabled:W->A->bool.",
+   "kind": "Variables",
+   "generalized": null
+  },
+  {
+   "section": "Identity",
+   "line": 346,
+   "text": "Context {W:Type}(xs:list W).",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Identity",
+   "line": 347,
+   "text": "Variable eqW:forall x y:W,{x=y}+{x<>y}.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Traces",
+   "line": 384,
+   "text": "Context {W Q A Z:Type}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Traces",
+   "line": 385,
+   "text": "Variables xs:list W.",
+   "kind": "Variables",
+   "generalized": null
+  },
+  {
+   "section": "Traces",
+   "line": 386,
+   "text": "Variables ys:list Q.",
+   "kind": "Variables",
+   "generalized": null
+  },
+  {
+   "section": "Traces",
+   "line": 387,
+   "text": "Variable eqQ:forall x y:Q,{x=y}+{x<>y}.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Traces",
+   "line": 388,
+   "text": "Variable q:W->Q.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Traces",
+   "line": 389,
+   "text": "Variable enabled:W->A->bool.",
+   "kind": "Variable",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "same",
+   "section": "",
+   "line": 9,
+   "statement": "Definition same {A}(P Q:A->Prop):=forall a,P a<->Q a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "saturated",
+   "section": "Relations",
+   "line": 15,
+   "statement": "Definition saturated:=forall xs ys,map f xs=map f ys -> (R xs<->R ys).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_relation",
+   "section": "Relations",
+   "line": 16,
+   "statement": "Theorem T38_relation: saturated <-> exists R':list Q->Prop,forall xs,R xs<->R'(map f xs).",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_relation_unique",
+   "section": "Relations",
+   "line": 21,
+   "statement": "Theorem T38_relation_unique (cover:forall t,exists s,f s=t) R' R'': (forall xs,R xs<->R'(map f xs))-> (forall xs,R xs<->R''(map f xs))-> forall ys:list Q,R' ys<->R'' ys.",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "image_out",
+   "section": "Dynamic",
+   "line": 38,
+   "statement": "Definition image_out s a z t:=exists v,step s a z v /\\ q v=t.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "stable",
+   "section": "Dynamic",
+   "line": 39,
+   "statement": "Definition stable:= forall s u,q s=q u -> meta s=meta u /\\ (forall a,enabled s a<->enabled u a) /\\ (forall a z t,enabled s a->(image_out s a z t<->image_out u a z t)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "enabled_q",
+   "section": "Dynamic",
+   "line": 44,
+   "statement": "Definition enabled_q t a:=exists s,q s=t /\\ enabled s a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "step_q",
+   "section": "Dynamic",
+   "line": 45,
+   "statement": "Definition step_q t a z u:=exists s,q s=t /\\ enabled s a /\\ image_out s a z u.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "meta_graph",
+   "section": "Dynamic",
+   "line": 46,
+   "statement": "Definition meta_graph t m:=exists s,q s=t /\\ meta s=m.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_semantic_factor",
+   "section": "Dynamic",
+   "line": 47,
+   "statement": "Theorem T38_semantic_factor (cover:forall t,exists s,q s=t):stable<-> (forall t,exists! m,meta_graph t m) /\\ (forall s a,enabled s a<->enabled_q(q s)a) /\\ (forall s a z t,enabled s a->(image_out s a z t<->step_q(q s)a z t)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "exact_factor",
+   "section": "Dynamic",
+   "line": 52,
+   "statement": "Definition exact_factor (m':T->Meta)(e':T->Act->Prop)(N':T->Act->Label->T->Prop):= (forall s,m'(q s)=meta s) /\\ (forall s a,enabled s a<->e'(q s)a) /\\ (forall s a z t,enabled s a->(image_out s a z t<->N'(q s)a z t)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_function_factor",
+   "section": "Dynamic",
+   "line": 56,
+   "statement": "Theorem T38_function_factor (sectionq:forall t,{s:S|q s=t}): stable <-> exists m' e' N',exact_factor m' e' N'.",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "Hist",
+   "section": "Dynamic",
+   "line": 61,
+   "statement": "Definition Hist:=list(Act*Label).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "path",
+   "section": "Dynamic",
+   "line": 62,
+   "statement": "Inductive path: S->Hist->S->Prop := | p_nil:forall s,path s [] s | p_cons:forall s a z v h last, enabled s a->step s a z v->path v h last->path s((a,z)::h)last. Inductive path_q:T->Hist->T->Prop := | q_nil:forall t,path_q t [] t | q_cons:forall t a z u h last, enabled_q t a->step_q t a z u->path_q u h last->path_q t((a,z)::h)last. Theorem T38_trace:stable->forall s h t, path_q(q s)h t<->exists v,path s h v /\\ q v=t. (* Crucial direction: each quotient transition lifts FROM THE GIVEN s; Admitted.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Policy",
+   "section": "Dynamic",
+   "line": 75,
+   "statement": "Definition Policy:=Hist->Act.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "follows",
+   "section": "Dynamic",
+   "line": 76,
+   "statement": "Definition follows (p:Policy) (h:Hist) := forall i a z,nth_error h i=Some(a,z)->p(firstn i h)=a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_policy_trace",
+   "section": "Dynamic",
+   "line": 78,
+   "statement": "Theorem T38_policy_trace:stable->forall p s h t, (path_q(q s)h t /\\ follows p h)<-> exists v,path s h v /\\ follows p h /\\ q v=t.",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "next",
+   "section": "Dynamic",
+   "line": 87,
+   "statement": "Definition next s a v:=exists z,step s a z v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "R",
+   "section": "Dynamic",
+   "line": 88,
+   "statement": "Fixpoint R (k:nat)s:Prop:= match k with 0=>Hm(meta s) | Datatypes.S i=>Hm(meta s)/\\exists a,enabled s a /\\ goodm(meta s)a /\\ forall v,next s a v->R i v end. Fixpoint Rq (m':T->Meta)(k:nat)t:Prop:= match k with 0=>Hm(m' t) | Datatypes.S i=>Hm(m' t)/\\exists a,enabled_q t a /\\ goodm(m' t)a /\\ forall u,(exists z,step_q t a z u)->Rq m' i u end. Theorem T38_horizon m' : (forall s a,enabled s a->exists z v,step s a z v)-> stable->(forall s,m'(q s)=meta s)->forall k s,R k s<->Rq m' k(q s).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "bell",
+   "section": "ValueTransfer",
+   "line": 124,
+   "statement": "Fixpoint bell (n:nat)s:ECost K:= if goal s then Some(term s) else match n with 0=>None | Datatypes.S k=> emin_list K D(map(fun a=>emax_list K D(map(fun z=>bell k(next s a z))(observations s a))) (filter(enabled s)acts)) end. Fixpoint bell' (n:nat)t:ECost K:= if goal' t then Some(term' t) else match n with 0=>None | Datatypes.S k=> emin_list K D(map(fun a=>emax_list K D(map(fun z=>bell' k(next' t a z))(observations' t a))) (filter(enabled' t)acts)) end. Theorem T38_value: (forall s,goal s=goal'(q s))-> (forall s,term s=term'(q s))-> (forall s a,enabled s a=enabled'(q s)a)-> (forall s a z,enabled s a=true-> (In z(observations s a)<->In z(observations'(q s)a)))-> (forall s a z,enabled s a=true->In z(observations s a)-> q(next s a z)=next'(q s)a z)-> forall n s,bell n s=bell' n(q s). (* Extensional min/max over lists, induction on n. Bridge to Admitted.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "sameB",
+   "section": "Image",
+   "line": 158,
+   "statement": "Definition sameB {T:Type}(D E:T->Prop):Prop := forall t,D t<->E t.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "imageB",
+   "section": "Image",
+   "line": 159,
+   "statement": "Definition imageB (D:W->Prop)(t:Q):Prop := exists w,D w /\\ q w=t.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "nonemptyB",
+   "section": "Image",
+   "line": 160,
+   "statement": "Definition nonemptyB {T:Type}(D:T->Prop):Prop := exists t,D t.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "image_nonempty",
+   "section": "Image",
+   "line": 161,
+   "statement": "Lemma image_nonempty (D:W->Prop): nonemptyB D<->nonemptyB(imageB D).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "image_surj",
+   "section": "Image",
+   "line": 163,
+   "statement": "Lemma image_surj (onto:forall t:Q,exists w,q w=t) (E:Q->Prop): sameB (imageB(fun w=>E(q w))) E.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "out",
+   "section": "Image",
+   "line": 168,
+   "statement": "Definition out (w:W)(a:A)(z:Z)(t:Q):Prop := exists v,enabled w a /\\ step w a z v /\\ q v=t.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "outQ",
+   "section": "Image",
+   "line": 170,
+   "statement": "Definition outQ (t:Q)(a:A)(z:Z)(u:Q):Prop := exists w,q w=t /\\ out w a z u.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "enabledQ",
+   "section": "Image",
+   "line": 172,
+   "statement": "Definition enabledQ (t:Q)(a:A):Prop := exists w,q w=t /\\ enabled w a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "post",
+   "section": "Image",
+   "line": 174,
+   "statement": "Definition post (D:W->Prop)(a:A)(z:Z)(v:W):Prop := exists w,D w /\\ enabled w a /\\ step w a z v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "postQ",
+   "section": "Image",
+   "line": 176,
+   "statement": "Definition postQ (E:Q->Prop)(a:A)(z:Z)(u:Q):Prop := exists t,E t /\\ outQ t a z u.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "exact_local",
+   "section": "Image",
+   "line": 178,
+   "statement": "Definition exact_local:Prop := forall w v,q w=q v-> (forall a,enabled w a<->enabled v a) /\\ (forall a z t,out w a z t<->out v a z t).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "common_enabled_exact",
+   "section": "Image",
+   "line": 182,
+   "statement": "Lemma common_enabled_exact (stable:exact_local)(D:W->Prop)(a:A): (forall w,D w->enabled w a)<->(forall t,imageB D t->enabledQ t a).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "post_exact",
+   "section": "Image",
+   "line": 185,
+   "statement": "Lemma post_exact (stable:exact_local)(D:W->Prop)(a:A)(z:Z): sameB (imageB(post D a z)) (postQ(imageB D)a z).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "realized_label_exact",
+   "section": "Image",
+   "line": 190,
+   "statement": "Lemma realized_label_exact (stable:exact_local)(D:W->Prop)(a:A)(z:Z): nonemptyB(post D a z)<->nonemptyB(postQ(imageB D)a z).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "local_h_exact",
+   "section": "Image",
+   "line": 195,
+   "statement": "Lemma local_h_exact (labels:forall w,h w<->hQ(q w))(D:W->Prop): (forall w,D w->h w)<->(forall t,imageB D t->hQ t).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "collective_exact",
+   "section": "Image",
+   "line": 202,
+   "statement": "Definition collective_exact:Prop := forall D:W->Prop, nonemptyB D->(H D<->HQ(imageB D)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cert_exact",
+   "section": "Image",
+   "line": 212,
+   "statement": "Definition cert_exact:Prop := (forall hist D a c,nonemptyB D->accept hist D a c-> acceptQ hist(imageB D)a(forward hist a c)) /\\ (forall hist D a c,nonemptyB D->acceptQ hist(imageB D)a c-> accept hist D a(backward hist a c)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "cert_exists_exact",
+   "section": "Image",
+   "line": 217,
+   "statement": "Lemma cert_exists_exact (translators:cert_exact)(hist:Hist)(D:W->Prop)(a:A): nonemptyB D-> ((exists c,accept hist D a c)<->(exists c,acceptQ hist(imageB D)a c)).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "Mask",
+   "section": "",
+   "line": 229,
+   "statement": "Fixpoint Mask (n:nat):Type := match n with O=>unit | S k=>(bool*Mask k)%type end. Fixpoint bits (n:nat):Mask n->list bool := match n as j return Mask j->list bool with | O=>fun _=>[] | S k=>fun m=>fst m::bits k(snd m) end. Fixpoint masks (n:nat):list(Mask n) := match n as j return list(Mask j) with | O=>[tt] | S k=>map(fun m=>(false,m))(masks k)++map(fun m=>(true,m))(masks k) end. Fixpoint encode {W:Type}(xs:list W)(f:W->bool):Mask(length xs) := match xs as ys return Mask(length ys) with | []=>tt | x::ys=>(f x,encode ys f) end. Definition members {W:Type}(xs:list W)(D:Mask(length xs)):list W := map fst(filter(fun wb=>snd wb)(combine xs(bits(length xs)D))). Definition nonempty {W:Type}(xs:list W)(D:Mask(length xs)):Prop := exists w,In w(members xs D). Lemma masks_cover n : forall D:Mask n,In D(masks n).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "masks_nodup",
+   "section": "",
+   "line": 252,
+   "statement": "Lemma masks_nodup n : NoDup(masks n).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "masks_size",
+   "section": "",
+   "line": 254,
+   "statement": "Lemma masks_size n : length(masks n)=Nat.pow 2 n.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "mask_dec",
+   "section": "",
+   "line": 256,
+   "statement": "Definition mask_dec n : forall D E:Mask n,{D=E}+{D<>E}.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "members_encode",
+   "section": "",
+   "line": 259,
+   "statement": "Lemma members_encode {W:Type}(xs:list W)(f:W->bool) w : In w(members xs(encode xs f))<->In w xs /\\ f w=true.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "members_subset",
+   "section": "",
+   "line": 262,
+   "statement": "Lemma members_subset {W:Type}(xs:list W)(D:Mask(length xs)) w : In w(members xs D)->In w xs.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "members_nodup",
+   "section": "",
+   "line": 265,
+   "statement": "Lemma members_nodup {W:Type}(xs:list W)(D:Mask(length xs)): NoDup xs->NoDup(members xs D).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "members_injective",
+   "section": "",
+   "line": 268,
+   "statement": "Lemma members_injective {W:Type}(xs:list W)(D E:Mask(length xs)): NoDup xs->(forall w,In w(members xs D)<->In w(members xs E))->D=E.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqb_of",
+   "section": "",
+   "line": 272,
+   "statement": "Definition eqb_of {W:Type}(eqW:forall x y:W,{x=y}+{x<>y})(x y:W):bool := if eqW x y then true else false.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "push",
+   "section": "",
+   "line": 274,
+   "statement": "Definition push {W Q:Type}(xs:list W)(ys:list Q) (eqQ:forall x y:Q,{x=y}+{x<>y})(q:W->Q)(D:Mask(length xs)): Mask(length ys) := encode ys(fun t=>existsb(fun w=>eqb_of eqQ(q w)t)(members xs D)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "pull",
+   "section": "",
+   "line": 278,
+   "statement": "Definition pull {W Q:Type}(xs:list W)(ys:list Q) (eqQ:forall x y:Q,{x=y}+{x<>y})(q:W->Q)(E:Mask(length ys)): Mask(length xs) := encode xs(fun w=>existsb(eqb_of eqQ(q w))(members ys E)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "range_exact",
+   "section": "FiniteImage",
+   "line": 288,
+   "statement": "Definition range_exact:Prop := (forall w,In w xs->In(q w)ys) /\\ (forall t,In t ys->exists w,In w xs /\\ q w=t).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "push_exact",
+   "section": "FiniteImage",
+   "line": 291,
+   "statement": "Lemma push_exact (range:range_exact)(D:Mask(length xs)) t: In t(members ys(push xs ys eqQ q D))<-> exists w,In w(members xs D) /\\ q w=t.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "push_onto",
+   "section": "FiniteImage",
+   "line": 295,
+   "statement": "Lemma push_onto (range:range_exact)(nd:NoDup ys)(E:Mask(length ys)): push xs ys eqQ q(pull xs ys eqQ q E)=E.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "push_nonempty",
+   "section": "FiniteImage",
+   "line": 298,
+   "statement": "Lemma push_nonempty (range:range_exact)(D:Mask(length xs)): nonempty xs D<->nonempty ys(push xs ys eqQ q D).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "outb",
+   "section": "FiniteImage",
+   "line": 303,
+   "statement": "Definition outb (w:W)(a:A)(z:Z)(t:Q):bool := enabled w a && existsb(fun v=>step w a z v && eqb_of eqQ(q v)t)xs.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "enabledqb",
+   "section": "FiniteImage",
+   "line": 305,
+   "statement": "Definition enabledqb (t:Q)(a:A):bool := existsb(fun w=>eqb_of eqQ(q w)t && enabled w a)xs.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "outqb",
+   "section": "FiniteImage",
+   "line": 307,
+   "statement": "Definition outqb (t:Q)(a:A)(z:Z)(u:Q):bool := existsb(fun w=>eqb_of eqQ(q w)t && outb w a z u)xs.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "local_exact",
+   "section": "FiniteImage",
+   "line": 309,
+   "statement": "Definition local_exact:Prop := forall w v,In w xs->In v xs->q w=q v-> (forall a,enabled w a=enabled v a) /\\ (forall a z t,outb w a z t=outb v a z t).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "post",
+   "section": "FiniteImage",
+   "line": 313,
+   "statement": "Definition post (D:Mask(length xs))(a:A)(z:Z):Mask(length xs) := encode xs(fun v=>existsb(fun w=>enabled w a && step w a z v)(members xs D)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "postq",
+   "section": "FiniteImage",
+   "line": 315,
+   "statement": "Definition postq (E:Mask(length ys))(a:A)(z:Z):Mask(length ys) := encode ys(fun u=>existsb(fun t=>outqb t a z u)(members ys E)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "common",
+   "section": "FiniteImage",
+   "line": 317,
+   "statement": "Definition common (D:Mask(length xs))(a:A):Prop := forall w,In w(members xs D)->enabled w a=true.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "commonq",
+   "section": "FiniteImage",
+   "line": 319,
+   "statement": "Definition commonq (E:Mask(length ys))(a:A):Prop := forall t,In t(members ys E)->enabledqb t a=true.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "common_exact",
+   "section": "FiniteImage",
+   "line": 321,
+   "statement": "Lemma common_exact (range:range_exact)(local:local_exact) D a: common D a<->commonq(push xs ys eqQ q D)a.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "post_exact",
+   "section": "FiniteImage",
+   "line": 324,
+   "statement": "Lemma post_exact (range:range_exact)(nd:NoDup ys)(local:local_exact) D a z: push xs ys eqQ q(post D a z)=postq(push xs ys eqQ q D)a z.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "next",
+   "section": "FiniteImage",
+   "line": 329,
+   "statement": "Definition next (D:Mask(length xs))(a:A)(E:Mask(length xs)):Prop := exists z:Z, E=post D a z /\\ nonempty xs E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "nextq",
+   "section": "FiniteImage",
+   "line": 331,
+   "statement": "Definition nextq (D:Mask(length ys))(a:A)(E:Mask(length ys)):Prop := exists z:Z,E=postq D a z /\\ nonempty ys E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "next_exact",
+   "section": "FiniteImage",
+   "line": 333,
+   "statement": "Lemma next_exact (range:range_exact)(nd:NoDup ys)(local:local_exact) D a E: nextq(push xs ys eqQ q D)a E<-> exists D',next D a D' /\\ push xs ys eqQ q D'=E.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "reps",
+   "section": "Identity",
+   "line": 349,
+   "statement": "Definition reps:=nodup eqW(map q xs).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "push_id",
+   "section": "Identity",
+   "line": 350,
+   "statement": "Definition push_id:=push xs reps eqW q.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "id_enabled",
+   "section": "Identity",
+   "line": 351,
+   "statement": "Definition id_enabled (_:W)(_:unit):bool:=true.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "id_step",
+   "section": "Identity",
+   "line": 352,
+   "statement": "Definition id_step (w:W)(_:unit)(_:unit)(v:W):bool:=eqb_of eqW w v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "id_post",
+   "section": "Identity",
+   "line": 353,
+   "statement": "Definition id_post (D:Mask(length xs))(a z:unit) := @post W unit unit xs id_enabled id_step D a z.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "id_postq",
+   "section": "Identity",
+   "line": 355,
+   "statement": "Definition id_postq:=@postq W W unit unit xs reps eqW q id_enabled id_step.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "id_next",
+   "section": "Identity",
+   "line": 356,
+   "statement": "Definition id_next (D:Mask(length xs))(a:unit)(E:Mask(length xs)) := exists z:unit,E=id_post D a z /\\ nonempty xs E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "id_nextq",
+   "section": "Identity",
+   "line": 358,
+   "statement": "Definition id_nextq:=@nextq W W unit unit xs reps eqW q id_enabled id_step.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "identity_range",
+   "section": "Identity",
+   "line": 359,
+   "statement": "Lemma identity_range: @range_exact W W xs reps q.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "identity_local",
+   "section": "Identity",
+   "line": 361,
+   "statement": "Lemma identity_local: @local_exact W W unit unit xs eqW q id_enabled id_step.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "identity_posts",
+   "section": "Identity",
+   "line": 363,
+   "statement": "Lemma identity_posts (nd:NoDup xs): (forall D a z,id_post D a z=D) /\\ (forall E a z,id_postq E a z=E).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "identity_transport",
+   "section": "Identity",
+   "line": 367,
+   "statement": "Theorem identity_transport (nd:NoDup xs): (forall E,exists D,push_id D=E) /\\ (forall D,nonempty xs D<->nonempty reps(push_id D)) /\\ (forall D a z,push_id(id_post D a z)=id_postq(push_id D)a z) /\\ (forall D a E,id_nextq(push_id D)a E<-> exists D',id_next D a D' /\\ push_id D'=E).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "pushD",
+   "section": "Traces",
+   "line": 391,
+   "statement": "Definition pushD := push xs ys eqQ q.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "p1",
+   "section": "Traces",
+   "line": 392,
+   "statement": "Definition p1 := @post W A Z xs enabled step.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "p2",
+   "section": "Traces",
+   "line": 393,
+   "statement": "Definition p2 := @postq W Q A Z xs ys eqQ q enabled step.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "good1",
+   "section": "Traces",
+   "line": 394,
+   "statement": "Definition good1 := @common W A xs enabled.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "good2",
+   "section": "Traces",
+   "line": 395,
+   "statement": "Definition good2 := @commonq W Q A xs ys eqQ q enabled.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "hist",
+   "section": "Traces",
+   "line": 396,
+   "statement": "Definition hist := list(A*Z).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "trace1",
+   "section": "Traces",
+   "line": 397,
+   "statement": "Inductive trace1:Mask(length xs)->hist->Mask(length xs)->Prop := | tr1_nil:forall D,nonempty xs D->trace1 D [] D | tr1_cons:forall D a z E h last, nonempty xs D->good1 D a->E=p1 D a z-> trace1 E h last->trace1 D((a,z)::h)last. Inductive trace2:Mask(length ys)->hist->Mask(length ys)->Prop := | tr2_nil:forall D,nonempty ys D->trace2 D [] D | tr2_cons:forall D a z E h last, nonempty ys D->good2 D a->E=p2 D a z-> trace2 E h last->trace2 D((a,z)::h)last. Theorem trace_exact (range:@range_exact W Q xs ys q) (nd:NoDup ys) (stable:@local_exact W Q A Z xs eqQ q enabled step) : forall D h E,trace2(pushD D)h E<-> exists D',trace1 D h D' /\\ pushD D'=E. (* Induct on h; use common_exact, post_exact and push_nonempty. Admitted.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Policy",
+   "section": "Traces",
+   "line": 416,
+   "statement": "Definition Policy := hist->A.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "follows",
+   "section": "Traces",
+   "line": 417,
+   "statement": "Definition follows (p:Policy)(h:hist):Prop := forall i a z,nth_error h i=Some(a,z)->p(firstn i h)=a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "policy_trace_exact",
+   "section": "Traces",
+   "line": 419,
+   "statement": "Theorem policy_trace_exact (range:@range_exact W Q xs ys q) (nd:NoDup ys) (stable:@local_exact W Q A Z xs eqQ q enabled step): forall (p:Policy) D h E, (trace2(pushD D)h E /\\ follows p h)<-> exists D',trace1 D h D' /\\ follows p h /\\ pushD D'=E.",
+   "admitted": "Admitted",
+   "ids": []
+  }
+ ],
+ "counts": {
+  "declarations": 88,
+  "admitted": 35,
+  "admit": 0
+ }
+}

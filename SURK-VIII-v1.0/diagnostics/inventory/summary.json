@@ -1,0 +1,299 @@
+[
+ {
+  "file": "AccessRegression.v.in",
+  "module": "Countable",
+  "sections": 1,
+  "binders": 4,
+  "declarations": 48,
+  "admitted": 17,
+  "admit": 0
+ },
+ {
+  "file": "C28Operational.v.in",
+  "module": "VIII_C28Operational",
+  "sections": 1,
+  "binders": 1,
+  "declarations": 37,
+  "admitted": 18,
+  "admit": 0
+ },
+ {
+  "file": "C28Semantic.v.in",
+  "module": "VIII_C28Semantic",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 14,
+  "admitted": 5,
+  "admit": 0
+ },
+ {
+  "file": "C31Graph.v.in",
+  "module": "VIII_C31Graph",
+  "sections": 1,
+  "binders": 0,
+  "declarations": 28,
+  "admitted": 6,
+  "admit": 0
+ },
+ {
+  "file": "ChainFactor.v.in",
+  "module": "VIII_ChainFactor",
+  "sections": 2,
+  "binders": 6,
+  "declarations": 26,
+  "admitted": 17,
+  "admit": 0
+ },
+ {
+  "file": "Choice.v.in",
+  "module": "VIII_Choice",
+  "sections": 4,
+  "binders": 1,
+  "declarations": 36,
+  "admitted": 30,
+  "admit": 0
+ },
+ {
+  "file": "Core.v.in",
+  "module": "VIII_Core",
+  "sections": 5,
+  "binders": 2,
+  "declarations": 46,
+  "admitted": 30,
+  "admit": 0
+ },
+ {
+  "file": "Cost.v.in",
+  "module": "VIII_Cost",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 17,
+  "admitted": 6,
+  "admit": 0
+ },
+ {
+  "file": "CostGame.v.in",
+  "module": "VIII_CostGame",
+  "sections": 1,
+  "binders": 6,
+  "declarations": 57,
+  "admitted": 32,
+  "admit": 0
+ },
+ {
+  "file": "CostModels.v.in",
+  "module": "VIII_CostModels",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 55,
+  "admitted": 20,
+  "admit": 0
+ },
+ {
+  "file": "Dual.v.in",
+  "module": null,
+  "sections": 1,
+  "binders": 2,
+  "declarations": 13,
+  "admitted": 6,
+  "admit": 0
+ },
+ {
+  "file": "EarlyModels.v.in",
+  "module": "VIII_EarlyModels",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 54,
+  "admitted": 20,
+  "admit": 0
+ },
+ {
+  "file": "EdgePackets.v.in",
+  "module": null,
+  "sections": 1,
+  "binders": 6,
+  "declarations": 11,
+  "admitted": 5,
+  "admit": 0
+ },
+ {
+  "file": "ExactDynamics.v.in",
+  "module": "VIII_FiniteTrace",
+  "sections": 7,
+  "binders": 36,
+  "declarations": 88,
+  "admitted": 35,
+  "admit": 0
+ },
+ {
+  "file": "F2.v.in",
+  "module": "VIII_F2",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 30,
+  "admitted": 23,
+  "admit": 0
+ },
+ {
+  "file": "FiniteSupport.v.in",
+  "module": "VIII_C28Graph",
+  "sections": 3,
+  "binders": 2,
+  "declarations": 48,
+  "admitted": 7,
+  "admit": 0
+ },
+ {
+  "file": "Games.v.in",
+  "module": "VIII_Games",
+  "sections": 4,
+  "binders": 15,
+  "declarations": 39,
+  "admitted": 18,
+  "admit": 0
+ },
+ {
+  "file": "GraphChainBridge.v.in",
+  "module": "VIII_GraphChainBridge",
+  "sections": 2,
+  "binders": 10,
+  "declarations": 26,
+  "admitted": 7,
+  "admit": 0
+ },
+ {
+  "file": "GraphFactors.v.in",
+  "module": "VIII_GraphFactors",
+  "sections": 3,
+  "binders": 24,
+  "declarations": 165,
+  "admitted": 85,
+  "admit": 0
+ },
+ {
+  "file": "GraphRank.v.in",
+  "module": "VIII_GraphRank",
+  "sections": 4,
+  "binders": 7,
+  "declarations": 22,
+  "admitted": 13,
+  "admit": 0
+ },
+ {
+  "file": "Hypergraph.v.in",
+  "module": "VIII_Hypergraph",
+  "sections": 4,
+  "binders": 2,
+  "declarations": 43,
+  "admitted": 20,
+  "admit": 0
+ },
+ {
+  "file": "LateModels.v.in",
+  "module": "VIII_LateModels",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 34,
+  "admitted": 8,
+  "admit": 0
+ },
+ {
+  "file": "Layers.v.in",
+  "module": "VIII_Layers",
+  "sections": 1,
+  "binders": 6,
+  "declarations": 9,
+  "admitted": 4,
+  "admit": 0
+ },
+ {
+  "file": "Linear.v.in",
+  "module": "VIII_Linear",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 14,
+  "admitted": 14,
+  "admit": 0
+ },
+ {
+  "file": "LinearAccess.v.in",
+  "module": "VIII_LinearAccess",
+  "sections": 1,
+  "binders": 9,
+  "declarations": 76,
+  "admitted": 33,
+  "admit": 0
+ },
+ {
+  "file": "ModelBridges.v.in",
+  "module": "Finite26",
+  "sections": 2,
+  "binders": 4,
+  "declarations": 280,
+  "admitted": 88,
+  "admit": 0
+ },
+ {
+  "file": "Models.v.in",
+  "module": "VIII_Models",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 41,
+  "admitted": 20,
+  "admit": 0
+ },
+ {
+  "file": "PriorityModels.v.in",
+  "module": "VIII_PriorityModels",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 37,
+  "admitted": 15,
+  "admit": 0
+ },
+ {
+  "file": "Repair.v.in",
+  "module": "VIII_Repair",
+  "sections": 1,
+  "binders": 6,
+  "declarations": 8,
+  "admitted": 3,
+  "admit": 0
+ },
+ {
+  "file": "ReviewModels.v.in",
+  "module": "VIII_ReviewModels",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 26,
+  "admitted": 8,
+  "admit": 0
+ },
+ {
+  "file": "SequentialSynthesis.v.in",
+  "module": "VIII_SequentialSynthesis",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 39,
+  "admitted": 20,
+  "admit": 0
+ },
+ {
+  "file": "Strategic.v.in",
+  "module": "VIII_Strategic",
+  "sections": 1,
+  "binders": 5,
+  "declarations": 7,
+  "admitted": 4,
+  "admit": 0
+ },
+ {
+  "file": "Synthesis.v.in",
+  "module": "VIII_Synthesis",
+  "sections": 0,
+  "binders": 0,
+  "declarations": 22,
+  "admitted": 15,
+  "admit": 0
+ }
+]

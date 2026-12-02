@@ -1,0 +1,503 @@
+{
+ "file": "AccessRegression.v.in",
+ "module": "Countable",
+ "sections": [
+  {
+   "name": "Public",
+   "line": 8
+  }
+ ],
+ "binders": [
+  {
+   "section": "Public",
+   "line": 9,
+   "text": "Context {World Query:Type}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Public",
+   "line": 10,
+   "text": "Variable valid_world:World->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Public",
+   "line": 11,
+   "text": "Variable answer:Query->World->bool.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Public",
+   "line": 12,
+   "text": "Variable access:list bool->Query->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Record",
+   "name": "Frame",
+   "section": "Public",
+   "line": 14,
+   "statement": "Record Frame:=frame { sigs:list bool; readings:list(Query*bool); at_mount:list nat }. Inductive Cmd:=Read(q:Query)|Mount(code:bool). Definition initial:=frame [] [] []. Definition Policy:=Frame->option Cmd. Definition consistent (f:Frame) w := valid_world w /\\ forall a z,In(a,z)(readings f)->answer a w=z. Definition common_code f p := forall w,consistent f w->target(sigs f)w=p. Inductive step (w:World):Frame->Cmd->Frame->Prop:= | read_step:forall f q,access(sigs f)q-> step w f(Read q) (frame(sigs f)(readings f++[(q,answer q w)])(at_mount f)) | mount_step:forall f p,common_code f p-> step w f(Mount p) (frame(sigs f++[p])(readings f)(at_mount f++[length(readings f)])). Inductive run (w:World)(P:Policy):Frame->Frame->Prop:= | run0:forall f,run w P f f | runS:forall f g h c,P f=Some c->step w f c g-> run w P g h->run w P f h. Definition reached w P f:=run w P initial f. Definition completed k (f:Frame):=length(sigs f)=k. Definition succeeds k P w f:=reached w P f /\\ P f=None /\\ completed k f. Definition guaranteed k P:=forall w,valid_world w->exists f,succeeds k P w f. Definition all_prefixes P:=forall w,valid_world w-> forall k,exists f,reached w P f /\\ completed k f. Lemma run_consistent w P f: valid_world w->reached w P f->consistent f w.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "replay",
+   "section": "Public",
+   "line": 46,
+   "statement": "Lemma replay w w' P f: reached w P f->consistent f w'->reached w' P f.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "mount_prefix",
+   "section": "Public",
+   "line": 51,
+   "statement": "Lemma mount_prefix w P f i : reached w P f->i<length(sigs f)-> exists g h p,reached w P g /\\ length(sigs g)=i /\\ P g=Some(Mount p) /\\ step w g(Mount p)h /\\ run w P h f /\\ nth_error(at_mount f)i=Some(length(readings g)).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "run_deterministic",
+   "section": "Public",
+   "line": 57,
+   "statement": "Lemma run_deterministic w P f g h: run w P f g->run w P f h-> run w P g h \\/ run w P h g.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "reads_prefix",
+   "section": "Public",
+   "line": 62,
+   "statement": "Lemma reads_prefix w P f g: run w P f g->exists tl,readings g=readings f++tl.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "accessA",
+   "section": "",
+   "line": 69,
+   "statement": "Definition accessA (h:list bool) q:= match length h with 0=>span 3 A1 q|1=>span 3 A2 q|_=>q=zero 3 end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "targetA",
+   "section": "",
+   "line": 71,
+   "statement": "Definition targetA (h:list bool) theta := match h with []=>false|[_]=>dot b theta | _::beta::_=>dot(if beta then v else u)theta end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "runA",
+   "section": "",
+   "line": 76,
+   "statement": "Definition runA := @run row row (valid 3) (fun a w=>dot a w) accessA targetA.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "successA",
+   "section": "",
+   "line": 77,
+   "statement": "Definition successA := @succeeds row row (valid 3) (fun a w=>dot a w) accessA targetA.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "guaranteeA",
+   "section": "",
+   "line": 78,
+   "statement": "Definition guaranteeA := @guaranteed row row (valid 3) (fun a w=>dot a w) accessA targetA.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "lookup_row",
+   "section": "",
+   "line": 79,
+   "statement": "Definition lookup_row a (q:list(row*bool)):option bool := option_map snd(find(fun ab=>if row_eq_dec(fst ab)a then true else false)q).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "policyA",
+   "section": "",
+   "line": 81,
+   "statement": "Definition policyA (f:@Frame row) : option(@Cmd row):= match sigs f with | []=>match lookup_row u(readings f),lookup_row v(readings f) with | None,_=>Some(Read u)|_,None=>Some(Read v) | Some _,Some _=>Some(Mount false)end | [_]=>match lookup_row b(readings f)with | None=>Some(Read b)|Some z=>Some(Mount z)end | _::beta::[]=>match lookup_row (if beta then v else u)(readings f)with | Some z=>Some(Mount z)|None=>None end | _=>None end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "offlineA",
+   "section": "",
+   "line": 92,
+   "statement": "Definition offlineA (beta:bool) (f:@Frame row):option(@Cmd row):= match sigs f with | []=>match lookup_row(if beta then v else u)(readings f)with | None=>Some(Read(if beta then v else u))|Some _=>Some(Mount false)end | [_]=>match lookup_row b(readings f)with | None=>Some(Read b)|Some z=>Some(Mount z)end | _::z::[]=>match lookup_row(if z then v else u)(readings f)with | Some y=>Some(Mount y)|None=>None end | _=>None end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_A_offline_policy",
+   "section": "",
+   "line": 102,
+   "statement": "Theorem CE05_A_offline_policy beta theta: valid 3 theta->dot b theta=beta-> exists f,successA 3(offlineA beta)theta f /\\ length(readings f)=2.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_A"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_A_common_upper",
+   "section": "",
+   "line": 109,
+   "statement": "Theorem CE05_A_common_upper : guaranteeA 3 policyA /\\ forall theta f,valid 3 theta->successA 3 policyA theta f-> length(readings f)=3 /\\ nth_error(at_mount f)0=Some 2.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_A"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_A_common_lower",
+   "section": "",
+   "line": 114,
+   "statement": "Theorem CE05_A_common_lower P : guaranteeA 3 P-> forall theta f,valid 3 theta->successA 3 P theta f-> 3<=length(readings f) /\\ 2<=nth 0(at_mount f)0.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_A"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_A_minimax",
+   "section": "",
+   "line": 124,
+   "statement": "Theorem CE05_A_minimax B : (exists P,forall theta,valid 3 theta-> exists f,successA 3 P theta f /\\ length(readings f)<=B)<->3<=B.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_A"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "e1",
+   "section": "",
+   "line": 130,
+   "statement": "Definition e1:row:=[true;false].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "e2",
+   "section": "",
+   "line": 131,
+   "statement": "Definition e2:row:=[false;true].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "access29",
+   "section": "",
+   "line": 132,
+   "statement": "Definition access29 (h:list bool) q:= match length h with 0=>span 2[e1]q|1=>span 2[e2]q|_=>q=zero 2 end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "target29",
+   "section": "",
+   "line": 134,
+   "statement": "Definition target29 (sum_case:bool) (h:list bool) theta:= match h with []=>false|_=>dot(if sum_case then xorv e1 e2 else e1)theta end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "success29",
+   "section": "",
+   "line": 136,
+   "statement": "Definition success29 sum_case:= @succeeds row row (valid 2) (fun a w=>dot a w) access29(target29 sum_case).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "guarantee29",
+   "section": "",
+   "line": 138,
+   "statement": "Definition guarantee29 sum_case:= @guaranteed row row (valid 2) (fun a w=>dot a w) access29(target29 sum_case).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "policy29",
+   "section": "",
+   "line": 140,
+   "statement": "Definition policy29 (sum_case:bool) (f:@Frame row):option(@Cmd row):= match sigs f with | []=>match lookup_row e1(readings f)with |None=>Some(Read e1)|Some _=>Some(Mount false)end | [_]=>match lookup_row e1(readings f)with | None=>None | Some x=>if sum_case then match lookup_row e2(readings f)with | None=>Some(Read e2)|Some y=>Some(Mount(xorb x y))end else Some(Mount x) end | _=>None end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C29_sum_upper",
+   "section": "",
+   "line": 153,
+   "statement": "Theorem C29_sum_upper: guarantee29 true 2(policy29 true) /\\ forall theta f,valid 2 theta->success29 true 2(policy29 true)theta f-> length(readings f)=2 /\\ at_mount f=[1;2].",
+   "admitted": "Admitted",
+   "ids": [
+    "C29"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C29_sum_lower",
+   "section": "",
+   "line": 158,
+   "statement": "Theorem C29_sum_lower P: guarantee29 true 2 P->forall theta f,valid 2 theta->success29 true 2 P theta f-> 2<=length(readings f) /\\ 1<=nth 0(at_mount f)0.",
+   "admitted": "Admitted",
+   "ids": [
+    "C29"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C29_early_only",
+   "section": "",
+   "line": 162,
+   "statement": "Theorem C29_early_only: guarantee29 false 2(policy29 false) /\\ (forall theta f,valid 2 theta->success29 false 2(policy29 false)theta f-> length(readings f)=1 /\\ at_mount f=[1;1]) /\\ forall P,guarantee29 false 2 P-> forall theta f,valid 2 theta->success29 false 2 P theta f-> 1<=nth 0(at_mount f)0.",
+   "admitted": "Admitted",
+   "ids": [
+    "C29"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "W30",
+   "section": "",
+   "line": 174,
+   "statement": "Definition W30:=(bool*bool)%type.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "read30",
+   "section": "",
+   "line": 175,
+   "statement": "Definition read30 (theta:W30):=fst theta.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eval30",
+   "section": "",
+   "line": 176,
+   "statement": "Definition eval30 (theta:W30)p x:=if Bool.eqb p(fst theta)then x else false.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "good30",
+   "section": "",
+   "line": 177,
+   "statement": "Definition good30 theta p:=forall x:bool,eval30 theta p x=x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cell30",
+   "section": "",
+   "line": 178,
+   "statement": "Definition cell30 z theta:=read30 theta=z.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C30_exact",
+   "section": "",
+   "line": 179,
+   "statement": "Theorem C30_exact : (forall theta p,good30 theta p<->p=fst theta) /\\ (forall z,exists p,forall theta,cell30 z theta->good30 theta p) /\\ (forall z,exists t t',t<>t' /\\ cell30 z t /\\ cell30 z t') /\\ (forall theta,exists p,good30 theta p) /\\ ~(exists p,forall theta,good30 theta p).",
+   "admitted": "Admitted",
+   "ids": [
+    "C30"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "both_eval30",
+   "section": "",
+   "line": 186,
+   "statement": "Definition both_eval30 (_:W30)(_p:bool)(x:bool):=x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C30_alternative",
+   "section": "",
+   "line": 187,
+   "statement": "Theorem C30_alternative: (exists p,forall theta x,both_eval30 theta p x=x) /\\ (exists x y:bool,x<>y /\\ (fun _:bool=>false)x=(fun _:bool=>false)y).",
+   "admitted": "Admitted",
+   "ids": [
+    "C30"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "all_worlds",
+   "section": "",
+   "line": 197,
+   "statement": "Definition all_worlds (_:support):Prop:=True.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "accessC",
+   "section": "",
+   "line": 198,
+   "statement": "Definition accessC (h:list bool)(q:support):Prop:= match h with []=>True|_=>q=[] end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "targetC",
+   "section": "",
+   "line": 200,
+   "statement": "Definition targetC (h:list bool)(theta:support):bool:= match h with []=>false|_::tl=>theta_eval theta(length tl)end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "reachedC",
+   "section": "",
+   "line": 202,
+   "statement": "Definition reachedC:=@reached support support all_worlds measure accessC targetC.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "successC",
+   "section": "",
+   "line": 203,
+   "statement": "Definition successC:=@succeeds support support all_worlds measure accessC targetC.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "guaranteeC",
+   "section": "",
+   "line": 204,
+   "statement": "Definition guaranteeC:=@guaranteed support support all_worlds measure accessC targetC.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "infiniteC",
+   "section": "",
+   "line": 205,
+   "statement": "Definition infiniteC:=@all_prefixes support support all_worlds measure accessC targetC.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "support_dec",
+   "section": "",
+   "line": 206,
+   "statement": "Definition support_dec:forall a b:support,{a=b}+{a<>b}.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "lookupC",
+   "section": "",
+   "line": 208,
+   "statement": "Definition lookupC i (q:list(support*bool)):option bool := option_map snd(find(fun ab=>if support_dec(fst ab)[i] then true else false)q).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "finiteC",
+   "section": "",
+   "line": 210,
+   "statement": "Definition finiteC k (f:@Frame support):option(@Cmd support):= if Nat.leb k(length(sigs f)) then None else match sigs f with | []=>match find(fun i=>match lookupC i(readings f)with |None=>true|Some _=>false end)(seq 0(k-1))with |Some i=>Some(Read[i])|None=>Some(Mount false)end | _::tl=>match lookupC(length tl)(readings f)with |Some z=>Some(Mount z)|None=>None end end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_C_every_finite",
+   "section": "",
+   "line": 219,
+   "statement": "Theorem CE05_C_every_finite k: guaranteeC k(finiteC k).",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_C"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_C_no_single_policy",
+   "section": "",
+   "line": 222,
+   "statement": "Theorem CE05_C_no_single_policy: ~exists P,infiniteC P.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_C"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_C_separation",
+   "section": "",
+   "line": 233,
+   "statement": "Theorem CE05_C_separation: (forall k,exists P,guaranteeC k P) /\\ ~(exists P,infiniteC P).",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_C"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 48,
+  "admitted": 17,
+  "admit": 0
+ }
+}

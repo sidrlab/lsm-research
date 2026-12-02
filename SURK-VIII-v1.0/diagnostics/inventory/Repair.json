@@ -1,0 +1,137 @@
+{
+ "file": "Repair.v.in",
+ "module": "VIII_Repair",
+ "sections": [
+  {
+   "name": "Model",
+   "line": 8
+  }
+ ],
+ "binders": [
+  {
+   "section": "Model",
+   "line": 9,
+   "text": "Context (K:Cost)(D:dec_order K){World Test Obs:Type}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 10,
+   "text": "Variable eqZ:forall x y:Obs,{x=y}+{x<>y}.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 11,
+   "text": "Variable tests:list Test. (* PD-FINAL Block B: allTests/positive deleted; both T23 theorems take",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 14,
+   "text": "Variable answer:Test->World->Obs.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 15,
+   "text": "Variable price:Test->C K.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 16,
+   "text": "Variable Goal:list World->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "cell",
+   "section": "Model",
+   "line": 18,
+   "statement": "Definition cell B t z:=filter(fun w=>if eqZ(answer t w)z then true else false)B.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "labels",
+   "section": "Model",
+   "line": 19,
+   "statement": "Definition labels B t:=map(answer t)B.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "splits",
+   "section": "Model",
+   "line": 20,
+   "statement": "Definition splits B t:= exists w v,In w B /\\ In v B /\\ answer t w<>answer t v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "branch",
+   "section": "Model",
+   "line": 23,
+   "statement": "Definition branch B:=filter(fun t=>if decSplit B t then true else false)tests.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "plus_cost",
+   "section": "Model",
+   "line": 24,
+   "statement": "Definition plus_cost c (v:ECost K):=match v with None=>None|Some b=>Some(ca K c b)end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "J",
+   "section": "Model",
+   "line": 25,
+   "statement": "Fixpoint J(n:nat) B:ECost K:= if decGoal B then Some(cz K) else match n with 0=>None|S j=> emin_list K D(map(fun t=>plus_cost(price t) (emax_list K D(map(fun z=>J j(cell B t z))(labels B t))))(branch B)) end. Definition repair B:=J(length B)B. Inductive Plan:=Stop|Read(t:Test)(cont:Obs->Plan). Fixpoint bounded (n:nat)(p:Plan) B b:Prop:= match p with | Stop=>Goal B | Read t cont=>match n with 0=>False|S j=> exists rem,cl K(ca K(price t)rem)b /\\ forall z,In z(labels B t)->bounded j(cont z)(cell B t z)rem end end. (* With nonempty B, every realized split cell smaller. (* PD-FINAL Block B: Goal_ext deleted; both T23 theorems take ext Lemma split_smaller B t z:NoDup B->splits B t->In z(labels B t)-> cell B t z<>[] /\\ length(cell B t z)<length B.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T23_exact",
+   "section": "Model",
+   "line": 48,
+   "statement": "Theorem T23_exact (covers:forall t,In t tests) (positive_price:forall t,strict K(cz K)(price t)) (ext:forall B B',(forall w,In w B<->In w B')->(Goal B<->Goal B')) B b:NoDup B->B<>[]-> (ele K(repair B)(Some b)<->exists n p,bounded n p B b).",
+   "admitted": "Admitted",
+   "ids": [
+    "T23"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T23_recurrence",
+   "section": "Model",
+   "line": 56,
+   "statement": "Theorem T23_recurrence (covers:forall t,In t tests) (positive_price:forall t,strict K(cz K)(price t)) (ext:forall B B',(forall w,In w B<->In w B')->(Goal B<->Goal B')) B:NoDup B->B<>[]->~Goal B-> repair B=emin_list K D(map(fun t=>plus_cost(price t) (emax_list K D(map(fun z=>repair(cell B t z))(labels B t))))(branch B)).",
+   "admitted": "Admitted",
+   "ids": [
+    "T23"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 8,
+  "admitted": 3,
+  "admit": 0
+ }
+}

@@ -1,0 +1,385 @@
+{
+ "file": "C28Operational.v.in",
+ "module": "VIII_C28Operational",
+ "sections": [
+  {
+   "name": "Money",
+   "line": 182
+  }
+ ],
+ "binders": [
+  {
+   "section": "Money",
+   "line": 183,
+   "text": "Context (K:Cost).",
+   "kind": "Context",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "Node",
+   "section": "",
+   "line": 8,
+   "statement": "Definition Node:=list bool.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Theta",
+   "section": "",
+   "line": 9,
+   "statement": "Definition Theta:=Node->bool.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Eval",
+   "section": "",
+   "line": 10,
+   "statement": "Definition Eval:=Node->bool.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "child",
+   "section": "",
+   "line": 11,
+   "statement": "Definition child (v:Node)b:=v++[b].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "visit",
+   "section": "",
+   "line": 12,
+   "statement": "Definition visit:=VIII_PriorityModels.visit.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "visited",
+   "section": "",
+   "line": 13,
+   "statement": "Definition visited:=VIII_PriorityModels.visited.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "Profile",
+   "section": "",
+   "line": 14,
+   "statement": "Inductive Profile:=Independent|Dependent. Definition valid_theta p (theta:Theta):Prop:= match p with Independent=>True|Dependent=>theta[false]=theta[] end. Inductive Mode:=Live|CutAfterFirst. Definition accessible (v:Node)(installed:list Node)(w:Node):Prop:= In w installed \\/ w=v. Definition trusted mode v installed w := accessible v installed w /\\ match mode with Live=>True|CutAfterFirst=>w=[] end. (* The cut removes information about non-root contacts, not the old Definition signal mode (theta:Theta) w := match mode with Live=>theta w | CutAfterFirst=>match w with []=>theta []|_=>false end end. Definition node_dec : forall x y:Node,{x=y}+{x<>y}.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "trustedb",
+   "section": "",
+   "line": 32,
+   "statement": "Definition trustedb (mode:Mode) (w:Node) := match mode with Live=>true | CutAfterFirst=>match w with []=>true|_=>false end end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "accessibleb",
+   "section": "",
+   "line": 35,
+   "statement": "Definition accessibleb v installed w := if in_dec node_dec w(v::installed) then true else false.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "Evidence",
+   "section": "",
+   "line": 37,
+   "statement": "Inductive Evidence:=Direct|DependentRoot. Inductive Cmd:=Read(Node_address:Node)|Install(pin:bool)(proof_code:Evidence). Record Frame:=frame { current:Node; heads:list Node; auth:list(Node*bool); log:list(Cmd*option bool); reads:nat }. Definition initial:=frame [] [] [] [] 0. Fixpoint lookup w (tr:list(Node*bool)):option bool:= match tr with []=>None | (v,b)::tl=> if node_dec w v then Some b else lookup w tl end. Definition accepts profile (f:Frame) p cert : bool:= match cert with | Direct=>match lookup(current f)(auth f) with | Some b=>Bool.eqb b p|None=>false end | DependentRoot=>match profile,current f,lookup [](auth f) with | Dependent,[false],Some false=>negb p|_,_,_=>false end end. Definition step profile mode (theta:Theta)(f:Frame)(cmd:Cmd):option Frame := match cmd with | Read w => if accessibleb(current f)(heads f)w then let b:=signal mode theta w in Some(frame(current f)(heads f) (if trustedb mode w then auth f++[(w,b)]else auth f) (log f++[(cmd,Some b)])(S(reads f))) else None | Install p cert=> if andb(accepts profile f p cert)(Bool.eqb p(theta(current f))) then Some(frame(child(current f)p)(heads f++[current f])(auth f) (log f++[(cmd,None)])(reads f)) else None end. Definition authentic (theta:Theta) (f:Frame):=forall v b,In(v,b)(auth f)->theta v=b. Lemma accept_sound profile theta f p cert: valid_theta profile theta -> authentic theta f -> accepts profile f p cert=true -> theta(current f)=p.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "policy",
+   "section": "",
+   "line": 77,
+   "statement": "Definition policy profile f:option Cmd := match lookup(current f)(auth f) with | Some b=>Some(Install b Direct) | None=>match profile,current f,lookup [](auth f) with | Dependent,[false],Some false=>Some(Install false DependentRoot) | _,_,_=>Some(Read(current f)) end end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "finite_policy",
+   "section": "",
+   "line": 85,
+   "statement": "Definition finite_policy profile k f := if Nat.leb k(length(heads f)) then None else policy profile f.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Policy",
+   "section": "",
+   "line": 87,
+   "statement": "Definition Policy:=Frame->option Cmd.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Inductive",
+   "name": "run",
+   "section": "",
+   "line": 88,
+   "statement": "Inductive run profile mode theta (P:Policy):Frame->Frame->Prop:= | run_nil:forall f,run profile mode theta P f f | run_more:forall f g h cmd, P f=Some cmd->step profile mode theta f cmd=Some g-> run profile mode theta P g h->run profile mode theta P f h. Definition succeeds profile mode theta k P f := run profile mode theta P initial f /\\ P f=None /\\ length(heads f)=k. Definition guaranteed profile mode k P := forall theta,valid_theta profile theta -> exists f,succeeds profile mode theta k P f. Lemma run_auth profile mode theta P f : valid_theta profile theta -> run profile mode theta P initial f -> authentic theta f.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "run_path",
+   "section": "",
+   "line": 102,
+   "statement": "Lemma run_path profile mode theta P f : valid_theta profile theta ->run profile mode theta P initial f-> heads f=visited theta(length(heads f)) /\\ current f=visit theta(length(heads f)).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "depth_unique",
+   "section": "",
+   "line": 107,
+   "statement": "Lemma depth_unique theta k:NoDup(visited theta k).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "execute",
+   "section": "",
+   "line": 112,
+   "statement": "Fixpoint execute profile mode theta (P:Policy) fuel f : option Frame := match fuel with 0=>Some f | S n=> match P f with None=>None|Some cmd=> match step profile mode theta f cmd with | None=>None|Some g=>execute profile mode theta P n g end end end. Theorem C28_single_infinite theta k : exists f,execute Independent Live theta(policy Independent)(2*k)initial=Some f /\\ heads f=visited theta k /\\ current f=visit theta k /\\ reads f=k.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_finite",
+   "section": "",
+   "line": 121,
+   "statement": "Theorem C28_finite k : guaranteed Independent Live k(finite_policy Independent k) /\\ forall theta f,succeeds Independent Live theta k(finite_policy Independent k)f-> reads f=k.",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_read_lower",
+   "section": "",
+   "line": 130,
+   "statement": "Theorem C28_read_lower k P theta f : succeeds Independent Live theta k P f -> k<=reads f.",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "agrees_on",
+   "section": "",
+   "line": 133,
+   "statement": "Definition agrees_on (theta theta':Theta)(f:Frame) := forall cmd b,In(cmd,Some b)(log f) -> match cmd with Read v=>theta v=theta' v|_=>True end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "C28_independent_toggle",
+   "section": "",
+   "line": 136,
+   "statement": "Lemma C28_independent_toggle (theta:Theta) (v:Node)(tr:list(Node*bool)): (forall b,~In(v,b)tr) -> exists theta',theta' v<>theta v /\\ forall w b,In(w,b)tr->theta' w=theta w.",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_ablation",
+   "section": "",
+   "line": 141,
+   "statement": "Theorem C28_ablation : guaranteed Independent CutAfterFirst 1(finite_policy Independent 1) /\\ ~exists P,guaranteed Independent CutAfterFirst 2 P.",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_dependent",
+   "section": "",
+   "line": 150,
+   "statement": "Theorem C28_dependent k theta : 2<=k -> valid_theta Dependent theta -> exists f,succeeds Dependent Live theta k(finite_policy Dependent k)f /\\ reads f=if theta [] then k else k-1.",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "readout",
+   "section": "",
+   "line": 157,
+   "statement": "Definition readout theta v p (x:Eval) := if Bool.eqb p(theta v) then x v else false.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_mount_correct",
+   "section": "",
+   "line": 159,
+   "statement": "Theorem C28_mount_correct theta v p : (forall x:Eval,readout theta v p x=x v)<->p=theta v.",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "profile_at",
+   "section": "",
+   "line": 162,
+   "statement": "Definition profile_at (f:Frame) (x:Eval) := map x(heads f).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_strict",
+   "section": "",
+   "line": 163,
+   "statement": "Theorem C28_strict theta k : exists x y:Eval,map x(visited theta k)=map y(visited theta k) /\\ map x(visited theta(S k))<>map y(visited theta(S k)).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_profiles",
+   "section": "",
+   "line": 167,
+   "statement": "Theorem C28_profiles theta k : (forall x:Eval,length(map x(visited theta k))=k) /\\ (forall w:list bool,length w=k->exists x:Eval,map x(visited theta k)=w).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_catalog",
+   "section": "",
+   "line": 174,
+   "statement": "Theorem C28_catalog k: (forall w,length w=k->exists theta:Theta,visit theta k=w) /\\ forall L:list Node, (forall theta:Theta,In(visit theta k)L)->2^k<=length L.",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "fixed",
+   "section": "Money",
+   "line": 185,
+   "statement": "Definition fixed:=sum K[material;writing;verify;execute_price].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "spent",
+   "section": "Money",
+   "line": 186,
+   "statement": "Definition spent f:=ca K(times_nat K(reads f)alpha) (times_nat K(length(heads f))fixed).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "budget",
+   "section": "Money",
+   "line": 188,
+   "statement": "Definition budget k reserve b slots := k<=slots /\\ exists P,forall theta, exists f,succeeds Independent Live theta k P f /\\ cl K(ca K reserve(spent f))b.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_budget",
+   "section": "Money",
+   "line": 192,
+   "statement": "Theorem C28_budget k reserve b slots : strict K(cz K)alpha -> (budget k reserve b slots <-> k<=slots /\\ cl K(ca K reserve(times_nat K k(ca K alpha fixed)))b).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "supply",
+   "section": "Money",
+   "line": 201,
+   "statement": "Definition supply (head_supply:nat->nat)(money_supply:nat->C K) := forall k, k<=head_supply(2*k) /\\ cl K(times_nat K k(ca K alpha fixed))(money_supply(2*k)) /\\ k<=head_supply(2*k+1) /\\ cl K(ca K(times_nat K(S k)alpha)(times_nat K k fixed)) (money_supply(2*k+1)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_odd_prefix",
+   "section": "Money",
+   "line": 208,
+   "statement": "Theorem C28_odd_prefix theta k : exists f,execute Independent Live theta(policy Independent)(2*k+1)initial=Some f /\\ length(heads f)=k /\\ reads f=S k.",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_supply_explicit",
+   "section": "Money",
+   "line": 212,
+   "statement": "Theorem C28_supply_explicit theta head_supply money_supply : supply head_supply money_supply -> forall t,exists f,execute Independent Live theta(policy Independent)t initial=Some f /\\ length(heads f)<=head_supply t /\\ cl K(spent f)(money_supply t).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_replenished",
+   "section": "Money",
+   "line": 219,
+   "statement": "Theorem C28_replenished theta head_supply money_supply : (* Require enough BEFORE each read/mount; cumulative stock by action (forall t f,execute Independent Live theta(policy Independent)t initial=Some f -> length(heads f)<=head_supply t /\\ cl K(spent f)(money_supply t)) -> forall k,exists f,execute Independent Live theta(policy Independent)(2*k)initial=Some f /\\ length(heads f)=k /\\ length(heads f)<=head_supply(2*k) /\\ cl K(spent f)(money_supply(2*k)).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 37,
+  "admitted": 18,
+  "admit": 0
+ }
+}

@@ -1,0 +1,34 @@
+file	module	sections	binders	declarations	admitted	admit
+AccessRegression.v.in	Countable	1	4	48	17	0
+C28Operational.v.in	VIII_C28Operational	1	1	37	18	0
+C28Semantic.v.in	VIII_C28Semantic	0	0	14	5	0
+C31Graph.v.in	VIII_C31Graph	1	0	28	6	0
+ChainFactor.v.in	VIII_ChainFactor	2	6	26	17	0
+Choice.v.in	VIII_Choice	4	1	36	30	0
+Core.v.in	VIII_Core	5	2	46	30	0
+Cost.v.in	VIII_Cost	0	0	17	6	0
+CostGame.v.in	VIII_CostGame	1	6	57	32	0
+CostModels.v.in	VIII_CostModels	0	0	55	20	0
+Dual.v.in		1	2	13	6	0
+EarlyModels.v.in	VIII_EarlyModels	0	0	54	20	0
+EdgePackets.v.in		1	6	11	5	0
+ExactDynamics.v.in	VIII_FiniteTrace	7	36	88	35	0
+F2.v.in	VIII_F2	0	0	30	23	0
+FiniteSupport.v.in	VIII_C28Graph	3	2	48	7	0
+Games.v.in	VIII_Games	4	15	39	18	0
+GraphChainBridge.v.in	VIII_GraphChainBridge	2	10	26	7	0
+GraphFactors.v.in	VIII_GraphFactors	3	24	165	85	0
+GraphRank.v.in	VIII_GraphRank	4	7	22	13	0
+Hypergraph.v.in	VIII_Hypergraph	4	2	43	20	0
+LateModels.v.in	VIII_LateModels	0	0	34	8	0
+Layers.v.in	VIII_Layers	1	6	9	4	0
+Linear.v.in	VIII_Linear	0	0	14	14	0
+LinearAccess.v.in	VIII_LinearAccess	1	9	76	33	0
+ModelBridges.v.in	Finite26	2	4	280	88	0
+Models.v.in	VIII_Models	0	0	41	20	0
+PriorityModels.v.in	VIII_PriorityModels	0	0	37	15	0
+Repair.v.in	VIII_Repair	1	6	8	3	0
+ReviewModels.v.in	VIII_ReviewModels	0	0	26	8	0
+SequentialSynthesis.v.in	VIII_SequentialSynthesis	0	0	39	20	0
+Strategic.v.in	VIII_Strategic	1	5	7	4	0
+Synthesis.v.in	VIII_Synthesis	0	0	22	15	0

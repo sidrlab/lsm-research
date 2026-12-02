@@ -1,0 +1,146 @@
+{
+ "file": "Layers.v.in",
+ "module": "VIII_Layers",
+ "sections": [
+  {
+   "name": "Model",
+   "line": 8
+  }
+ ],
+ "binders": [
+  {
+   "section": "Model",
+   "line": 9,
+   "text": "Context {Omega Mechanism World Act:Type}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 10,
+   "text": "Variable language:Mechanism->Obs Omega.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 15,
+   "text": "Variable mechanism:World->Mechanism.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 16,
+   "text": "Variable step:World->Act->World->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 17,
+   "text": "Variable J:World->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Model",
+   "line": 28,
+   "text": "Variable ps:list(Pred Omega). (* PD-FINAL Block B: ndP/enumP deleted; rank_strict and T26_bound take",
+   "kind": "Variable",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "leK",
+   "section": "Model",
+   "line": 12,
+   "statement": "Definition leK m n:=forall l p,benchmark p->know l(language m)p->know l(language n)p.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "ltK",
+   "section": "Model",
+   "line": 13,
+   "statement": "Definition ltK m n:=leK m n /\\ exists l p,benchmark p /\\ know l(language n)p /\\ ~know l(language m)p.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "LayerGood",
+   "section": "Model",
+   "line": 19,
+   "statement": "Definition LayerGood w a:=(exists v,step w a v) /\\ forall v,step w a v->J v /\\ ltK(mechanism w)(mechanism v) /\\ preserved w a v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T26_trans",
+   "section": "Model",
+   "line": 23,
+   "statement": "Theorem T26_trans m n p:ltK m n->ltK n p->ltK m p.",
+   "admitted": "Admitted",
+   "ids": [
+    "T26"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "levels",
+   "section": "Model",
+   "line": 32,
+   "statement": "Definition levels:list Level:=[F;C;S;D].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "rank",
+   "section": "Model",
+   "line": 33,
+   "statement": "Definition rank m:=length(filter(fun lp=>if decKnow(fst lp)m(snd lp) then true else false)(flat_map(fun l=>map(fun p=>(l,p))ps)levels)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "rank_bound",
+   "section": "Model",
+   "line": 35,
+   "statement": "Lemma rank_bound m:rank m<=4*length ps.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "rank_strict",
+   "section": "Model",
+   "line": 37,
+   "statement": "Lemma rank_strict (covers:forall p,benchmark p<->In p ps) m n:ltK m n->rank m<rank n.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T26_bound",
+   "section": "Model",
+   "line": 39,
+   "statement": "Theorem T26_bound (covers:forall p,benchmark p<->In p ps) (unique:NoDup ps) (path:nat->Mechanism) k: (forall i,i<k->ltK(path i)(path(i+1)))-> k<=4*length ps-rank(path 0).",
+   "admitted": "Admitted",
+   "ids": [
+    "T26"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 9,
+  "admitted": 4,
+  "admit": 0
+ }
+}

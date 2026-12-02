@@ -1,0 +1,282 @@
+{
+ "file": "C31Graph.v.in",
+ "module": "VIII_C31Graph",
+ "sections": [
+  {
+   "name": "FieldModel",
+   "line": 30
+  }
+ ],
+ "binders": [],
+ "declarations": [
+  {
+   "kind": "Inductive",
+   "name": "E",
+   "section": "",
+   "line": 8,
+   "statement": "Inductive E:=First|Second|Q00|Q01|Q10|Q11. Inductive E2:=Merged|R00|R01|R10|R11. Inductive V0:=A1|B1|A2|B2|Old0(side index:bool). Inductive V1:=AA|BB|Old1(side index:bool). Definition ends0 e:=match e with | First=>(A1,B1)|Second=>(A2,B2) | Q00=>(Old0 true false,Old0 false false) | Q01=>(Old0 true false,Old0 false true) | Q10=>(Old0 true true,Old0 false false) | Q11=>(Old0 true true,Old0 false true)end. Definition vmap v:=match v with A1|A2=>AA|B1|B2=>BB|Old0 a b=>Old1 a b end. Definition ends1 e:=(vmap(fst(ends0 e)),vmap(snd(ends0 e))). Definition emap e:=match e with First|Second=>Merged|Q00=>R00|Q01=>R01|Q10=>R10|Q11=>R11 end. Definition ends2 e:=match e with Merged=>(AA,BB) | R00=>(Old1 true false,Old1 false false) | R01=>(Old1 true false,Old1 false true) | R10=>(Old1 true true,Old1 false false) | R11=>(Old1 true true,Old1 false true)end.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqE",
+   "section": "",
+   "line": 26,
+   "statement": "Definition eqE:forall x y:E,{x=y}+{x<>y}. Admitted.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqE2",
+   "section": "",
+   "line": 27,
+   "statement": "Definition eqE2:forall x y:E2,{x=y}+{x<>y}. Admitted.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqV0",
+   "section": "",
+   "line": 28,
+   "statement": "Definition eqV0:forall x y:V0,{x=y}+{x<>y}. Admitted.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eqV1",
+   "section": "",
+   "line": 29,
+   "statement": "Definition eqV1:forall x y:V1,{x=y}+{x<>y}. Admitted.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "C",
+   "section": "FieldModel",
+   "line": 32,
+   "statement": "Definition C:=list(E*F K).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "C2",
+   "section": "FieldModel",
+   "line": 33,
+   "statement": "Definition C2:=list(E2*F K).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cE",
+   "section": "FieldModel",
+   "line": 34,
+   "statement": "Definition cE:=@coeff K E eqE.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cE2",
+   "section": "FieldModel",
+   "line": 35,
+   "statement": "Definition cE2:=@coeff K E2 eqE2.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cV0",
+   "section": "FieldModel",
+   "line": 36,
+   "statement": "Definition cV0:=@coeff K V0 eqV0.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cV1",
+   "section": "FieldModel",
+   "line": 37,
+   "statement": "Definition cV1:=@coeff K V1 eqV1.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "bd0",
+   "section": "FieldModel",
+   "line": 38,
+   "statement": "Definition bd0 (x:C):=flat_map(fun p=>[(snd(ends0(fst p)),snd p); (fst(ends0(fst p)),fneg K(snd p))])x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "bd1",
+   "section": "FieldModel",
+   "line": 40,
+   "statement": "Definition bd1 (x:C):=flat_map(fun p=>[(snd(ends1(fst p)),snd p); (fst(ends1(fst p)),fneg K(snd p))])x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "bd2",
+   "section": "FieldModel",
+   "line": 42,
+   "statement": "Definition bd2 (x:C2):=flat_map(fun p=>[(snd(ends2(fst p)),snd p); (fst(ends2(fst p)),fneg K(snd p))])x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cycle0",
+   "section": "FieldModel",
+   "line": 44,
+   "statement": "Definition cycle0 x:=forall v,cV0(bd0 x)v=f0 K.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cycle1",
+   "section": "FieldModel",
+   "line": 45,
+   "statement": "Definition cycle1 x:=forall v,cV1(bd1 x)v=f0 K.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cycle2",
+   "section": "FieldModel",
+   "line": 46,
+   "statement": "Definition cycle2 x:=forall v,cV1(bd2 x)v=f0 K.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "push",
+   "section": "FieldModel",
+   "line": 47,
+   "statement": "Definition push (x:C):C2:=map(fun p=>(emap(fst p),snd p))x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eq0",
+   "section": "FieldModel",
+   "line": 48,
+   "statement": "Definition eq0 x y:=forall e,cE x e=cE y e.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "eq2",
+   "section": "FieldModel",
+   "line": 49,
+   "statement": "Definition eq2 x y:=forall e,cE2 x e=cE2 y e.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "sq",
+   "section": "FieldModel",
+   "line": 50,
+   "statement": "Definition sq t:C:=[(Q00,t);(Q01,fneg K t);(Q10,fneg K t);(Q11,t)].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "parallel",
+   "section": "FieldModel",
+   "line": 51,
+   "statement": "Definition parallel t:C:=[(First,t);(Second,fneg K t)].",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C31_cycle0",
+   "section": "FieldModel",
+   "line": 52,
+   "statement": "Theorem C31_cycle0 x: cycle0 x<->exists t,eq0 x(sq t).",
+   "admitted": "Admitted",
+   "ids": [
+    "C31"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C31_cycle1",
+   "section": "FieldModel",
+   "line": 55,
+   "statement": "Theorem C31_cycle1 x: cycle1 x<->exists t u,eq0 x(sq t++parallel u).",
+   "admitted": "Admitted",
+   "ids": [
+    "C31"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C31_cycle2",
+   "section": "FieldModel",
+   "line": 58,
+   "statement": "Theorem C31_cycle2 x: cycle2 x<->exists t,eq2 x(push(sq t)).",
+   "admitted": "Admitted",
+   "ids": [
+    "C31"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C31_first_defect",
+   "section": "FieldModel",
+   "line": 61,
+   "statement": "Theorem C31_first_defect: (forall x,cycle0 x->cycle1 x) /\\ cycle1(parallel(f1 K)) /\\ ~(exists x,cycle0 x /\\ eq0 x(parallel(f1 K))).",
+   "admitted": "Admitted",
+   "ids": [
+    "C31"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C31_second_defect",
+   "section": "FieldModel",
+   "line": 67,
+   "statement": "Theorem C31_second_defect: (forall x,cycle1 x->cycle2(push x)) /\\ (forall y,cycle2 y->exists x,cycle1 x /\\ eq2(push x)y) /\\ (forall x,cycle1 x-> ((forall e,cE2(push x)e=f0 K)<->exists u,eq0 x(parallel u))) /\\ cE(parallel(f1 K))First<>f0 K.",
+   "admitted": "Admitted",
+   "ids": [
+    "C31"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C31_composite_exact",
+   "section": "FieldModel",
+   "line": 74,
+   "statement": "Theorem C31_composite_exact: (forall x,cycle0 x->cycle2(push x)) /\\ (forall x y,cycle0 x->cycle0 y->eq2(push x)(push y)->eq0 x y) /\\ (forall y,cycle2 y->exists x,cycle0 x /\\ eq2(push x)y).",
+   "admitted": "Admitted",
+   "ids": [
+    "C31"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 28,
+  "admitted": 6,
+  "admit": 0
+ }
+}

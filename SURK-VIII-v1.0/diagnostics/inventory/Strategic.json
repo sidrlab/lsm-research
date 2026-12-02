@@ -1,0 +1,119 @@
+{
+ "file": "Strategic.v.in",
+ "module": "VIII_Strategic",
+ "sections": [
+  {
+   "name": "Local",
+   "line": 6
+  }
+ ],
+ "binders": [
+  {
+   "section": "Local",
+   "line": 7,
+   "text": "Context {World Act Obs:Type}(ws:list World)(us:list Act)(zs:list Obs). (* PD-FINAL Block B: ndW/ndU/ndZ/allW/allU/allZ/nonU/nonZ deleted; the",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Local",
+   "line": 12,
+   "text": "Variable eqZ:forall x y:Obs,{x=y}+{x<>y}.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Local",
+   "line": 13,
+   "text": "Variable h:World->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Local",
+   "line": 14,
+   "text": "Variable G:World->Act->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Local",
+   "line": 15,
+   "text": "Variable T:World->Act->Obs->World->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "Belief",
+   "section": "Local",
+   "line": 19,
+   "statement": "Definition Belief:=list World.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "update",
+   "section": "Local",
+   "line": 20,
+   "statement": "Definition update (D:Belief) a z:= filter(fun v=>existsb(fun w=>if decT w a z v then true else false)D)ws.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "nondead",
+   "section": "Local",
+   "line": 22,
+   "statement": "Definition nondead w a:=exists z v,T w a z v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "R",
+   "section": "Local",
+   "line": 23,
+   "statement": "Fixpoint R k (D:Belief):Prop:= D<>[] /\\ (forall w,In w D->h w) /\\ match k with 0=>True | S j=> exists a,(forall w,In w D->G w a /\\ nondead w a) /\\ forall z,update D a z<>[]->R j(update D a z) end. Inductive Tree:=Leaf|Node(a:Act)(children:list Tree). Fixpoint tuples {A}(n:nat)(xs:list A):list(list A):= match n with 0=>[[]]|S k=>flat_map(fun x=>map(cons x)(tuples k xs))xs end. Fixpoint trees k:list Tree:= match k with 0=>[Leaf]|S j=> flat_map(fun a=>map(Node a)(tuples(length zs)(trees j)))us end. Fixpoint index z (ls:list Obs):nat:= match ls with []=>0|x::tl=>if eqZ z x then 0 else S(index z tl)end. Definition child cs z:=nth(index z zs)cs Leaf. Fixpoint wins k t w:Prop:= h w /\\ match k,t with | 0,Leaf=>True | S j,Node a cs=>length cs=length zs /\\ G w a /\\ nondead w a /\\ forall z v,T w a z v->wins j(child cs z)v | _,_=>False end. Definition area k t w:=wins k t w. Fixpoint nodes (k:nat):nat:=match k with 0=>0|S j=>1+length zs*nodes j end. Theorem T22_count (unique_actions:NoDup us) k:NoDup(trees k) /\\ length(trees k)=length us^nodes k.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "update_exact",
+   "section": "Local",
+   "line": 48,
+   "statement": "Lemma update_exact (covers:forall w,In w ws) D a z v:In v(update D a z)<-> exists w,In w D /\\ T w a z v.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "no_dead_prefix",
+   "section": "Local",
+   "line": 51,
+   "statement": "Lemma no_dead_prefix k t w:In t(trees k)->wins k t w-> match k,t with S _,Node a _=>nondead w a|_,_=>True end.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T22",
+   "section": "Local",
+   "line": 54,
+   "statement": "Theorem T22 (worlds_cover:forall w,In w ws) (worlds_unique:NoDup ws) (actions_cover:forall a,In a us) (actions_unique:NoDup us) (symbols_cover:forall z,In z zs) (symbols_unique:NoDup zs) (actions_nonempty:us<>[]) (symbols_nonempty:zs<>[]) k D:D<>[]-> (R k D <-> exists t,In t(trees k) /\\ forall w,In w D->area k t w).",
+   "admitted": "Admitted",
+   "ids": [
+    "T22"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 7,
+  "admitted": 4,
+  "admit": 0
+ }
+}

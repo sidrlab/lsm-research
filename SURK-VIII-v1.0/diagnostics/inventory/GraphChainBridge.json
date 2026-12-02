@@ -1,0 +1,331 @@
+{
+ "file": "GraphChainBridge.v.in",
+ "module": "VIII_GraphChainBridge",
+ "sections": [
+  {
+   "name": "GraphMap",
+   "line": 7
+  },
+  {
+   "name": "Combined",
+   "line": 56
+  }
+ ],
+ "binders": [
+  {
+   "section": "GraphMap",
+   "line": 8,
+   "text": "Context {K:Field}(G G':GraphChains K).",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "GraphMap",
+   "line": 9,
+   "text": "Variable fV:@Vert K G->@Vert K G'.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "GraphMap",
+   "line": 17,
+   "text": "Variable E:Hom(@C1 K G)(@C1 K G').",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Combined",
+   "line": 57,
+   "text": "Context {K:Field}{X0 X1 Y0 Y1:Space K}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Combined",
+   "line": 58,
+   "text": "Variable d:Hom X1 X0. Variable d':Hom Y1 Y0.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Combined",
+   "line": 67,
+   "text": "Context {Object Object' State State' Act Obs Meta:Type}.",
+   "kind": "Context",
+   "generalized": null
+  },
+  {
+   "section": "Combined",
+   "line": 68,
+   "text": "Variable f:Object->Object'. Variable q:State->State'.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Combined",
+   "line": 69,
+   "text": "Variable Rel:list Object->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Combined",
+   "line": 70,
+   "text": "Variable meta:State->Meta.",
+   "kind": "Variable",
+   "generalized": null
+  },
+  {
+   "section": "Combined",
+   "line": 71,
+   "text": "Variable enabled:State->Act->Prop.",
+   "kind": "Variable",
+   "generalized": null
+  }
+ ],
+ "declarations": [
+  {
+   "kind": "Definition",
+   "name": "ontoV",
+   "section": "GraphMap",
+   "line": 11,
+   "statement": "Definition ontoV:=forall v,exists w,fV w=v.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "ontoE",
+   "section": "GraphMap",
+   "line": 12,
+   "statement": "Definition ontoE:=forall e,exists d,fE d=e.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "endpoints",
+   "section": "GraphMap",
+   "line": 13,
+   "statement": "Definition endpoints := forall e, fV(@src K G e)=@src K G'(fE e) /\\ fV(@dst K G e)=@dst K G'(fE e).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "induced",
+   "section": "GraphMap",
+   "line": 19,
+   "statement": "Definition induced := (forall e,app E(@eb K G e)=@eb K G'(fE e)) /\\ (forall v,app Vmap(@vb K G v)=@vb K G'(fV v)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "graph_spaces_finite",
+   "section": "GraphMap",
+   "line": 22,
+   "statement": "Lemma graph_spaces_finite : finite_dim(@C0 K G) /\\ finite_dim(@C1 K G) /\\ finite_dim(@C0 K G') /\\ finite_dim(@C1 K G').",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "graph_maps_onto",
+   "section": "GraphMap",
+   "line": 26,
+   "statement": "Lemma graph_maps_onto : induced -> ontoV -> ontoE -> onto E /\\ onto Vmap.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "graph_boundary_square",
+   "section": "GraphMap",
+   "line": 31,
+   "statement": "Lemma graph_boundary_square : endpoints -> induced -> forall x,app(@boundary K G')(app E x)=app Vmap(app(@boundary K G)x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "graph_map_unique",
+   "section": "GraphMap",
+   "line": 37,
+   "statement": "Lemma graph_map_unique (E':Hom(@C1 K G)(@C1 K G')) : induced -> (forall e,app E'(@eb K G e)=@eb K G'(fE e)) -> forall x,app E x=app E' x.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "coords",
+   "section": "GraphMap",
+   "line": 44,
+   "statement": "Definition coords {X:Space K}(L:list(V X))(c:V X->list(F K)):= forall x,length(c x)=length L /\\ linear_comb X(combine(c x)L)=x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "induced_edge_exists",
+   "section": "GraphMap",
+   "line": 46,
+   "statement": "Lemma induced_edge_exists (coord:V(@C1 K G)->list(F K)) : coords (map(@eb K G)(@edges K G)) coord -> exists h:Hom(@C1 K G)(@C1 K G'), forall e,app h(@eb K G e)=@eb K G'(fE e).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "chain_square",
+   "section": "Combined",
+   "line": 60,
+   "statement": "Definition chain_square:=onto E /\\ onto Vmap /\\ forall x,app d'(app E x)=app Vmap(app d x).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Z",
+   "section": "Combined",
+   "line": 62,
+   "statement": "Definition Z:=ker d. Definition Z':=ker d'.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "A",
+   "section": "Combined",
+   "line": 63,
+   "statement": "Definition A:=ker E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "B",
+   "section": "Combined",
+   "line": 64,
+   "statement": "Definition B:=meet(image d(all X1))(ker Vmap).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "C",
+   "section": "Combined",
+   "line": 65,
+   "statement": "Definition C:=image d A.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "cycle_preservation",
+   "section": "Combined",
+   "line": 66,
+   "statement": "Definition cycle_preservation:=inject_on E Z /\\ eqsub(image E Z) Z'.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "surjects",
+   "section": "Combined",
+   "line": 73,
+   "statement": "Definition surjects := (forall x,exists y,f y=x) /\\ (forall x,exists y,q y=x).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "nondead",
+   "section": "Combined",
+   "line": 74,
+   "statement": "Definition nondead:=forall s a,enabled s a->exists z t,step s a z t.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "rel_stable",
+   "section": "Combined",
+   "line": 75,
+   "statement": "Definition rel_stable:=forall xs ys,map f xs=map f ys->(Rel xs<->Rel ys).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "image_out",
+   "section": "Combined",
+   "line": 76,
+   "statement": "Definition image_out s a z t:=exists u,step s a z u /\\ q u=t.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "local_stable",
+   "section": "Combined",
+   "line": 77,
+   "statement": "Definition local_stable:=forall s t,q s=q t-> meta s=meta t /\\ (forall a,enabled s a<->enabled t a) /\\ (forall a z u,enabled s a->(image_out s a z u<->image_out t a z u)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "rel_exact",
+   "section": "Combined",
+   "line": 81,
+   "statement": "Definition rel_exact:=exists R':list Object'->Prop, forall xs,Rel xs<->R'(map f xs).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "operational_exact",
+   "section": "Combined",
+   "line": 86,
+   "statement": "Definition operational_exact := exists (M':State'->Meta->Prop)(E':State'->Act->Prop) (N':State'->Act->Obs->State'->Prop), (forall t,exists! m,M' t m) /\\ (forall s,M'(q s)(meta s)) /\\ (forall s a,enabled s a<->E'(q s)a) /\\ (forall s a z t,enabled s a->(image_out s a z t<->N'(q s)a z t)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "combined_contract",
+   "section": "Combined",
+   "line": 93,
+   "statement": "Definition combined_contract:=rel_exact /\\ operational_exact /\\ cycle_preservation.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_joint_exact",
+   "section": "Combined",
+   "line": 94,
+   "statement": "Theorem T38_joint_exact : chain_square -> surjects -> nondead -> (combined_contract<-> rel_stable /\\ local_stable /\\ eqsub(meet Z A)(only0 X1) /\\ eqsub B C).",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T38_joint_finite",
+   "section": "Combined",
+   "line": 102,
+   "statement": "Theorem T38_joint_finite a b c dm dp : chain_square -> surjects -> nondead -> finite_dim X0 -> finite_dim X1 -> finite_dim Y0 -> finite_dim Y1 -> has_dim X1 A a -> has_dim X0 B b -> has_dim X0 C c -> has_dim X1(meet Z A)dm -> quot_dim Y1 Z'(image E Z)dp -> (combined_contract<->rel_stable /\\ local_stable /\\ dm=0 /\\ dp=0).",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  }
+ ],
+ "counts": {
+  "declarations": 26,
+  "admitted": 7,
+  "admit": 0
+ }
+}
