@@ -179,3 +179,6 @@ Diagnostic setup only: baseline 81 modules compiled in run 46767253501 (not a ne
 
 ## PD-28 delta (OPEN)
 Rocq diagnostic 46771655312: 23/33 draft modules elaborate with holes; Synthesis syntax error at Stage binder, nine downstream blocked imports. Candidate syntax correction in PD-28. O-ELAB requires fresh exact-snapshot diagnostic and generalized signatures/assumptions, not mere compilation. O-REUSE and C23/C26 remain OPEN. No proof closure.
+
+## PD-29 delta (OPEN)
+Diagnostic 46775520537: 24/33 draft modules elaborate with holes, 3 primary failures, 6 cascades. Synthesis correction confirmed. Candidate type/name annotations in SequentialSynthesis, PriorityModels, Models. O-ELAB/O-REUSE require further evidence; no proof closure.

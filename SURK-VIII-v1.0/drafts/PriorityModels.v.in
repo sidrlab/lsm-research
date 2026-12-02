@@ -18,7 +18,7 @@ Definition next_calibration theta v p:option bool:=
 (* Full public state contains exactly current node, available calibration
    and installed head addresses. No hidden access to theta. *)
 Record State:=st{node:Node; calibration:option bool; installed:list Node}.
-Definition initial theta:=st[](Some(theta []))[].
+Definition initial (theta:Structure):=st[](Some(theta []))[].
 Definition mount theta (s:State)(p:bool):option State:=
  if Bool.eqb p(theta(node s))
  then Some(st(child(node s)p)(next_calibration theta(node s)p)
@@ -129,7 +129,7 @@ Admitted.
    expressed by achieved growth not by number of elementary actions. *)
 Definition I33a:=[(false,2);(true,0)].
 Definition I33b:=[(false,0);(true,2)].
-Definition future33 w:=if w then 2 else 0.
+Definition future33 (w:bool):=if w then 2 else 0.
 Definition maxcost (I:list(bool*nat)):=fold_right Nat.max 0(map snd I).
 Definition pay33 I:=map(fun p=>(fst p,snd p+future33(fst p)))I.
 Theorem C33:map fst I33a=map fst I33b /\ maxcost I33a=maxcost I33b /\

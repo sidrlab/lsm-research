@@ -15,7 +15,7 @@ Theorem C02:(forall w v,exists a,good2 w a /\ good2 v a) /\
  ~(exists a,forall w,good2 w a) /\
  exists f:Three->bool,exists p:bool->Three,forall w,good2 w(p(f w)).
 Admitted.
-Theorem C03 {Y:Type}(h:unit->Y):
+Theorem C03 {Y:Type}(h:Datatypes.unit->Y):
  (forall x y:bool,((fun _:bool=>tt)x,h tt)=((fun _:bool=>tt)y,h tt)) /\
  (exists x y:bool,x<>y /\ (fun _=>tt)x=(fun _=>tt)y).
 Admitted.
@@ -98,11 +98,11 @@ Theorem C15:
  ~(exists target,transition15 false target /\ target=true).
 Admitted.
 (* C16 retains independent flags for functionality, relation and epistemic access. *)
-Definition project16 b c (w:bool*bool):option bool*option bool:=
+Definition project16 (b c:bool) (w:bool*bool):option bool*option bool:=
  (if b then Some(fst w) else None,if c then Some(snd w) else None).
-Definition obs16 c (w:bool*bool):option bool:=if c then Some(snd w)else None.
+Definition obs16 (c:bool) (w:bool*bool):option bool:=if c then Some(snd w)else None.
 Definition preserve16 b c:=forall w v,project16 b c w=project16 b c v->fst w=fst v.
-Theorem C16 a b c:
+Theorem C16 (a b c:bool):
  ((if a then 1 else 0)>0<->a=true) /\
  (preserve16 b c<->b=true) /\
  (determined(obs16 c)snd<->c=true).
