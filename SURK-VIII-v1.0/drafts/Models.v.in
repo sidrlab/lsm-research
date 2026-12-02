@@ -21,16 +21,19 @@ Theorem C03 {Y:Type}(h:Datatypes.unit->Y):
 Admitted.
 Definition determined {W O T:Type}(o:W->O)(t:W->T):=
  forall x y,o x=o y->t x=t y.
-Theorem C04:0<1 /\ determined(fun b:bool=>b)(fun b=>b) /\
+Theorem C04:(0<1)%Q /\ determined(fun b:bool=>b)(fun b=>b) /\
  ~determined(fun _:bool=>tt)(fun b=>b).
 Admitted.
-Theorem C05:~(0<0) /\ ~determined(fun _:bool=>tt)(fun b=>b) /\
+Theorem C05:~(0<0)%Q /\ ~determined(fun _:bool=>tt)(fun b=>b) /\
  determined(fun b:bool=>b)(fun b=>b).
 Admitted.
 (* C06,C07: exact instantiations of Core.T08 and Core.T09; see validation. *)
 Definition qseq (n:nat):Q:=(1-(1#(Pos.of_nat(2^n))))%Q.
 Theorem C08:forall n,(qseq n<qseq(S n))%Q /\ (qseq n<1)%Q.
 Admitted.
+(* Cardinalities, indices and Boolean flags below are natural-number
+   quantities; rational functional comparisons remain explicitly scoped. *)
+Local Open Scope nat_scope.
 (* C09: one-step improvement, different future knowledge. *)
 Inductive Mode:=Init|Kept|Blind|Finished.
 Inductive Act9:=Keep|Forget|GuessBit(b:bool).
@@ -54,7 +57,7 @@ Admitted.
 Theorem C10:(exists w:bool, (fun _:bool=>True) w /\ ~(fun _:bool=>False)w).
 Admitted.
 (* C11: collective capacity, not pointwise Good. *)
-Definition H11 r (D:list nat):=length D<=r.
+Definition H11 (r:nat) (D:list nat):=(length D<=r)%nat.
 Theorem C11 r:
  ~H11 r(seq 0(S r)) /\
  forall D,NoDup D->(forall x,In x D->In x(seq 0(S r)))->
@@ -74,7 +77,7 @@ Theorem C12:
 Admitted.
 (* C13 actual finite test suite. *)
 Definition worlds13:=[(false,false);(false,true);(true,false);(true,true)].
-Definition tests13:=[0;1;2].
+Definition tests13:list nat:=[0;1;2].
 Definition test13 j (w:bool*bool):bool:=
  match j with 0=>fst w|1=>andb(negb(fst w))(snd w)|_=>andb(fst w)(snd w)end.
 Definition sig13 L w:=map(fun j=>test13 j w)L.
@@ -103,7 +106,7 @@ Definition project16 (b c:bool) (w:bool*bool):option bool*option bool:=
 Definition obs16 (c:bool) (w:bool*bool):option bool:=if c then Some(snd w)else None.
 Definition preserve16 b c:=forall w v,project16 b c w=project16 b c v->fst w=fst v.
 Theorem C16 (a b c:bool):
- ((if a then 1 else 0)>0<->a=true) /\
+ (((if a then 1 else 0)>0)%Q<->a=true) /\
  (preserve16 b c<->b=true) /\
  (determined(obs16 c)snd<->c=true).
 Admitted.

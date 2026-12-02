@@ -182,3 +182,6 @@ Rocq diagnostic 46771655312: 23/33 draft modules elaborate with holes; Synthesis
 
 ## PD-29 delta (OPEN)
 Diagnostic 46775520537: 24/33 draft modules elaborate with holes, 3 primary failures, 6 cascades. Synthesis correction confirmed. Candidate type/name annotations in SequentialSynthesis, PriorityModels, Models. O-ELAB/O-REUSE require further evidence; no proof closure.
+
+## PD-30 delta (OPEN)
+Diagnostic 46782456495: 25/33 draft modules elaborate with holes; two primary failures and six blocked imports. Candidate scope and type corrections in Models and PriorityModels. Generalized-signature audit and semantic equivalence still required. O-ELAB/O-REUSE OPEN.
