@@ -368,3 +368,56 @@ Theorem identity_transport (nd:NoDup xs):
 Admitted.
 End Identity.
 End VIII_FiniteBeliefs.
+
+
+(* PD-40: public labelled histories on canonical masks.
+   One normalized action code may include its certificate; do not
+   merge branches with differing public observations. *)
+Module VIII_FiniteTrace.
+Import VIII_FiniteBeliefs.
+Section Traces.
+Context {W Q A Z:Type}.
+Variables xs:list W.
+Variables ys:list Q.
+Variable eqQ:forall x y:Q,{x=y}+{x<>y}.
+Variable q:W->Q.
+Variable enabled:W->A->bool.
+Variable step:W->A->Z->W->bool.
+Definition pushD := push xs ys eqQ q.
+Definition p1 := @post W A Z xs enabled step.
+Definition p2 := @postq W Q A Z xs ys eqQ q enabled step.
+Definition good1 := @common W A xs enabled.
+Definition good2 := @commonq W Q A xs ys eqQ q enabled.
+Definition hist := list(A*Z).
+Inductive trace1:Mask(length xs)->hist->Mask(length xs)->Prop :=
+| tr1_nil:forall D,nonempty xs D->trace1 D [] D
+| tr1_cons:forall D a z E h last,
+ nonempty xs D->good1 D a->E=p1 D a z->
+ trace1 E h last->trace1 D((a,z)::h)last.
+Inductive trace2:Mask(length ys)->hist->Mask(length ys)->Prop :=
+| tr2_nil:forall D,nonempty ys D->trace2 D [] D
+| tr2_cons:forall D a z E h last,
+ nonempty ys D->good2 D a->E=p2 D a z->
+ trace2 E h last->trace2 D((a,z)::h)last.
+Theorem trace_exact
+ (range:@range_exact W Q xs ys q)
+ (nd:NoDup ys)
+ (stable:@local_exact W Q A Z xs eqQ q enabled step) :
+ forall D h E,trace2(pushD D)h E<->
+ exists D',trace1 D h D' /\ pushD D'=E.
+(* Induct on h; use common_exact, post_exact and push_nonempty.
+   Reverse direction lifts from the given initial belief. *)
+Admitted.
+Definition Policy := hist->A.
+Definition follows (p:Policy)(h:hist):Prop :=
+ forall i a z,nth_error h i=Some(a,z)->p(firstn i h)=a.
+Theorem policy_trace_exact
+ (range:@range_exact W Q xs ys q)
+ (nd:NoDup ys)
+ (stable:@local_exact W Q A Z xs eqQ q enabled step):
+ forall (p:Policy) D h E,
+ (trace2(pushD D)h E /\ follows p h)<->
+ exists D',trace1 D h D' /\ follows p h /\ pushD D'=E.
+Admitted.
+End Traces.
+End VIII_FiniteTrace.

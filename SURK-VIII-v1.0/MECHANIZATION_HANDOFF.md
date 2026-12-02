@@ -94,3 +94,7 @@ Finite canonical mask carrier, exact finite post/next candidate signatures and a
 
 ## PD-39 delta (OPEN)
 PD-37 33/33 PASS (1415 constants); PD-38 30/33 FAIL (Boolean scope, two dependency cascades). Candidate scope repair, concrete Games horizon/iteration interfaces and retained-edge cycle/cochain pairing bridge; see [PD-39](PROOF_DESIGN_CHECKPOINT_39.md). Exact diagnostics and finite game/trace/VI bridge completion pending. O-ELAB/O-REUSE and 72-ID audit OPEN. No mechanization.
+
+
+## PD-40 delta (OPEN)
+PD-39 31/33 FAIL: unused X in GraphFactors.weight_pull_surjective lacks type; ModelBridges cascaded; canonical CI PASS. Explicit pullback map/typed X, finite labelled histories and concrete C23/C26 combined contract signatures added. See [PD-40](PROOF_DESIGN_CHECKPOINT_40.md). New exact diagnostics, actual T18 finite-profile/policy and VI bridge still required. O-ELAB/O-REUSE and full source audit OPEN; no mechanization.
