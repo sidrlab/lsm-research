@@ -79,3 +79,6 @@ Parent PD-33 E2 inventory complete for scanned constants: 1326 queried, 500 expl
 
 ## PD-35 delta (OPEN)
 T25/T29 family-level signatures now proposed in Choice (see PD-35). No proof accepted. PD-34 diagnostic pending at last check; rerun exact PD-35 snapshot and compare generalized signatures and assumptions. E3 and source equivalence still OPEN. Do not enter mechanization.
+
+## PD-36 delta (OPEN)
+PD-34/35 signature diagnostics PASS. Actual C23/C26 graph models added in ModelBridges; see PD-36. No accepted proof, no full contract closure. Rerun exact snapshot and audit concrete GF signatures. Continue O-ELAB/E3, O-REUSE, full clause coverage. Stop before mechanization.
