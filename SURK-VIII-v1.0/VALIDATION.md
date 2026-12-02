@@ -49,19 +49,19 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 | T39 | LSM-N04 T39 | CostGame.T39_* (history_optimum/all_prefix_budget/initial_threshold/observed_residual included); explicit CompressionOK | DRAFT/BRIDGE-OPEN | Goal + all collective/admissibility ell-invariant; no branch filtering; exact public-state updates, reserve, unbounded caveats and CE-E |
 | C01 | COUNTERMODELS C01 | Models.C01 | DRAFT/BRIDGE-OPEN | Two worlds incompatible actions, distinct observation repairs; bridge realized cell |
 | C02 | COUNTERMODELS C02 | Models.C02 | DRAFT/BRIDGE-OPEN | Three pairwise compatible domains but triple conflict; minimum two colors, no singleton/pair edge |
-| C03 | COUNTERMODELS C03 | Models.C03 (fragment) | FRAGMENT | Constant observation and arbitrary postprocessing cannot split two worlds; replace trivial equality with full kernel statement |
+| C03 | COUNTERMODELS C03 | Models.C03; EarlyModels.C03_kernel | DRAFT/BRIDGE-OPEN | Constant observation and arbitrary postprocessing cannot split two worlds; replace trivial equality with full kernel statement |
 | C04 | COUNTERMODELS C04 | Models.C04 | DRAFT/BRIDGE-OPEN | Functional rank grows, loss of determined t; exact source/target models |
 | C05 | COUNTERMODELS C05 | Models.C05 | DRAFT/BRIDGE-OPEN | Epistemic access grows at fixed functionality; use same benchmark |
 | C06 | COUNTERMODELS C06 | ModelBridges.C06; Core.T08_semantic/not_effective | DRAFT/BRIDGE-OPEN | Direct instantiate halting selector with finite action encoding; no new undecidability premise |
 | C07 | COUNTERMODELS C07 | ModelBridges.C07; Core.T09/strength | DRAFT/BRIDGE-OPEN | Reuse exact VII-C02 stable-but-not-local with local stream_LPO |
 | C08 | COUNTERMODELS C08 | Models.C08 | DRAFT/BRIDGE-OPEN | Strict rational q_n=1−2^-n bounded; no finite termination follows |
-| C09 | COUNTERMODELS C09 | Models.C09 (fragment) | FRAGMENT | Keep/forget identical initial improvement; exact R1,R2,R3 and winning horizon distinction |
-| C10 | COUNTERMODELS C10 | Models.C10 (fragment) | FRAGMENT | Unsound certificate acceptance and metric rewrite not true improvement; encode actual cert/predicate |
-| C11 | COUNTERMODELS C11 | Models.C11 (fragment) | FRAGMENT | One action, collective cap; hereditary, minimal bad size r+1; show transition and local Good |
+| C09 | COUNTERMODELS C09 | Models.C09; EarlyModels.C09_exact | DRAFT/BRIDGE-OPEN | Keep/forget identical initial improvement; exact R1,R2,R3 and winning horizon distinction |
+| C10 | COUNTERMODELS C10 | Models.C10; EarlyModels.C10_unsound | DRAFT/BRIDGE-OPEN | Unsound certificate acceptance and metric rewrite not true improvement; encode actual cert/predicate |
+| C11 | COUNTERMODELS C11 | Models.C11; EarlyModels.C11_exact | DRAFT/BRIDGE-OPEN | One action, collective cap; hereditary, minimal bad size r+1; show transition and local Good |
 | C12 | COUNTERMODELS C12 | Models.C12 | DRAFT/BRIDGE-OPEN | Three worlds, two-step policy codes; pairs compatible, all incompatible; explicit policy area |
 | C13 | COUNTERMODELS C13 | Models.C13 | DRAFT/BRIDGE-OPEN | Four worlds, 3 fixed tests necessary, 2 adaptive suffice; unit-cost value |
-| C14 | COUNTERMODELS C14 | Models.C14_profiles (fragment) | FRAGMENT | Prefix activation, 2^j profiles, memory of prior bit, exact n-j horizon; not synthesis |
-| C15 | COUNTERMODELS C15 | Models.C15 (fragment) | FRAGMENT | Expressive target exists but no legal transition; replace trivial proposition with actual mechanism/profile |
+| C14 | COUNTERMODELS C14 | Models.C14_profiles; EarlyModels.C14_* | DRAFT/BRIDGE-OPEN | Prefix activation, 2^j profiles, memory of prior bit, exact n-j horizon; not synthesis |
+| C15 | COUNTERMODELS C15 | Models.C15; EarlyModels.C15_unreachable | DRAFT/BRIDGE-OPEN | Expressive target exists but no legal transition; replace trivial proposition with actual mechanism/profile |
 | C16 | COUNTERMODELS C16 | Models.C16 | DRAFT/BRIDGE-OPEN | Eight independent combinations, explicit functional/structural/epistemic flags |
 | C17 | COUNTERMODELS C17 | ModelBridges.C17/labels | DRAFT/BRIDGE-OPEN | Square plus two leaves; merge leaves and edges, H1 iso; right relation/readout and nonzero class preserve |
 | C18 | COUNTERMODELS C18 | ModelBridges.C18 | DRAFT/BRIDGE-OPEN | Full coordinate stream, add has_one; D equal, F/C grow, S via local LPO |
@@ -70,7 +70,7 @@ Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf9172
 | C21 | COUNTERMODELS C21 | Models.C21 | DRAFT/BRIDGE-OPEN | 11 candidates initially, 10 next; prices 5/10 at unit costs; actual schedule bridge |
 | C22 | COUNTERMODELS C22 | Models.C22 | DRAFT/BRIDGE-OPEN | B4 impossible, B5 first yes second no, insufficient slots separately |
 | C23 | COUNTERMODELS C23 | ModelBridges.C23 | DRAFT/BRIDGE-OPEN | Four maximal forests, no greatest; deleting one edge gives unique greatest |
-| C24 | COUNTERMODELS C24 | Models.C24 (fragment) | FRAGMENT | Collective H requiring ≥2 worlds; exact measurement creates singleton and violates H |
+| C24 | COUNTERMODELS C24 | Models.C24; LateModels.C24_actual | DRAFT/BRIDGE-OPEN | Collective H requiring ≥2 worlds; exact measurement creates singleton and violates H |
 | C25 | COUNTERMODELS C25 | Models.C25 | DRAFT/BRIDGE-OPEN | Constant observation charges executor, enables progress; exact game vs static redundancy |
 | C26 | COUNTERMODELS C26 | ModelBridges.C26 | DRAFT/BRIDGE-OPEN | Overlapping triangle r_H=r_L=2, redundant generator; exact quotient not matroid on arbitrary lists |
 | C27 | COUNTERMODELS C27 | Models.C27 | DRAFT/BRIDGE-OPEN | Ranks 2,3,3, bits 2,1,0, cost 6; all-traces erasure cost 5 measurements, journal-only insufficient |
@@ -169,3 +169,14 @@ PD-43: exact PD-42 E1 PASS; independently downloaded and reconciled both diagnos
 
 ## PD-44 delta (OPEN)
 PD-44 candidate: general actual quotient, operational and certified trace contract, finite T21/T18, partition-incidence rank obstruction, and VI signed-chain/index/weight adapter added to GraphFactors.v.in. See PD44_GENERAL_CONTRACT.md. Fresh exact diagnostics required; E1 for PD-43 only, E2/E3/O-REUSE/O-GRAPH and complete clause audit OPEN. Legacy eqE-free types and remaining full T33/T35 clauses not closed. STOP before mechanization.
+
+## PD-45 delta (OPEN)
+PD-44 canonical CI PASS, diagnostic FAIL (31/33, GraphFactors:376 binder inference; ModelBridges cascade). Candidate binder fix and explicit family/relative full-contract, T35 extension/maximal/greatest/prefix and strictly ordered additive T33 interfaces; independent partition-flow and exchange arguments, representation and weak-cost limits in [PD45_GENERAL_CONTRACT.md](PD45_GENERAL_CONTRACT.md). New diagnostic and full semantic/reuse audits remain OPEN. No registered proofs or mechanization.
+
+## PD-46 delta (OPEN)
+PD-45 actual diagnostic and canonical artifacts independently downloaded and hashed; 33/33 templates, 1735 queried constants, 660 admitted, 231 dependent-only, 844 closed-reported; 801/81/8 protected corpus PASS. Scope label stale (exact 33 source blobs match). Candidate C23/C26 generic GF instantiations, mask isomorphism and semantic bridges; empty-mask raw progress discrepancy explicitly resolved on H domain, relative certified protocol transport. See [PD46_MODEL_BRIDGES.md](PD46_MODEL_BRIDGES.md). New diagnostics and complete E2/E3/O-REUSE/O-GRAPH/clause audit OPEN; no mechanization.
+
+
+## PD-47 delta (OPEN)
+
+[PD47 semantic audit](PD47_SEMANTIC_AUDIT.md): independently checked exact PD-46 archives; 33/33 drafts, 1796 source constants, 677 self-listed admitted, 275 dependent-only, 844 closed-reported; protected 801/81/8 PASS. All 33 archived source blobs match both input refs. Candidate actual component carrier/GraphRank bridge, isolated weight sections, generic ordered C23 optimum, relative composition/public word and prefix-local certified transport. 77-ID index with targeted reviews, not a completed clause audit. E2/E3/O-REUSE/O-GRAPH remain OPEN; fresh exact diagnostics required. No mechanization.

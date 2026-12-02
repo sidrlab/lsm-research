@@ -47,19 +47,10 @@ Theorem T33_greatest (nd:NoDup vertices) M:NoDup M->
  forest(filter(fun e=>if veq(fst(ends e))(snd(ends e))then false else true)M).
 
 Admitted.
-Variable weight:E->nat.
-Definition sum_weight S:=fold_right(fun e c=>weight e+c)0 S.
 Fixpoint greedy M A:=match M with
 | []=>A
 | e::tl=>if connected_dec veq vertices vertices_all A(fst(ends e))(snd(ends e))
  then greedy tl A else greedy tl(e::A)end.
-Definition descending M:=forall i j e f,i<j->nth_error M i=Some e->
- nth_error M j=Some f->weight f<=weight e.
-Theorem T33_greedy (nd:NoDup vertices) M:
- NoDup M->descending M->
- forest(greedy M[]) /\ inclE(greedy M[])M /\
- forall A,forest A->inclE A M->sum_weight A<=sum_weight(greedy M[]).
-Admitted.
 (* The list of retained operations is distinct; uniqueness concerns
    the chosen edge set, not ordering of its enumeration. *)
 Theorem T33_extension (nd:NoDup vertices) M A :
@@ -70,6 +61,16 @@ Theorem T33_prefix (nd:NoDup vertices) M A :
  NoDup M -> forest A -> inclE A M ->
  forall i,i<=length A -> forest(firstn i A) /\ inclE(firstn i A)M.
 Admitted.
+Section NatWeights.
+Variable weight:E->nat.
+Definition sum_weight S:=fold_right(fun e c=>weight e+c)0 S.
+Definition descending M:=forall i j e f,i<j->nth_error M i=Some e->
+ nth_error M j=Some f->weight f<=weight e.
+Theorem T33_greedy (nd:NoDup vertices) M:
+ NoDup M->descending M->
+ forest(greedy M[]) /\ inclE(greedy M[])M /\
+ forall A,forest A->inclE A M->sum_weight A<=sum_weight(greedy M[]).
+Admitted.
 Theorem T33_greedy_unique (nd:NoDup vertices) M :
  NoDup M -> descending M ->
  (forall e,In e M -> 0<weight e) ->
@@ -78,6 +79,9 @@ Theorem T33_greedy_unique (nd:NoDup vertices) M :
  sum_weight A=sum_weight(greedy M[]) ->
  inclE A (greedy M[]) /\ inclE (greedy M[]) A.
 Admitted.
+End NatWeights.
+
+Section SignedWeights.
 Variable signed_weight:E->Z.
 Definition signed_sum L:=fold_right(fun e s=>(signed_weight e+s)%Z)0%Z L.
 Definition signed_descending M:=forall i j e f,i<j->
@@ -94,6 +98,8 @@ Theorem T33_signed (nd:NoDup vertices) M:
    An ordered additive weight generalization needs a separate exchange
    profile; this signed integer instance is not the full real profile. *)
 Admitted.
+
+End SignedWeights.
 
 (* PD-45: weights in a strictly ordered additive commutative monoid.
    A weakly monotone monoid is insufficient for strict uniqueness.

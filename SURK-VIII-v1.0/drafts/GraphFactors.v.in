@@ -3,11 +3,12 @@
    Explicit finite enumerations; use pointwise coefficient equality. *)
 From Stdlib Require Import Lists.List Arith.PeanoNat Lia Ring Logic.Eqdep_dec Vectors.Fin.
 From SURKVI Require Forest Walks ForestWalk Coordinates Dimension Abelian.
-Require Import Linear ExactDynamics Games.
+Require Import Linear ExactDynamics Games GraphRank.
 Import ListNotations VIII_Linear.
 Module VIII_GraphFactors.
 Module FB := VIII_FiniteBeliefs.
 Module FT := VIII_FiniteTrace.
+Module GR := VIII_GraphRank.
 Section Finite.
 Context {V E P Act Obs Meta:Type}.
 Variable eqV:forall x y:V,{x=y}+{x<>y}.
@@ -77,6 +78,57 @@ Definition disjoint M0:=forall p q,In p M0->In q M0->p<>q->
  forall v,(v=fst(pair p)\/v=snd(pair p))->v<>fst(pair q) /\ v<>snd(pair q).
 Lemma disjoint_rank (finite:FiniteStructure) X:allowed X->disjoint M->rH X=length X.
 Admitted.
+
+(* PD-47: the projected graph has the actual component carrier, not V.
+   All declarations are design goals. No field, dynamics or certificates
+   are introduced in this structural section. *)
+Lemma comp_idempotent (v:V):comp(comp v)=comp v.
+(* repr_exact and the representative's membership in its own class. *)
+Admitted.
+Definition ComponentCarrier := {v:V | comp v=v}.
+Definition component_map (v:V):ComponentCarrier :=
+ exist _ (comp v) (comp_idempotent v).
+Definition component_repr (c:ComponentCarrier):V := proj1_sig c.
+Lemma component_section (c:ComponentCarrier):
+ component_map(component_repr c)=c.
+(* Decidable UIP from eqV, not global proof irrelevance. *)
+Admitted.
+Definition component_dec : forall x y:ComponentCarrier,{x=y}+{x<>y}.
+Admitted.
+Definition component_enum := nodup component_dec (map component_map vs).
+Lemma component_enum_nd : NoDup component_enum.
+Admitted.
+Lemma component_enum_cover : forall c:ComponentCarrier,In c component_enum.
+Admitted.
+Lemma component_enum_image :
+ length component_enum=length base_components.
+(* Both lists enumerate the same distinct component representatives. *)
+Admitted.
+Definition component_ends (p:P):ComponentCarrier*ComponentCarrier :=
+ (component_map(fst(pair p)),component_map(snd(pair p))).
+Definition actual_component_rank (X:list P):nat :=
+ @GR.rank ComponentCarrier P component_dec component_enum
+  component_enum_nd component_enum_cover component_ends X.
+Definition actual_component_forest (X:list P):Prop :=
+ @GR.forest ComponentCarrier P component_dec component_enum
+  component_enum_nd component_enum_cover component_ends X.
+Lemma component_path_exact (X:list P)(c d:ComponentCarrier):
+ @GR.conn ComponentCarrier P component_ends X c d <->
+ connected (comp_pairs X) (component_repr c) (component_repr d).
+(* Lift each projected generator by its original P identifier; every
+   nontrivial path stays in the image. Reflexivity and transitivity
+   preserve this on the represented carrier. Parallel IDs survive. *)
+Admitted.
+Theorem T33_component_rank_bridge (X:list P):
+ actual_component_rank X=rL X.
+(* GR.reps and GF.count_reps choose potentially different representatives
+   of the same partition of component_enum. Compare classes by membership,
+   not order or equality of the actual chosen representatives. *)
+Admitted.
+Theorem T32_component_forest_bridge (X:list P):allowed X->
+ (actual_component_forest X<->rL X=length X).
+Admitted.
+
 Variable Rel:list V->Prop.
 Variable meta:V->Meta.
 Variable enabled:V->Act->Prop.
@@ -758,6 +810,37 @@ Theorem relative_certified_generated X Y:
    Forward and reverse use the same composition only because the
    target certificate type and translator functions are shared here.
    No inverse identity of payloads or equality of arbitrary codes. *)
+Admitted.
+
+
+(* PD-47: composition on actual intermediate carriers and public words.
+   Payload translations need not be inverse or idempotent. *)
+Theorem relative_chain_maps X Y Z:
+ coarser X Y->coarser Y Z->
+ (forall t,between Y Z(between X Y t)=between X Z t) /\
+ (forall D,betweenB Y Z(betweenB X Y D)=betweenB X Z D).
+(* Use qmap_section, quotient idempotence, between_commutes, then
+   FB.push_exact and NoDup membership extensionality. *)
+Admitted.
+Definition public_word {C:Type}(tr:list((Act*Obs)*C)) : PublicHist := map fst tr.
+Lemma translate_trace_public {C1 C2:Type}
+ (f:PublicHist->Act->C1->C2) h tr:
+ public_word(translate_trace f h tr)=public_word tr.
+(* Induct on word. The recursive history contains exactly (a,z). *)
+Admitted.
+Theorem relative_certified_prefix_lift (local:LocalStructure)(op:OperationalProfile)
+ Y:
+ (forall i,i<=length Y->allowed(firstn i Y)) ->
+ (forall i,i<=length Y->full_contract(firstn i Y)) ->
+ (forall i,i<=length Y->translator_exact(firstn i Y)) ->
+ (forall i,i<length Y->coarser(firstn i Y)(firstn (S i) Y)) ->
+ (forall i,i<=length Y->certified_contract(firstn i Y)) /\
+ (forall i,i<length Y->
+   relative_contract(firstn i Y)(firstn (S i) Y) /\
+   relative_certificate_exact(firstn i Y)(firstn (S i) Y) /\
+   relative_translated_protocol(firstn i Y)(firstn (S i) Y)).
+(* Prefix-specific translator assumption is explicit. It is not entailed
+   by a translator at only the initial and final presentations. *)
 Admitted.
 
 End GeneralContract.
