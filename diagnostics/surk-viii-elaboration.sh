@@ -31,7 +31,7 @@ check_order() {
     fi
   done
 }
-printf '%s\n' "DIAGNOSTIC ONLY — admitted draft types are NOT verified proofs" "snapshot=${GITHUB_SHA:-unknown}" "design_snapshot=1dd2a432f6df9b817f36dbf8402a7db05ee0994c" > "$out/scope.txt"
+printf '%s\n' "DIAGNOSTIC ONLY — admitted draft types are NOT verified proofs" "snapshot=${GITHUB_SHA:-unknown}" "design_snapshot=fe7f0fe184fb7d56653f070ad2e48f805966ca52" > "$out/scope.txt"
 rocq --version | tee "$out/version.txt"
 grep -Eq '9\.3\.0([[:space:]]|$)' "$out/version.txt"
 grep -Eq 'OCaml 5\.4\.1([[:space:]]|$)' "$out/version.txt"

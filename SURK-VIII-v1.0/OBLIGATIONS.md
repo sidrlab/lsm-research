@@ -203,3 +203,7 @@ Choice T16/T25/T29 redundant Section premises removed; explicit premises retaine
 
 ## PD-36 delta (OPEN)
 PD-35 diagnostics PASS (33/33, 1330 constants). Actual23/Actual26 in ModelBridges instantiate actual GraphFactors rank, quotient and factor predicates; finite profile, rank equations, maximal/greatest/optimality and redundancy are candidate obligations. Re-elaborate; full belief/trace/certificate transport and field cycle proofs remain OPEN. O-ELAB/O-REUSE OPEN.
+
+
+## PD-37 delta (OPEN)
+PD-36 diagnostic 46792253020 PASS (33/33, 1397 constants, 738 closed-reported, 659 open). See [PD-37](PROOF_DESIGN_CHECKPOINT_37.md) for concrete rank/cycle reasoning and candidate extensional belief/post/certificate signatures in ExactDynamics. New draft requires isolated diagnostic. Finite canonical belief carrier, exact game and actual C23/C26 instantiation, VI weight classes, O-REUSE, E2/E3 and 72-ID audit remain OPEN. No mechanization or author gate opened.

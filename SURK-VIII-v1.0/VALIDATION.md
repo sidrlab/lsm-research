@@ -139,3 +139,7 @@ Static signature defects repaired for T02/T03/T12/T15–T19/T21–T23/T25–T26/
 ## PD-25 delta (OPEN)
 - GraphRank/GraphFactors: explicit finite connectivity and source-profile premises; T33 extension, prefix, positive distinct-weight uniqueness, signed integer optimization candidates. ExactDynamics: explicit surjectivity in relation uniqueness/semantic factor and nonempty enabled successor in horizon bridge. C17/T27: weight/cycle and two-phase exact local interface, leaf distinction ablation, separate epistemic expansion. See [PD-25](PROOF_DESIGN_CHECKPOINT_25.md).
 - O-ELAB/O-REUSE and full clause audit remain OPEN. 33 draft modules, 72 IDs; no mechanization, no author gate opened.
+
+
+## PD-37 delta (OPEN)
+PD-36 diagnostic 46792253020 PASS (33/33, 1397 constants, 738 closed-reported, 659 open). See [PD-37](PROOF_DESIGN_CHECKPOINT_37.md) for concrete rank/cycle reasoning and candidate extensional belief/post/certificate signatures in ExactDynamics. New draft requires isolated diagnostic. Finite canonical belief carrier, exact game and actual C23/C26 instantiation, VI weight classes, O-REUSE, E2/E3 and 72-ID audit remain OPEN. No mechanization or author gate opened.
