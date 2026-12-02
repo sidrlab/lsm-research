@@ -373,7 +373,7 @@ Lemma route_pairing (finite:FiniteStructure)
  (eqE:forall e d:E,{e=d}+{e<>d}) (w:list(E*bool))(u:coeff):
  (forall eb,In eb w->In(fst eb)es)->
  pairing u(route_chain eqE w)=
- fold_right(fun eb s=>fadd K(if snd eb then u(fst eb) else fneg K(u(fst eb)))s)(f0 K)w.
+ fold_right(fun (eb:E*bool) (s:F K)=>fadd K(if snd eb then u(fst eb) else fneg K(u(fst eb)))s)(f0 K)w.
 Admitted.
 Definition vi_chords (f:V->V)(vertices:list V):list E :=
  SURKVI.Forest.chords(vi_scan f vertices).
@@ -400,7 +400,7 @@ Theorem cycle_chord_coordinates (finite:FiniteStructure)
     forall e,In e(vi_chords f vertices)->
        snd dc e=(if eqE(fst dc)e then f1 K else f0 K)) /\
  (forall c:coeff,cycles f c<->
-    forall e,c e=fold_right(fun dc s=>fadd K(fmul K(c(fst dc))(snd dc e))s)(f0 K)basis).
+    forall e,c e=fold_right(fun (dc:E*coeff) (s:F K)=>fadd K(fmul K(c(fst dc))(snd dc e))s)(f0 K)basis).
 (* Build the finite list existentially in Prop, not by extracting
    a route function from Prop. Subtract chord coordinates: the
    residual is supported on the VI forest and is a cycle, so zero
@@ -623,6 +623,113 @@ Theorem T35_full_certified (local:LocalStructure)(op:OperationalProfile)
  (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X->translator_exact X->
  (certified_contract X<->rH X=rL X).
 Admitted.
+
+(* PD-45: arbitrary indexed family of relations; no choice of
+   a simultaneous family of representatives or factor predicates. *)
+Section RelationFamily.
+Context {J:Type}.
+Variable family : J->list V->Prop.
+Definition family_sat (X:list P):Prop :=
+ forall j xs ys,map(quotient X)xs=map(quotient X)ys->
+ (family j xs<->family j ys).
+Definition family_qrel (X:list P)(j:J)(ys:list(QCarrier X)):Prop :=
+ exists xs,family j xs /\ map(qmap X)xs=ys.
+Theorem family_exact_generated (X:list P):
+ allowed X -> (forall p,In p M->family_sat [p]) ->
+ (forall j xs,family j xs<->family_qrel X j (map(qmap X)xs)) /\
+ (forall (R':J->list(QCarrier X)->Prop),
+  (forall j xs,family j xs<->R' j(map(qmap X)xs))->
+  forall j ys,R' j ys<->family_qrel X j ys).
+(* One coordinate at a time along a generator path, then use actual
+   qmap_section to lift the list of target representatives. *)
+Admitted.
+End RelationFamily.
+
+(* Relative factor on actual intermediate carriers, not a second
+   independently chosen transition system. *)
+Definition between (X Y:list P)(t:QCarrier X):QCarrier Y :=
+ qmap Y(qrepr X t).
+Lemma between_commutes X Y:coarser X Y->
+ (forall v,between X Y(qmap X v)=qmap Y v) /\
+ (forall t:QCarrier Y,exists u:QCarrier X,between X Y u=t).
+Admitted.
+Definition betweenB (X Y:list P) :=
+ @FB.push (QCarrier X) (QCarrier Y) (qenum X) (qenum Y)
+ (qdec Y)(between X Y).
+Lemma betweenB_commutes X Y:coarser X Y->
+ (forall D,betweenB X Y(pushB X D)=pushB Y D).
+(* Image of an image; mask equality follows from extensional
+   membership on the NoDup target enumeration, not funext. *)
+Admitted.
+Definition relative_contract (X Y:list P):Prop :=
+ coarser X Y /\
+ (forall t,exists u,between X Y u=t) /\
+ (forall xs,qrel X xs<->qrel Y(map(between X Y)xs)) /\
+ (forall t,qmeta X t=qmeta Y(between X Y t)) /\
+ (forall t a,qenabled X t a<->qenabled Y(between X Y t)a) /\
+ (forall t a z u,qstep Y(between X Y t)a z u<->
+    exists v,qstep X t a z v /\ between X Y v=u) /\
+ (forall E,exists D,betweenB X Y D=E) /\
+ (forall D a z,betweenB X Y(postB2 X D a z)=postB2 Y(betweenB X Y D)a z) /\
+ (forall D a E,nextB2 Y(betweenB X Y D)a E<->
+   exists D',nextB2 X D a D' /\ betweenB X Y D'=E) /\
+ (forall D h E,traceB2 Y(betweenB X Y D)h E<->
+   exists D',traceB2 X D h D' /\ betweenB X Y D'=E) /\
+ (forall D,H2 X D<->H2 Y(betweenB X Y D)) /\
+ (forall D a,good2 X D a<->good2 Y(betweenB X Y D)a) /\
+ (forall D a,safe2 X D a<->safe2 Y(betweenB X Y D)a) /\
+ (forall D a,progress2 X D a<->progress2 Y(betweenB X Y D)a) /\
+ (forall t,terminal(qmeta X t)=terminal(qmeta Y(between X Y t))) /\
+ (forall h D a c,accept2 X h D a c<->accept2 Y h(betweenB X Y D)a c) /\
+ (forall h D tr E,cert_trace2 Y h(betweenB X Y D)tr E<->
+   exists D',cert_trace2 X h D tr D' /\ betweenB X Y D'=E) /\
+ (forall k D,horizon2 X k D<->horizon2 Y k(betweenB X Y D)) /\
+ (forall D,win2 X D<->win2 Y(betweenB X Y D)) /\
+ (forall c,cycles(quotient X)c<->cycles(quotient Y)c) /\
+ (forall w u,weight_eq(quotient X)w u<->weight_eq(quotient Y)w u).
+Theorem relative_contract_generated X Y:
+ coarser X Y->full_contract X->full_contract Y->relative_contract X Y.
+(* Lift every intermediate state/list/belief through qmap/pushB
+   surjectivity. Commute the maps, then apply source exactness in both
+   directions. For target traces, first lift to the original source
+   from the chosen representative belief, then push to X.
+   Cycle equality follows through original cycles. Both weight
+   congruences equal original congruence by pullback and injectivity. *)
+Admitted.
+Theorem T35_full_prefix (local:LocalStructure)(op:OperationalProfile)
+ (eqE:forall e d:E,{e=d}+{e<>d}) X:
+ allowed X->full_contract X->
+ exists Y,allowed Y /\ subset Y X /\ equal_factor X Y /\
+ length Y=rH X /\
+ (forall i,i<=length Y->full_contract(firstn i Y)) /\
+ (forall i,i<length Y->relative_contract(firstn i Y)(firstn (S i) Y)).
+(* Spanning forest of H_X; use rank equality and the independent
+   relative-contract lemma. Not merely compatibility with the origin. *)
+Admitted.
+Definition maximal_full X:=allowed X /\ full_contract X /\
+ forall Y,allowed Y->full_contract Y->coarser X Y->coarser Y X.
+Theorem T35_full_maximal (local:LocalStructure)(op:OperationalProfile)
+ (eqE:forall e d:E,{e=d}+{e<>d}) X:
+ maximal_full X->rH X=rL M.
+Admitted.
+Theorem T35_full_extension (local:LocalStructure)(op:OperationalProfile)
+ (eqE:forall e d:E,{e=d}+{e<>d}) X:
+ allowed X->full_contract X->
+ exists Y,maximal_full Y /\ coarser X Y /\ rH Y=rL M.
+(* At most rL M-rL X additions of pairs joining distinct current
+   L_X components. Strict rank increase; preserve allowed stock. *)
+Admitted.
+Definition greatest_full X:=allowed X /\ full_contract X /\
+ forall Y,allowed Y->full_contract Y->coarser Y X.
+Theorem T35_full_greatest (local:LocalStructure)(op:OperationalProfile)
+ (eqE:forall e d:E,{e=d}+{e<>d}):
+ (exists X,greatest_full X)<->rH M0=rL M0.
+Admitted.
+Theorem T35_full_greatest_is_M0 (local:LocalStructure)(op:OperationalProfile)
+ (eqE:forall e d:E,{e=d}+{e<>d}) X:
+ greatest_full X->equal_factor X M0.
+Admitted.
+
 End GeneralContract.
 
 End Finite.

@@ -94,6 +94,61 @@ Theorem T33_signed (nd:NoDup vertices) M:
    An ordered additive weight generalization needs a separate exchange
    profile; this signed integer instance is not the full real profile. *)
 Admitted.
+
+(* PD-45: weights in a strictly ordered additive commutative monoid.
+   A weakly monotone monoid is insufficient for strict uniqueness.
+   Negative weights are permitted in this interface; no subtraction
+   or division is used by the exchange proof. *)
+Section OrderedWeights.
+Context {W:Type}.
+Variable wz:W.
+Variable wadd:W->W->W.
+Variable wle:W->W->Prop.
+Definition wstrict (x y:W):Prop:=wle x y /\ x<>y.
+Record WeightLaws : Prop := {
+ wl_refl:forall x,wle x x;
+ wl_trans:forall x y z,wle x y->wle y z->wle x z;
+ wl_antisym:forall x y,wle x y->wle y x->x=y;
+ wl_total:forall x y,wle x y \/ wle y x;
+ wl_zero:forall x,wadd wz x=x;
+ wl_comm:forall x y,wadd x y=wadd y x;
+ wl_assoc:forall x y z,wadd(wadd x y)z=wadd x(wadd y z);
+ wl_mono:forall x y z,wle x y->wle(wadd x z)(wadd y z);
+ wl_strict_translate:forall x y z,wstrict x y->wstrict(wadd x z)(wadd y z)
+}.
+Variable ww:E->W.
+Definition wsum (A:list E):W:=fold_right(fun e s=>wadd(ww e)s)wz A.
+Definition wdescending (M:list E):Prop:=
+ forall i j e f,i<j->nth_error M i=Some e->
+ nth_error M j=Some f->wle(ww f)(ww e).
+Theorem T33_ordered_positive (laws:WeightLaws)(nd:NoDup vertices) M:
+ NoDup M->wdescending M->(forall e,In e M->wstrict wz(ww e))->
+ forest(greedy M[]) /\ inclE(greedy M[])M /\
+ (forall A,forest A->inclE A M->wle(wsum A)(wsum(greedy M[]))) /\
+ (forall A,forest A->inclE A M->wsum A=wsum(greedy M[])->
+  maximal M A).
+Admitted.
+Theorem T33_ordered_unique (laws:WeightLaws)(nd:NoDup vertices) M:
+ NoDup M->wdescending M->(forall e,In e M->wstrict wz(ww e))->
+ (forall e f,In e M->In f M->ww e=ww f->e=f)->
+ forall A,forest A->inclE A M->wsum A=wsum(greedy M[])->
+ inclE A(greedy M[]) /\ inclE(greedy M[])A.
+Admitted.
+Variable wpos_dec:forall x:W,{wstrict wz x}+{~wstrict wz x}.
+Definition wpositive (M:list E):list E:=
+ filter(fun e=>if wpos_dec(ww e)then true else false)M.
+Theorem T33_ordered_signed (laws:WeightLaws)(nd:NoDup vertices) M:
+ NoDup M->wdescending M->
+ let A:=greedy(wpositive M)[] in
+ forest A /\ inclE A M /\
+ (forall e,In e A->wstrict wz(ww e)) /\
+ (forall B,forest B->inclE B M->wle(wsum B)(wsum A)).
+(* Filter B to its positive subforest; deleting a nonpositive weight
+   weakly increases the sum. Then apply positive exchange.
+   No claim of maximality over the original stock. *)
+Admitted.
+End OrderedWeights.
+
 End Graph.
 End VIII_GraphRank.
 (* T32/T35: see PROOF_PLAN and VALIDATION. Need graph quotient construction
