@@ -200,3 +200,6 @@ PD-33 actual diagnostic artifact 15560801955 verified by SHA-256: 1326 constants
 
 ## PD-35 delta (OPEN)
 Choice T16/T25/T29 redundant Section premises removed; explicit premises retained. T25_finite_family and T29_family_atoms/family add candidate family-level clauses, with fixed per-test program realization and explicit local DecProp/CountChoice. Expected +4 constants/+3 holes; not yet machine observed. E1/E2/E3 recheck required; O-REUSE, C23/C26 and full source audit OPEN.
+
+## PD-36 delta (OPEN)
+PD-35 diagnostics PASS (33/33, 1330 constants). Actual23/Actual26 in ModelBridges instantiate actual GraphFactors rank, quotient and factor predicates; finite profile, rank equations, maximal/greatest/optimality and redundancy are candidate obligations. Re-elaborate; full belief/trace/certificate transport and field cycle proofs remain OPEN. O-ELAB/O-REUSE OPEN.

@@ -2,7 +2,7 @@
    Finite graph examples use actual coefficients, not only Betti numbers. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
 From SURKVII Require Import Semantics Language Levels C02 Streams Machine Jump.
-Require Import Core Models Choice Linear ExactDynamics.
+Require Import Core Models Choice Linear ExactDynamics GraphFactors.
 Import ListNotations VIII_Linear.
 Module VIII_ModelBridges.
 (* T11 is two separations, not independence of arbitrary three orders. *)
@@ -178,4 +178,160 @@ Theorem C26:
 (* Actual graph with one marked same-side vertex per component;
    derive r_H=r_L=2 and exact T35 contract, not T32 forest condition. *)
 Admitted.
+(* PD-36: actual retained-edge models, not an abstract rank oracle.
+   All finite enumeration/decision and proof obligations below are holes
+   until mechanization. Use the elaborated GraphFactors interface. *)
+Module GF := VIII_GraphFactors.
+
+Module Actual23.
+Inductive V23 := L23_0|L23_1|L23_2|L23_3|R23_0|R23_1|R23_2|R23_3.
+Inductive E23 := E23_0|E23_1|E23_2|E23_3.
+Inductive P23 := P23_0|P23_1|P23_2|P23_3.
+Definition vs23 := [L23_0;L23_1;L23_2;L23_3;R23_0;R23_1;R23_2;R23_3].
+Definition es23 := [E23_0;E23_1;E23_2;E23_3].
+Definition stock23 := [P23_0;P23_1;P23_2;P23_3].
+Definition ends23 (e:E23) : V23*V23 :=
+ match e with | E23_0 => (L23_0,R23_0)
+ | E23_1 => (L23_1,R23_1)
+ | E23_2 => (L23_2,R23_2)
+ | E23_3 => (L23_3,R23_3) end.
+Definition pair23 (p:P23) : V23*V23 :=
+ match p with | P23_0 => (L23_0,L23_1)
+ | P23_1 => (R23_1,R23_3)
+ | P23_2 => (L23_3,L23_2)
+ | P23_3 => (R23_2,R23_0) end.
+Definition side23 (v:V23) : bool :=
+ match v with L23_0|L23_1|L23_2|L23_3=>false | _=>true end.
+Definition eqV23 : forall x y:V23,{x=y}+{x<>y}. Admitted.
+Definition eqP23 : forall x y:P23,{x=y}+{x<>y}. Admitted.
+Lemma vs_nd23 : NoDup vs23. Admitted.
+Lemma vs_all23 : forall v:V23,In v vs23. Admitted.
+Lemma es_nd23 : NoDup es23. Admitted.
+Lemma es_all23 : forall e:E23,In e es23. Admitted.
+Lemma stock_nd23 : NoDup stock23. Admitted.
+Lemma oriented23 : forall e,side23(fst(ends23 e))=false /\
+ side23(snd(ends23 e))=true. Admitted.
+Lemma pair_valid23 : forall p,In p stock23 ->
+ fst(pair23 p)<>snd(pair23 p) /\ side23(fst(pair23 p))=side23(snd(pair23 p)).
+Admitted.
+(* Trivial local semantic profile; identity transitions, all labels constant.
+   Edges remain indexed by E23; quotient acts on vertices only. *)
+Definition rel23 (_:list V23) : Prop := True.
+Definition meta23 (_:V23) : unit := tt.
+Definition enable23 (_:V23)(_:unit) : Prop := True.
+Definition step23 (v:V23)(_:unit)(_:unit)(w:V23) : Prop := v=w.
+Definition allowed23 := @GF.allowed P23 stock23.
+Definition q23 := @GF.quotient V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition h23 := @GF.rH V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition l23 := @GF.rL V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition coarse23 := @GF.coarser V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition same23 := @GF.equal_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
+Definition full23 (K:Field) := @GF.full_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 K.
+Lemma profile23 : @GF.LocalStructure V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23.
+(* Enumerate vertices/edges/pairs; identity step lifts from each representative. *)
+Admitted.
+Definition maximal23 (K:Field) := @GF.maximal_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 K.
+Definition drop23 p := remove eqP23 p stock23.
+Lemma C23_disjoint : @GF.disjoint V23 P23 pair23 stock23.
+Admitted.
+Lemma C23_actual_ranks : forall X,allowed23 X ->
+ h23 X=length X /\ l23 X=Nat.min 3 (length X).
+(* Four disjoint support edges, H a matching, L a four-cycle.
+   Enumerate all subsets or use connectivity with explicit endpoints;
+   the ranks are actual GF counts, not assigned numerals. *)
+Admitted.
+Theorem C23_actual (K:Field) :
+ (forall X,allowed23 X -> (full23 K X <-> length X<=3)) /\
+ ~full23 K stock23 /\
+ (forall p,In p stock23 -> maximal23 K (drop23 p)) /\
+ (forall p q,In p stock23 -> In q stock23 -> p<>q ->
+   ~same23 (drop23 p) (drop23 q)) /\
+ (forall X,maximal23 K X -> exists p,In p stock23 /\ same23 X (drop23 p)) /\
+ ~(exists X,allowed23 X /\ full23 K X /\
+   forall Y,allowed23 Y -> full23 K Y -> coarse23 Y X).
+(* Apply T32 using profile23/disjoint, then distinct kernels on each
+   matching pair. No greatest element since every singleton is exact. *)
+Admitted.
+Definition weight23 (X:list P23) := length X. (* all weights = 1 *)
+Theorem C23_optimal (K:Field) : forall p,In p stock23 ->
+ allowed23 (drop23 p) /\ full23 K (drop23 p) /\ weight23(drop23 p)=3 /\
+ forall X,allowed23 X -> full23 K X -> weight23 X<=weight23(drop23 p).
+Admitted.
+Theorem C23_deleted_stock (K:Field) : forall p,In p stock23 ->
+ allowed23(drop23 p) /\ full23 K(drop23 p) /\
+ (forall X,NoDup X -> (forall q,In q X->In q(drop23 p)) ->
+  full23 K X /\ coarse23 X (drop23 p)) /\
+ (forall X,NoDup X -> (forall q,In q X->In q(drop23 p)) ->
+  full23 K X ->
+  (forall Y,NoDup Y -> (forall q,In q Y->In q(drop23 p)) ->
+   full23 K Y -> coarse23 Y X) -> same23 X(drop23 p)).
+(* Deleting a permitted generator restricts the same quotient family;
+   unique greatest factor means equality of induced equivalences. *)
+Admitted.
+End Actual23.
+
+Module Actual26.
+Inductive V26 := L26_0|L26_1|L26_2|R26_0|R26_1|R26_2.
+Inductive E26 := E26_0|E26_1|E26_2.
+Inductive P26 := P26_0|P26_1|P26_2.
+Definition vs26 := [L26_0;L26_1;L26_2;R26_0;R26_1;R26_2].
+Definition es26 := [E26_0;E26_1;E26_2].
+Definition stock26 := [P26_0;P26_1;P26_2].
+Definition ends26 (e:E26) : V26*V26 :=
+ match e with | E26_0 => (L26_0,R26_0)
+ | E26_1 => (L26_1,R26_1)
+ | E26_2 => (L26_2,R26_2) end.
+Definition pair26 (p:P26) : V26*V26 :=
+ match p with | P26_0 => (L26_0,L26_1)
+ | P26_1 => (L26_1,L26_2)
+ | P26_2 => (L26_0,L26_2) end.
+Definition side26 (v:V26) : bool :=
+ match v with L26_0|L26_1|L26_2=>false | _=>true end.
+Definition eqV26 : forall x y:V26,{x=y}+{x<>y}. Admitted.
+Definition eqP26 : forall x y:P26,{x=y}+{x<>y}. Admitted.
+Lemma vs_nd26 : NoDup vs26. Admitted.
+Lemma vs_all26 : forall v:V26,In v vs26. Admitted.
+Lemma es_nd26 : NoDup es26. Admitted.
+Lemma es_all26 : forall e:E26,In e es26. Admitted.
+Lemma stock_nd26 : NoDup stock26. Admitted.
+Lemma oriented26 : forall e,side26(fst(ends26 e))=false /\
+ side26(snd(ends26 e))=true. Admitted.
+Lemma pair_valid26 : forall p,In p stock26 ->
+ fst(pair26 p)<>snd(pair26 p) /\ side26(fst(pair26 p))=side26(snd(pair26 p)).
+Admitted.
+(* Trivial local semantic profile; identity transitions, all labels constant.
+   Edges remain indexed by E26; quotient acts on vertices only. *)
+Definition rel26 (_:list V26) : Prop := True.
+Definition meta26 (_:V26) : unit := tt.
+Definition enable26 (_:V26)(_:unit) : Prop := True.
+Definition step26 (v:V26)(_:unit)(_:unit)(w:V26) : Prop := v=w.
+Definition allowed26 := @GF.allowed P26 stock26.
+Definition q26 := @GF.quotient V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition h26 := @GF.rH V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition l26 := @GF.rL V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition coarse26 := @GF.coarser V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition same26 := @GF.equal_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
+Definition full26 (K:Field) := @GF.full_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 K.
+Lemma profile26 : @GF.LocalStructure V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26.
+(* Enumerate vertices/edges/pairs; identity step lifts from each representative. *)
+Admitted.
+Definition maximal26 (K:Field) := @GF.maximal_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 K.
+Definition drop26 p := remove eqP26 p stock26.
+Lemma C26_overlapping : ~ @GF.disjoint V26 P26 pair26 stock26.
+Admitted.
+Lemma C26_actual_ranks : forall X,allowed26 X ->
+ h26 X=Nat.min 2 (length X) /\ l26 X=Nat.min 2 (length X).
+(* H triangle plus three isolated right endpoints; L triangle. *)
+Admitted.
+Theorem C26_actual (K:Field) :
+ h26 stock26=2 /\ l26 stock26=2 /\ length stock26=3 /\
+ full26 K stock26 /\
+ (forall X,allowed26 X -> full26 K X /\ coarse26 X stock26) /\
+ (forall p,In p stock26 -> length(drop26 p)=2 /\
+   full26 K(drop26 p) /\ same26 (drop26 p) stock26) /\
+ ~(@GF.disjoint V26 P26 pair26 stock26).
+(* T35, not T32: the redundant third generator leaves the quotient
+   invariant. Every two-edge spanning path induces the same kernel. *)
+Admitted.
+End Actual26.
 End VIII_ModelBridges.
