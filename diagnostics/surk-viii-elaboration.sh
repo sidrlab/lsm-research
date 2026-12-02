@@ -31,7 +31,7 @@ check_order() {
     fi
   done
 }
-printf '%s\n' "DIAGNOSTIC ONLY — admitted draft types are NOT verified proofs" "snapshot=${GITHUB_SHA:-unknown}" "design_snapshot=a27e6bfdd1e4b405827f0b2f93641045645b8329" > "$out/scope.txt"
+printf '%s\n' "DIAGNOSTIC ONLY — admitted draft types are NOT verified proofs" "snapshot=${GITHUB_SHA:-unknown}" "design_snapshot=f979f194b1268a9eff87d366bfff4821b23ea2a1" > "$out/scope.txt"
 rocq --version | tee "$out/version.txt"
 grep -Eq '9\.3\.0([[:space:]]|$)' "$out/version.txt"
 grep -Eq 'OCaml 5\.4\.1([[:space:]]|$)' "$out/version.txt"
@@ -124,4 +124,72 @@ for src in "${order[@]}"; do
   fi
 done
 cat "$out/drafts.tsv"
-exit "$status"
+# A successful query is evidence of an elaborated declaration, not a proof.
+if [[ $status -ne 0 ]]; then exit "$status"; fi
+mkdir "$out/signatures" "$work/signature-audit"
+printf 'library\tindex\tkind\tbyte_offset\tqualified_name\n' > "$out/signatures/inventory.tsv"
+printf 'library\tdeclarations\tstatus\n' > "$out/signatures/status.tsv"
+printf 'library\tindex\tqualified_name\tcontext_status\n' > "$out/signatures/context.tsv"
+total=0
+audit_one() {
+  local src=$1 stem glob digest library source_text row tag begin end scope id name key index auditdir destination
+  stem=${src##*/}; stem=${stem%.v}
+  glob=${src%.v}.glob
+  digest=$(md5sum "$src"); digest=${digest%% *}
+  local -a lines names
+  local -A seen=()
+  mapfile -t lines < "$glob"
+  [[ ${lines[0]} == "DIGEST $digest" && ${lines[1]} == "F$stem" ]] || {
+    echo "Invalid globalization header or digest: $src" >&2; return 1;
+  }
+  library=$stem
+  source_text=$(cat "$src")
+  destination="$out/signatures/$library"
+  auditdir="$work/signature-audit/$library"
+  mkdir "$destination" "$auditdir"
+  cp "$glob" "$destination/source.glob"
+  cp "$src" "$destination/source.v.in"
+  printf 'Require %s.\nSet Printing Universes.\nSet Printing Implicit.\nRedirect "module" Print Module %s.\n' "$library" "$library" > "$auditdir/Audit.v"
+  names=()
+  for row in "${lines[@]:2}"; do
+    if [[ ! $row =~ ^([[:alnum:]_]+)[[:space:]]([0-9]+):([0-9]+)[[:space:]]([^[:space:]]+)[[:space:]]([^[:space:]]+)$ ]]; then continue; fi
+    tag=${BASH_REMATCH[1]}; begin=${BASH_REMATCH[2]}; end=${BASH_REMATCH[3]}; scope=${BASH_REMATCH[4]}; id=${BASH_REMATCH[5]}
+    case "$tag" in prf|thm|def|ex|inst|coe|subclass|canonstruc|scheme|ax) ;; *) continue;; esac
+    # Existing corpus verifier uses the same source-spelling test to omit generated constants.
+    [[ ${source_text:begin:end-begin+1} == "$id" ]] || continue
+    if [[ $scope == '<>' ]]; then name="$library.$id"; else name="$library.$scope.$id"; fi
+    [[ ! ${seen[$name]+present} ]] || { echo "Duplicate declaration: $name" >&2; return 1; }
+    seen[$name]=1
+    index=${#names[@]}
+    names+=("$name")
+    printf '%s\t%s\t%s\t%s\t%s\n' "$library" "$index" "$tag" "$begin" "$name" >> "$out/signatures/inventory.tsv"
+    printf 'Redirect "type-%s" Check @%s.\nRedirect "assumptions-%s" Print Assumptions %s.\n' "$index" "$name" "$index" "$name" >> "$auditdir/Audit.v"
+  done
+  [[ ${#names[@]} -gt 0 ]] || { echo "No constants discovered: $src" >&2; return 1; }
+  cp "$auditdir/Audit.v" "$destination/Audit.v.txt"
+  if ! (cd "$auditdir" && rocq compile -q "${loads[@]}" Audit.v) > "$destination/query.log" 2>&1; then
+    cat "$destination/query.log" >&2
+    cp "$auditdir"/*.out "$destination/" 2>/dev/null || true
+    return 1
+  fi
+  [[ -s "$auditdir/module.out" ]] || { echo "Missing module interface: $library" >&2; return 1; }
+  cp "$auditdir/module.out" "$destination/"
+  for index in "${!names[@]}"; do
+    [[ -s "$auditdir/type-$index.out" && -s "$auditdir/assumptions-$index.out" ]] || {
+      echo "Missing declaration evidence: ${names[$index]}" >&2; return 1;
+    }
+    cp "$auditdir/type-$index.out" "$auditdir/assumptions-$index.out" "$destination/"
+    if grep -Fxq 'Closed under the global context' "$auditdir/assumptions-$index.out"; then key=CLOSED_REPORTED; else key=OPEN_OR_OTHER_CONTEXT; fi
+    printf '%s\t%s\t%s\t%s\n' "$library" "$index" "${names[$index]}" "$key" >> "$out/signatures/context.tsv"
+  done
+  total=$((total + ${#names[@]}))
+  printf '%s\t%s\tQUERIED_NOT_CERTIFIED\n' "$library" "${#names[@]}" >> "$out/signatures/status.tsv"
+  echo "Signature queries: $library count=${#names[@]}"
+}
+for src in "${order[@]}"; do
+  echo "Signature audit: $src"
+  audit_one "$src"
+done
+cat "$out/signatures/status.tsv"
+echo "Signature inventory: modules=${#order[@]} constants=$total (not proof certificates)"
+awk -F '\t' 'NR>1 {counts[$4]++} END {for (k in counts) print k,counts[k]}' "$out/signatures/context.tsv"

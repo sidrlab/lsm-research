@@ -1,0 +1,11 @@
+# PD-33 — all draft modules elaborate; generalized signature audit
+
+Status PARTIAL DESIGN / OPEN. Parent a27e6bfdd1e4b405827f0b2f93641045645b8329. Frozen theory 590bb0a94ff5c229951c226dfa107bc867215564; protected base e50316ac87f0ae76c7fa4695bbc3b7faacf8e879.
+
+Diagnostic [46787639851](https://github.com/sidrlab/lsm-research/actions/runs/46787639851), job 143141648459, diagnostic SHA 36142a844b4ba8c1cedd2845b9ce69c654550016: SUCCESS. 33/33 modules ELABORATED_WITH_HOLES, zero errors or blocked dependencies; prior universe-polymorphism repair and C28 profile carrier correction confirmed. 81 registered dependencies compiled in isolated environment. Canonical CI [46787639839](https://github.com/sidrlab/lsm-research/actions/runs/46787639839) SUCCESS. No new proof certified; 72 author IDs are registered, not all exact statement coverage.
+
+O-ELAB subgate E1 (all draft source elaboration): PASS on PD-32. E2 (generalized types, universes, actual assumptions): OPEN. E3 (source premise correspondence, including Section hypotheses dropped by Admitted): OPEN. O-ELAB overall OPEN. These subgate names are reporting labels, not a change to the author acceptance gate.
+
+Next diagnostic-only pass: use .glob source digest, byte offsets and module scopes to discover source-spelled constant declarations (including admitted theorem declarations and definitions). Issue Check @qualified_name with printing of universes/implicit parameters and Print Assumptions for every discovered constant; preserve indexed outputs and source/offset inventory. Print Module for each library to expose the actual generalized interface, including inductives/records. Record missing output as failure. A successful audit query is not a closed assumption context or proof certificate. A separate completeness comparison against source declarations and explicit classification of assumptions (draft holes versus protected or external assumptions) is required. Keep diagnostic workflow and generated .v outside the registered corpus; no edits to accepted verification machinery.
+
+Next manual focus: Choice and Games Section hypotheses (T15/T19/T21), SequentialSynthesis cost universes, C23/C26 graph bridges, full source equivalence and O-REUSE. H09/N01/N04 OPEN; H10/H10-L preserved. No new axioms, mechanization, merge or revision 0.6. No draft changes in PD-33; no new proof closure.

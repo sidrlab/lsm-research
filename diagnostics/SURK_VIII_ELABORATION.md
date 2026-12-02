@@ -1,16 +1,6 @@
-# Isolated SURK-VIII draft elaboration — diagnostics only
+# Isolated SURK-VIII diagnostic elaboration and signature queries
 
-Design base: 82badf93cb211426a54d980eff62169ec91f63cf. Normative image: rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda.
-This branch is disposable and must not be merged. Existing verification workflow,
-theory, corpus manifest and all registered .v files remain unchanged.
-The extra workflow runs on pushes to this diagnostic branch only.
+Design snapshot: f979f194b1268a9eff87d366bfff4821b23ea2a1. Rocq 9.3.0 / Stdlib 9.2.0 / OCaml 5.4.1.
+Prior exact PD-32 run 46787639851: 33/33 elaborated with holes.
 
-The read-only source is copied into a temporary container directory. First compile
-the 81 registered dependency modules with their eight project load paths. Then
-copy .v.in to a separate temporary directory as .v and use rocq dep/compile.
-Keep all logs, including errors and downstream failures. The strict 81/8 counts
-are specific to the frozen baseline. Draft results with Admitted are only
-elaboration results, never proof verification or an acceptance gate.
-No drafts are registered in the corpus; no edits, theorem proofs or report
-updates are performed by this job. It may fail on the currently known draft defects.
-The diagnostic configuration itself needs a first actual run to be validated.
+The branch is diagnostic only and must not be merged. Compile baseline 81 registered modules, then temporary copies of 33 templates. On successful elaboration, discover constant declarations using .glob header digest, byte offsets, source spelling and scopes (same core test as registered verifier). Query Check @qualified_name with universe/implicit printing, Print Assumptions and Print Module. Artifacts contain indexed raw outputs, .glob, query script, inventory and context status. Missing queries or output fail the diagnostic. Closed-reported counts are not verified theorem counts; admitted holes are expected and must be classified independently. Source completeness (including unusual declaration kinds and all author IDs) needs separate reconciliation. No proof certificates generated, no registration, no changes to the accepted workflow. E2/E3 and O-ELAB remain OPEN until actual query outputs and premise review.

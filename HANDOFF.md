@@ -1,5 +1,7 @@
 # Передача исследования ChatGPT
 
+**PD-33 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_33.md). All 33 draft modules elaborate with holes on exact PD-32 snapshot; isolated and canonical CI PASS. O-ELAB E1 PASS, generalized types/universes/assumptions and premise correspondence still OPEN. No proof accepted. Next diagnostic signature inventory; then C23/C26, O-REUSE and full clause audit.
+
 **PD-32 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_32.md). PD-31 run: 30/33 elaborate with holes; two primary errors and one blocked import. Candidate universe-polymorphic SequentialSynthesis cost transport and C28Operational profile carrier correction. Baseline CI PASS. O-ELAB/O-REUSE and C23/C26 OPEN.
 
 **PD-31 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_31.md). PD-30 run: 28/33 elaborate with holes, three primary errors and two blocked imports. Candidate repairs in ModelBridges, CostModels, C28Operational. Baseline CI PASS. O-ELAB/O-REUSE and C23/C26 OPEN.

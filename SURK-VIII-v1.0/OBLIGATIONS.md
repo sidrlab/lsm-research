@@ -191,3 +191,6 @@ Diagnostic 46783084408: 28/33 elaborate with holes, 3 primary failures, 2 blocke
 
 ## PD-32 delta (OPEN)
 Diagnostic 46786572622: 30/33 elaborate with holes, 2 primary failures, 1 blocked import. Candidate fixes: universe-polymorphic SequentialSynthesis (NatCost instantiation in LateModels), explicit Eval carrier for C28_profiles. Re-elaborate all dependent declarations and inspect generalized types/assumptions. No proof closure.
+
+## PD-33 delta (OPEN)
+Diagnostic 46787639851 PASS: 33/33 templates elaborate with holes. O-ELAB E1 PASS on PD-32, E2 (generalized types/universes/assumptions) and E3 (source premise correspondence) OPEN; no theorem closure. O-REUSE/C23/C26 OPEN. Diagnostic-only declaration inventory planned; no canonical infrastructure changes.
