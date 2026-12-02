@@ -146,7 +146,7 @@ Definition reveal_ok n (dims:list nat) (R:Reveal) :=
  valid_rows n (R h) /\ length (R h)=d.
 (* Fixed block sizes. R can be extended arbitrarily on unreachable
    histories with correct dimensions; it receives no hidden theta. *)
-Definition wins n offset B dims R P :=
+Definition wins n offset B (dims:list nat) R P :=
  forall theta,affine_member n offset B theta ->
  Forall (correct_stage n theta) (trace (length dims) R P theta).
 Lemma trace_replay k R P theta v :
@@ -224,7 +224,7 @@ Definition fixed_reveal (Ls:list(list row)) : Reveal :=
  fun h=>nth (length h) Ls [].
 Lemma fixed_target_only Ls : target_only (fixed_reveal Ls).
 Admitted.
-Definition worst K D n offset B dims R P (a:C K) prices :=
+Definition worst K D n offset B (dims:list nat) R P (a:C K) prices :=
  maximum K D (map (fun theta=>prefix_price K a prices
      (trace (length dims) R P theta)) (affine_worlds n offset B)).
 Definition budget K n offset B dims R P (a reserve b:C K) prices slots :=

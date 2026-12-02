@@ -1,5 +1,7 @@
 # Передача исследования ChatGPT
 
+**PD-29 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_29.md). PD-28 run: 24/33 elaborate with holes; three root failures and six blocked imports; candidate fixes in SequentialSynthesis, PriorityModels, Models. Baseline CI PASS. O-ELAB/O-REUSE and C23/C26 remain OPEN.
+
 **PD-28 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_28.md). Diagnostic PD-27: 23/33 elaborated with holes, one root syntax error in Synthesis and nine blocked imports; corrected Stage binders, rerun exact snapshot. No mechanization. C23/C26 and O-ELAB/O-REUSE remain open.
 
 **PD-27 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_27.md). First full diagnostic attempt: 14/33 elaborated with holes, 8 primary errors, 11 blocked imports. Candidate fixes in eight templates; rerun exact snapshot before accepting any correction. C23/C26 and full semantic audit remain OPEN. No mechanization.
