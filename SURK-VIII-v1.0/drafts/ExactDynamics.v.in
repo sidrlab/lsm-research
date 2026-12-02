@@ -142,3 +142,76 @@ Theorem T38_value:
 Admitted.
 End ValueTransfer.
 End VIII_ExactDynamics.
+
+
+(* PD-37 candidate: extensional information-state image, NOT proof closure.
+   Avoid equality of predicate-valued beliefs and global extensionality. *)
+Set Universe Polymorphism.
+Module VIII_BeliefBridge.
+Section Image.
+Context {W Q A Z:Type}(q:W->Q).
+Definition sameB {T:Type}(D E:T->Prop):Prop := forall t,D t<->E t.
+Definition imageB (D:W->Prop)(t:Q):Prop := exists w,D w /\ q w=t.
+Definition nonemptyB {T:Type}(D:T->Prop):Prop := exists t,D t.
+Lemma image_nonempty (D:W->Prop): nonemptyB D<->nonemptyB(imageB D).
+Admitted.
+Lemma image_surj (onto:forall t:Q,exists w,q w=t)
+ (E:Q->Prop): sameB (imageB(fun w=>E(q w))) E.
+Admitted.
+Variables enabled:W->A->Prop.
+Variable step:W->A->Z->W->Prop.
+Definition out (w:W)(a:A)(z:Z)(t:Q):Prop :=
+ exists v,enabled w a /\ step w a z v /\ q v=t.
+Definition outQ (t:Q)(a:A)(z:Z)(u:Q):Prop :=
+ exists w,q w=t /\ out w a z u.
+Definition enabledQ (t:Q)(a:A):Prop :=
+ exists w,q w=t /\ enabled w a.
+Definition post (D:W->Prop)(a:A)(z:Z)(v:W):Prop :=
+ exists w,D w /\ enabled w a /\ step w a z v.
+Definition postQ (E:Q->Prop)(a:A)(z:Z)(u:Q):Prop :=
+ exists t,E t /\ outQ t a z u.
+Definition exact_local:Prop :=
+ forall w v,q w=q v->
+ (forall a,enabled w a<->enabled v a) /\
+ (forall a z t,out w a z t<->out v a z t).
+Lemma common_enabled_exact (stable:exact_local)(D:W->Prop)(a:A):
+ (forall w,D w->enabled w a)<->(forall t,imageB D t->enabledQ t a).
+Admitted.
+Lemma post_exact (stable:exact_local)(D:W->Prop)(a:A)(z:Z):
+ sameB (imageB(post D a z)) (postQ(imageB D)a z).
+(* Reverse: the quotient representative witnessing outQ need not be
+   the original w; exact_local supplies a lift FROM w. *)
+Admitted.
+Lemma realized_label_exact (stable:exact_local)(D:W->Prop)(a:A)(z:Z):
+ nonemptyB(post D a z)<->nonemptyB(postQ(imageB D)a z).
+Admitted.
+Variable h:W->Prop.
+Variable hQ:Q->Prop.
+Lemma local_h_exact (labels:forall w,h w<->hQ(q w))(D:W->Prop):
+ (forall w,D w->h w)<->(forall t,imageB D t->hQ t).
+Admitted.
+(* Collective H is not automatically local_h_exact. This is a separate
+   contract on actual beliefs, not a hidden hypothesis of post_exact. *)
+Variable H: (W->Prop)->Prop.
+Variable HQ: (Q->Prop)->Prop.
+Definition collective_exact:Prop := forall D:W->Prop,
+ nonemptyB D->(H D<->HQ(imageB D)).
+(* Certificate formats are public. The translators below are functions
+   of the public history, normalized action, and certificate only.
+   No hidden representative and no extraction from mere soundness. *)
+Context {Hist Cert CertQ:Type}.
+Variable accept:Hist->(W->Prop)->A->Cert->Prop.
+Variable acceptQ:Hist->(Q->Prop)->A->CertQ->Prop.
+Variable forward:Hist->A->Cert->CertQ.
+Variable backward:Hist->A->CertQ->Cert.
+Definition cert_exact:Prop :=
+ (forall hist D a c,nonemptyB D->accept hist D a c->
+   acceptQ hist(imageB D)a(forward hist a c)) /\
+ (forall hist D a c,nonemptyB D->acceptQ hist(imageB D)a c->
+   accept hist D a(backward hist a c)).
+Lemma cert_exists_exact (translators:cert_exact)(hist:Hist)(D:W->Prop)(a:A):
+ nonemptyB D->
+ ((exists c,accept hist D a c)<->(exists c,acceptQ hist(imageB D)a c)).
+Admitted.
+End Image.
+End VIII_BeliefBridge.

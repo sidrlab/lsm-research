@@ -82,3 +82,7 @@ T25/T29 family-level signatures now proposed in Choice (see PD-35). No proof acc
 
 ## PD-36 delta (OPEN)
 PD-34/35 signature diagnostics PASS. Actual C23/C26 graph models added in ModelBridges; see PD-36. No accepted proof, no full contract closure. Rerun exact snapshot and audit concrete GF signatures. Continue O-ELAB/E3, O-REUSE, full clause coverage. Stop before mechanization.
+
+
+## PD-37 delta (OPEN)
+PD-36 diagnostic 46792253020 PASS (33/33, 1397 constants, 738 closed-reported, 659 open). See [PD-37](PROOF_DESIGN_CHECKPOINT_37.md) for concrete rank/cycle reasoning and candidate extensional belief/post/certificate signatures in ExactDynamics. New draft requires isolated diagnostic. Finite canonical belief carrier, exact game and actual C23/C26 instantiation, VI weight classes, O-REUSE, E2/E3 and 72-ID audit remain OPEN. No mechanization or author gate opened.
