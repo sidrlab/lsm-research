@@ -26,9 +26,25 @@ Lemma packet_defect (aligned:forall e,In e available->app Vmap(app d(col e))=v0 
  has_dim X(meet(A S)(ker d))lost->lost=h-l /\
  (exact_packet S<->h=l /\ l=b).
 Admitted.
-Theorem T38_packet_exists (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z):
+(* PD-FINAL-R1 (RV-PD-02/04, R-A1): the sufficiency direction extracts a
+   basis from a finite spanning list, i.e. decides linear dependence.
+   Instance K^1, available=[e], col e=1, d=(a*_), Vmap=0: aligned holds,
+   C available=span[a]=B for every a; S=[] forces a=0, S=[e] forces a<>0.
+   So the unconditional <-> implies forall a:F K, a=f0 K \/ a<>f0 K for
+   every Field (false for reals in the PER realizability model of CIC):
+   not derivable without axioms. Necessity needs no classical premise;
+   sufficiency takes the explicit local EM binder (convention of
+   T38_dimensions_exist), never a global axiom. *)
+Theorem T38_packet_exists_necessary (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z):
+ (exists S,allowed S /\ exact_packet S)->eqsub(C available)B.
+Admitted.
+Theorem T38_packet_exists (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z)
+ (lem:forall P:Prop,P\/~P):
  (exists S,allowed S /\ exact_packet S)<->eqsub(C available)B.
 Admitted.
+(* Constructive status (R1): extracting T decides dependence; reduction
+   only yields forall a, a<>0 \/ 1-a<>0 (true in apartness fields), so no
+   refutation of the premise-free form is claimed: obligation O-R1-PB. *)
 Theorem T38_packet_basis S:allowed S->exact_packet S->
  exists T,allowed T /\ (forall e,In e T->In e S) /\
  is_basis Y B(map(fun e=>app d(col e))T) /\ eqsub(A T)(A S).

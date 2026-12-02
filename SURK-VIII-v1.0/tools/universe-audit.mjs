@@ -98,7 +98,8 @@ function parseGraph(text) {
   for (const line of text.split('\n')) {
     let m = line.match(/^\s*(\S+)\s+(<=|<|=)\s+(\S+?)\s*;?\s*$/), a, op, b;
     if (m && !/^(<=|<|=)$/.test(m[1])) { [, a, op, b] = m; last = a; }
-    else if ((m = line.match(/^\s+(<=|<|=)\s+(\S+?)\s*;?\s*$/)) && last) { a = last; [, op, b] = m; }
+    else if ((m = line.match(/^\s*(<=|<|=)\s+(\S+?)\s*;?\s*$/)) && last) { a = last; [, op, b] = m; }
+    else if ((m = line.match(/^\s*([^\s<=]+)\s*$/))) { last = m[1]; continue; } // long name on its own line
     else { if (line.trim()) skipped++; continue; }
     if (op === '=') { add(a, b, 0); add(b, a, 0); } else add(a, b, op === '<' ? 1 : 0);
   }
