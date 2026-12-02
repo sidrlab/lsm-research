@@ -78,7 +78,7 @@ Lemma candidate_count n S:NoDup S->valid_rows n S->~In(zero n)S->
 Admitted.
 (* Independent targets picked after the public prefix. Strategy may depend
    on earlier chosen interfaces; no hidden target before calibration. *)
-Inductive Schedule:=Done|Stage(Cal)(row->Schedule).
+Inductive Schedule:=Done|Stage(c:Cal)(next:row->Schedule).
 Fixpoint schedule_ok n k old p {struct k}:=match k,p with
 | 0,Done=>True
 | S j,Stage c next=>candidates n old<>[] /\ calibrates n(candidates n old)c /\

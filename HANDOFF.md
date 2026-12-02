@@ -1,5 +1,7 @@
 # Передача исследования ChatGPT
 
+**PD-28 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_28.md). Diagnostic PD-27: 23/33 elaborated with holes, one root syntax error in Synthesis and nine blocked imports; corrected Stage binders, rerun exact snapshot. No mechanization. C23/C26 and O-ELAB/O-REUSE remain open.
+
 **PD-27 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_27.md). First full diagnostic attempt: 14/33 elaborated with holes, 8 primary errors, 11 blocked imports. Candidate fixes in eight templates; rerun exact snapshot before accepting any correction. C23/C26 and full semantic audit remain OPEN. No mechanization.
 
 **PD-26 (OPEN):** [checkpoint](SURK-VIII-v1.0/PROOF_DESIGN_CHECKPOINT_26.md). Diagnostic baseline compilation 81/81; no VIII draft elaboration yet. Diagnostic fix 45c61194ef1405fe5f91583e45702b371676e12c; run 46767690126 pending. Resume logs first, then C23/C26 and full semantic audit. 33 templates, 72 IDs, owner gate closed.
