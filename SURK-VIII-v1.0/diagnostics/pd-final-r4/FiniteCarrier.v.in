@@ -129,9 +129,9 @@ Definition enc (l:list Node) (theta:Node->bool) := map theta l.
 Fixpoint dot (a b:list bool) : bool :=
  match a,b with x::xs,y::ys => xorb (andb x y) (dot xs ys) | _,_ => false end.
 Lemma coord_length l v : length (coord l v)=length l.
-Proof. apply map_length. Qed.
+Proof. apply length_map. Qed.
 Lemma enc_length l theta : length (enc l theta)=length l.
-Proof. apply map_length. Qed.
+Proof. apply length_map. Qed.
 Lemma coord_outside l v : ~ In v l -> coord l v=repeat false (length l).
 Proof.
  induction l as [|u l IH]; simpl; intros H; auto.
@@ -145,7 +145,7 @@ Proof.
  intros H; induction H as [|u l Hout Hnd IH]; simpl; [contradiction|].
  intros [E|Hin].
  - subst. unfold coord, enc; simpl. destruct (node_dec v v); [|contradiction].
-   change xorb (theta v) (dot (coord l v) (enc l theta))=theta v.
+   change (xorb (theta v) (dot (coord l v) (enc l theta))=theta v).
    rewrite (coord_outside l v Hout), dot_false_repeat.
    destruct (theta v); reflexivity.
  - unfold coord, enc in *; simpl in *. destruct (node_dec u v) as [E|E].

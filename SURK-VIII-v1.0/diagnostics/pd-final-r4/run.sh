@@ -18,17 +18,19 @@ cp "$work/extraction.json" "$out/"
 for name in FiniteCarrier Counterexamples AdapterCore; do cp "$here/$name.v.in" "$work/$name.v"; done
 cd "$work"
 status=0
+compiled=()
 for name in Extracted FiniteCarrier Counterexamples AdapterCore; do
   if rocq compile -q "$name.v" 2>&1 | tee "$out/$name.log"; then
     echo "COMPILED $name"
+    compiled+=("$name")
   else
     status=1
   fi
 done
-[[ $status -eq 0 ]]
-python3 - <<'PY' > Audit.v
-import pathlib,re
-for module in ['FiniteCarrier','Counterexamples','AdapterCore']:
+python3 - "${compiled[@]}" <<'PY' > Audit.v
+import pathlib,re,sys
+for module in sys.argv[1:]:
+    if module == 'Extracted': continue
     print(f'Require {module}.')
     src=pathlib.Path(module+'.v').read_text()
     # Each file has at most one wrapper module; no theorem in a nested section changes its path.
@@ -41,7 +43,9 @@ expected=$(grep -c '^Print Assumptions ' Audit.v)
 actual=$(grep -c '^Closed under the global context' "$out/assumptions.log" || true)
 [[ "$expected" -eq "$actual" ]]
 ! grep -E 'Axioms:|Assumptions:' "$out/assumptions.log"
-rocq check -silent FiniteCarrier Counterexamples AdapterCore Audit 2>&1 | tee "$out/kernel-check.log"
+rocq check -silent "${compiled[@]}" Audit 2>&1 | tee "$out/kernel-check.log"
 cp Audit.v "$out/Audit.v.txt"
 printf 'kernel_checked_claims=%s\nsource=55f35ea08fb13a5366129b5e6b45458299ddfe8a\n' "$expected" | tee "$out/summary.txt"
+printf 'compiled_modules=%s\nall_candidates_compile=%s\n' "${compiled[*]}" "$((1-status))" | tee -a "$out/summary.txt"
 sha256sum ./*.v > "$out/source-sha256.txt"
+exit "$status"

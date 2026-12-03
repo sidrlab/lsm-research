@@ -11,7 +11,7 @@ PROTECTED = 'e50316ac87f0ae76c7fa4695bbc3b7faacf8e879'
 FROZEN = '590bb0a94ff5c229951c226dfa107bc867215564'
 BASE = '9da5efb0bb619fb3c89973a6a1143ef61f69eb70'
 FROZEN_FILES = ['SURK-VIII-v1.0/' + s + '.md' for s in
-                ['FOUNDATIONS', 'COUNTERMODELS', 'LSM-N01', 'LSM-N04']]
+                ['FOUNDATIONS', 'COUNTERMODELS', 'LSM-N01', 'LSM-N04', 'REFLEXIVE_TRANSITION']]
 
 def git(*args):
     return subprocess.check_output(['git', *args], text=True).strip()
