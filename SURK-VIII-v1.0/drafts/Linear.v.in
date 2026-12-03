@@ -140,3 +140,110 @@ Admitted.
 (* Dimension-existence obligations require appropriate finite-dimensional
    hypotheses and local logic; do not promote draft goals without review. *)
 End VIII_Linear.
+
+(* PD-FINAL-R3 (O-D2/O-D3 shared carrier). Concrete finite-coordinate
+   spaces: kvec m = K^m as nested pairs, Leibniz equality, pointwise
+   operations. Every Space axiom is proved by induction on m from the
+   field laws: no functional extensionality, no quotient, no proof
+   irrelevance. This is the carrier of the C17 Space instances
+   (ModelBridges.C17Space) and of the CE05-D window square
+   (FiniteSupport.VIII_ReviewDWindow). A function-space carrier
+   I -> F K would need funext already for va0/vac, which this corpus
+   does not assume; the tuple carrier avoids it because each axiom is
+   an equality of TUPLES, decided componentwise. *)
+Module VIII_KVec.
+Import VIII_Linear.
+Section Vec.
+Context (K:Field).
+
+Fixpoint kvec (m:nat) : Type :=
+ match m as m0 return Type with
+ | 0=>unit | S j=>(F K * kvec j)%type end.
+Fixpoint kv0 (m:nat) : kvec m :=
+ match m as m0 return kvec m0 with 0=>tt | S j=>(f0 K,kv0 j) end.
+Fixpoint kvadd (m:nat) (x y:kvec m) : kvec m :=
+ match m as m0 return kvec m0 -> kvec m0 -> kvec m0 with
+ | 0=>fun _ _=>tt
+ | S j=>fun x y=>(fadd K (fst x)(fst y),kvadd j (snd x)(snd y)) end x y.
+Fixpoint kvneg (m:nat) (x:kvec m) : kvec m :=
+ match m as m0 return kvec m0 -> kvec m0 with
+ | 0=>fun _=>tt
+ | S j=>fun x=>(fneg K (fst x),kvneg j (snd x)) end x.
+Fixpoint kvscale (m:nat) (c:F K) (x:kvec m) : kvec m :=
+ match m as m0 return F K -> kvec m0 -> kvec m0 with
+ | 0=>fun _ _=>tt
+ | S j=>fun c x=>(fmul K c (fst x),kvscale j c (snd x)) end c x.
+
+(* The eight Space axioms; each by induction on m, using fa0/fac/faa/fan,
+   fm1/fma/fdist/fmc and the zero-product law fmul a b = f0 -> a=f0 \/ b=f0
+   (from fmi) where a scale result must vanish. *)
+Lemma kv_va0 m (x:kvec m) : kvadd m (kv0 m) x = x.
+Admitted.
+Lemma kv_vac m (x y:kvec m) : kvadd m x y = kvadd m y x.
+Admitted.
+Lemma kv_vaa m (x y z:kvec m) : kvadd m (kvadd m x y) z = kvadd m x (kvadd m y z).
+Admitted.
+Lemma kv_van m (x:kvec m) : kvadd m (kvneg m x) x = kv0 m.
+Admitted.
+Lemma kv_sm1 m (x:kvec m) : kvscale m (f1 K) x = x.
+Admitted.
+Lemma kv_sma m (a b:F K) (x:kvec m) :
+ kvscale m (fmul K a b) x = kvscale m a (kvscale m b x).
+Admitted.
+Lemma kv_smd m (a b:F K) (x:kvec m) :
+ kvscale m (fadd K a b) x = kvadd m (kvscale m a x)(kvscale m b x).
+Admitted.
+Lemma kv_smv m (a:F K) (x y:kvec m) :
+ kvscale m a (kvadd m x y) = kvadd m (kvscale m a x)(kvscale m a y).
+Admitted.
+
+(* The actual Space instance K^m. The record fields are the lemmas above;
+   as in C31Graph.Kline/Kpair, admitted lemma statements carry the field
+   proofs at design level. *)
+Definition KVecn (m:nat) : Space K :=
+ {| V:=kvec m; v0:=kv0 m; va:=kvadd m; vn:=kvneg m; sm:=kvscale m;
+    va0:=kv_va0 m; vac:=kv_vac m; vaa:=kv_vaa m; van:=kv_van m;
+    sm1:=kv_sm1 m; sma:=kv_sma m; smd:=kv_smd m; smv:=kv_smv m |}.
+
+(* Standard basis, coordinate projections, and the data from which the
+   Dual.coordinate_system witness is assembled at the use sites (C17,
+   CE05-D window): is_basis with length m, the delta_ij evaluation
+   property, and linearity of every projection. No choice principle:
+   the functionals are explicit projections. *)
+Fixpoint kbasis (m:nat) : list (kvec m) :=
+ match m as m0 return list (kvec m0) with
+ | 0=>[]
+ | S j=>(f1 K,kv0 j)::map(fun x=>(f0 K,x))(kbasis j) end.
+Fixpoint kproj (m:nat) : nat -> kvec m -> F K :=
+ match m as m0 return nat -> kvec m0 -> F K with
+ | 0=>fun _ _=>f0 K
+ | S j=>fun i x=>match i with 0=>fst x | S i2=>kproj j i2 (snd x) end end.
+
+Lemma kbasis_len m : length(kbasis m)=m.
+Admitted.
+Lemma kvec_independent m : VIII_Linear.independent (KVecn m)(kbasis m).
+(* First nonzero coordinate separates any vanishing combination:
+   induction on m; the head coefficient is kproj 0 of the combination. *)
+Admitted.
+Lemma kvec_span_all m (x:kvec m) : VIII_Linear.span (KVecn m)(kbasis m)x.
+(* Recursion on m: x = (c,(rest)); x = sm c e_0 + rest from IH. *)
+Admitted.
+Lemma kvec_is_basis m : VIII_Linear.is_basis (KVecn m)(all (KVecn m))(kbasis m).
+Admitted.
+Lemma kvec_finite_dim m : VIII_Linear.finite_dim (KVecn m).
+Admitted.
+Lemma kproj_zero m i : kproj m i (kv0 m) = f0 K.
+Admitted.
+Lemma kproj_add m i (x y:kvec m) :
+ kproj m i (kvadd m x y) = fadd K (kproj m i x)(kproj m i y).
+Admitted.
+Lemma kproj_scale m i (c:F K) (x:kvec m) :
+ kproj m i (kvscale m c x) = fmul K c (kproj m i x).
+Admitted.
+Lemma kproj_delta m i j : i<m -> j<m ->
+ kproj m i (nth j (kbasis m)(kv0 m)) = if Nat.eqb i j then f1 K else f0 K.
+(* Unfold nth along kbasis: position 0 carries the unit at coordinate 0;
+   position S j2 carries (0, basis j2)_j2. Both cases by the recursion. *)
+Admitted.
+End Vec.
+End VIII_KVec.

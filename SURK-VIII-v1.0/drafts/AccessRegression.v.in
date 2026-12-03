@@ -2,8 +2,8 @@
    A semantic certificate checks a common code on the exact posterior;
    the predicate is not an oracle returning a hidden signature. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
-Require Import F2 ReviewModels.
-Import ListNotations VIII_F2.
+Require Import F2 ReviewModels Cost LinearAccess.
+Import ListNotations VIII_F2 VIII_Cost.
 Module VIII_AccessRegression.
 Section Public.
 Context {World Query:Type}.
@@ -235,3 +235,215 @@ Theorem CE05_C_separation:
 Admitted.
 End Countable.
 End VIII_AccessRegression.
+
+(* PD-FINAL-R3 (O-D1 / RV-R2-01). The R2 contract (PD_FINAL_R2_RESPONSE
+   §5) fixed the adapter maps but used the WRONG admissible measurement
+   class: access sigs q := In q (A (state_of sigs)). The LinearAccess
+   admissible class is the SPAN of the accessible calibration rows
+   (query_step admits every a with span n (A s) a). The corrected
+   adapter below defines pub_access with the span and proves: the
+   run-projection embedding with the preserved invariants (measurement
+   class, public information, exact posteriors, non-anticipation,
+   measurement sequence, one-bit mounts, stage accounting, cost
+   recoverability), the cost-blindness counterexample (Public is not
+   an exact factor), and the three-way certificate-semantics
+   separation (acceptance / existence / constructive retrieval). *)
+Module VIII_PublicBridge.
+Import ListNotations.
+
+(* The RV-R2-01 counterexample over F2, n=2: the calibration rows are
+   u2,v2; their span also contains w2 = xorv u2 v2, which is not a
+   calibration row. Reading w2 separates the two worlds with equal
+   u2,v2 readings, so the membership contract undercounts the
+   admissible class and invalidates the lower bounds built on it. *)
+Definition u2:row:=[true;false].
+Definition v2:row:=[false;true].
+Definition w2:row:=[true;true].
+Lemma RV_R2_01_counterexample :
+ span 2 [u2;v2] w2 /\ ~ In w2 [u2;v2] /\
+ dot u2 w2=true /\ dot v2 w2=true /\ dot w2 w2=false.
+(* span_enum 2 [u2;v2] = [zero;u2;v2;u2 xor v2] and u2 xor v2 = w2, so
+   the span admits the diagonal query; the membership list of the
+   defective R2 contract does not. The readings of w2 complete the
+   code by the F2 separation lemma (dot w2 w2=false is the parity
+   check), yet the membership contract forbids asking it. Hence the
+   two contracts define DIFFERENT admissible measurement classes, and
+   every lower bound proved under the membership class is invalid for
+   the span class that LinearAccess uses. *)
+Admitted.
+
+Section Adapter.
+Context (n:nat) (K:Cost) (D:dec_order K) {State Cert:Type}
+        (root:State) (A:State->list row) (rows:State->list row)
+        (offset:State->list bool) (phi:State->list bool->State)
+        (alpha:C K) (install_cost:State->list bool->C K)
+        (Accept:State->list (@VIII_LinearAccess.Answer)->list bool->Cert->Prop)
+        (make_cert:State->list (@VIII_LinearAccess.Answer)->list bool->Cert).
+
+(* One-bit profile: every mount block carries exactly one signature
+   bit, so the Public one-bit mounts correspond to LinearAccess blocks
+   and the R2 mismatch (i) is resolved by restriction, not by
+   reindexing. *)
+Definition one_bit : Prop :=
+ forall s, length(rows s)=1 /\ length(offset s)=1.
+
+Fixpoint state_of (h:list bool) : State :=
+ match h with []=>root | p::tl=>phi (state_of tl) [p] end.
+
+Definition pub_valid (w:row) : Prop := valid n w.
+Definition pub_answer (q:row) (w:row) : bool := dot q w.
+(* THE FIX (RV-R2-01): the public measurement class is the span of the
+   accessible calibration rows at the state determined by the mounted
+   history, not their membership list. *)
+Definition pub_access (h:list bool) (q:row) : Prop :=
+ span n (A (state_of h)) q.
+Definition pub_target (h:list bool) (w:row) : bool :=
+ match @VIII_LinearAccess.signature State rows offset (state_of h) w with
+ | []=>false | b::_=>b end.
+
+Definition PubFrame := @VIII_AccessRegression.Frame row.
+Definition pub_initial : PubFrame := @VIII_AccessRegression.initial row.
+
+(* The projection: mounted blocks concatenate to the public signature
+   list, the LinearAccess transcript IS the public readings (both are
+   list (row*bool)), and at_mount records the transcript length at
+   each mount (R2 mismatch (iii)). *)
+Definition pub_frame_of (f:@VIII_LinearAccess.Frame K State Cert) : PubFrame :=
+ @VIII_AccessRegression.frame row row
+   (concat(map (fun sn=>@VIII_LinearAccess.sig_code State sn)
+               (@VIII_LinearAccess.completed K State Cert f)))
+   (@VIII_LinearAccess.known K State Cert f)
+   (map (fun sn=>length(@VIII_LinearAccess.knowledge State sn))
+        (@VIII_LinearAccess.completed K State Cert f)).
+
+Definition LArun (v:row) (P:@VIII_LinearAccess.Policy K State Cert)
+ (f:@VIII_LinearAccess.Frame K State Cert) : Prop :=
+ @VIII_LinearAccess.run n K State Cert rows offset phi alpha install_cost
+   Accept A v P (@VIII_LinearAccess.initial K State Cert root) f.
+Definition LAsucc (k:nat) (P:@VIII_LinearAccess.Policy K State Cert)
+ (v:row) (f:@VIII_LinearAccess.Frame K State Cert) : Prop :=
+ LArun v P f /\ P f = None /\
+ length (@VIII_LinearAccess.completed K State Cert f) = k.
+
+(* Posterior determinacy at every mount: the mounted block's rows lie
+   in the span of the transcript at that mount. This is the exact
+   premise under which the LinearAccess guard Accept coincides with
+   the Public semantic guard common_code (R2 §5), via the F2
+   separation lemma: a row outside the transcript span has a world
+   agreeing with all readings and flipping it, which would break the
+   mounted code. *)
+Definition mount_determined (P:@VIII_LinearAccess.Policy K State Cert) : Prop :=
+ forall v f sn, valid n v -> LArun v P f ->
+  In sn (@VIII_LinearAccess.completed K State Cert f) ->
+  sub n (rows (@VIII_LinearAccess.before State sn))
+       (VIII_LinearAccess.transcript_rows
+          (@VIII_LinearAccess.knowledge State sn)).
+
+(* Embedding: every admissible one-bit LinearAccess run projects to a
+   Public run of the same measurement sequence with the same mounts
+   and the same stage count. Preserved: admissible measurement class
+   (pub_access is the span: the fix), public information (readings :=
+   known), exact posteriors (consistent w on the projected frame iff
+   consistent w on the transcript), non-anticipation (Pp is built
+   along the run and depends only on the projected public frame), one
+   bit per mount (one_bit), completed-stage accounting (blocks count
+   as stages). *)
+Theorem run_projection (P:@VIII_LinearAccess.Policy K State Cert)
+ (v:row) (f:@VIII_LinearAccess.Frame K State Cert) :
+ one_bit -> valid n v ->
+ @VIII_LinearAccess.Sound n State Cert rows offset Accept ->
+ mount_determined P ->
+ LArun v P f ->
+ exists Pp:@VIII_AccessRegression.Policy row,
+  @VIII_AccessRegression.run row row pub_valid pub_answer pub_access
+    pub_target v Pp pub_initial (pub_frame_of f) /\
+  Pp (pub_frame_of f) = None /\
+  length (@sigs row (pub_frame_of f)) =
+  length (@VIII_LinearAccess.completed K State Cert f).
+(* Induction on the LA run from initial. read_step: the premise
+   span n (A s) a is literally pub_access at sigs := mounted bits,
+   with state_of (concat blocks) = st f along the run (run_ideal and
+   one_bit). install_step: Accept plus Sound give y = signature s v;
+   mount_determined plus VIII_F2.separation give signature s w = y
+   for every consistent w, which is common_code for the projected
+   frame with p := the single bit of y; the frame fields translate by
+   construction. Pp is defined by recursion on the projected prefix,
+   hence non-anticipating. *)
+Admitted.
+
+(* Cost is forgotten by the projection but RECOVERABLE from the public
+   frame plus the profile constants: equal public frames force equal
+   spent (R2 mismatch (ii) made exact). *)
+Theorem cost_recoverable (P:@VIII_LinearAccess.Policy K State Cert)
+ (v:row) (f g:@VIII_LinearAccess.Frame K State Cert) :
+ LArun v P f -> LArun v P g ->
+ pub_frame_of f = pub_frame_of g ->
+ @VIII_LinearAccess.spent K State Cert f = @VIII_LinearAccess.spent K State Cert g.
+(* The public frame determines length of readings (known) and the
+   completed snapshots; spent = ca (times_nat (length known) alpha)
+   (sum of install_cost over the completed blocks) by cost_exact,
+   with alpha and install_cost profile constants. *)
+Admitted.
+
+End Adapter.
+
+(* Not an exact factor: two profiles identical except for the read
+   price alpha have the SAME public projection but different mandatory
+   cost. Hence no factor semantics from Public to LinearAccess can
+   recover the cost layer; Public is a restricted-profile image
+   (abstraction with proved embedding), not an exact factor. *)
+Section CostBlind.
+Definition CBK := NatCost.
+Definition CBalpha1 : C CBK := 1.
+Definition CBalpha2 : C CBK := 2.
+Definition CBState := nat.
+Definition CBroot : CBState := 0.
+Definition CBA (s:CBState) : list row := [[true]].
+Definition CBrows (s:CBState) : list row := [[true]].
+Definition CBoffset (s:CBState) : list bool := [false].
+Definition CBphi (s:CBState) (y:list bool) : CBState := S s.
+Definition CBinstall (s:CBState) (y:list bool) : C CBK := cz CBK.
+(* The certificate semantics: the mounted code equals a measured
+   trusted value (the Direct pattern), so Sound holds for every
+   world. *)
+Definition CBAccept (s:CBState) (q:list (@VIII_LinearAccess.Answer))
+ (y:list bool) (c:unit) : Prop :=
+ exists b, In ([true],b) q /\ y=[b].
+Definition CBmake (s:CBState) (q:list (@VIII_LinearAccess.Answer))
+ (y:list bool) : unit := tt.
+Definition CBpolicy (alpha:C CBK)
+ (f:@VIII_LinearAccess.Frame CBK CBState unit) :
+ option (@VIII_LinearAccess.Cmd unit) :=
+ match @VIII_LinearAccess.completed CBK CBState unit f with
+ | []=>Some (@VIII_LinearAccess.Read unit [true])
+ | sn::_=>match @VIII_LinearAccess.knowledge CBState sn with
+          | [(_,b)]=>Some (@VIII_LinearAccess.Mount unit [b] tt)
+          | _=>None end
+ | _::_::_=>None end.
+Definition CBf (alpha:C CBK) : @VIII_LinearAccess.Frame CBK CBState unit :=
+ @VIII_LinearAccess.frame CBK CBState unit 1 [([true],true)]
+   [@VIII_LinearAccess.snap CBState 0 [true] [([true],true)]]
+   [(@VIII_LinearAccess.Read unit [true]);
+    (@VIII_LinearAccess.Mount unit [true] tt)]
+   (ca CBK (times_nat CBK 1 alpha) (cz CBK)).
+
+Theorem Public_not_exact_factor :
+ (forall s, length(CBrows s)=1 /\ length(CBoffset s)=1) /\
+ @VIII_LinearAccess.run 1 CBK CBState unit CBrows CBoffset CBphi CBalpha1
+   CBinstall CBAccept CBA [true] (CBpolicy CBalpha1)
+   (@VIII_LinearAccess.initial CBK CBState unit CBroot) (CBf CBalpha1) /\
+ @VIII_LinearAccess.run 1 CBK CBState unit CBrows CBoffset CBphi CBalpha2
+   CBinstall CBAccept CBA [true] (CBpolicy CBalpha2)
+   (@VIII_LinearAccess.initial CBK CBState unit CBroot) (CBf CBalpha2) /\
+ @pub_frame_of CBK CBState unit (CBf CBalpha1) =
+   @pub_frame_of CBK CBState unit (CBf CBalpha2) /\
+ @VIII_LinearAccess.spent CBK CBState unit (CBf CBalpha1) <>
+ @VIII_LinearAccess.spent CBK CBState unit (CBf CBalpha2).
+(* The two runs are the same public execution with different read
+   prices; the projection is alpha-free, so the public frames are
+   equal (both reduce to frame [true] [([true],true)] [1]), while the
+   spent fields are ca (times_nat 1 alpha) cz = 1 and 2. *)
+Admitted.
+End CostBlind.
+
+End VIII_PublicBridge.

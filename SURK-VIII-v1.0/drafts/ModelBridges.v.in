@@ -3,7 +3,8 @@
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
 From SURKVII Require Import Semantics Language Levels C02 Streams Machine Jump.
 Require Import Core Models Choice Linear ExactDynamics GraphFactors Games GraphRank.
-Import ListNotations VIII_Linear.
+Require Import ChainFactor Dual.
+Import ListNotations VIII_Linear VIII_KVec.
 Module VIII_ModelBridges.
 (* LEGACY ARITHMETIC FRAGMENT (PD-FINAL A-T11): closed facts with no
    transition or contract; it does not express VIII-T11. The audited
@@ -93,6 +94,226 @@ Theorem C17_weight :
    characteristic assumption. For all cycle classes use Dual.T20. *)
 Admitted.
 End C17Field.
+
+(* PD-FINAL-R3 (O-D2). Actual Space instances, linear maps, boundary
+   operators, cycle spaces, coordinate systems and the general-theorem
+   links for C17. Frozen graph (FOUNDATIONS, C17 paragraph): square on
+   left a0,a1 and right b0,b1 with edges E00=(a0,b0), E01=(a0,b1),
+   E10=(a1,b0), E11=(a1,b1), plus the two leaves (a2,b0),(a3,b0); the
+   quotient glues a2,a3 into a* and the two leaves into LeafQ.
+   Carriers are the coordinate tuples VIII_KVec.kvec with Leibniz
+   equality: a function carrier E17->F K would need functional
+   extensionality already for va0/vac, which this corpus does not
+   assume. coord17/coordq17 embed the author's function-space
+   presentations; the boundaries below are the ORIENTED vertex
+   balances (dst +c, src -c), which are the author's z17/qz17 rows up
+   to row signs (a-side rows negated), so the kernels coincide with
+   the author's cycle conditions. The vertex push V17 maps the six
+   oriented balances to the five quotient balances; commute holds for
+   every chain, not only for cycles. *)
+Section C17Space.
+Context (K:Field).
+
+Definition C6 := KVecn K 6.  (* chains on E17: (E00,E01,E10,E11,Leaf2,Leaf3) *)
+Definition C5 := KVecn K 5.  (* chains on Q17: (Q00,Q01,Q10,Q11,LeafQ) *)
+Definition V6 := KVecn K 6.  (* vertex balances: a0,a1,a2,a3,b0,b1 *)
+Definition V5 := KVecn K 5.  (* quotient balances: a0,a1,a*,b0,b1 *)
+
+Definition c1 (x:kvec K 6) := fst x.
+Definition c2 (x:kvec K 6) := fst (snd x).
+Definition c3 (x:kvec K 6) := fst (snd (snd x)).
+Definition c4 (x:kvec K 6) := fst (snd (snd (snd x))).
+Definition c5 (x:kvec K 6) := fst (snd (snd (snd (snd x)))).
+Definition c6 (x:kvec K 6) := fst (snd (snd (snd (snd (snd x))))).
+Definition mk6 (a b c d u v:F K) : kvec K 6 := (a,(b,(c,(d,(u,(v,tt)))))).
+Definition d1 (y:kvec K 5) := fst y.
+Definition d2 (y:kvec K 5) := fst (snd y).
+Definition d3 (y:kvec K 5) := fst (snd (snd y)).
+Definition d4 (y:kvec K 5) := fst (snd (snd (snd y))).
+Definition d5 (y:kvec K 5) := fst (snd (snd (snd (snd y)))).
+Definition mk5 (a b c d u:F K) : kvec K 5 := (a,(b,(c,(d,(u,tt))))).
+
+Definition coord17 (x:E17->F K) : kvec K 6 :=
+ mk6 (x E00)(x E01)(x E10)(x E11)(x Leaf2)(x Leaf3).
+Definition coordq17 (y:Q17->F K) : kvec K 5 :=
+ mk5 (y Q00)(y Q01)(y Q10)(y Q11)(y LeafQ).
+
+(* Oriented boundary of the six-edge graph into the six vertex balances;
+   rows are the author's z17 equations up to signs. *)
+Definition d17f (x:kvec K 6) : kvec K 6 :=
+ mk6 (fadd K (fneg K (c1 x))(fneg K (c2 x)))
+     (fadd K (fneg K (c3 x))(fneg K (c4 x)))
+     (c5 x)(c6 x)
+     (fadd K (fadd K (c1 x)(c3 x))(fadd K (c5 x)(c6 x)))
+     (fadd K (c2 x)(c4 x)).
+(* Oriented boundary of the quotient graph into the five balances. *)
+Definition dq17f (y:kvec K 5) : kvec K 5 :=
+ mk5 (fadd K (fneg K (d1 y))(fneg K (d2 y)))
+     (fadd K (fneg K (d3 y))(fneg K (d4 y)))
+     (d5 y)
+     (fadd K (fadd K (d1 y)(d3 y))(d5 y))
+     (fadd K (d2 y)(d4 y)).
+(* The quotient push on chains: Q00..Q11 copies, LeafQ the leaf sum. *)
+Definition E17f (x:kvec K 6) : kvec K 5 :=
+ mk5 (c1 x)(c2 x)(c3 x)(c4 x)(fadd K (c5 x)(c6 x)).
+(* The vertex push: a2 and a3 balances sum into a*; the rest copy. *)
+Definition V17f (r:kvec K 6) : kvec K 5 :=
+ mk5 (c1 r)(c2 r)(fadd K (c3 r)(c4 r))(c5 r)(c6 r).
+
+Lemma d17f_zero : d17f (v0 C6) = v0 V6.
+(* Each component is a sum of fneg f0 terms; fneg f0 = f0 by fan+fa0
+   and cancellation; the tuple is then kv0 componentwise. *)
+Admitted.
+Lemma d17f_add (x y:kvec K 6) : d17f (va C6 x y) = va V6 (d17f x)(d17f y).
+(* kproj-style componentwise: fadd distributes over the pointwise sum
+   by faa/fac on each of the six components. *)
+Admitted.
+Lemma d17f_scale (a:F K) (x:kvec K 6) : d17f (sm C6 a x) = sm V6 a (d17f x).
+(* fmul a (fadd u v) = fadd (fmul a u)(fmul a v) by fdist+fmc; the sign
+   rows use fmul a (fneg u) = fneg (fmul a u) from fdist+fmc+fm1. *)
+Admitted.
+Definition d17 : Hom C6 V6 := @Build_Hom K C6 V6 d17f d17f_zero d17f_add d17f_scale.
+Lemma dq17f_zero : dq17f (v0 C5) = v0 V5.
+Admitted.
+Lemma dq17f_add (x y:kvec K 5) : dq17f (va C5 x y) = va V5 (dq17f x)(dq17f y).
+Admitted.
+Lemma dq17f_scale (a:F K) (x:kvec K 5) : dq17f (sm C5 a x) = sm V5 a (dq17f x).
+Admitted.
+Definition dq17 : Hom C5 V5 :=
+ @Build_Hom K C5 V5 dq17f dq17f_zero dq17f_add dq17f_scale.
+Lemma E17f_zero : E17f (v0 C6) = v0 C5.
+Admitted.
+Lemma E17f_add (x y:kvec K 6) : E17f (va C6 x y) = va C5 (E17f x)(E17f y).
+Admitted.
+Lemma E17f_scale (a:F K) (x:kvec K 6) : E17f (sm C6 a x) = sm C5 a (E17f x).
+Admitted.
+Definition E17hom : Hom C6 C5 :=
+ @Build_Hom K C6 C5 E17f E17f_zero E17f_add E17f_scale.
+Lemma V17f_zero : V17f (v0 V6) = v0 V5.
+Admitted.
+Lemma V17f_add (x y:kvec K 6) : V17f (va V6 x y) = va V5 (V17f x)(V17f y).
+Admitted.
+Lemma V17f_scale (a:F K) (x:kvec K 6) : V17f (sm V6 a x) = sm V5 a (V17f x).
+Admitted.
+Definition V17hom : Hom V6 V5 :=
+ @Build_Hom K V6 V5 V17f V17f_zero V17f_add V17f_scale.
+
+(* Boundary operators and cycle spaces as kernel subspaces. *)
+Theorem z17_kernel_char (x:E17->F K) :
+ z17 K x <-> d17f (coord17 x) = kv0 K 6.
+(* Componentwise: the author's six rows equal the oriented rows up to
+   unit signs (the a-side rows are negated), and each row vanishes by
+   field arithmetic on the coordinates; kv0 is the zero tuple. *)
+Admitted.
+Theorem qz17_kernel_char (y:Q17->F K) :
+ qz17 K y <-> dq17f (coordq17 y) = kv0 K 5.
+Admitted.
+Theorem push17_coord (x:E17->F K) :
+ coordq17 (fun q=>push17 K x q) = E17f (coord17 x).
+(* Q00..Q11 are the copies; LeafQ is the sum of the two leaf
+   coefficients, exactly the push of the leaf coordinates. *)
+Admitted.
+Definition Z17 : subspace C6 := ker d17.
+Definition Z17q : subspace C5 := ker dq17.
+Theorem C17_cycles_closed : closed C6 Z17 /\ closed C5 Z17q.
+(* closed_ker d17 and closed_ker dq17 (VIII_Linear). *)
+Admitted.
+
+(* Injectivity and surjectivity of the cycle map, translated from the
+   author's C17 conjuncts through the coordinate embeddings. Tuple
+   equality needs no funext: components are equal pointwise. *)
+Theorem C17_cycle_map_injective : inject_on E17hom Z17.
+(* C17 conjunct 4: z17 x, z17 y and pointwise push equality give
+   x e = y e for every edge; hence coord17 x = coord17 y by
+   destructing the tuples. Soundness direction: ker d17 membership is
+   z17_kernel_char applied to coord17. *)
+Admitted.
+Theorem C17_cycle_map_surjective : eqsub (image E17hom Z17) Z17q.
+(* (sub): C17 conjunct 3 gives qz17 (push17 x), push17_coord translates
+   it to E17f (coord17 x), z17_kernel_char gives Z17 membership.
+   (sup): C17 conjunct 5 produces a z17 preimage for every qz17 y. *)
+Admitted.
+
+(* Coordinate systems: the standard basis with the projection
+   functionals. This is the concrete reason no choice principle is
+   needed here (R2 §5 O-D2 contract: evaluation functionals). *)
+Theorem C17_coordinate_system :
+ VIII_Dual.coordinate_system C6 /\ VIII_Dual.coordinate_system C5.
+(* L := kbasis 6 (kbasis 5) with cf := the coordinate projections
+   kproj. is_basis is VIII_KVec.kvec_is_basis; length cf = length L is
+   kbasis_len; linearity of the projections is kproj_add/kproj_scale;
+   the delta_ij property is kproj_delta with kbasis_len. *)
+Admitted.
+
+(* Link to the general theorem: every cycle functional descends and the
+   pullback reflects equality, via Dual.T20_dual_iso with the closed
+   kernel and the coordinate/finite-dimension instances above. This is
+   the author's "T20 gives the exact two-sided correspondence of all
+   cycle classes over any one field" for the frozen C17 graph. *)
+Theorem C17_T20_dual_instance :
+ VIII_Dual.LocalEM ->
+ (VIII_Dual.onto_cycles Z17 Z17q E17hom /\ inject_on E17hom Z17) ->
+ VIII_Dual.pull_inj Z17 Z17q E17hom /\
+ (forall f, VIII_Dual.linear_on Z17 f ->
+  VIII_Dual.descends Z17 Z17q E17hom f).
+(* Apply VIII_Dual.T20_dual_iso with Pc := the kernel closedness and
+   the two coordinate_system/finite_dim instances; the right side of
+   its equivalence is the hypothesis. The converse direction of
+   T20_dual_iso is not needed here and stays available. *)
+Admitted.
+
+(* Link to ChainFactor: the C17 square d17/dq17/E17hom/V17hom satisfies
+   T38_iso_iff; since C17 realizes cycle_iso, also lost = 0 and B = C.
+   No finite-dimensional difference formula is used. *)
+Theorem c17_commute (x:kvec K 6) :
+ app dq17 (app E17hom x) = app V17hom (app d17 x).
+(* Componentwise: components 1,2,5,6 identical on both sides by faa/fac;
+   component 3 is c5+c6 on both sides; component 4 is
+   c1+c3+(c5+c6) = (c1+c3)+c5+c6 by faa. Holds for every chain, not
+   only for cycles. *)
+Admitted.
+Definition E17_onto : onto E17hom.
+(* The preimage of (a,b,c,d,s) is (a,b,c,d,s, f0 K); the leaf sum is
+   fadd s (f0 K) = s by fac and fa0. *)
+Admitted.
+Definition C17_T38_iso :
+ @VIII_ChainFactor.T38_iso_iff K V6 C6 V5 C5 d17 dq17 E17hom V17hom
+   E17_onto c17_commute.
+Theorem C17_cycle_iso : VIII_ChainFactor.cycle_iso d17 dq17 E17hom.
+(* inject_on E17hom Z17 is C17_cycle_map_injective; eqsub
+   (image E17hom Z17) Z17q is C17_cycle_map_surjective with
+   old_image = image E17hom Z17. *)
+Admitted.
+Theorem C17_T38_conclusion :
+ eqsub (VIII_ChainFactor.lost d17 E17hom)(only0 C6) /\
+ eqsub (VIII_ChainFactor.B d17 V17hom)(VIII_ChainFactor.C d17 E17hom).
+(* C17_T38_iso with C17_cycle_iso; or directly: the perimeter is the
+   only cycle, it is not in ker E17hom, so lost = 0; B is the class of
+   the leaf difference, which is the image of ker E17hom under d17. *)
+Admitted.
+
+(* Exact weight-class correspondence: the weight is the E00 coordinate
+   functional, it descends to the quotient weight on the nose (the two
+   leaf weights vanish, C17_weight conjunct 1), it is constant on the
+   fibers of the cycle push over Z17 (well-defined on quotient cycle
+   classes), and the descended class pairs nonzero with the perimeter
+   cycle (the author's nonzero class claim, C17_weight conjuncts
+   4-5). *)
+Theorem C17_weight_instance :
+ (forall t:kvec K 6, c1 t = d1 (app E17hom t)) /\
+ (forall t t':kvec K 6, Z17 t -> Z17 t' ->
+  app E17hom t = app E17hom t' -> c1 t = c1 t') /\
+ weight17 K E00 = f1 K /\
+ pairing17 K (cycle17 K (f1 K)) = f1 K /\
+ pairing17 K (cycle17 K (f1 K)) <> f0 K.
+(* Conjunct 1 is the projection of E17f; conjunct 2 is the push
+   injectivity on cycles (C17_cycle_map_injective) applied to the
+   first coordinate; conjuncts 3-5 are the definitions and C17_weight.
+   The quotient weight functional is d1; on quotient cycles it is the
+   same class functional. *)
+Admitted.
+
+End C17Space.
 
 (* T27/C17: independent public phase q and fixed edge graph.
    The only action is increment. Observation and quality are fixed

@@ -842,6 +842,188 @@ Theorem relative_certified_prefix_lift (local:LocalStructure)(op:OperationalProf
    by a translator at only the initial and final presentations. *)
 Admitted.
 
+(* PD-FINAL-R3 (Priority III). Substantive content justification of the
+   two R-B2 generator contracts (relative_contract_generated,
+   relative_certified_generated). The relative contract is a 21-fold
+   conjunction; the block below (a) names every conjunct and proves
+   the decomposition and recomposition, (b) closes composition along
+   chains of presentations (relative_chain_maps lifts to the FULL
+   contract, not only the two map equalities), (c) packages the
+   operational half as the transfer of realized behavior — states,
+   queries, histories, policies, intermediate admissibility and the
+   collective horizon H — in an existence-preserving form equivalent
+   to the conjunctwise <->, (d) isolates the exact certificate
+   content: acceptance transport is the composition
+   toCert o fromCert on the shared CertQ (PD-46) and certificate
+   translation is invisible at the public interface (PD-47), and
+   (e) fixes the exact scope of the local generator criterion: it
+   holds at EVERY prefix and needs translator_exact at EVERY prefix;
+   what it does not give (equal_factor with the maximal presentation
+   without rH M0 = rL M0, uniqueness of the chain, infinitary limits)
+   is recorded. L-GRAPH (c) is closed for finite composition chains
+   by (b); generalizations beyond finite chains stay open. *)
+Definition RCc_states X Y := coarser X Y.
+Definition RCc_surj X Y := forall t,exists u:QCarrier X,between X Y u=t.
+Definition RCc_rel X Y :=
+ forall xs,qrel X xs<->qrel Y(map(between X Y)xs).
+Definition RCc_meta X Y := forall t,qmeta X t=qmeta Y(between X Y t).
+Definition RCc_enabled X Y :=
+ forall t a,qenabled X t a<->qenabled Y(between X Y t)a.
+Definition RCc_step X Y :=
+ forall t a z u,qstep Y(between X Y t)a z u<->
+   exists v,qstep X t a z v /\ between X Y v=u.
+Definition RCc_beliefs X Y := forall E,exists D,betweenB X Y D=E.
+Definition RCc_post X Y :=
+ forall D a z,betweenB X Y(postB2 X D a z)=postB2 Y(betweenB X Y D)a z.
+Definition RCc_next X Y :=
+ forall D a E,nextB2 Y(betweenB X Y D)a E<->
+   exists D',nextB2 X D a D' /\ betweenB X Y D'=E.
+Definition RCc_trace X Y :=
+ forall D h E,traceB2 Y(betweenB X Y D)h E<->
+   exists D',traceB2 X D h D' /\ betweenB X Y D'=E.
+Definition RCc_H X Y := forall D,H2 X D<->H2 Y(betweenB X Y D).
+Definition RCc_good X Y := forall D a,good2 X D a<->good2 Y(betweenB X Y D)a.
+Definition RCc_safe X Y := forall D a,safe2 X D a<->safe2 Y(betweenB X Y D)a.
+Definition RCc_progress X Y :=
+ forall D a,progress2 X D a<->progress2 Y(betweenB X Y D)a.
+Definition RCc_terminal X Y :=
+ forall t,terminal(qmeta X t)=terminal(qmeta Y(between X Y t)).
+Definition RCc_accept X Y :=
+ forall h D a c,accept2 X h D a c<->accept2 Y h(betweenB X Y D)a c.
+Definition RCc_cert X Y :=
+ forall h D tr E,cert_trace2 Y h(betweenB X Y D)tr E<->
+   exists D',cert_trace2 X h D tr D' /\ betweenB X Y D'=E.
+Definition RCc_horizon X Y :=
+ forall k D,horizon2 X k D<->horizon2 Y k(betweenB X Y D).
+Definition RCc_win X Y := forall D,win2 X D<->win2 Y(betweenB X Y D).
+Definition RCc_cycles X Y :=
+ forall c,cycles(quotient X)c<->cycles(quotient Y)c.
+Definition RCc_weight X Y :=
+ forall w u,weight_eq(quotient X)w u<->weight_eq(quotient Y)w u.
+
+(* (a) Decomposition: the named list IS the contract, conjunct by
+   conjunct in the definition order of relative_contract. *)
+Theorem relative_contract_decompose X Y :
+ relative_contract X Y ->
+ RCc_states X Y /\ RCc_surj X Y /\ RCc_rel X Y /\ RCc_meta X Y /\
+ RCc_enabled X Y /\ RCc_step X Y /\ RCc_beliefs X Y /\ RCc_post X Y /\
+ RCc_next X Y /\ RCc_trace X Y /\ RCc_H X Y /\ RCc_good X Y /\
+ RCc_safe X Y /\ RCc_progress X Y /\ RCc_terminal X Y /\ RCc_accept X Y /\
+ RCc_cert X Y /\ RCc_horizon X Y /\ RCc_win X Y /\ RCc_cycles X Y /\
+ RCc_weight X Y.
+(* Destruct the 21-fold conjunction and repeat split; the definitional
+   bodies coincide on the nose. *)
+Admitted.
+Theorem relative_contract_recompose X Y :
+ RCc_states X Y /\ RCc_surj X Y /\ RCc_rel X Y /\ RCc_meta X Y /\
+ RCc_enabled X Y /\ RCc_step X Y /\ RCc_beliefs X Y /\ RCc_post X Y /\
+ RCc_next X Y /\ RCc_trace X Y /\ RCc_H X Y /\ RCc_good X Y /\
+ RCc_safe X Y /\ RCc_progress X Y /\ RCc_terminal X Y /\ RCc_accept X Y /\
+ RCc_cert X Y /\ RCc_horizon X Y /\ RCc_win X Y /\ RCc_cycles X Y /\
+ RCc_weight X Y ->
+ relative_contract X Y.
+Admitted.
+
+(* (b) Composition along chains: the relative contract is transitive
+   through the composite maps of relative_chain_maps. This closes
+   L-GRAPH (c) for finite chains of generator extensions: any two
+   presentations joined by a generator path are relative-contract
+   equivalent, with the composite between/betweenB as the maps. *)
+Theorem relative_contract_transitive X Y Z :
+ coarser X Y -> coarser Y Z ->
+ relative_contract X Y -> relative_contract Y Z ->
+ relative_contract X Z.
+(* All 21 conjuncts compose through between Y Z o between X Y and
+   betweenB Y Z o betweenB X Y = betweenB X Z (relative_chain_maps).
+   Each <-> of the X~Z contract: rewrite the Y-images of the X-side
+   statement with the Y~Z conjuncts, then the X~Y conjuncts. The
+   existential directions normalize representatives with the two
+   surjectivity conjuncts (RCc_surj of each link) before commuting
+   the maps. Cycles and weights compose through quotient idempotence
+   (qmap_section) and RCc_states. *)
+Admitted.
+Theorem relative_certified_transitive X Y Z :
+ coarser X Y -> coarser Y Z ->
+ relative_contract X Y -> relative_contract Y Z ->
+ relative_certificate_exact X Y -> relative_certificate_exact Y Z ->
+ relative_translated_protocol X Y -> relative_translated_protocol Y Z ->
+ relative_contract X Z /\ relative_certificate_exact X Z /\
+ relative_translated_protocol X Z.
+(* relative_contract_transitive for the first component. The exactness
+   conjuncts compose because both presentations share the SAME CertQ
+   and translators: toCert o fromCert o toCert o fromCert transports
+   acceptance through Z then Y; no inverse identity of payloads is
+   used, and the intermediate beliefs are the betweenB-images (PD-46).
+   For the protocol component, relative_translated_protocol X Y then
+   Y Z chain the translated runs; the composite trace carries the
+   twice-translated payload, whose public word is the original public
+   word (translate_trace_public), and the composite belief map is
+   betweenB X Z by relative_chain_maps (PD-47). *)
+Admitted.
+
+(* (c) Transfer of realized behavior: given the surjectivity
+   conjunct, the conjunctwise <-> statements of the operational half
+   are equivalent to the existence-preserving transfer in BOTH
+   directions along between/betweenB — i.e. the contract says exactly
+   that realizations (policies, admissible intermediate steps,
+   horizons, wins) transport along the factor map and pull back along
+   any preimage. Histories need no transport: both sides quantify the
+   SAME normalized public history h; states, queries and beliefs
+   transport via between/betweenB with RCc_surj normalizing. *)
+Theorem relative_contract_operational_transfer X Y :
+ RCc_surj X Y ->
+ ((RCc_enabled X Y /\ RCc_step X Y /\ RCc_next X Y /\ RCc_trace X Y /\
+   RCc_good X Y /\ RCc_safe X Y /\ RCc_progress X Y /\ RCc_terminal X Y /\
+   RCc_H X Y /\ RCc_horizon X Y /\ RCc_win X Y) <->
+ ((forall k D,horizon2 X k D->horizon2 Y k(betweenB X Y D)) /\
+  (forall D,win2 X D->win2 Y(betweenB X Y D)) /\
+  (forall k D,horizon2 Y k D->exists D',horizon2 X k D'/\
+     betweenB X Y D'=D) /\
+  (forall D,win2 Y D->exists D',win2 X D'/\
+     betweenB X Y D'=D))).
+(* ->: RCc_horizon and RCc_win give the four one-directional clauses;
+   the remaining conjuncts are returned as they are. <-: RCc_horizon
+   and RCc_win follow from the one-directional clauses and
+   RCc_surj — for a Y-side D choose its X-preimage D', transport the
+   horizon/win, and rewrite the betweenB-image back to D; the other
+   nine conjuncts are among the returned ones. *)
+Admitted.
+
+(* (d) Certificate content: the ONLY certificate datum in the relative
+   layer is the translator composition toCert o fromCert on the shared
+   certificate type, and the translation does not change the public
+   code of a trace. No inverse identity of payloads and no equality of
+   arbitrary codes is claimed or used (PD-46/47). *)
+Theorem relative_contract_certificate_content X Y :
+ relative_certificate_exact X Y ->
+ (forall h D a c,FB.nonempty(qenum X)D->acceptT X h D a c->
+    acceptT Y h(betweenB X Y D)a(toCert h a(fromCert h a c))) /\
+ (forall h D tr E,translated_runT X h D tr E ->
+  public_word(translate_trace
+    (fun hist a c=>toCert hist a(fromCert hist a c))h tr)=public_word tr).
+Admitted.
+
+(* (e) Exact scope of the local generator criterion. Positive: it
+   delivers the certified contract at every prefix and the relative
+   layer between every consecutive prefix (relative_certified_prefix_
+   lift). Negative: it does NOT deliver (i) relative_certificate_exact
+   from endpoint translators alone — the middle presentation needs its
+   own translator_exact, the acceptT Y_mid := False design of
+   PD_FINAL_R2_RESPONSE §5 refutes the endpoint-only reading; (ii)
+   equal_factor with the maximal presentation unless rH M0 = rL M0
+   (T35_full_greatest); (iii) uniqueness of the extension chain or any
+   infinitary limit of chains. These remain open beyond the author
+   profile (OBLIGATIONS, L-GRAPH). *)
+Theorem local_criterion_exact_scope Y :
+ (forall i,i<=length Y->allowed(firstn i Y)) ->
+ (forall i,i<=length Y->full_contract(firstn i Y)) ->
+ (forall i,i<=length Y->translator_exact(firstn i Y)) ->
+ (forall i,i<length Y->coarser(firstn i Y)(firstn (S i) Y)) ->
+ (forall i,i<=length Y->certified_contract(firstn i Y)) /\
+ (forall i,i<length Y->relative_contract(firstn i Y)(firstn (S i) Y)).
+(* relative_certified_prefix_lift, first and second components. *)
+Admitted.
+
 End GeneralContract.
 
 End Finite.

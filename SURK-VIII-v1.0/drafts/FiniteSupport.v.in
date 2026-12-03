@@ -1,8 +1,8 @@
 (* UNVERIFIED C28 H1 bridge and C31 / CE05-D finite support strategy.
    Actual oriented incidence, no equality of functions or quotient axiom. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
-Require Import Linear.
-Import ListNotations VIII_Linear.
+Require Import Linear ChainFactor.
+Import ListNotations VIII_Linear VIII_KVec.
 Module VIII_FiniteSupport.
 Section Chains.
 Context (K:Field) {I J:Type}.
@@ -108,6 +108,27 @@ Definition square_cycle:C0:=
 Theorem CE05_D_lost:
  A square_cycle /\ Z square_cycle /\ cE0 square_cycle S00<>f0 K.
 Admitted.
+
+(* PD-FINAL-R3 (O-D3). The quotient push is onto at coefficient level,
+   and the lost cycle shows that the push does NOT reflect zero on
+   cycles: square_cycle is a Z-cycle whose push has all coefficients
+   f0, while square_cycle itself is nonzero. These are the setoid-level
+   facts that the T38 window instance (VIII_ReviewDWindow below)
+   realizes through a genuine Leibniz Space. No cardinal or dimension
+   subtraction is used anywhere. *)
+Theorem CE05_D_push_onto (y:list(E1*F K)):
+ exists x:list(E0*F K), forall e, cE1 (pushE x) e = cE1 y e.
+(* Chosen preimages: Single n from L n, SquareEdge from S00, zero
+   coefficients on the other E0 edges; the fold computes the same
+   coefficient at every e. *)
+Admitted.
+Theorem CE05_D_push_not_reflects :
+ A square_cycle /\ Z square_cycle /\
+ (forall e, cE1 (pushE square_cycle) e = f0 K) /\
+ cE0 square_cycle S00 <> f0 K.
+(* The four square coefficients 1,-1,-1,1 cancel at SquareEdge;
+   the S00 coefficient is f1. *)
+Admitted.
 End FieldModel.
 End VIII_ReviewD.
 
@@ -141,3 +162,142 @@ Theorem C28_H1 visits x:
 Admitted.
 End FieldModel.
 End VIII_C28Graph.
+
+(* PD-FINAL-R3 (O-D3). Adapter from the CE05-D square to the general
+   ChainFactor.T38_iso_iff. The countable chain carriers list(E0*F K)
+   carry same-equality, not Leibniz equality, so they are not Space
+   instances of VIII_Linear. The obstruction is exact: the Space
+   axioms quantify over the WHOLE carrier, so any total normalization
+   of concatenation breaks va0 on non-canonical elements, while any
+   non-normalizing operation breaks van (the pointwise inverse sum is
+   the zero vector but not the empty list); a canonical-form carrier
+   would need functional extensionality, a quotient, or proof
+   irrelevance, none of which this corpus assumes. See
+   PD_FINAL_R3_RESPONSE §O-D3 for the analysis. The adapter therefore
+   realizes the T38 square on the FINITE WINDOWS of the countable
+   basis, where K^n tuples are genuine Leibniz Spaces (VIII_KVec):
+   the N=0 window is the old square S00..S11, which already contains
+   the nonzero lost cycle, so T38_iso_iff applies and yields the
+   failure of cycle_iso exactly as CE05-D requires. T38_defects (the
+   finite-dimensional difference arithmetic) is NOT instantiated
+   anywhere, per R05-01. *)
+Module VIII_ReviewDWindow.
+Import VIII_ReviewD.
+Section FieldModelW.
+Context (K:Field).
+Definition WC4 := KVecn K 4. (* chains on S00,S01,S10,S11 *)
+Definition WV4 := KVecn K 4. (* balances at (tt,ff),(ff,ff),(tt,tt),(ff,tt) *)
+Definition WC1 := KVecn K 1. (* chains on SquareEdge *)
+Definition WV2 := KVecn K 2. (* balances at SquareSide ff / tt *)
+
+Definition w1 (x:kvec K 4) := fst x.
+Definition w2 (x:kvec K 4) := fst (snd x).
+Definition w3 (x:kvec K 4) := fst (snd (snd x)).
+Definition w4 (x:kvec K 4) := fst (snd (snd (snd x))).
+Definition mk4 (a b c d:F K) : kvec K 4 := (a,(b,(c,(d,tt)))).
+Definition u1 (y:kvec K 1) := fst y.
+Definition mk1 (a:F K) : kvec K 1 := (a,tt).
+Definition v1 (z:kvec K 2) := fst z.
+Definition v2 (z:kvec K 2) := fst (snd z).
+Definition mk2 (a b:F K) : kvec K 2 := (a,(b,tt)).
+
+(* Or oriented incidence of the four square edges
+   S00=(tt,ff)->(ff,ff), S01=(tt,ff)->(ff,tt),
+   S10=(tt,tt)->(ff,ff), S11=(tt,tt)->(ff,tt). *)
+Definition wbd (x:kvec K 4) : kvec K 4 :=
+ mk4 (fadd K (fneg K (w1 x))(fneg K (w2 x)))
+     (fadd K (w1 x)(w3 x))
+     (fadd K (fneg K (w3 x))(fneg K (w4 x)))
+     (fadd K (w2 x)(w4 x)).
+(* Boundary of the single quotient edge SquareEdge=(tt)->(ff). *)
+Definition wbd1 (y:kvec K 1) : kvec K 2 := mk2 (u1 y)(fneg K (u1 y)).
+(* The quotient push: every square edge maps to SquareEdge. *)
+Definition wE (x:kvec K 4) : kvec K 1 :=
+ mk1 (fadd K (fadd K (w1 x)(w2 x))(fadd K (w3 x)(w4 x))).
+(* The vertex push: (tt,ff),(tt,tt) map to tt; (ff,ff),(ff,tt) to ff. *)
+Definition wV (r:kvec K 4) : kvec K 2 :=
+ mk2 (fadd K (w2 r)(w4 r))(fadd K (w1 r)(w3 r)).
+
+Lemma wbd_zero : wbd (v0 WC4) = v0 WV4.
+Admitted.
+Lemma wbd_add (x y:kvec K 4) : wbd (va WC4 x y) = va WV4 (wbd x)(wbd y).
+Admitted.
+Lemma wbd_scale (a:F K) (x:kvec K 4) : wbd (sm WC4 a x) = sm WV4 a (wbd x).
+Admitted.
+Definition wbdH : Hom WC4 WV4 :=
+ @Build_Hom K WC4 WV4 wbd wbd_zero wbd_add wbd_scale.
+Lemma wbd1_zero : wbd1 (v0 WC1) = v0 WV2.
+Admitted.
+Lemma wbd1_add (x y:kvec K 1) : wbd1 (va WC1 x y) = va WV2 (wbd1 x)(wbd1 y).
+Admitted.
+Lemma wbd1_scale (a:F K) (x:kvec K 1) : wbd1 (sm WC1 a x) = sm WV2 a (wbd1 x).
+Admitted.
+Definition wbd1H : Hom WC1 WV2 :=
+ @Build_Hom K WC1 WV2 wbd1 wbd1_zero wbd1_add wbd1_scale.
+Lemma wE_zero : wE (v0 WC4) = v0 WC1.
+Admitted.
+Lemma wE_add (x y:kvec K 4) : wE (va WC4 x y) = va WC1 (wE x)(wE y).
+Admitted.
+Lemma wE_scale (a:F K) (x:kvec K 4) : wE (sm WC4 a x) = sm WC1 a (wE x).
+Admitted.
+Definition wEH : Hom WC4 WC1 :=
+ @Build_Hom K WC4 WC1 wE wE_zero wE_add wE_scale.
+Lemma wV_zero : wV (v0 WV4) = v0 WV2.
+Admitted.
+Lemma wV_add (x y:kvec K 4) : wV (va WV4 x y) = va WV2 (wV x)(wV y).
+Admitted.
+Lemma wV_scale (a:F K) (x:kvec K 4) : wV (sm WV4 a x) = sm WV2 a (wV x).
+Admitted.
+Definition wVH : Hom WV4 WV2 :=
+ @Build_Hom K WV4 WV2 wV wV_zero wV_add wV_scale.
+
+(* The window square_cycle: the restriction of VIII_ReviewD
+   square_cycle to the window coordinates. *)
+Definition wsc : kvec K 4 :=
+ mk4 (f1 K)(fneg K (f1 K))(fneg K (f1 K))(f1 K).
+Theorem W_window_square_cycle :
+ wbd wsc = kv0 K 4 /\ app wEH wsc = v0 WC1 /\ wsc <> v0 WC4.
+(* Componentwise field arithmetic; the last conjunct by the first
+   coordinate f1 <> f0. The same witness satisfies the countable
+   setoid conditions CE05_D_push_not_reflects in VIII_ReviewD. *)
+Admitted.
+Theorem W_window_agreement (x:list(E0*F K)):
+ (forall e, ~ In e [S00;S01;S10;S11] -> cE0 x e = f0 K) ->
+ Z K x -> wbd (mk4 (cE0 K x S00)(cE0 K x S01)(cE0 K x S10)(cE0 K x S11))
+   = kv0 K 4.
+(* The four window rows are the four square-vertex rows of the
+   countable boundary; Z gives them all zero. Coverage of the lost
+   cycle by the window. *)
+Admitted.
+
+(* Surjective factor map and the commuting diagram. *)
+Lemma wE_onto : onto wEH.
+(* The preimage of a is (a, f0, f0, f0); the three added terms are
+   f0 by fa0. *)
+Admitted.
+Theorem w_commute (x:kvec K 4) :
+ app wbd1H (app wEH x) = app wVH (app wbdH x).
+(* Both sides are (sum, fneg sum) with sum the total coefficient;
+   componentwise faa/fac and fneg over fadd. *)
+Admitted.
+
+(* T38_iso_iff instantiated on the window square. *)
+Definition W_T38_iso :=
+ @VIII_ChainFactor.T38_iso_iff K WV4 WC4 WV2 WC1
+   wbdH wbd1H wEH wVH wE_onto w_commute.
+Theorem W_lost_nonzero :
+ exists t:kvec K 4,
+  VIII_ChainFactor.lost wbdH wEH t /\ t <> v0 WC4.
+(* t := wsc: it is in ker wbdH (first conjunct of
+   W_window_square_cycle) and in ker wEH (second conjunct), hence in
+   the meet that lost denotes; nonzero by the third conjunct. *)
+Admitted.
+Theorem W_not_cycle_iso :
+ ~ VIII_ChainFactor.cycle_iso wbdH wbd1H wEH.
+(* W_T38_iso turns cycle_iso into eqsub lost (only0 WC4) /\ eqsub B C;
+   W_lost_nonzero refutes the first conjunct. Constructive: the iff is
+   used in the (->) direction only. *)
+Admitted.
+
+End FieldModelW.
+End VIII_ReviewDWindow.

@@ -2,7 +2,7 @@
    Original PriorityModels auto-exposes the next bit: that is a semantic
    projection, not a costed execution. This module distinguishes them. *)
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
-Require Import F2 Cost PriorityModels.
+Require Import F2 Cost PriorityModels LinearAccess.
 Import ListNotations VIII_F2 VIII_Cost.
 Module VIII_C28Operational.
 Definition Node:=list bool.
@@ -226,4 +226,126 @@ Theorem C28_replenished theta head_supply money_supply :
  cl K(spent f)(money_supply(2*k)).
 Admitted.
 End Money.
+
+(* PD-FINAL-R3 (O-D1, R2 §5). C28 as a LinearAccess instance. The
+   carriers: the node set of depth <= k (2^k nodes; R2 said 2^k-1
+   nodes of depth < k, but the stage-k walk reaches depth k, so the
+   closed ball is taken), unit rows coordC by list position, the
+   mounted calibration rows are the authenticated node rows of the
+   C28 frame, and the world embedding is enc theta = map theta
+   (words k), so dot (coordC w) (enc theta) = theta w on words. The
+   admissible measurement class IS the span: LAA = unit rows of the
+   accessible nodes (current :: heads), and the LinearAccess guard is
+   span nC (LAA) — the RV-R2-01 fix, not a membership list. Three
+   profiles: Independent (all nodes), Dependent (the [false] node
+   shares the root row, the T37 rank drop behind C28_dependent), and
+   CutAfterFirst (access collapses to the root row, the T37 rank
+   ceiling behind C28_ablation). No instance for exists-pi-forall-k
+   (CE05-C) is declared: R05-06 forbids it. *)
+Module VIII_C28LinearInstance.
+Section Inst.
+Context (k:nat).
+Fixpoint words (m:nat):list Node:=
+ match m with
+ | 0=>[]
+ | S j=>let w:=words j in
+        w++map(fun v=>v++[false])w++map(fun v=>v++[true])w
+ end.
+Fixpoint pos (l:list Node)(v:Node):nat:=
+ match l with []=>0|u::tl=>if node_dec u v then 0 else S(pos tl v) end.
+Definition nC := length (words k).
+Definition coordC (v:Node):row:=
+ repeat false (pos (words k) v)
+   ++(true::repeat false (nC-S(pos (words k) v))).
+Definition enc (theta:Theta):row:=map theta (words k).
+Definition dep_coord (v:Node):row:=
+ if node_dec v [false] then coordC [] else coordC v.
+Definition LArows (f:Frame):list row:=map(fun p=>coordC(fst p))(auth f).
+Definition LAoffset (f:Frame):list bool:=repeat false(length(LArows f)).
+Definition LAphi (f:Frame)(y:list bool):Frame:=
+ match y with
+ | [b]=>frame(child(current f)b)(heads f++[current f])(auth f)
+        (log f++[(Install b Direct,None)])(reads f)
+ | _=>f
+ end.
+Definition LAA (f:Frame):list row:=map coordC (current f::heads f).
+Definition LAAccept (f:Frame)(q:list (@VIII_LinearAccess.Answer))
+ (y:list bool)(c:Evidence):Prop:=
+ exists p, y=[p] /\ accepts Independent f p Direct=true.
+Definition LAmk (f:Frame)(q:list (@VIII_LinearAccess.Answer))
+ (y:list bool):Evidence:=Direct.
+Section Costs.
+Context (K:Cost)(D:dec_order K)(alpha:C K).
+Definition LAinstall (f:Frame)(y:list bool):C K:=cz K.
+(* Well-formedness of the independent profile: unit rows are valid and
+   the one-bit-per-row offset convention matches. *)
+Theorem C28_LA_wellformed :
+ @VIII_LinearAccess.WellFormed nC Frame LArows LAoffset LAA /\
+ (forall theta,valid nC (enc theta)).
+(* valid_rows nC (map coordC l): each coordC v is a unit row of
+   length nC; length (enc theta)=nC by construction. *)
+Admitted.
+(* Soundness of the C28 certificate in the linear profile: the Direct
+   certificate checks the mounted code against the authenticated rows,
+   which the C28 run keeps authentic (run_auth), so Sound holds. *)
+Theorem C28_LA_sound :
+ @VIII_LinearAccess.Sound nC Frame Evidence LArows LAoffset LAAccept.
+(* Accept f q y p with authentic q and consistent v q gives y =
+   signature f v: accepts Direct=true forces theta(current f)=y by
+   accept_sound with authentic auth f (run_auth); signature f v
+   computes the same mounted bits by dot (coordC w) v = v w on words. *)
+Admitted.
+(* Run correspondence, Independent profile: the C28 finite policy
+   succeeds iff the induced LinearAccess policy succeeds at the world
+   enc theta, with equal stage count (completed blocks = heads) and
+   equal paid-read count (reads f is the LinearAccess spent
+   alpha-count). *)
+Theorem C28_LA_independent theta :
+ valid_theta Independent theta ->
+ (exists f,succeeds Independent Live theta k (finite_policy Independent k) f) <->
+ (exists P f,@VIII_LinearAccess.succeeds nC K Frame Evidence initial
+    LArows LAoffset LAphi alpha LAinstall LAAccept LAA k P (enc theta) f).
+(* ->: each C28 Read of an accessible node is query_step with span
+   premise from In (coordC w) (LAA f); each Install with accept_sound
+   code is install_step with Accept and y = signature f v. The LA
+   frame mirrors the C28 frame componentwise. <-: project the LA run;
+   the C28 policy is the same decision tree on the mirrored frame. *)
+Admitted.
+(* Dependent profile: the [false] node shares the root row, so the
+   paid target span loses one coordinate — the T37 attainment bound
+   behind C28_dependent (k-1 paid reads when theta[]=false). *)
+Theorem C28_LA_dependent_coding theta :
+ valid_theta Dependent theta ->
+ dep_coord []=coordC [] /\ dep_coord [false]=coordC [] /\
+ dot (coordC []) (enc theta)=theta [] /\
+ dot (coordC [false]) (enc theta)=theta [false] /\
+ theta []=theta [false].
+(* node_dec [false] [false] and node_dec [] [false] are decidable
+   computations; the dot clauses are the coordinate extraction; the
+   last conjunct is valid_theta. *)
+Admitted.
+Theorem C28_LA_dependent_span theta :
+ valid_theta Dependent theta -> In [] (visited theta k) ->
+ sub nC (span nC [coordC []])
+        (span nC (map dep_coord (visited theta k))).
+(* dep_coord [] = coordC [] is a member of the mapped list, hence in
+   its span; the mounted-row span already determines the eliminated
+   coordinate, so the T37 rank of the paid targets is k-1. *)
+Admitted.
+(* CutAfterFirst: only root reads are trusted, so the mounted-row span
+   collapses to the root coordinate and the second install cannot be
+   paid for — the T37 rank ceiling behind C28_ablation. *)
+Theorem C28_LA_cut_rank theta P f :
+ succeeds Independent CutAfterFirst theta 2 P f ->
+ sub nC (span nC (LArows f))(span nC [coordC []]) /\
+ length (auth f)<=1.
+(* Every authenticated row of a CutAfterFirst run is a root row
+   (trustedb mode w), so auth f maps into [coordC []]; growth only on
+   trusted reads bounds its length. T37_rank_lower at 2 mounts then
+   fails: no policy guarantees the second stage, matching
+   C28_ablation. *)
+Admitted.
+End Costs.
+End Inst.
+End VIII_C28LinearInstance.
 End VIII_C28Operational.
