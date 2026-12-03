@@ -1,0 +1,96 @@
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Require Import Extracted.
+Import ListNotations Extracted.F2.
+
+Lemma words_empty m : C28.words m=[].
+Proof. induction m; simpl; auto. now rewrite IHm. Qed.
+Lemma dimension_zero k : C28.nC k=0.
+Proof. unfold C28.nC; now rewrite words_empty. Qed.
+Lemma coordinate_nonempty k v : C28.coordC k v=[true].
+Proof. unfold C28.coordC, C28.nC; rewrite words_empty; reflexivity. Qed.
+Theorem invalid_coordinate k v : ~ valid (C28.nC k) (C28.coordC k v).
+Proof. rewrite coordinate_nonempty, dimension_zero; discriminate. Qed.
+(* A direct witness against the universally quantified row clause of WellFormed. *)
+Theorem not_wellformed_rows k :
+ ~ (forall s, valid_rows (C28.nC k) (C28.LAA k s)).
+Proof.
+ intros H; specialize (H C28.initial).
+ unfold C28.LAA, C28.initial in H; simpl in H.
+ inversion H; subst. eapply invalid_coordinate; eassumption.
+Qed.
+Definition sig k := @VIII_LinearAccess.signature C28.Frame (C28.LArows k) C28.LAoffset.
+Theorem empty_initial_signature k v : sig k C28.initial v=[].
+Proof. reflexivity. Qed.
+Theorem no_first_mount k q y c v :
+ C28.LAAccept C28.initial q y c -> y=sig k C28.initial v -> False.
+Proof.
+ intros [p [Hy _]] Hsig; rewrite empty_initial_signature in Hsig; congruence.
+Qed.
+(* Query steps of LinearAccess preserve st. Any finite read-only prefix
+   still has st=initial, irrespective of known, spent or commands. *)
+Inductive query_stays : C28.Frame -> Prop :=
+| qs_initial : query_stays C28.initial
+| qs_read : forall s, query_stays s -> query_stays s.
+Theorem no_mount_after_queries k s q y c v : query_stays s ->
+ C28.LAAccept s q y c -> y=sig k s v -> False.
+Proof. intros H; induction H; eauto using no_first_mount. Qed.
+
+Definition SourceSound k :=
+ forall s q y c v, valid (C28.nC k) v ->
+ VIII_LinearAccess.authentic (C28.nC k) q ->
+ VIII_LinearAccess.consistent v q ->
+ C28.LAAccept s q y c -> y=sig k s v.
+Definition forged := C28.frame [] [] [([],true)] [] 0.
+Theorem sound_false k : ~ SourceSound k.
+Proof.
+ intro H.
+ assert (Hv:valid (C28.nC k) []) by (unfold valid; rewrite dimension_zero; reflexivity).
+ assert (Ha:VIII_LinearAccess.authentic (C28.nC k) []) by constructor.
+ assert (Hc:VIII_LinearAccess.consistent [] []).
+ { intros a b E; inversion E. }
+ assert (Hx:C28.LAAccept forged [] [true] C28.Direct).
+ { exists true; split; reflexivity. }
+ specialize (H forged [] [true] C28.Direct [] Hv Ha Hc Hx).
+ unfold sig, VIII_LinearAccess.signature, C28.LAoffset, C28.LArows, forged in H.
+ simpl in H. rewrite coordinate_nonempty in H. discriminate.
+Qed.
+(* CompleteLinear also fails: the zero target is always in an empty
+   target list, but the required empty signature can never be accepted. *)
+Theorem no_complete_initial k q v c :
+ ~ C28.LAAccept C28.initial q (sig k C28.initial v) c.
+Proof. intros H; eapply no_first_mount; eauto. Qed.
+
+(* Replacing only the base of the old recurrence creates duplicates. *)
+Fixpoint base_only m : list C28.Node :=
+ match m with 0=>[[]] | S j=>let w:=base_only j in
+ w++map(fun v=>v++[false])w++map(fun v=>v++[true])w end.
+Example base_only_duplicate : ~ NoDup (base_only 2).
+Proof.
+ cbn. intro H. inversion H as [|a l Ha Hl]; subst.
+ inversion Hl as [|b r Hb Hr]; subst. apply Hb; simpl; tauto.
+Qed.
+Example repeated_root_reads :
+ exists f g, C28.step C28.Independent C28.CutAfterFirst (fun _=>false)
+ C28.initial (C28.Read [])=Some f /\
+ C28.step C28.Independent C28.CutAfterFirst (fun _=>false)
+ f (C28.Read [])=Some g /\ length (C28.auth g)=2.
+Proof. eexists; eexists; repeat split; reflexivity. Qed.
+
+(* Noncommuting transitions expose the reversed history fold in Public. *)
+Definition append_bit (s:list bool) (y:list bool) := s++y.
+Example reversed_history : Public.state_of [] append_bit [false;true]=[true;false].
+Proof. reflexivity. Qed.
+Example chronological_history_differs :
+ Public.state_of [] append_bit [false;true] <> append_bit (append_bit [] [false]) [true].
+Proof. discriminate. Qed.
+
+(* Exact extracted CBpolicy body on the minimal record signature.
+   The cost carrier is specialized, not a claim of original Cost laws. *)
+Theorem CBpolicy_reads_when_no_mount alpha f :
+ @VIII_LinearAccess.completed Public.CBK Public.CBState unit f=[] ->
+ Public.CBpolicy alpha f=Some (@VIII_LinearAccess.Read unit [true]).
+Proof. intros H; unfold Public.CBpolicy; now rewrite H. Qed.
+Theorem CBpolicy_cannot_first_mount alpha f y c :
+ @VIII_LinearAccess.completed Public.CBK Public.CBState unit f=[] ->
+ Public.CBpolicy alpha f<>Some (@VIII_LinearAccess.Mount unit y c).
+Proof. intros H; rewrite (CBpolicy_reads_when_no_mount alpha f H); discriminate. Qed.

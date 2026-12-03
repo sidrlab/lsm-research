@@ -1,0 +1,52 @@
+(* Candidate repair core only: not a complete C28/LinearAccess adapter. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Require Import FiniteCarrier.
+Import ListNotations FiniteCarrier.FiniteCarrier.
+Module AdapterCore.
+Section Core.
+Context (k:nat).
+(* Physical state contains NO measurement history. Public state and
+   authenticated answers are separate arguments, as in LinearAccess. *)
+Record Physical := physical { current:Node; installed:list Node }.
+Definition target (s:Physical) := coord (through k) (current s).
+Definition rows (s:Physical) := [target s].
+Definition offset (_:Physical) := [false].
+Definition access (s:Physical) := map (coord (through k)) (current s::installed s).
+Definition signature (s:Physical) (v:list bool) := [dot (target s) v].
+Definition Answer := (list bool*bool)%type.
+Definition consistent v (q:list Answer) := forall a b, In (a,b) q -> dot a v=b.
+(* Direct certificate is the actual target answer in the supplied
+   transcript, never an unrelated physical-state auth cache. *)
+Definition accept (s:Physical) (q:list Answer) (y:list bool) (_:unit) :=
+ exists b, In (target s,b) q /\ y=[b].
+Theorem all_state_wellformed :
+ (forall s, Forall (fun a=>length a=length (through k)) (access s)) /\
+ (forall s, Forall (fun a=>length a=length (through k)) (rows s)) /\
+ (forall s, length (offset s)=length (rows s)).
+Proof.
+ repeat split; intros s.
+ - unfold access; apply Forall_forall; intros a H; apply in_map_iff in H.
+   destruct H as [v [E _]]; subst; apply coord_length.
+ - constructor; [apply coord_length|constructor].
+ - reflexivity.
+Qed.
+Theorem transcript_sound s q y c v :
+ consistent v q -> accept s q y c -> y=signature s v.
+Proof.
+ intros H [b [Hb Hy]]; unfold signature; subst.
+ specialize (H (target s) b Hb); now rewrite H.
+Qed.
+(* This is direct-coordinate completeness, NOT CompleteLinear for span
+   transcripts. General linear-combination certificates are still OPEN. *)
+Theorem direct_complete s q v :
+ consistent v q -> In (target s,dot (target s) v) q ->
+ accept s q (signature s v) tt.
+Proof. intros _ H; exists (dot (target s) v); split; auto. Qed.
+Theorem target_world_agreement s theta : length (current s)<=k ->
+ signature s (enc (through k) theta)=[theta (current s)].
+Proof. intros H; unfold signature, target; now rewrite enc_extract. Qed.
+Example first_install_possible (b:bool) :
+ accept (physical [] []) [(target (physical [] []),b)] [b] tt.
+Proof. exists b; split; [now left|reflexivity]. Qed.
+End Core.
+End AdapterCore.

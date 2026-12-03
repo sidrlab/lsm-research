@@ -1,0 +1,154 @@
+(* Isolated R4 regression/candidate repair. Not part of the protected corpus. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
+Import ListNotations.
+Module FiniteCarrier.
+Definition Node := list bool.
+Definition node_dec : forall x y:Node, {x=y}+{x<>y}.
+Proof. decide equality; apply Bool.bool_dec. Defined.
+
+Fixpoint at_depth k : list Node :=
+ match k with
+ | 0 => [[]]
+ | S j => map (cons false) (at_depth j) ++ map (cons true) (at_depth j)
+ end.
+Fixpoint below k : list Node :=
+ match k with 0 => [] | S j => at_depth j ++ below j end.
+Definition through k := below (S k).
+
+Lemma nodup_append {A} (l r:list A) :
+ NoDup l -> NoDup r -> (forall x, In x l -> ~ In x r) -> NoDup (l++r).
+Proof.
+ intros H; induction H; intros Hr Hd; simpl; auto.
+ constructor.
+ - intro E; apply in_app_iff in E; destruct E as [E|E].
+   + contradiction.
+   + exact (Hd x (or_introl eq_refl) E).
+ - apply IHNoDup; auto. intros z Hz; apply Hd; right; exact Hz.
+Qed.
+Lemma nodup_map_injective {A B} (f:A->B) l :
+ (forall x y, f x=f y -> x=y) -> NoDup l -> NoDup (map f l).
+Proof.
+ intros Hi H; induction H; simpl; constructor; auto.
+ intro E; apply in_map_iff in E; destruct E as [y [E Hy]].
+ apply Hi in E; subst; contradiction.
+Qed.
+Lemma at_exact k v : In v (at_depth k) <-> length v=k.
+Proof.
+ revert v; induction k as [|k IH]; intros v; simpl.
+ - split.
+   + intros [E|E]; [subst; reflexivity|contradiction].
+   + destruct v; simpl; intros E; [left; reflexivity|discriminate].
+ - rewrite in_app_iff. split.
+   + intros [E|E]; apply in_map_iff in E;
+     destruct E as [u [E Hu]]; subst; simpl; apply IH in Hu; lia.
+   + destruct v as [|b v]; simpl; intros E; [lia|].
+     destruct b.
+     * right; apply in_map; apply IH; lia.
+     * left; apply in_map; apply IH; lia.
+Qed.
+Lemma at_nodup k : NoDup (at_depth k).
+Proof.
+ induction k as [|k IH]; simpl.
+ - constructor; [simpl; tauto|constructor].
+ - apply nodup_append.
+   + apply nodup_map_injective; auto. intros x y H; now injection H.
+   + apply nodup_map_injective; auto. intros x y H; now injection H.
+   + intros x Hf Ht; apply in_map_iff in Hf; apply in_map_iff in Ht.
+     destruct Hf as [u [Hu _]], Ht as [v [Hv _]]. congruence.
+Qed.
+Lemma at_card k : length (at_depth k)=2^k.
+Proof.
+ induction k; simpl; auto. rewrite app_length, !map_length, IHk; lia.
+Qed.
+Lemma below_exact k v : In v (below k) <-> length v<k.
+Proof.
+ induction k as [|k IH]; simpl.
+ - split; [contradiction|lia].
+ - rewrite in_app_iff, at_exact, IH; lia.
+Qed.
+Lemma below_nodup k : NoDup (below k).
+Proof.
+ induction k as [|k IH]; simpl; [constructor|].
+ apply nodup_append; auto using at_nodup.
+ intros v Hv Hlt; apply at_exact in Hv; apply below_exact in Hlt; lia.
+Qed.
+Lemma below_card_plus_one k : S (length (below k))=2^k.
+Proof.
+ induction k as [|k IH]; simpl; auto. rewrite app_length, at_card; lia.
+Qed.
+Lemma through_exact k v : In v (through k) <-> length v<=k.
+Proof. unfold through; rewrite below_exact; lia. Qed.
+Lemma through_nodup k : NoDup (through k).
+Proof. apply below_nodup. Qed.
+Lemma through_card k : length (through k)=2^(S k)-1.
+Proof. pose proof (below_card_plus_one (S k)); unfold through; lia. Qed.
+Example small_carriers : through 0=[[]] /\
+ length (through 1)=3 /\ length (through 2)=7 /\
+ length (at_depth 0)=1 /\ length (below 0)=0.
+Proof. repeat split; reflexivity. Qed.
+
+Fixpoint index (l:list Node) (v:Node) : option nat :=
+ match l with
+ | [] => None
+ | u::tl => if node_dec u v then Some 0 else option_map S (index tl v)
+ end.
+Lemma index_nth l v i : index l v=Some i -> nth_error l i=Some v.
+Proof.
+ revert i; induction l as [|u l IH]; intros i H; simpl in H; [discriminate|].
+ destruct (node_dec u v) as [E|E].
+ - inversion H; subst; reflexivity.
+ - destruct (index l v) eqn:Hi; simpl in H; [|discriminate].
+   inversion H; subst. simpl; now apply IH.
+Qed.
+Lemma index_exists l v : In v l <-> exists i, index l v=Some i.
+Proof.
+ induction l as [|u l IH]; simpl.
+ - split; [contradiction|intros [i E]; discriminate].
+ - destruct (node_dec u v) as [E|E].
+   + subst; split; [intros _; exists 0; reflexivity|intros _; now left].
+   + split.
+     * intros [H|H]; [contradiction|]. apply IH in H.
+       destruct H as [i Hi]; rewrite Hi; exists (S i); reflexivity.
+     * intros [i Hi]. destruct (index l v) eqn:Hj; simpl in Hi; [|discriminate].
+       right; apply IH; eauto.
+Qed.
+Lemma index_bound l v i : index l v=Some i -> i<length l.
+Proof. intros H; apply index_nth in H; apply nth_error_Some; rewrite H; discriminate. Qed.
+
+Definition coord (l:list Node) (v:Node) : list bool :=
+ map (fun u=>if node_dec u v then true else false) l.
+Definition enc (l:list Node) (theta:Node->bool) := map theta l.
+Fixpoint dot (a b:list bool) : bool :=
+ match a,b with x::xs,y::ys => xorb (andb x y) (dot xs ys) | _,_ => false end.
+Lemma coord_length l v : length (coord l v)=length l.
+Proof. apply map_length. Qed.
+Lemma enc_length l theta : length (enc l theta)=length l.
+Proof. apply map_length. Qed.
+Lemma coord_outside l v : ~ In v l -> coord l v=repeat false (length l).
+Proof.
+ induction l as [|u l IH]; simpl; intros H; auto.
+ unfold coord in *; simpl in *. destruct (node_dec u v); [subst; tauto|].
+ f_equal; apply IH; tauto.
+Qed.
+Lemma dot_false_repeat l (ys:list bool) : dot (repeat false l) ys=false.
+Proof. revert ys; induction l; intros [|y ys]; simpl; auto. Qed.
+Lemma coord_extract l theta v : NoDup l -> In v l -> dot (coord l v) (enc l theta)=theta v.
+Proof.
+ intros H; induction H as [|u l Hout Hnd IH]; simpl; [contradiction|].
+ intros [E|Hin].
+ - subst. unfold coord, enc; simpl. destruct (node_dec v v); [|contradiction].
+   change xorb (theta v) (dot (coord l v) (enc l theta))=theta v.
+   rewrite (coord_outside l v Hout), dot_false_repeat.
+   destruct (theta v); reflexivity.
+ - unfold coord, enc in *; simpl in *. destruct (node_dec u v) as [E|E].
+   + subst; contradiction.
+   + simpl; apply IH; exact Hin.
+Qed.
+Lemma coord_all_states k v : length (coord (through k) v)=length (through k).
+Proof. apply coord_length. Qed.
+Lemma enc_extract k theta v : length v<=k ->
+ dot (coord (through k) v) (enc (through k) theta)=theta v.
+Proof. intros H; apply coord_extract; [apply through_nodup|now apply through_exact]. Qed.
+Example outside_zero : coord (through 0) [false]=[false].
+Proof. reflexivity. Qed.
+End FiniteCarrier.
