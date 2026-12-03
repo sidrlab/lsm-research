@@ -4,6 +4,10 @@
 From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat Lia.
 Require Import F2 ReviewModels Cost LinearAccess.
 Import ListNotations VIII_F2 VIII_Cost.
+(* PD-FINAL-R3: LinearAccess is universe-polymorphic; the Public bridge
+   ascribes its Profile types, so this file must run in the same mode or
+   the rigid fresh instances cannot be enforced against Cost@{Set}. *)
+Set Universe Polymorphism.
 Module VIII_AccessRegression.
 Section Public.
 Context {World Query:Type}.
