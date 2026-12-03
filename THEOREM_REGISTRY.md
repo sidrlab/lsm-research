@@ -30,3 +30,12 @@
 - В односортном бинарном профиле проверены формальные части III-T01–T03, III-T06, III-T08, III-T09 и контрмодели III-C01, III-C05. [Карта SURK-III](SURK-III-v1.0/docs/15_SURK_III_validation.md)
 
 Архивные карты описывают соответствие текстов и исходников на дату передачи. Текущий статус машинной проверки приведён в таблице выше.
+
+## PD-FINAL-R4 · диагностические claims, не защищённые теоремы
+
+FiniteCarrier (levels/cardinality/index/coordinates), Counterexamples (R3
+defects), AdapterCore (all-state lengths и transcript soundness) находятся
+только в `SURK-VIII-v1.0/diagnostics/pd-final-r4/*.v.in`. Их machine status
+и exact SHA см. [VALIDATION](SURK-VIII-v1.0/VALIDATION.md). Количество исторических
+теорем текущей ветки не увеличивается за счёт этих диагностик. Полного C28
+адаптера и новой принятой теоремы VIII не заявлено.

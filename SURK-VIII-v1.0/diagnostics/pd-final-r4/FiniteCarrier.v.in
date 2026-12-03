@@ -62,8 +62,7 @@ Proof.
  - reflexivity.
  - change (length (map (cons false) (at_depth k) ++ map (cons true) (at_depth k))=2^(S k)).
    rewrite length_app, !length_map. cbn [Nat.pow].
-   Show.
-   rewrite <- IH. lia.
+   rewrite <- IH. cbn [Nat.mul]. rewrite Nat.add_0_r. reflexivity.
 Qed.
 Lemma below_exact k v : In v (below k) <-> length v<k.
 Proof.
@@ -82,7 +81,8 @@ Proof.
  induction k as [|k IH].
  - reflexivity.
  - change (S (length (at_depth k ++ below k))=2^(S k)).
-   rewrite length_app, at_card. cbn [Nat.pow]. lia.
+   rewrite length_app, at_card. cbn [Nat.pow].
+   rewrite <- IH. cbn [Nat.mul]. lia.
 Qed.
 Lemma through_exact k v : In v (through k) <-> length v<=k.
 Proof. unfold through; rewrite below_exact; lia. Qed.

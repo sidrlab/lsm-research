@@ -1,0 +1,75 @@
+{
+  "classes": {
+    "TYPE_CHANGED": 315,
+    "POLY_STATUS_CHANGED": 18,
+    "EQUIVALENT_MODULO_POSITIONAL_RENAMING": 49,
+    "EQUIVALENT_BY_ENTAILMENT": 5,
+    "GENERALIZED_STRICT": 62,
+    "INSTANCE_ARITY_CHANGED": 1
+  },
+  "hidden_strengthening": [],
+  "graph": {
+    "file": ".cache/r4-current-universes.txt",
+    "edges": 5413,
+    "unparsed_lines": 0
+  },
+  "graph_ref": {
+    "file": ".cache/r4-ref-universes.txt",
+    "edges": 5397,
+    "unparsed_lines": 0
+  },
+  "graph_diff": {
+    "levels_a": 1627,
+    "levels_b": 1643,
+    "shared_nonlocal": 1624,
+    "only_a_nonlocal": 3,
+    "only_b_nonlocal": 19,
+    "a_in_b": {
+      "edges": 5391,
+      "not_entailed": 6,
+      "sample": [
+        "EdgePackets.Packet.u2 <= List.Lists.u0",
+        "EdgePackets.Packet.u2 <= ListDef.Exists_Forall.u0",
+        "EdgePackets.Packet.u2 <= length.u0",
+        "EdgePackets.Packet.u2 <= List.ListPairs.u1",
+        "ModelBridges.VIII_ModelBridges.Finite23.H23.u0 <= List.ReDun.u0",
+        "ModelBridges.VIII_ModelBridges.Finite26.H26.u0 <= List.ReDun.u0"
+      ]
+    },
+    "b_in_a": {
+      "edges": 5392,
+      "not_entailed": 12,
+      "sample": [
+        "FiniteSupport.VIII_FiniteSupport.Chains.u0 <= ListDef.Exists_Forall.u0",
+        "FiniteSupport.VIII_FiniteSupport.Chains.u0 <= projections.u0",
+        "FiniteSupport.VIII_FiniteSupport.Chains.u0 <= List.ListPairs.u0",
+        "FiniteSupport.VIII_FiniteSupport.Chains.u0 <= List.ListPairs.u1",
+        "Dual.Dual.u0 <= projections.u0",
+        "Dual.Dual.u0 <= List.Fold_Right_Recursor.u0",
+        "Dual.Dual.u0 <= List.ListPairs.u0",
+        "Dual.Dual.u0 <= Dual.Dual.u2",
+        "Dual.Dual.u0 <= ModelBridges.VIII_ModelBridges.C17Field.u0",
+        "Dual.Dual.u2 <= Dual.Dual.u0",
+        "ModelBridges.VIII_ModelBridges.C17Field.u0 <= Dual.Dual.u0",
+        "GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u2 <= GraphFactors.VIII_GraphFactors.public_word.u0"
+      ]
+    }
+  },
+  "scope": "removed constraints judged in CUR env, added in REF env; env graphs compared on shared non-draft levels (graph_diff)",
+  "census_cur": {
+    "total": 2096,
+    "poly": 646,
+    "mono": 1450,
+    "with_constraints": 405,
+    "mono_with_draft_levels": 0,
+    "comment_stripped": 0
+  },
+  "scope_note": "R4 replay of archived 09b1fc6 evidence and graphs; NOT a new R4 universe comparison, no draft changes made.",
+  "inputs_sha256": {
+    "ci-evidence.json": "d71445b1926ef9ab9255c12c633683efbb1877fcc1fe2a430bc8821ee60a484b",
+    "ref-universes.txt.gz": "829a0263bc17b2c7996ac5809e851784b76fb49a7bd2f163e2d07e0bf207e02d",
+    "signatures.tsv.gz": "0e36c11029fdd82e9a2e3954c1e88a39dc8c270ba40d706fcc830406d74a9980",
+    "universe-audit.json": "bc41106b57b5980185597d3ef6244941a09deca2cd262cde0e601f6380450595",
+    "universes.txt.gz": "2912ecd4eada900e33a9b85b514b54c549b7f999b8094ae28197505c748fd88d"
+  }
+}
