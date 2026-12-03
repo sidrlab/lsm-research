@@ -61,7 +61,9 @@ Proof.
  induction k as [|k IH].
  - reflexivity.
  - change (length (map (cons false) (at_depth k) ++ map (cons true) (at_depth k))=2^(S k)).
-   rewrite length_app, !length_map. cbn [Nat.pow]. lia.
+   rewrite length_app, !length_map. cbn [Nat.pow].
+   Show.
+   rewrite <- IH. lia.
 Qed.
 Lemma below_exact k v : In v (below k) <-> length v<k.
 Proof.

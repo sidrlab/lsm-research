@@ -23,7 +23,7 @@ Proof.
  unfold C28.LAA, C28.initial in H; simpl in H.
  inversion H; subst. eapply invalid_coordinate; eassumption.
 Qed.
-Definition sig k := @VIII_LinearAccess.signature C28.Frame (C28.LArows k) C28.LAoffset.
+Definition sig k := @VIII_LinearAccess.signature C28.Frame (C28.LArows k) (C28.LAoffset k).
 Theorem empty_initial_signature k v : sig k C28.initial v=[].
 Proof. reflexivity. Qed.
 Theorem no_first_mount k q y c v :
