@@ -77,7 +77,13 @@ Theorem C32_profile_growth:
 Admitted.
 
 (* C33: two public choices induce distinct hidden-cost correlations,
-   with the same public successor and constant observation. *)
+   with the same public successor and constant observation.
+   PD-FINAL-R2 (RV-R1-01) correction: out33 ignores the accumulated
+   spend, so C33 SATISFIES CostIndependent, and I33a/I33b have DIFFERENT
+   ell (false->2,true->0 vs false->0,true->2). C33 therefore refutes the
+   compression of S to the scalar max (it shows that the world-spend
+   correlation must be kept). It is NOT evidence for the necessity of
+   CostIndependent; that witness is R2_cost_dependent_breaks_ell below. *)
 Inductive Phase33:=Start33|Middle33|End33.
 Inductive Act33:=PayA|PayB|Last33.
 Definition acts33:=[PayA;PayB;Last33].
@@ -180,5 +186,72 @@ Theorem R05_02_accept_necessary :
  (forall w,ell_nat IEA w=ell_nat IEB w) /\
  acceptR false IEA tt /\ ~acceptR false IEB tt /\
  valueR 1 false IEA=Some 2 /\ valueR 1 false IEB=None.
+Admitted.
+(* PD-FINAL-R2 (RV-R1-01). Clause independence and limits of necessity
+   for CompressionOK = CostIndependent /\ adm-invariance /\ Goal-invariance.
+   (i) R2_cost_dependent_breaks_ell: Goal public, admissibility
+   ell-invariant, out depends on hidden spend (d=0 pays 5, d>0 pays 0);
+   ell(IEA)=ell(IEB)=(false->2), J_1 = Some 2 vs Some 5. Hand check IEB:
+   update=[(false,0+5);(false,2+0)], terminal=max=5; IEA: [(false,2)], 2.
+   (ii) R2_cost_dependence_not_necessary: out doubles the spend (violates
+   CostIndependent) yet J factors through ell on every horizon: the
+   successor of ell is 2*ell, observations/goal/admissibility depend on
+   support only. So CostIndependent is sufficient, not necessary.
+   (iii) R2_admissibility_not_necessary: two actions with identical
+   effects, the second admitted only when every spend >= 1; admissibility
+   is not ell-invariant, yet J factors through ell (the extra action never
+   changes the minimum). The Goal clause IS necessary
+   (CostGame.T39_goal_clause_necessary). *)
+Definition outD (_:bool)(w:bool)(d:nat)(_:unit):list(unit*(bool*nat)):=
+ [(tt,(w,if Nat.eqb d 0 then 5 else 0))].
+Definition nextD (_:bool)(_:unit)(_:unit):bool:=true.
+Definition acceptD (_:bool)(_:list(bool*nat))(_:unit):Prop:=True.
+Definition admD s (I:list(bool*nat)) a :=
+ acceptD s I a /\ I<>[] /\ forall w d,In(w,d)I->outD s w d a<>[].
+Lemma admD_reflect s I a:nonemptyb I=true<->admD s I a.
+Admitted.
+Definition dadmD s I a := from_bool(admD s I a)(nonemptyb I)(admD_reflect s I a).
+Definition valueD n s I :=
+ @J NatCost nat_dec bool bool unit unit eq_unit [tt]
+ outD nextD acceptD goalR 0 dgoalR dadmD n s I.
+Theorem R2_cost_dependent_breaks_ell :
+ ~(forall s w d d' a,outD s w d a=outD s w d' a) /\
+ (forall s I I' a,(forall w,ell_nat I w=ell_nat I' w)->(admD s I a<->admD s I' a)) /\
+ (forall s I I',goalR s I<->goalR s I') /\
+ (forall w,ell_nat IEA w=ell_nat IEB w) /\
+ valueD 1 false IEA=Some 2 /\ valueD 1 false IEB=Some 5.
+Admitted.
+Definition outN (_:bool)(w:bool)(d:nat)(_:unit):list(unit*(bool*nat)):=[(tt,(w,d))].
+Definition admN s (I:list(bool*nat)) a :=
+ acceptD s I a /\ I<>[] /\ forall w d,In(w,d)I->outN s w d a<>[].
+Lemma admN_reflect s I a:nonemptyb I=true<->admN s I a.
+Admitted.
+Definition dadmN s I a := from_bool(admN s I a)(nonemptyb I)(admN_reflect s I a).
+Definition valueN n s I :=
+ @J NatCost nat_dec bool bool unit unit eq_unit [tt]
+ outN nextD acceptD goalR 0 dgoalR dadmN n s I.
+Theorem R2_cost_dependence_not_necessary :
+ ~(forall s w d d' a,outN s w d a=outN s w d' a) /\
+ forall n s I I',I<>[]->I'<>[]->(forall w,ell_nat I w=ell_nat I' w)->
+ valueN n s I=valueN n s I'.
+Admitted.
+Definition outA (_:bool)(w:bool)(_d:nat)(_:bool):list(unit*(bool*nat)):=[(tt,(w,1))].
+Definition nextA (_:bool)(_:bool)(_:unit):bool:=true.
+Definition acceptA (_:bool)(I:list(bool*nat))(a:bool):Prop:=a=false \/ goalE I.
+Definition admA s (I:list(bool*nat)) a :=
+ acceptA s I a /\ I<>[] /\ forall w d,In(w,d)I->outA s w d a<>[].
+Lemma admA_reflect s I a:
+ andb(orb(negb a)(goalEb I))(nonemptyb I)=true<->admA s I a.
+Admitted.
+Definition dadmA s I a :=
+ from_bool(admA s I a)(andb(orb(negb a)(goalEb I))(nonemptyb I))(admA_reflect s I a).
+Definition valueA n s I :=
+ @J NatCost nat_dec bool bool bool unit eq_unit [false;true]
+ outA nextA acceptA goalR 0 dgoalR dadmA n s I.
+Theorem R2_admissibility_not_necessary :
+ admA false IEA true /\ ~admA false IEB true /\
+ (forall w,ell_nat IEA w=ell_nat IEB w) /\
+ forall n s I I',I<>[]->I'<>[]->(forall w,ell_nat I w=ell_nat I' w)->
+ valueA n s I=valueA n s I'.
 Admitted.
 End VIII_CostModels.

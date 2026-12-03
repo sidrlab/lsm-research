@@ -62,6 +62,25 @@ jobs:
             echo "::error title=log tail::$(tail -n 25 "$artifacts/run.log" | enc)"
             exit "$status"
           fi
+      - name: Reference-environment universe graph (PD-47 drafts, RV-R1-02)
+        # Same script over the PD-47 design drafts (7a9ad8d); only the global
+        # universe graph is kept, so constraints can be judged in the
+        # environment where each signature lives. Diagnostic only.
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=7a9ad8d9d548ea5a5635cafb916f9a215bed1f36
+          src="$RUNNER_TEMP/refsrc"; out="$RUNNER_TEMP/refart"
+          mkdir -p "$src" "$out"; chmod 0777 "$out"
+          git archive HEAD | tar -x -C "$src"
+          rm -f "$src"/SURK-VIII-v1.0/drafts/*.v.in
+          git archive "$ref" SURK-VIII-v1.0/drafts | tar -x -C "$src"
+          docker run --rm --volume "$src:/src:ro" --volume "$out:/artifacts" \
+            --env GITHUB_SHA="$ref" rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
+            bash /src/diagnostics/surk-viii-elaboration.sh > "$RUNNER_TEMP/ref-run.log" 2>&1
+          cp "$out/signatures/universes.txt" "$RUNNER_TEMP/draft-elaboration/signatures/ref-universes.txt"
+          echo "ref_design=$ref" > "$RUNNER_TEMP/draft-elaboration/signatures/ref-universes.scope"
+          wc -l "$RUNNER_TEMP/draft-elaboration/signatures/ref-universes.txt"
       - name: Archive checksums
         if: always()
         shell: bash
@@ -149,12 +168,15 @@ jobs:
           # Universe-aware comparison (RV-PD-06..09): positional instance
           # bijection, constraint sets, entailment in the global graph.
           if [[ -d art/cur-diag ]]; then
+            node --test SURK-VIII-v1.0/tools/universe-graph.test.mjs
             g=$(find art/cur-diag -name universes.txt | head -1)
+            gr=$(find art/cur-diag -name ref-universes.txt | head -1)
             libs=$(ls SURK-VIII-v1.0/drafts/*.v.in | sed 's#.*/##;s#\.v\.in##' | paste -sd,)
             node SURK-VIII-v1.0/tools/universe-audit.mjs --evidence=art/ci-evidence.json \
-              --libs="$libs" ${g:+--graph=$g} --sigs=art/signatures.tsv --out=art/universe-audit.json
+              --libs="$libs" ${g:+--graph=$g} ${gr:+--graph-ref=$gr} --sigs=art/signatures.tsv --out=art/universe-audit.json
             [[ -n "$g" ]] && gzip -9 -c "$g" > art/universes.txt.gz
-            echo "::notice title=universe audit::$(node -e 'const j=require("./art/universe-audit.json");console.log(JSON.stringify({classes:j.classes,graph:j.graph,hidden:j.hidden_strengthening.length,census:j.census_cur}))')"
+            [[ -n "$gr" ]] && gzip -9 -c "$gr" > art/ref-universes.txt.gz
+            echo "::notice title=universe audit::$(node -e 'const j=require("./art/universe-audit.json");console.log(JSON.stringify({classes:j.classes,graph:j.graph,hidden:j.hidden_strengthening.length,graph_diff:j.graph_diff,census:j.census_cur}))')"
           fi
       - name: Commit evidence to the session branch ([skip ci])
         if: success() && github.ref_name == 'arena/4dfbe877-lsm-research'
@@ -166,6 +188,7 @@ jobs:
           cp art/ci-evidence.json art/digests.txt "$d/"
           [[ -f art/universe-audit.json ]] && cp art/universe-audit.json "$d/"
           [[ -f art/universes.txt.gz ]] && cp art/universes.txt.gz "$d/"
+          [[ -f art/ref-universes.txt.gz ]] && cp art/ref-universes.txt.gz "$d/"
           [[ -f art/signatures.tsv ]] && gzip -9 -c art/signatures.tsv > "$d/signatures.tsv.gz"
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > "$d/RUN.txt"
           git config user.name "pdfinal-ci-evidence"

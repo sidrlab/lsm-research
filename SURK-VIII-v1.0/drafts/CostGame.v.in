@@ -157,6 +157,17 @@ Lemma ell_upper I J (bound:World->C K) : ell_eq I J ->
 Admitted.
 Lemma ell_terminal s I J : ell_eq I J -> terminal s I=terminal s J.
 Admitted.
+(* PD-FINAL-R2 (RV-R1-01): the Goal clause of CompressionOK is NECESSARY
+   for ell-sufficiency on all horizons, n=0 included: J 0 s I is
+   Some(terminal) iff Goal s I, else None. ell_eq I I' with I=[] forces
+   I'=[]. The other two clauses are not necessary (CostModels:
+   R2_cost_dependence_not_necessary, R2_admissibility_not_necessary);
+   each cannot be dropped without replacement (R2_cost_dependent_breaks_ell,
+   R05_02_accept_necessary). *)
+Theorem T39_goal_clause_necessary :
+ (forall n s I I',I<>[]->I'<>[]->ell_eq I I'->J n s I=J n s I') ->
+ forall s I I',ell_eq I I'->(Goal s I<->Goal s I').
+Admitted.
 (* R05-02: explicitly include terminal Goal and ALL collective/cert
    admissibility, not just transitions. Universal upper bounds are
    checks on all worlds/trajectories, never a filter of hidden branches. *)

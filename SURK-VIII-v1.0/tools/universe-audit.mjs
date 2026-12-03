@@ -90,44 +90,22 @@ export function compare(before, after) {
   return { ...base, cls: 'INCOMPARABLE' };
 }
 
-// Global graph (Print Universes after Require of all drafts): edges
-// a<=b weight 0, a<b weight 1, a=b both ways. Set is the bottom level.
-function parseGraph(text) {
-  const E = new Map(); let last = null, n = 0, skipped = 0;
-  const add = (a, b, w) => { if (!E.has(a)) E.set(a, []); E.get(a).push([b, w]); n++; };
-  for (const line of text.split('\n')) {
-    let m = line.match(/^\s*(\S+)\s+(<=|<|=)\s+(\S+?)\s*;?\s*$/), a, op, b;
-    if (m && !/^(<=|<|=)$/.test(m[1])) { [, a, op, b] = m; last = a; }
-    else if ((m = line.match(/^\s*(<=|<|=)\s+(\S+?)\s*;?\s*$/)) && last) { a = last; [, op, b] = m; }
-    else if ((m = line.match(/^\s*([^\s<=]+)\s*$/))) { last = m[1]; continue; } // long name on its own line
-    else { if (line.trim()) skipped++; continue; }
-    if (op === '=') { add(a, b, 0); add(b, a, 0); } else add(a, b, op === '<' ? 1 : 0);
-  }
-  return { E, edges: n, skipped };
-}
-function entails(G, extra, c) {
-  const [x, op, y] = c.split(' ');
-  if (op === '<=' && x === 'Set') return true;
-  const adj = (v) => [...(G?.E.get(v) ?? []), ...(extra.get(v) ?? [])];
-  const seen = new Set([`${x}|0`]); const q = [[x, 0]];
-  while (q.length) {
-    const [v, s] = q.shift();
-    if (v === y && (op === '<' ? s : true)) return true;
-    for (const [u, w] of adj(v)) { const k = `${u}|${s | w}`; if (!seen.has(k)) { seen.add(k); q.push([u, s | w]); } }
-  }
-  if (op === '=') return entails(G, extra, `${x} <= ${y}`) && entails(G, extra, `${y} <= ${x}`);
-  return false;
-}
+import { parseGraph, entails, localEdges, graphDiff } from './universe-graph.mjs';
 const graph = args.graph ? parseGraph(readFileSync(args.graph, 'utf8')) : null;
-function localEdges(cs) {
-  const m = new Map(); const add = (a, b, w) => { if (!m.has(a)) m.set(a, []); m.get(a).push([b, w]); };
-  for (const c of cs) { const [a, op, b] = c.split(' '); if (op === '=') { add(a, b, 0); add(b, a, 0); } else add(a, b, op === '<' ? 1 : 0); }
-  return m;
-}
+// Reference environment graph (same Print Universes over the PD-47 drafts).
+// Added constraints are judged against REF constraints + REF graph; removed
+// ones against CUR constraints + CUR graph; the two graphs are compared on
+// shared non-draft levels. One graph alone never certifies equivalence.
+const graphRef = args['graph-ref'] ? parseGraph(readFileSync(args['graph-ref'], 'utf8')) : null;
 
 const out = { source: args.evidence, diff: spec, criterion: 'P,I,T,C as in tools/universe-audit.mjs header', changed: D.changed.length, classes: {}, by_old_label: {}, rows: {} };
 const semantic = new Set(D.semantic), uonly = new Set(D.universe_only);
 if (graph) out.graph = { file: args.graph, edges: graph.edges, unparsed_lines: graph.skipped };
+if (graphRef) out.graph_ref = { file: args['graph-ref'], edges: graphRef.edges, unparsed_lines: graphRef.skipped };
+if (graph && graphRef) out.graph_diff = graphDiff(graphRef, graph, (x) => draftLevel(x));
+out.scope = graphRef && graph
+  ? 'removed constraints judged in CUR env, added in REF env; env graphs compared on shared non-draft levels (graph_diff)'
+  : 'single current graph: classes are relative to the CUR environment only and do not certify cross-environment equivalence';
 for (const k of D.changed) {
   const c = compare(D.before[k], D.after[k]);
   out.rows[k] = { old: semantic.has(k) ? 'semantic' : uonly.has(k) ? 'universe_only' : '?', ...c };
@@ -142,7 +120,8 @@ for (const k of D.changed) {
     // Added constraints must be entailed by REF constraints + graph, else hidden strengthening.
     const ref = parse(D.before[k]); const mapA = new Map(ref.instance.map((u, i) => [u, `@U${i}`]));
     const exA = localEdges(ref.constraints.map(x => rename(x, mapA)));
-    out.rows[k].added_not_entailed = (c.added ?? []).filter(x => !entails(graph, exA, x));
+    out.rows[k].added_not_entailed = (c.added ?? []).filter(x => !entails(graphRef ?? graph, exA, x));
+    out.rows[k].added_judged_in = graphRef ? 'ref-graph' : 'cur-graph-only';
   }
 }
 for (const [k, r] of Object.entries(out.rows)) {
