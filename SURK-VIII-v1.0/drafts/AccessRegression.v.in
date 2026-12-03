@@ -358,7 +358,7 @@ Theorem run_projection (P:@VIII_LinearAccess.Policy K State Cert)
   @VIII_AccessRegression.run row row pub_valid pub_answer pub_access
     pub_target v Pp pub_initial (pub_frame_of f) /\
   Pp (pub_frame_of f) = None /\
-  length (@sigs row (pub_frame_of f)) =
+  length (@VIII_AccessRegression.sigs row (pub_frame_of f)) =
   length (@VIII_LinearAccess.completed K State Cert f).
 (* Induction on the LA run from initial. read_step: the premise
    span n (A s) a is literally pub_access at sigs := mounted bits,
