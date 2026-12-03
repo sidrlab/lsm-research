@@ -1,5 +1,5 @@
 {
- "sigs": "evidence/ci/710e2f4/signatures.tsv.gz",
+ "sigs": "evidence/ci/eae7f4d/signatures.tsv.gz",
  "rows": [
   {
    "id": "T01",
@@ -271,16 +271,17 @@
     "ModelBridges.T11:12"
    ],
    "machine": {
-    "constants": 1,
-    "admitted": 1,
+    "constants": 2,
+    "admitted": 2,
     "dependent": 0,
     "closed": 0,
     "names": [
+     "EarlyModels.VIII_EarlyModels.T11_separations",
      "ModelBridges.VIII_ModelBridges.T11"
     ]
    },
    "C1": true,
-   "C2": false
+   "C2": true
   },
   {
    "id": "T12",
@@ -387,13 +388,13 @@
    },
    "source_decls": [
     "Choice.T15_D:30",
-    "Choice.T15_F:32",
-    "Choice.T15_C:35",
-    "Choice.T15_S:43",
-    "Choice.T15_chain:51",
-    "Choice.T15_compact:53",
-    "Choice.T15_countable:55",
-    "Choice.T15_finite_image:59"
+    "Choice.T15_F:45",
+    "Choice.T15_C:48",
+    "Choice.T15_S:56",
+    "Choice.T15_chain:64",
+    "Choice.T15_compact:66",
+    "Choice.T15_countable:68",
+    "Choice.T15_finite_image:72"
    ],
    "machine": {
     "constants": 8,
@@ -422,9 +423,9 @@
     "text": "**VIII-T16 (робастность без полного распознавания).** Никакая из четырёх способностей выбора не требует определения всех Good(w,u) или полно"
    },
    "source_decls": [
-    "Choice.T16_always:64",
-    "Choice.T16_indicators:69",
-    "Choice.T16_countable_S:86"
+    "Choice.T16_always:77",
+    "Choice.T16_indicators:82",
+    "Choice.T16_countable_S:99"
    ],
    "machine": {
     "constants": 3,
@@ -451,8 +452,8 @@
     "Games.T17_decreasing:54",
     "Games.T17_stabilizes:57",
     "Games.T17_stable_at_bound:59",
-    "Games.T17_depth:63",
-    "Games.T17_no_infinite:110"
+    "Games.T17_depth:66",
+    "Games.T17_no_infinite:113"
    ],
    "machine": {
     "constants": 5,
@@ -478,10 +479,10 @@
     "text": "**VIII-T18 (прогресс без противоречия с T10).** Дополнительный профиль: конечное множество информационных состояний, непустые наблюдаемые ве"
    },
    "source_decls": [
-    "Games.T18_inner_fixed:87",
-    "Games.T18_outer_fixed:90",
-    "Games.T18:92",
-    "Games.T18_bounded:127"
+    "Games.T18_inner_fixed:90",
+    "Games.T18_outer_fixed:93",
+    "Games.T18:95",
+    "Games.T18_bounded:130"
    ],
    "machine": {
     "constants": 4,
@@ -506,7 +507,7 @@
     "text": "**VIII-T19 (динамический гиперграф на фиксированном горизонте).** Для данного множества допустимых исходных ячеек D и горизонта k, класс про"
    },
    "source_decls": [
-    "Games.T19_down:194"
+    "Games.T19_down:210"
    ],
    "machine": {
     "constants": 1,
@@ -528,11 +529,11 @@
     "text": "**VIII-T20 (точные линейные условия).** (a) φ^* инъективно iff φ_* сюръективно: ядро φ^* — аннулятор im φ_*. (b) Старый класс [F] допускает "
    },
    "source_decls": [
-    "Dual.T20_pull_injective:34",
-    "Dual.T20_descent:37",
-    "Dual.T20_all_descend:43",
-    "Dual.T20_dual_iso:47",
-    "Dual.T20_extensions:52"
+    "Dual.T20_pull_injective:60",
+    "Dual.T20_descent:63",
+    "Dual.T20_all_descend:69",
+    "Dual.T20_dual_iso:73",
+    "Dual.T20_extensions:78"
    ],
    "machine": {
     "constants": 5,
@@ -558,17 +559,19 @@
     "text": "**VIII-T21 (достаточный динамический перенос, не LSM-N01 в целом).** Пусть f_D сюръективно отображает информационные состояния, H=f_D^{-1}(H"
    },
    "source_decls": [
-    "Games.T21_horizon:220",
-    "Games.T21_buchi_iter:241"
+    "Games.T21_horizon:236",
+    "Games.T21_buchi_iter:257",
+    "Games.T21_win_transfer:278"
    ],
    "machine": {
-    "constants": 2,
-    "admitted": 2,
+    "constants": 3,
+    "admitted": 3,
     "dependent": 0,
     "closed": 0,
     "names": [
      "Games.VIII_Games.T21_buchi_iter",
-     "Games.VIII_Games.T21_horizon"
+     "Games.VIII_Games.T21_horizon",
+     "Games.VIII_Games.T21_win_transfer"
     ]
    },
    "C1": true,
@@ -630,9 +633,9 @@
     "text": "**VIII-T24. Эквивалентность роста выразимости и универсального роста способности выбора (конечные действия).** Пусть P=2^Ω, X∈{F,C,S,D}, A,B"
    },
    "source_decls": [
-    "Choice.T24:99",
-    "Choice.T24_D_kernel:109",
-    "Choice.T24_finite:113"
+    "Choice.T24:112",
+    "Choice.T24_D_kernel:122",
+    "Choice.T24_finite:126"
    ],
    "machine": {
     "constants": 3,
@@ -656,9 +659,9 @@
     "text": "**VIII-T25. Барьер замкнутой постобработки.** Пусть эталонное состояние ω фиксировано, начальный наблюдательный профиль e_A(ω) — вся исходна"
    },
    "source_decls": [
-    "Choice.T25_closed:152",
-    "Choice.T25_no_D_gain:155",
-    "Choice.T25_finite_family:191"
+    "Choice.T25_closed:165",
+    "Choice.T25_no_D_gain:168",
+    "Choice.T25_finite_family:219"
    ],
    "machine": {
     "constants": 3,
@@ -707,7 +710,7 @@
    },
    "source_decls": [
     "ModelBridges.T27:18",
-    "ModelBridges.T27_epistemic_expansion:130"
+    "ModelBridges.T27_epistemic_expansion:142"
    ],
    "machine": {
     "constants": 2,
@@ -730,11 +733,11 @@
     "text": "### 2. VIII-T28 — редукция порядка полного профиля"
    },
    "source_decls": [
-    "Choice.T28_F_translate:121",
-    "Choice.T28_F_atoms:126",
-    "Choice.T28_order:131",
-    "Choice.T28_strict:135",
-    "Choice.T28_C:138"
+    "Choice.T28_F_translate:134",
+    "Choice.T28_F_atoms:139",
+    "Choice.T28_order:144",
+    "Choice.T28_strict:148",
+    "Choice.T28_C:151"
    ],
    "machine": {
     "constants": 5,
@@ -760,21 +763,23 @@
     "text": "### 3. VIII-T29 — барьер тотального замкнутого конструктора"
    },
    "source_decls": [
-    "Choice.T29_local:178",
-    "Choice.T29_compact:180",
-    "Choice.T29_family_atoms:204",
-    "Choice.T29_family:213"
+    "Choice.T29_local:191",
+    "Choice.T29_compact:193",
+    "Choice.T29_noncompact:205",
+    "Choice.T29_family_atoms:232",
+    "Choice.T29_family:241"
    ],
    "machine": {
-    "constants": 4,
-    "admitted": 4,
+    "constants": 5,
+    "admitted": 5,
     "dependent": 0,
     "closed": 0,
     "names": [
      "Choice.VIII_Choice.T29_compact",
      "Choice.VIII_Choice.T29_family",
      "Choice.VIII_Choice.T29_family_atoms",
-     "Choice.VIII_Choice.T29_local"
+     "Choice.VIII_Choice.T29_local",
+     "Choice.VIII_Choice.T29_noncompact"
     ]
    },
    "C1": true,
@@ -852,9 +857,9 @@
     "text": "### VIII-T32 — точная матроидная редукция совместимого сжатия"
    },
    "source_decls": [
-    "GraphFactors.T32_component_forest_bridge:128",
-    "GraphFactors.T32:182",
-    "GraphFactors.T32_full_local:619"
+    "GraphFactors.T32_component_forest_bridge:130",
+    "GraphFactors.T32:181",
+    "GraphFactors.T32_full_local:618"
    ],
    "machine": {
     "constants": 3,
@@ -878,18 +883,18 @@
     "text": "### VIII-T33 — существование, достижимость, оптимальность"
    },
    "source_decls": [
-    "GraphFactors.T33_component_rank_bridge:122",
-    "GraphRank.T33_exchange:35",
-    "GraphRank.T33_maximal:42",
-    "GraphRank.T33_greatest:44",
-    "GraphRank.T33_extension:56",
-    "GraphRank.T33_prefix:60",
-    "GraphRank.T33_greedy:69",
-    "GraphRank.T33_greedy_unique:74",
-    "GraphRank.T33_signed:91",
-    "GraphRank.T33_ordered_positive:130",
-    "GraphRank.T33_ordered_unique:137",
-    "GraphRank.T33_ordered_signed:146"
+    "GraphFactors.T33_component_rank_bridge:124",
+    "GraphRank.T33_exchange:40",
+    "GraphRank.T33_maximal:47",
+    "GraphRank.T33_greatest:49",
+    "GraphRank.T33_extension:61",
+    "GraphRank.T33_prefix:65",
+    "GraphRank.T33_greedy:74",
+    "GraphRank.T33_greedy_unique:79",
+    "GraphRank.T33_signed:96",
+    "GraphRank.T33_ordered_positive:135",
+    "GraphRank.T33_ordered_unique:142",
+    "GraphRank.T33_ordered_signed:151"
    ],
    "machine": {
     "constants": 12,
@@ -922,20 +927,22 @@
     "text": "### VIII-T34 — динамическая ресурсная семантика"
    },
    "source_decls": [
-    "Games.T34_fixed:151",
-    "Games.T34_rank:155",
-    "Games.T34:171",
-    "Games.T34_goal_stop:173"
+    "Games.T34_fixed:154",
+    "Games.T34_rank:158",
+    "Games.T34:174",
+    "Games.T34_goal_stop:176",
+    "Games.T34_optimal_price:184"
    ],
    "machine": {
-    "constants": 4,
-    "admitted": 4,
+    "constants": 5,
+    "admitted": 5,
     "dependent": 0,
     "closed": 0,
     "names": [
      "Games.VIII_Games.T34",
      "Games.VIII_Games.T34_fixed",
      "Games.VIII_Games.T34_goal_stop",
+     "Games.VIII_Games.T34_optimal_price",
      "Games.VIII_Games.T34_rank"
     ]
    },
@@ -950,20 +957,20 @@
     "text": "### VIII-T35 — пересекающиеся локально стабильные склейки: точный дефект ранга"
    },
    "source_decls": [
-    "GraphFactors.T35:185",
-    "GraphFactors.T35_prefix:187",
-    "GraphFactors.T35_maximal:193",
-    "GraphFactors.T35_greatest:196",
-    "GraphFactors.T35_greatest_is_M0:200",
-    "GraphFactors.T35_perspective:203",
-    "GraphFactors.T35_independent:206",
-    "GraphFactors.T35_full_local:612",
-    "GraphFactors.T35_full_certified:674",
-    "GraphFactors.T35_full_prefix:751",
-    "GraphFactors.T35_full_maximal:763",
-    "GraphFactors.T35_full_extension:767",
-    "GraphFactors.T35_full_greatest:776",
-    "GraphFactors.T35_full_greatest_is_M0:780"
+    "GraphFactors.T35:184",
+    "GraphFactors.T35_prefix:186",
+    "GraphFactors.T35_maximal:192",
+    "GraphFactors.T35_greatest:195",
+    "GraphFactors.T35_greatest_is_M0:199",
+    "GraphFactors.T35_perspective:202",
+    "GraphFactors.T35_independent:205",
+    "GraphFactors.T35_full_local:611",
+    "GraphFactors.T35_full_certified:673",
+    "GraphFactors.T35_full_prefix:750",
+    "GraphFactors.T35_full_maximal:762",
+    "GraphFactors.T35_full_extension:766",
+    "GraphFactors.T35_full_greatest:775",
+    "GraphFactors.T35_full_greatest_is_M0:779"
    ],
    "machine": {
     "constants": 14,
@@ -1089,9 +1096,10 @@
     "ChainFactor.T38_comp_kernel:122",
     "ChainFactor.T38_comp_coker:127",
     "ChainFactor.T38_comp_iso:133",
-    "EdgePackets.T38_packet_exists:29",
-    "EdgePackets.T38_packet_basis:32",
-    "EdgePackets.T38_packet_optimum:45",
+    "EdgePackets.T38_packet_exists_necessary:38",
+    "EdgePackets.T38_packet_exists:41",
+    "EdgePackets.T38_packet_basis:62",
+    "EdgePackets.T38_packet_optimum:75",
     "ExactDynamics.T38_relation:16",
     "ExactDynamics.T38_relation_unique:21",
     "ExactDynamics.T38_semantic_factor:47",
@@ -1104,8 +1112,8 @@
     "GraphChainBridge.T38_joint_finite:102"
    ],
    "machine": {
-    "constants": 20,
-    "admitted": 20,
+    "constants": 21,
+    "admitted": 21,
     "dependent": 0,
     "closed": 0,
     "names": [
@@ -1118,6 +1126,7 @@
      "ChainFactor.VIII_ChainFactor.T38_iso_iff",
      "EdgePackets.T38_packet_basis",
      "EdgePackets.T38_packet_exists",
+     "EdgePackets.T38_packet_exists_necessary",
      "EdgePackets.T38_packet_optimum",
      "ExactDynamics.VIII_ExactDynamics.T38_function_factor",
      "ExactDynamics.VIII_ExactDynamics.T38_horizon",
@@ -1147,18 +1156,19 @@
     "CostGame.T39_attains:119",
     "CostGame.T39_infinity:123",
     "CostGame.T39_prefix_budget:129",
-    "CostGame.T39_maxplus:178",
-    "CostGame.T39_ell_step:181",
-    "CostGame.T39_ell_value:184",
-    "CostGame.T39_history_optimum:247",
-    "CostGame.T39_all_prefix_budget:261",
-    "CostGame.T39_initial_threshold:265",
-    "CostGame.T39_observed_residual:299",
-    "CostGame.T39_unbounded_conditional:322"
+    "CostGame.T39_goal_clause_necessary:167",
+    "CostGame.T39_maxplus:189",
+    "CostGame.T39_ell_step:192",
+    "CostGame.T39_ell_value:195",
+    "CostGame.T39_history_optimum:258",
+    "CostGame.T39_all_prefix_budget:272",
+    "CostGame.T39_initial_threshold:276",
+    "CostGame.T39_observed_residual:310",
+    "CostGame.T39_unbounded_conditional:333"
    ],
    "machine": {
-    "constants": 13,
-    "admitted": 13,
+    "constants": 14,
+    "admitted": 14,
     "dependent": 0,
     "closed": 0,
     "names": [
@@ -1167,6 +1177,7 @@
      "CostGame.VIII_CostGame.T39_ell_step",
      "CostGame.VIII_CostGame.T39_ell_value",
      "CostGame.VIII_CostGame.T39_exact",
+     "CostGame.VIII_CostGame.T39_goal_clause_necessary",
      "CostGame.VIII_CostGame.T39_history",
      "CostGame.VIII_CostGame.T39_history_optimum",
      "CostGame.VIII_CostGame.T39_infinity",
@@ -1580,15 +1591,17 @@
     "ModelBridges.C17:66",
     "ModelBridges.C17_weight:87",
     "ModelBridges.C17_phase:111",
-    "ModelBridges.C17_leaf_distinction_impossible:125"
+    "ModelBridges.C17_T21_instance:131",
+    "ModelBridges.C17_leaf_distinction_impossible:137"
    ],
    "machine": {
-    "constants": 5,
-    "admitted": 5,
+    "constants": 6,
+    "admitted": 6,
     "dependent": 0,
     "closed": 0,
     "names": [
      "ModelBridges.VIII_ModelBridges.C17",
+     "ModelBridges.VIII_ModelBridges.C17_T21_instance",
      "ModelBridges.VIII_ModelBridges.C17_labels",
      "ModelBridges.VIII_ModelBridges.C17_leaf_distinction_impossible",
      "ModelBridges.VIII_ModelBridges.C17_phase",
@@ -1606,7 +1619,7 @@
     "text": "C18 (T24/T25): на полном пространстве двоичных потоков старые тесты — координаты, новый тест p=«встречается единица». p∈S_A\\C_A в классическ"
    },
    "source_decls": [
-    "ModelBridges.C18:142"
+    "ModelBridges.C18:154"
    ],
    "machine": {
     "constants": 1,
@@ -1628,7 +1641,7 @@
     "text": "C19 (ограниченный P): Ω=2^N, P={exists1}, A постоянный, B координатный. F-профили равны и пусты на P, S и D различны: конечный префикс нулей"
    },
    "source_decls": [
-    "ModelBridges.C19:147"
+    "ModelBridges.C19:159"
    ],
    "machine": {
     "constants": 1,
@@ -1672,15 +1685,17 @@
     "text": "C21 (калибровка необходима): n=4, k=1, 11 возможных ненулевых неединичных коэффициентов; 3 двоичных запроса дают ≤8 листьев, 4 базисных дост"
    },
    "source_decls": [
-    "Models.C21:121"
+    "Models.C21:121",
+    "Models.C21_price_k2:133"
    ],
    "machine": {
-    "constants": 1,
-    "admitted": 1,
+    "constants": 2,
+    "admitted": 2,
     "dependent": 0,
     "closed": 0,
     "names": [
-     "Models.VIII_Models.C21"
+     "Models.VIII_Models.C21",
+     "Models.VIII_Models.C21_price_k2"
     ]
    },
    "C1": true,
@@ -1716,28 +1731,28 @@
     "text": "C23 (неединственность совместимого фактора): CE06, четыре исходные компоненты; вспомогательный L — цикл из четырёх рёбер. Любые три пары скл"
    },
    "source_decls": [
-    "ModelBridges.C23:161",
-    "ModelBridges.C23_disjoint:238",
-    "ModelBridges.C23_actual_ranks:240",
-    "ModelBridges.C23_actual:246",
-    "ModelBridges.C23_optimal:259",
-    "ModelBridges.C23_deleted_stock:263",
-    "ModelBridges.C23_finite_semantics:362",
-    "ModelBridges.C23_game_transfer:389",
-    "ModelBridges.C23_trace_transfer:417",
-    "ModelBridges.C23_weight_bridge:432",
-    "ModelBridges.C23_contract:447",
-    "ModelBridges.C23_actual_buchi:482",
-    "ModelBridges.C23_metadata:504",
-    "ModelBridges.C23_good_horizon:515",
-    "ModelBridges.C23_final_contract:533",
-    "ModelBridges.C23_full_maximal:547",
-    "ModelBridges.C23_full_equal_positive_optima:561",
-    "ModelBridges.C23_full_deleted:576",
-    "ModelBridges.C23_generic_mask_iso:636",
-    "ModelBridges.C23_generic_semantic_bridge:644",
-    "ModelBridges.C23_generic_full_bridge:671",
-    "ModelBridges.C23_generic_ordered_optima:692"
+    "ModelBridges.C23:173",
+    "ModelBridges.C23_disjoint:250",
+    "ModelBridges.C23_actual_ranks:252",
+    "ModelBridges.C23_actual:258",
+    "ModelBridges.C23_optimal:271",
+    "ModelBridges.C23_deleted_stock:275",
+    "ModelBridges.C23_finite_semantics:374",
+    "ModelBridges.C23_game_transfer:401",
+    "ModelBridges.C23_trace_transfer:429",
+    "ModelBridges.C23_weight_bridge:444",
+    "ModelBridges.C23_contract:459",
+    "ModelBridges.C23_actual_buchi:494",
+    "ModelBridges.C23_metadata:516",
+    "ModelBridges.C23_good_horizon:527",
+    "ModelBridges.C23_final_contract:545",
+    "ModelBridges.C23_full_maximal:559",
+    "ModelBridges.C23_full_equal_positive_optima:573",
+    "ModelBridges.C23_full_deleted:588",
+    "ModelBridges.C23_generic_mask_iso:648",
+    "ModelBridges.C23_generic_semantic_bridge:656",
+    "ModelBridges.C23_generic_full_bridge:683",
+    "ModelBridges.C23_generic_ordered_optima:704"
    ],
    "machine": {
     "constants": 22,
@@ -1781,7 +1796,7 @@
    },
    "source_decls": [
     "LateModels.C24_actual:29",
-    "Models.C24:131"
+    "Models.C24:137"
    ],
    "machine": {
     "constants": 2,
@@ -1805,7 +1820,7 @@
    },
    "source_decls": [
     "LateModels.C25_dynamic:76",
-    "Models.C25:136"
+    "Models.C25:142"
    ],
    "machine": {
     "constants": 2,
@@ -1828,23 +1843,23 @@
     "text": "C26 (избыточная пара): три разные компоненты G, по одной отмеченной вершине одной доли; M — все три пары, постоянные метки, тождественная ди"
    },
    "source_decls": [
-    "ModelBridges.C26:177",
-    "ModelBridges.C26_overlapping:323",
-    "ModelBridges.C26_actual_ranks:325",
-    "ModelBridges.C26_actual:329",
-    "ModelBridges.C26_finite_semantics:727",
-    "ModelBridges.C26_game_transfer:754",
-    "ModelBridges.C26_trace_transfer:782",
-    "ModelBridges.C26_weight_bridge:797",
-    "ModelBridges.C26_contract:812",
-    "ModelBridges.C26_actual_buchi:847",
-    "ModelBridges.C26_metadata:869",
-    "ModelBridges.C26_good_horizon:880",
-    "ModelBridges.C26_final_contract:898",
-    "ModelBridges.C26_full_redundant:906",
-    "ModelBridges.C26_generic_mask_iso:971",
-    "ModelBridges.C26_generic_semantic_bridge:979",
-    "ModelBridges.C26_generic_full_bridge:1006"
+    "ModelBridges.C26:189",
+    "ModelBridges.C26_overlapping:335",
+    "ModelBridges.C26_actual_ranks:337",
+    "ModelBridges.C26_actual:341",
+    "ModelBridges.C26_finite_semantics:739",
+    "ModelBridges.C26_game_transfer:766",
+    "ModelBridges.C26_trace_transfer:794",
+    "ModelBridges.C26_weight_bridge:809",
+    "ModelBridges.C26_contract:824",
+    "ModelBridges.C26_actual_buchi:859",
+    "ModelBridges.C26_metadata:881",
+    "ModelBridges.C26_good_horizon:892",
+    "ModelBridges.C26_final_contract:910",
+    "ModelBridges.C26_full_redundant:918",
+    "ModelBridges.C26_generic_mask_iso:983",
+    "ModelBridges.C26_generic_semantic_bridge:991",
+    "ModelBridges.C26_generic_full_bridge:1018"
    ],
    "machine": {
     "constants": 17,
@@ -1886,7 +1901,7 @@
     "LateModels.C27_all_trace_erasure:117",
     "LateModels.C27_readable_code:136",
     "LateModels.C27_reference:148",
-    "Models.C27:143"
+    "Models.C27:149"
    ],
    "machine": {
     "constants": 5,
@@ -2044,14 +2059,16 @@
     "C31Graph.C31_first_defect:61",
     "C31Graph.C31_second_defect:67",
     "C31Graph.C31_composite_exact:74",
+    "C31Graph.C31_T38_composition_instance:145",
     "PriorityModels.C31:99"
    ],
    "machine": {
-    "constants": 7,
-    "admitted": 7,
+    "constants": 8,
+    "admitted": 8,
     "dependent": 0,
     "closed": 0,
     "names": [
+     "C31Graph.VIII_C31Graph.C31_T38_composition_instance",
      "C31Graph.VIII_C31Graph.C31_composite_exact",
      "C31Graph.VIII_C31Graph.C31_cycle0",
      "C31Graph.VIII_C31Graph.C31_cycle1",
@@ -2110,9 +2127,9 @@
     "text": "### C33. Старый расход должен оставаться связанным с фактическим миром"
    },
    "source_decls": [
-    "CostModels.C33_actions_complete:114",
-    "CostModels.C33_reached:116",
-    "CostModels.C33_values:121",
+    "CostModels.C33_actions_complete:120",
+    "CostModels.C33_reached:122",
+    "CostModels.C33_values:127",
     "PriorityModels.C33:135"
    ],
    "machine": {
@@ -2256,7 +2273,7 @@
     "text": "| CE05-E | CostModels.CE05_E_value | Equal ell, unequal Goal and J_0 |"
    },
    "source_decls": [
-    "CostModels.CE05_E_value:150",
+    "CostModels.CE05_E_value:156",
     "PriorityModels.CE05_E:145"
    ],
    "machine": {

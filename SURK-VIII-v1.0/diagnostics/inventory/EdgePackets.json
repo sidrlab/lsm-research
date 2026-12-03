@@ -31,21 +31,21 @@
   },
   {
    "section": "Packet",
-   "line": 36,
+   "line": 66,
    "text": "Variable money:Cost.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Packet",
-   "line": 37,
+   "line": 67,
    "text": "Variable weight:E->VIII_Cost.C money.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Packet",
-   "line": 38,
+   "line": 68,
    "text": "Variable indep_dec:forall S,{independent Y(map(fun e=>app d(col e))S)}+ {~independent Y(map(fun e=>app d(col e))S)}.",
    "kind": "Variable",
    "generalized": null
@@ -117,10 +117,21 @@
   },
   {
    "kind": "Theorem",
+   "name": "T38_packet_exists_necessary",
+   "section": "Packet",
+   "line": 38,
+   "statement": "Theorem T38_packet_exists_necessary (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z): (exists S,allowed S /\\ exact_packet S)->eqsub(C available)B.",
+   "admitted": "Admitted",
+   "ids": [
+    "T38"
+   ]
+  },
+  {
+   "kind": "Theorem",
    "name": "T38_packet_exists",
    "section": "Packet",
-   "line": 29,
-   "statement": "Theorem T38_packet_exists (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z): (exists S,allowed S /\\ exact_packet S)<->eqsub(C available)B.",
+   "line": 41,
+   "statement": "Theorem T38_packet_exists (aligned:forall e,In e available->app Vmap(app d(col e))=v0 Z) (lem:forall P:Prop,P\\/~P): (exists S,allowed S /\\ exact_packet S)<->eqsub(C available)B.",
    "admitted": "Admitted",
    "ids": [
     "T38"
@@ -130,8 +141,8 @@
    "kind": "Theorem",
    "name": "T38_packet_basis",
    "section": "Packet",
-   "line": 32,
-   "statement": "Theorem T38_packet_basis S:allowed S->exact_packet S-> exists T,allowed T /\\ (forall e,In e T->In e S) /\\ is_basis Y B(map(fun e=>app d(col e))T) /\\ eqsub(A T)(A S).",
+   "line": 62,
+   "statement": "Theorem T38_packet_basis (lem:forall P:Prop,P\\/~P) S:allowed S->exact_packet S-> exists T,allowed T /\\ (forall e,In e T->In e S) /\\ is_basis Y B(map(fun e=>app d(col e))T) /\\ eqsub(A T)(A S).",
    "admitted": "Admitted",
    "ids": [
     "T38"
@@ -141,7 +152,7 @@
    "kind": "Definition",
    "name": "price",
    "section": "Packet",
-   "line": 40,
+   "line": 70,
    "statement": "Definition price S:=sum money(map weight S).",
    "admitted": null,
    "ids": []
@@ -150,15 +161,15 @@
    "kind": "Fixpoint",
    "name": "greedy",
    "section": "Packet",
-   "line": 41,
+   "line": 71,
    "statement": "Fixpoint greedy S acc:=match S with []=>acc|e::tl=> if indep_dec(acc++[e]) then greedy tl(acc++[e]) else greedy tl acc end. Definition ascending S:=forall i j e f,i<j->nth_error S i=Some e-> nth_error S j=Some f->cl money(weight e)(weight f). Theorem T38_packet_optimum:   ascending available->eqsub(C available)B-> allowed(greedy available[]) /\\ exact_packet(greedy available[]) /\\ forall S,allowed S->exact_packet S->cl money(price(greedy available[]))(price S).   Admitted.",
    "admitted": "Admitted",
    "ids": []
   }
  ],
  "counts": {
-  "declarations": 11,
-  "admitted": 5,
+  "declarations": 12,
+  "admitted": 6,
   "admit": 0
  }
 }

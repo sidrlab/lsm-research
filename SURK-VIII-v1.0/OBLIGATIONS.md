@@ -288,3 +288,24 @@ Response: PD_FINAL_R1_RESPONSE.md. Premises and universes: PD_FINAL_ASSUMPTION_A
 - **Open, in order:** RV-PD-03 contracts; RV-PD-04 (R-B2: 85 GraphFactors / 13 GraphRank / ModelBridges; R-A1/R-A3/R-B1); RV-PD-05 (O-D1/O-D2/O-D3, L-GRAPH, A-T gaps); RV-PD-02 remainder (Hypergraph, Games, GraphFactors/GraphRank, L-LONG); one-snapshot regeneration of id-matrix / decl↔ID / import graph.
 
 H09, N01 and N04 remain OPEN; H10/H10-L are unchanged; no mechanization, no 0.6, no merge.
+
+## PD-FINAL-R2 (OPEN)
+
+See [PD_FINAL_R2_RESPONSE.md](PD_FINAL_R2_RESPONSE.md).
+- **CLOSED:**
+  - RV-R1-01: C33 interpretation corrected; `R2_cost_dependent_breaks_ell`; clause-wise necessity limits.
+  - RV-R1-02: two-path `=` entailment; regression tests; REF graph in CI.
+  - R-B2: 214/214 exact deletions; truth audit.
+  - O-R1-PB: local `lem`; ∇ℚ meta-argument.
+  - O-R1-UC: `coordinate_system`, the minimal premise.
+  - R-A1: T15 DecProp→EM, a strict generalization; WLEM necessity.
+  - R-A3: T38_defects constructive from witnesses.
+  - Edge-ID: eqE ⇔ Type-level edge index; not derivable from the Prop record.
+  - Missing consequences A-T21, A-T29, A-T34, C21 (eae7f4d, runs 47003124876/914); C17 already present.
+  - Import graph and id-matrix regenerated (77/77 C2).
+- **OPEN:**
+  - Rocq instances for O-D1, C28-in-LinearAccess, O-D2, O-D3 (contracts fixed in R2 §5);
+  - A-T20, A-T22, A-T26;
+  - L-GRAPH (c);
+  - E3 written proofs (relative_contract_generated, T36/T37 L-LONG);
+  - author approvals (R05-05; local binders `lem` and `coordinate_system`).

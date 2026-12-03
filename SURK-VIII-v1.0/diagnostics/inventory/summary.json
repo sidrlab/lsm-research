@@ -31,8 +31,8 @@
   "module": "VIII_C31Graph",
   "sections": 1,
   "binders": 0,
-  "declarations": 28,
-  "admitted": 10,
+  "declarations": 54,
+  "admitted": 26,
   "admit": 0
  },
  {
@@ -49,8 +49,8 @@
   "module": "VIII_Choice",
   "sections": 4,
   "binders": 1,
-  "declarations": 36,
-  "admitted": 30,
+  "declarations": 37,
+  "admitted": 31,
   "admit": 0
  },
  {
@@ -76,8 +76,8 @@
   "module": "VIII_CostGame",
   "sections": 1,
   "binders": 6,
-  "declarations": 57,
-  "admitted": 32,
+  "declarations": 58,
+  "admitted": 33,
   "admit": 0
  },
  {
@@ -85,8 +85,8 @@
   "module": "VIII_CostModels",
   "sections": 0,
   "binders": 0,
-  "declarations": 55,
-  "admitted": 21,
+  "declarations": 88,
+  "admitted": 29,
   "admit": 0
  },
  {
@@ -94,7 +94,7 @@
   "module": null,
   "sections": 1,
   "binders": 2,
-  "declarations": 13,
+  "declarations": 14,
   "admitted": 6,
   "admit": 0
  },
@@ -103,8 +103,8 @@
   "module": "VIII_EarlyModels",
   "sections": 0,
   "binders": 0,
-  "declarations": 54,
-  "admitted": 20,
+  "declarations": 55,
+  "admitted": 21,
   "admit": 0
  },
  {
@@ -112,8 +112,8 @@
   "module": null,
   "sections": 1,
   "binders": 6,
-  "declarations": 11,
-  "admitted": 5,
+  "declarations": 12,
+  "admitted": 6,
   "admit": 0
  },
  {
@@ -148,8 +148,8 @@
   "module": "VIII_Games",
   "sections": 4,
   "binders": 15,
-  "declarations": 39,
-  "admitted": 18,
+  "declarations": 41,
+  "admitted": 20,
   "admit": 0
  },
  {
@@ -165,7 +165,7 @@
   "file": "GraphFactors.v.in",
   "module": "VIII_GraphFactors",
   "sections": 3,
-  "binders": 32,
+  "binders": 23,
   "declarations": 165,
   "admitted": 85,
   "admit": 0
@@ -174,7 +174,7 @@
   "file": "GraphRank.v.in",
   "module": "VIII_GraphRank",
   "sections": 4,
-  "binders": 8,
+  "binders": 7,
   "declarations": 22,
   "admitted": 13,
   "admit": 0
@@ -229,8 +229,8 @@
   "module": "Finite26",
   "sections": 2,
   "binders": 4,
-  "declarations": 281,
-  "admitted": 104,
+  "declarations": 282,
+  "admitted": 105,
   "admit": 0
  },
  {
@@ -238,8 +238,8 @@
   "module": "VIII_Models",
   "sections": 0,
   "binders": 0,
-  "declarations": 41,
-  "admitted": 20,
+  "declarations": 42,
+  "admitted": 21,
   "admit": 0
  },
  {

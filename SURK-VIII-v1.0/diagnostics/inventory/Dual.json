@@ -44,9 +44,18 @@
   },
   {
    "kind": "Definition",
+   "name": "coordinate_system",
+   "section": "Dual",
+   "line": 43,
+   "statement": "Definition coordinate_system (Z:Space K):Prop := exists (L:list(V Z))(cf:list(V Z->F K)), is_basis Z(all Z)L /\\ length cf=length L /\\ Forall(fun h=>linear_on(all Z)h)cf /\\ forall i j,i<length L->j<length L-> nth i cf(fun _=>f0 K)(nth j L(v0 Z))=if Nat.eqb i j then f1 K else f0 K.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
    "name": "equal_on",
    "section": "Dual",
-   "line": 23,
+   "line": 49,
    "statement": "Definition equal_on {Z:Space K}(R:subspace Z)(f h:V Z->F K):Prop := forall x,R x->f x=h x.",
    "admitted": null,
    "ids": []
@@ -55,7 +64,7 @@
    "kind": "Definition",
    "name": "pull",
    "section": "Dual",
-   "line": 25,
+   "line": 51,
    "statement": "Definition pull (h:V Y->F K) x:=h(app g x).",
    "admitted": null,
    "ids": []
@@ -64,7 +73,7 @@
    "kind": "Definition",
    "name": "descends",
    "section": "Dual",
-   "line": 26,
+   "line": 52,
    "statement": "Definition descends f:=exists h,linear_on Q h /\\ equal_on P f(pull h).",
    "admitted": null,
    "ids": []
@@ -73,7 +82,7 @@
    "kind": "Definition",
    "name": "pull_inj",
    "section": "Dual",
-   "line": 27,
+   "line": 53,
    "statement": "Definition pull_inj:=forall f h,linear_on Q f->linear_on Q h-> equal_on P(pull f)(pull h)->equal_on Q f h.",
    "admitted": null,
    "ids": []
@@ -82,7 +91,7 @@
    "kind": "Definition",
    "name": "onto_cycles",
    "section": "Dual",
-   "line": 29,
+   "line": 55,
    "statement": "Definition onto_cycles:=forall y,Q y->exists x,P x /\\ app g x=y.",
    "admitted": null,
    "ids": []
@@ -91,8 +100,8 @@
    "kind": "Lemma",
    "name": "dual_separation",
    "section": "Dual",
-   "line": 30,
-   "statement": "Lemma dual_separation (Z:Space K)(R S:subspace Z) x: LocalEM->finite_dim Z->closed Z R->closed Z S->inc S R->R x->~S x-> exists f,linear_on R f /\\ (forall y,S y->f y=f0 K) /\\ f x=f1 K.",
+   "line": 56,
+   "statement": "Lemma dual_separation (Z:Space K)(R S:subspace Z) x: LocalEM->coordinate_system Z->finite_dim Z->closed Z R->closed Z S->inc S R->R x->~S x-> exists f,linear_on R f /\\ (forall y,S y->f y=f0 K) /\\ f x=f1 K.",
    "admitted": "Admitted",
    "ids": []
   },
@@ -100,8 +109,8 @@
    "kind": "Theorem",
    "name": "T20_pull_injective",
    "section": "Dual",
-   "line": 34,
-   "statement": "Theorem T20_pull_injective (Pc:closed X P): LocalEM->finite_dim Y->(pull_inj<->onto_cycles).",
+   "line": 60,
+   "statement": "Theorem T20_pull_injective (Pc:closed X P): LocalEM->coordinate_system Y->finite_dim Y->(pull_inj<->onto_cycles).",
    "admitted": "Admitted",
    "ids": [
     "T20"
@@ -111,8 +120,8 @@
    "kind": "Theorem",
    "name": "T20_descent",
    "section": "Dual",
-   "line": 37,
-   "statement": "Theorem T20_descent f (Pc:closed X P): LocalEM->finite_dim Y->linear_on P f-> (descends f<->forall x,P x->app g x=v0 Y->f x=f0 K).",
+   "line": 63,
+   "statement": "Theorem T20_descent f (Pc:closed X P): LocalEM->coordinate_system Y->finite_dim Y->linear_on P f-> (descends f<->forall x,P x->app g x=v0 Y->f x=f0 K).",
    "admitted": "Admitted",
    "ids": [
     "T20"
@@ -122,8 +131,8 @@
    "kind": "Theorem",
    "name": "T20_all_descend",
    "section": "Dual",
-   "line": 43,
-   "statement": "Theorem T20_all_descend (Pc:closed X P): LocalEM->finite_dim X->finite_dim Y-> ((forall f,linear_on P f->descends f)<->inject_on g P).",
+   "line": 69,
+   "statement": "Theorem T20_all_descend (Pc:closed X P): LocalEM->coordinate_system X->coordinate_system Y->finite_dim X->finite_dim Y-> ((forall f,linear_on P f->descends f)<->inject_on g P).",
    "admitted": "Admitted",
    "ids": [
     "T20"
@@ -133,8 +142,8 @@
    "kind": "Theorem",
    "name": "T20_dual_iso",
    "section": "Dual",
-   "line": 47,
-   "statement": "Theorem T20_dual_iso (Pc:closed X P): LocalEM->finite_dim X->finite_dim Y-> ((pull_inj /\\ forall f,linear_on P f->descends f)<-> (onto_cycles /\\ inject_on g P)).",
+   "line": 73,
+   "statement": "Theorem T20_dual_iso (Pc:closed X P): LocalEM->coordinate_system X->coordinate_system Y->finite_dim X->finite_dim Y-> ((pull_inj /\\ forall f,linear_on P f->descends f)<-> (onto_cycles /\\ inject_on g P)).",
    "admitted": "Admitted",
    "ids": [
     "T20"
@@ -144,7 +153,7 @@
    "kind": "Theorem",
    "name": "T20_extensions",
    "section": "Dual",
-   "line": 52,
+   "line": 78,
    "statement": "Theorem T20_extensions f h h': linear_on Q h->linear_on Q h'->equal_on P f(pull h)-> (equal_on P f(pull h')<->equal_on P(pull h)(pull h')).",
    "admitted": "Admitted",
    "ids": [
@@ -153,7 +162,7 @@
   }
  ],
  "counts": {
-  "declarations": 13,
+  "declarations": 14,
   "admitted": 6,
   "admit": 0
  }

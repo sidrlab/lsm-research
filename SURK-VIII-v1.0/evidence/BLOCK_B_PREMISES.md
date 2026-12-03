@@ -152,6 +152,14 @@ on a deleted binder for inhabitation.
 
 ## 5. Not minimized (localized residual): GraphFactors, GraphRank
 
+**R2 update — CLOSED (23bc526, run 47001393180):** the listed hypotheses
+were deleted (vs_all kept: finite cover for conn_dec). 432 positional
+arguments were removed at 70 ModelBridges sites, and `component_enum_nd` at the
+two GR call sites. 214/214 changed signatures are exact premise deletions
+(`evidence/r2/premise_deletion_ed1ceaf_23bc526.txt`); the truth audit of
+the strengthened statements is in PD_FINAL_R2_RESPONSE §3.1. The R1 text
+below is kept as history.
+
 The raw Section hypotheses of GraphFactors.Finite (`vs_nd es_nd es_all M_nd
 oriented pair_valid nondead local_stable local_saturated`) and
 GraphRank.Graph (`vertices_nd`) duplicate the `FiniteStructure` /
@@ -207,4 +215,5 @@ current signatures are over-premised, never under-premised.
   `T38_packet_exists_necessary` (9573337). Still open: T38_packet_basis
   (O-R1-PB) and the Dual ∃-functional statements (O-R1-UC);
   see PD_FINAL_ASSUMPTION_AUDIT §2.2.
-* **R-B2** (residual): §5.
+* **R-B2** — CLOSED in R2 (§5 update). O-R1-PB / O-R1-UC — CLOSED in R2
+  (local `lem`; `coordinate_system`); see PD_FINAL_R2_RESPONSE §3.2–3.4.

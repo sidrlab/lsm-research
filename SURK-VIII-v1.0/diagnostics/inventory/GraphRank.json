@@ -8,15 +8,15 @@
   },
   {
    "name": "NatWeights",
-   "line": 64
+   "line": 69
   },
   {
    "name": "SignedWeights",
-   "line": 84
+   "line": 89
   },
   {
    "name": "OrderedWeights",
-   "line": 108
+   "line": 113
   }
  ],
  "binders": [
@@ -37,41 +37,34 @@
   {
    "section": "Graph",
    "line": 9,
-   "text": "Variable vertices:list V.",
+   "text": "Variable vertices:list V.      ",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Graph",
-   "line": 10,
-   "text": "Hypothesis vertices_nd:NoDup vertices.",
-   "kind": "Hypothesis",
-   "generalized": null
-  },
-  {
-   "section": "Graph",
-   "line": 11,
+   "line": 16,
    "text": "Hypothesis vertices_all:forall x,In x vertices.",
    "kind": "Hypothesis",
    "generalized": null
   },
   {
    "section": "Graph/OrderedWeights",
-   "line": 109,
+   "line": 114,
    "text": "Context {W:Type}.",
    "kind": "Context",
    "generalized": null
   },
   {
    "section": "Graph/OrderedWeights",
-   "line": 110,
+   "line": 115,
    "text": "Variable wz:W.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Graph/OrderedWeights",
-   "line": 111,
+   "line": 116,
    "text": "Variable wadd:W->W->W.",
    "kind": "Variable",
    "generalized": null
@@ -82,7 +75,7 @@
    "kind": "Inductive",
    "name": "conn",
    "section": "Graph",
-   "line": 13,
+   "line": 18,
    "statement": "Inductive conn (S:list E):V->V->Prop:= | crefl:forall x,conn S x x | cedge:forall e,In e S->conn S(fst(ends e))(snd(ends e)) | csym:forall x y,conn S x y->conn S y x | ctrans:forall x y z,conn S x y->conn S y z->conn S x z. Definition connected_dec (dec:forall x y:V,{x=y}+{x<>y})(enum:list V) (cover:forall v,In v enum) S x y:{conn S x y}+{~conn S x y}.  Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -91,7 +84,7 @@
    "kind": "Fixpoint",
    "name": "reps",
    "section": "Graph",
-   "line": 23,
+   "line": 28,
    "statement": "Fixpoint reps S vs:=match vs with | []=>[] | x::xs=>let R:=reps S xs in if existsb(fun y=>if connected_dec veq vertices vertices_all S x y then true else false)R then R else x::R end. Definition components S:=length(reps S vertices). Definition rank S:=length vertices-components S. Definition forest S:=NoDup S /\\ rank S=length S. Lemma rank_add (nd:NoDup vertices) S e: rank(e::S)=if connected_dec veq vertices vertices_all S(fst(ends e))(snd(ends e)) then rank S else Datatypes.S(rank S).",
    "admitted": "Admitted",
    "ids": []
@@ -100,7 +93,7 @@
    "kind": "Lemma",
    "name": "T33_exchange",
    "section": "Graph",
-   "line": 35,
+   "line": 40,
    "statement": "Lemma T33_exchange (nd:NoDup vertices) A B: forest A->forest B->length A<length B-> exists e,In e B /\\ ~In e A /\\ forest(e::A).",
    "admitted": "Admitted",
    "ids": [
@@ -111,7 +104,7 @@
    "kind": "Definition",
    "name": "inclE",
    "section": "Graph",
-   "line": 39,
+   "line": 44,
    "statement": "Definition inclE (A B:list E):=forall e,In e A->In e B.",
    "admitted": null,
    "ids": []
@@ -120,7 +113,7 @@
    "kind": "Definition",
    "name": "maximal",
    "section": "Graph",
-   "line": 40,
+   "line": 45,
    "statement": "Definition maximal M A:=forest A /\\ inclE A M /\\ forall e,In e M->~In e A->~forest(e::A).",
    "admitted": null,
    "ids": []
@@ -129,7 +122,7 @@
    "kind": "Theorem",
    "name": "T33_maximal",
    "section": "Graph",
-   "line": 42,
+   "line": 47,
    "statement": "Theorem T33_maximal (nd:NoDup vertices) M A:NoDup M->maximal M A->length A=rank M.",
    "admitted": "Admitted",
    "ids": [
@@ -140,7 +133,7 @@
    "kind": "Theorem",
    "name": "T33_greatest",
    "section": "Graph",
-   "line": 44,
+   "line": 49,
    "statement": "Theorem T33_greatest (nd:NoDup vertices) M:NoDup M-> (exists A,forest A /\\ inclE A M /\\ forall B,forest B->inclE B M->inclE B A)<-> forest(filter(fun e=>if veq(fst(ends e))(snd(ends e))then false else true)M).",
    "admitted": "Admitted",
    "ids": [
@@ -151,7 +144,7 @@
    "kind": "Fixpoint",
    "name": "greedy",
    "section": "Graph",
-   "line": 50,
+   "line": 55,
    "statement": "Fixpoint greedy M A:=match M with | []=>A | e::tl=>if connected_dec veq vertices vertices_all A(fst(ends e))(snd(ends e)) then greedy tl A else greedy tl(e::A)end.   Theorem T33_extension (nd:NoDup vertices) M A : NoDup M -> forest A -> inclE A M -> exists B,maximal M B /\\ inclE A B /\\ length B=rank M.",
    "admitted": "Admitted",
    "ids": []
@@ -160,7 +153,7 @@
    "kind": "Theorem",
    "name": "T33_prefix",
    "section": "Graph",
-   "line": 60,
+   "line": 65,
    "statement": "Theorem T33_prefix (nd:NoDup vertices) M A : NoDup M -> forest A -> inclE A M -> forall i,i<=length A -> forest(firstn i A) /\\ inclE(firstn i A)M.",
    "admitted": "Admitted",
    "ids": [
@@ -171,7 +164,7 @@
    "kind": "Definition",
    "name": "sum_weight",
    "section": "Graph/NatWeights",
-   "line": 66,
+   "line": 71,
    "statement": "Definition sum_weight S:=fold_right(fun e c=>weight e+c)0 S.",
    "admitted": null,
    "ids": []
@@ -180,7 +173,7 @@
    "kind": "Definition",
    "name": "descending",
    "section": "Graph/NatWeights",
-   "line": 67,
+   "line": 72,
    "statement": "Definition descending M:=forall i j e f,i<j->nth_error M i=Some e-> nth_error M j=Some f->weight f<=weight e.",
    "admitted": null,
    "ids": []
@@ -189,7 +182,7 @@
    "kind": "Theorem",
    "name": "T33_greedy",
    "section": "Graph/NatWeights",
-   "line": 69,
+   "line": 74,
    "statement": "Theorem T33_greedy (nd:NoDup vertices) M: NoDup M->descending M-> forest(greedy M[]) /\\ inclE(greedy M[])M /\\ forall A,forest A->inclE A M->sum_weight A<=sum_weight(greedy M[]).",
    "admitted": "Admitted",
    "ids": [
@@ -200,7 +193,7 @@
    "kind": "Theorem",
    "name": "T33_greedy_unique",
    "section": "Graph/NatWeights",
-   "line": 74,
+   "line": 79,
    "statement": "Theorem T33_greedy_unique (nd:NoDup vertices) M : NoDup M -> descending M -> (forall e,In e M -> 0<weight e) -> (forall e f,In e M -> In f M -> weight e=weight f -> e=f) -> forall A,forest A -> inclE A M -> sum_weight A=sum_weight(greedy M[]) -> inclE A (greedy M[]) /\\ inclE (greedy M[]) A.",
    "admitted": "Admitted",
    "ids": [
@@ -211,7 +204,7 @@
    "kind": "Definition",
    "name": "signed_sum",
    "section": "Graph/SignedWeights",
-   "line": 86,
+   "line": 91,
    "statement": "Definition signed_sum L:=fold_right(fun e s=>(signed_weight e+s)%Z)0%Z L.",
    "admitted": null,
    "ids": []
@@ -220,7 +213,7 @@
    "kind": "Definition",
    "name": "signed_descending",
    "section": "Graph/SignedWeights",
-   "line": 87,
+   "line": 92,
    "statement": "Definition signed_descending M:=forall i j e f,i<j-> nth_error M i=Some e->nth_error M j=Some f-> (signed_weight f<=signed_weight e)%Z.",
    "admitted": null,
    "ids": []
@@ -229,7 +222,7 @@
    "kind": "Definition",
    "name": "positive_stock",
    "section": "Graph/SignedWeights",
-   "line": 90,
+   "line": 95,
    "statement": "Definition positive_stock M:=filter(fun e=>Z.ltb 0 (signed_weight e))M.",
    "admitted": null,
    "ids": []
@@ -238,7 +231,7 @@
    "kind": "Theorem",
    "name": "T33_signed",
    "section": "Graph/SignedWeights",
-   "line": 91,
+   "line": 96,
    "statement": "Theorem T33_signed (nd:NoDup vertices) M: NoDup M->signed_descending M-> let A:=greedy(positive_stock M)[] in forest A /\\ inclE A M /\\ (forall e,In e A->(0<signed_weight e)%Z) /\\ (forall B,forest B->inclE B M->(signed_sum B<=signed_sum A)%Z).",
    "admitted": "Admitted",
    "ids": [
@@ -249,7 +242,7 @@
    "kind": "Definition",
    "name": "wstrict",
    "section": "Graph/OrderedWeights",
-   "line": 113,
+   "line": 118,
    "statement": "Definition wstrict (x y:W):Prop:=wle x y /\\ x<>y.",
    "admitted": null,
    "ids": []
@@ -258,7 +251,7 @@
    "kind": "Record",
    "name": "WeightLaws",
    "section": "Graph/OrderedWeights",
-   "line": 114,
+   "line": 119,
    "statement": "Record WeightLaws : Prop := { wl_refl:forall x,wle x x; wl_trans:forall x y z,wle x y->wle y z->wle x z; wl_antisym:forall x y,wle x y->wle y x->x=y; wl_total:forall x y,wle x y \\/ wle y x; wl_zero:forall x,wadd wz x=x; wl_comm:forall x y,wadd x y=wadd y x; wl_assoc:forall x y z,wadd(wadd x y)z=wadd x(wadd y z); wl_mono:forall x y z,wle x y->wle(wadd x z)(wadd y z); wl_strict_translate:forall x y z,wstrict x y->wstrict(wadd x z)(wadd y z) }. Definition wsum (A:list E):W:=fold_right(fun e s=>wadd(ww e)s)wz A. Definition wdescending (M:list E):Prop:= forall i j e f,i<j->nth_error M i=Some e-> nth_error M j=Some f->wle(ww f)(ww e). Theorem T33_ordered_positive (laws:WeightLaws)(nd:NoDup vertices) M: NoDup M->wdescending M->(forall e,In e M->wstrict wz(ww e))-> forest(greedy M[]) /\\ inclE(greedy M[])M /\\ (forall A,forest A->inclE A M->wle(wsum A)(wsum(greedy M[]))) /\\ (forall A,forest A->inclE A M->wsum A=wsum(greedy M[])-> maximal M A).",
    "admitted": "Admitted",
    "ids": []
@@ -267,7 +260,7 @@
    "kind": "Theorem",
    "name": "T33_ordered_unique",
    "section": "Graph/OrderedWeights",
-   "line": 137,
+   "line": 142,
    "statement": "Theorem T33_ordered_unique (laws:WeightLaws)(nd:NoDup vertices) M: NoDup M->wdescending M->(forall e,In e M->wstrict wz(ww e))-> (forall e f,In e M->In f M->ww e=ww f->e=f)-> forall A,forest A->inclE A M->wsum A=wsum(greedy M[])-> inclE A(greedy M[]) /\\ inclE(greedy M[])A.",
    "admitted": "Admitted",
    "ids": [
@@ -278,7 +271,7 @@
    "kind": "Definition",
    "name": "wpositive",
    "section": "Graph/OrderedWeights",
-   "line": 144,
+   "line": 149,
    "statement": "Definition wpositive (M:list E):list E:= filter(fun e=>if wpos_dec(ww e)then true else false)M.",
    "admitted": null,
    "ids": []
@@ -287,7 +280,7 @@
    "kind": "Theorem",
    "name": "T33_ordered_signed",
    "section": "Graph/OrderedWeights",
-   "line": 146,
+   "line": 151,
    "statement": "Theorem T33_ordered_signed (laws:WeightLaws)(nd:NoDup vertices) M: NoDup M->wdescending M-> let A:=greedy(wpositive M)[] in forest A /\\ inclE A M /\\ (forall e,In e A->wstrict wz(ww e)) /\\ (forall B,forest B->inclE B M->wle(wsum B)(wsum A)).",
    "admitted": "Admitted",
    "ids": [

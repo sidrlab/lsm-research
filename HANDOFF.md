@@ -1,5 +1,23 @@
 # Передача исследования ChatGPT
 
+**PD-FINAL-R2 (OPEN — gate not met):** This round responds to the R1 verdict PARTIAL PASS. Deliverable: [R2 response](SURK-VIII-v1.0/PD_FINAL_R2_RESPONSE.md).
+- RV-R1-01 closed: C33 does not witness CostIndependent. The witness is `R2_cost_dependent_breaks_ell`. Only the Goal clause is necessary.
+- RV-R1-02 closed: two-path `=`, 7 tests, REF graph in CI (3610c52).
+- R-B2 closed: 214/214 exact. O-R1-PB, O-R1-UC (`coordinate_system`), R-A1, R-A3 and edge-ID closed.
+- A-T21, A-T29, A-T34 and C21 added.
+- O-REUSE contracts (IV–VII, GSF) and O-D1–3 contracts fixed on paper.
+
+**Machine state:**
+- 23bc526: runs 47001393180 / 47001393066.
+- 3610c52: runs 47002164952 / 47002164973.
+- eae7f4d: runs 47003124876 / 47003124914 (1886 constants; hidden 0).
+
+**Next:**
+1. Rocq instances for O-D1/O-D2/O-D3 and C28-in-LinearAccess.
+2. A-T20/T22/T26.
+3. L-GRAPH (c).
+4. E3 written proofs.
+
 **PD-FINAL-R1 (OPEN — gate not met):** This round responds to the expert verdict MAJOR REVISION REQUIRED. Deliverables: [R1 response](SURK-VIII-v1.0/PD_FINAL_R1_RESPONSE.md), [assumption and universe audit](SURK-VIII-v1.0/PD_FINAL_ASSUMPTION_AUDIT.md), [review package](SURK-VIII-v1.0/PD_FINAL_REVIEW_PACKAGE.md). All control data was verified before changes, including artifacts 15635565470 and 15636045047. **Done:**
 - RV-PD-01: CE05-A–E compared clause by clause with the R05 primary text (review-surk-viii-0.5 @ 4e4b321); A-CE05 and L-CE05 withdrawn; R05-01..06 mapped.
 - R05-02: new countermodel `CostModels.R05_02_accept_necessary`, so every CompressionOK conjunct is now witnessed.

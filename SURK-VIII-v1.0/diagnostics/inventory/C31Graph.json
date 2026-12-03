@@ -272,11 +272,247 @@
    "ids": [
     "C31"
    ]
+  },
+  {
+   "kind": "Lemma",
+   "name": "kl_smd",
+   "section": "FieldModel",
+   "line": 91,
+   "statement": "Lemma kl_smd (a b x:F K):fmul K(fadd K a b)x=fadd K(fmul K a x)(fmul K b x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Kline",
+   "section": "FieldModel",
+   "line": 93,
+   "statement": "Definition Kline:Space K:={| V:=F K; v0:=f0 K; va:=fadd K; vn:=fneg K; sm:=fmul K; va0:=fa0 K; vac:=fac K; vaa:=faa K; van:=fan K; sm1:=fm1 K; sma:=fma K; smd:=kl_smd; smv:=fdist K |}.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "p0",
+   "section": "FieldModel",
+   "line": 96,
+   "statement": "Definition p0:(F K*F K)%type:=(f0 K,f0 K).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "padd",
+   "section": "FieldModel",
+   "line": 97,
+   "statement": "Definition padd (x y:(F K*F K)%type):(F K*F K)%type:= (fadd K(fst x)(fst y),fadd K(snd x)(snd y)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "pneg",
+   "section": "FieldModel",
+   "line": 99,
+   "statement": "Definition pneg (x:(F K*F K)%type):(F K*F K)%type:=(fneg K(fst x),fneg K(snd x)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "psm",
+   "section": "FieldModel",
+   "line": 100,
+   "statement": "Definition psm (c:F K)(x:(F K*F K)%type):(F K*F K)%type:=(fmul K c(fst x),fmul K c(snd x)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "kp_va0",
+   "section": "FieldModel",
+   "line": 101,
+   "statement": "Lemma kp_va0 x:padd p0 x=x.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "kp_vac",
+   "section": "FieldModel",
+   "line": 103,
+   "statement": "Lemma kp_vac x y:padd x y=padd y x.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "kp_vaa",
+   "section": "FieldModel",
+   "line": 105,
+   "statement": "Lemma kp_vaa x y z:padd(padd x y)z=padd x(padd y z).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "kp_van",
+   "section": "FieldModel",
+   "line": 107,
+   "statement": "Lemma kp_van x:padd(pneg x)x=p0.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "kp_sm1",
+   "section": "FieldModel",
+   "line": 109,
+   "statement": "Lemma kp_sm1 x:psm(f1 K)x=x.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "kp_sma",
+   "section": "FieldModel",
+   "line": 111,
+   "statement": "Lemma kp_sma a b x:psm(fmul K a b)x=psm a(psm b x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "kp_smd",
+   "section": "FieldModel",
+   "line": 113,
+   "statement": "Lemma kp_smd a b x:psm(fadd K a b)x=padd(psm a x)(psm b x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "kp_smv",
+   "section": "FieldModel",
+   "line": 115,
+   "statement": "Lemma kp_smv a x y:psm a(padd x y)=padd(psm a x)(psm a y).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Kpair",
+   "section": "FieldModel",
+   "line": 117,
+   "statement": "Definition Kpair:Space K:={| V:=(F K*F K)%type; v0:=p0; va:=padd; vn:=pneg; sm:=psm; va0:=kp_va0; vac:=kp_vac; vaa:=kp_vaa; van:=kp_van; sm1:=kp_sm1; sma:=kp_sma; smd:=kp_smd; smv:=kp_smv |}.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "g1f",
+   "section": "FieldModel",
+   "line": 120,
+   "statement": "Definition g1f (t:F K):(F K*F K)%type:=(t,f0 K).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "g2f",
+   "section": "FieldModel",
+   "line": 121,
+   "statement": "Definition g2f (x:(F K*F K)%type):F K:=fst x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "g1_zero",
+   "section": "FieldModel",
+   "line": 122,
+   "statement": "Lemma g1_zero:g1f(f0 K)=p0.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "g1_add",
+   "section": "FieldModel",
+   "line": 124,
+   "statement": "Lemma g1_add a b:g1f(fadd K a b)=padd(g1f a)(g1f b).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "g1_scale",
+   "section": "FieldModel",
+   "line": 126,
+   "statement": "Lemma g1_scale c a:g1f(fmul K c a)=psm c(g1f a).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "g2_zero",
+   "section": "FieldModel",
+   "line": 128,
+   "statement": "Lemma g2_zero:g2f p0=f0 K.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "g2_add",
+   "section": "FieldModel",
+   "line": 130,
+   "statement": "Lemma g2_add a b:g2f(padd a b)=fadd K(g2f a)(g2f b).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "g2_scale",
+   "section": "FieldModel",
+   "line": 132,
+   "statement": "Lemma g2_scale c a:g2f(psm c a)=fmul K c(g2f a).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "g1c",
+   "section": "FieldModel",
+   "line": 136,
+   "statement": "Definition g1c:Hom Kline Kpair:=@Build_Hom K Kline Kpair g1f g1_zero g1_add g1_scale.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "g2c",
+   "section": "FieldModel",
+   "line": 137,
+   "statement": "Definition g2c:Hom Kpair Kline:=@Build_Hom K Kpair Kline g2f g2_zero g2_add g2_scale.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C31_T38_composition_instance",
+   "section": "FieldModel",
+   "line": 145,
+   "statement": "Theorem C31_T38_composition_instance : (forall t,eq0(sq t++parallel(f0 K))(sq t)) /\\ (forall t u,eq2(push(sq t++parallel u))(push(sq t))) /\\ has_dim Kline(ker g1c)0 /\\ quot_dim Kpair(all Kpair)(image g1c(all Kline))1 /\\ has_dim Kpair(ker g2c)1 /\\ quot_dim Kline(all Kline)(image g2c(all Kpair))0 /\\ VIII_ChainFactor.direct_sum_mid g1c g2c /\\ inject_on g1c(all Kline) /\\ onto g2c.",
+   "admitted": "Admitted",
+   "ids": [
+    "C31"
+   ]
   }
  ],
  "counts": {
-  "declarations": 28,
-  "admitted": 10,
+  "declarations": 54,
+  "admitted": 26,
   "admit": 0
  }
 }

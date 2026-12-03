@@ -193,8 +193,10 @@ Admitted.
    ell-invariant, out depends on hidden spend (d=0 pays 5, d>0 pays 0);
    ell(IEA)=ell(IEB)=(false->2), J_1 = Some 2 vs Some 5. Hand check IEB:
    update=[(false,0+5);(false,2+0)], terminal=max=5; IEA: [(false,2)], 2.
-   (ii) R2_cost_dependence_not_necessary: out doubles the spend (violates
-   CostIndependent) yet J factors through ell on every horizon: the
+   (ii) R2_cost_dependence_not_necessary: outN s w d a=[(tt,(w,d))] pays
+   the current spend d (outN at d=0 and d=1 differ, violating
+   CostIndependent), so each update doubles the spend (d+d), yet J
+   factors through ell on every horizon: the
    successor of ell is 2*ell, observations/goal/admissibility depend on
    support only. So CostIndependent is sufficient, not necessary.
    (iii) R2_admissibility_not_necessary: two actions with identical

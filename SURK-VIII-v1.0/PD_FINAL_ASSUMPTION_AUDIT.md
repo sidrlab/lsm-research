@@ -19,7 +19,7 @@ Snapshot: templates at 9573337. Machine data: run 46957039161 at 9d4f5ce (commit
 |---|---|---|
 | ChainFactor.T38_iso_iff | `Eonto` | X=0, Y₁=K, d'=0: lost=0 and B=C=0, but Z'=K≠E(Z)=0 |
 | ChainFactor.T38_iso_iff | `commute` | d=E=d'=id on K, Vmap=0: Z=Z'=0, so cycle_iso holds; but B=K≠C=0 |
-| CostGame.T39_ell_value (`CompressionOK`) | CostIndependent | C33 (`PriorityModels.C33`, `CostModels.value33`) |
+| CostGame.T39_ell_value (`CompressionOK`) | CostIndependent | **R2 correction:** `CostModels.R2_cost_dependent_breaks_ell` (C33 satisfies CostIndependent; it refutes scalar-max compression of the spend set). The clause is sufficient, not necessary (`R2_cost_dependence_not_necessary`). |
 | same | Goal invariance | CE05-E (`CostModels.CE05_E_value`) |
 | same | admissibility invariance | **R1:** `CostModels.R05_02_accept_necessary` |
 

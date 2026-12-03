@@ -17,7 +17,8 @@
   ],
   "C31Graph": [
    "Linear",
-   "FiniteSupport"
+   "FiniteSupport",
+   "ChainFactor"
   ],
   "ChainFactor": [
    "Linear"
@@ -140,8 +141,8 @@
   "C28Semantic",
   "Linear",
   "FiniteSupport",
-  "C31Graph",
   "ChainFactor",
+  "C31Graph",
   "Core",
   "CostGame",
   "CostModels",
@@ -165,7 +166,7 @@
  ],
  "cycle": null,
  "kernel_bypass_tokens": [
-  "GraphFactors:Hypothesis=10",
-  "GraphRank:Hypothesis=2"
+  "GraphFactors:Hypothesis=1",
+  "GraphRank:Hypothesis=1"
  ]
 }

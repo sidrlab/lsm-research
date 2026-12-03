@@ -351,9 +351,20 @@
   },
   {
    "kind": "Theorem",
+   "name": "C21_price_k2",
+   "section": "",
+   "line": 133,
+   "statement": "Theorem C21_price_k2 b: (exists p,schedule_ok 4 2(units 4)p /\\ total_bound 4 2(units 4)p 1 1 b) <-> 10<=b.",
+   "admitted": "Admitted",
+   "ids": [
+    "C21"
+   ]
+  },
+  {
+   "kind": "Theorem",
    "name": "C24",
    "section": "",
-   "line": 131,
+   "line": 137,
    "statement": "Theorem C24:2<=length B2 /\\ forall b:bool,~(2<=length[b]).",
    "admitted": "Admitted",
    "ids": [
@@ -364,7 +375,7 @@
    "kind": "Inductive",
    "name": "Charge",
    "section": "",
-   "line": 133,
+   "line": 139,
    "statement": "Inductive Charge:=Read|Use. Definition execute25 (charged:bool)(a:Charge):option bool:= match a with Read=>Some true|Use=>if charged then Some true else None end. Theorem C25:execute25 false Use=None /\\ execute25 false Read=Some true /\\ execute25 true Use=Some true.",
    "admitted": "Admitted",
    "ids": []
@@ -373,7 +384,7 @@
    "kind": "Definition",
    "name": "rows27",
    "section": "",
-   "line": 140,
+   "line": 146,
    "statement": "Definition rows27:=[[true;false;false];[false;true;false]].",
    "admitted": null,
    "ids": []
@@ -382,7 +393,7 @@
    "kind": "Definition",
    "name": "next27",
    "section": "",
-   "line": 141,
+   "line": 147,
    "statement": "Definition next27:=[[false;true;false];[false;false;true]].",
    "admitted": null,
    "ids": []
@@ -391,7 +402,7 @@
    "kind": "Definition",
    "name": "last27",
    "section": "",
-   "line": 142,
+   "line": 148,
    "statement": "Definition last27:=[[true;false;true]].",
    "admitted": null,
    "ids": []
@@ -400,7 +411,7 @@
    "kind": "Theorem",
    "name": "C27",
    "section": "",
-   "line": 143,
+   "line": 149,
    "statement": "Theorem C27:rank 3 rows27=2 /\\ rank 3(rows27++next27)=3 /\\ rank 3(rows27++next27++last27)=3 /\\ rank 3 rows27+rank 3 next27+rank 3 last27=5.",
    "admitted": "Admitted",
    "ids": [
@@ -409,8 +420,8 @@
   }
  ],
  "counts": {
-  "declarations": 41,
-  "admitted": 20,
+  "declarations": 42,
+  "admitted": 21,
   "admit": 0
  }
 }

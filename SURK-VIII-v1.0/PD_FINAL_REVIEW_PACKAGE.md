@@ -35,7 +35,7 @@ This package is self-contained for the verified parts. It lists the exact object
 - **T38 (ChainFactor), all threaded statements.** The proofs are in PD_FINAL_R1_RESPONSE §2. Premise necessity for `T38_iso_iff`:
   - drop `Eonto`: X=0, Y₁=K;
   - drop `commute`: d=E=d'=id, V=0.
-- **T39 compression.** `T39_ell_value` holds under `CompressionOK` by induction on n. Terminal cost equality follows from `ell_terminal`; action sets coincide by admissibility invariance; observation sets coincide because they depend only on the ℓ-support under CostIndependent; successors stay ℓ-equal (`T39_ell_step`); Goal follows from Goal invariance. Each conjunct is necessary: C33, CE05_E_value, R05_02_accept_necessary.
+- **T39 compression.** `T39_ell_value` holds under `CompressionOK` by induction on n. Terminal cost equality follows from `ell_terminal`; action sets coincide by admissibility invariance; observation sets coincide because they depend only on the ℓ-support under CostIndependent; successors stay ℓ-equal (`T39_ell_step`); Goal follows from Goal invariance. **R2 correction (RV-R1-01):** no conjunct can be dropped without replacement (`R2_cost_dependent_breaks_ell`, CE05_E_value, R05_02_accept_necessary; C33 is not a CostIndependent witness). Only Goal invariance is necessary (`T39_goal_clause_necessary`); the other two are not (`R2_cost_dependence_not_necessary`, `R2_admissibility_not_necessary`).
 - **R05_02_accept_necessary**, worked by hand:
   - IEA admits tt; update gives [(false,2)]; Goal holds at state true; J₁ = Some 2.
   - IEB fails Accept, because the spend 0 < 1; valid_actions = []; J₁ = emin_list [] = None.

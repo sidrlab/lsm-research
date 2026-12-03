@@ -186,10 +186,21 @@
    ]
   },
   {
+   "kind": "Theorem",
+   "name": "T11_separations",
+   "section": "",
+   "line": 73,
+   "statement": "Theorem T11_separations : ((forall b,C.good (fixed_contract step45 q4) (b,false) tt) /\\ det_on (phase45 false) o4 fst /\\ ~det_on (phase45 true) o4 fst) /\\ ((forall b,~C.good (fixed_contract step45 q5) (b,false) tt) /\\ ~det_on (phase45 false) o5 fst /\\ det_on (phase45 true) o5 fst).",
+   "admitted": "Admitted",
+   "ids": [
+    "T11"
+   ]
+  },
+  {
    "kind": "Inductive",
    "name": "Cell9",
    "section": "",
-   "line": 72,
+   "line": 85,
    "statement": "Inductive Cell9:=Start9|Seen9(b:bool)|Blind9|End9(b:bool). Definition mem9 c (w:M.world9):Prop:= match c with | Start9=>snd w=M.Init | Seen9 b=>w=(b,M.Kept) | Blind9=>snd w=M.Blind | End9 b=>w=(b,M.Finished) end. Definition q9 (w:M.world9):nat:= match snd w with M.Init=>0|M.Finished=>2|_=>1 end. Definition actual9 (w:M.world9)(a:M.Act9)(v:M.world9):Prop:= M.good9 w a /\\ v=M.trans9 w a. Definition G9 c a:=C.common (C.good(fixed_contract actual9 q9)) (mem9 c) a. Definition N9 c a e:Prop:= exists z:option bool, (exists v,mem9 e v) /\\ forall v,mem9 e v <-> (exists w,mem9 c w /\\ actual9 w a v /\\ M.obs9 v=z). Definition H9 c:=exists v,mem9 c v. Definition R9 k c:=@C.R Cell9 M.Act9 H9 G9 N9 k c. Lemma C09_actual_updates c a : G9 c a -> (exists e,N9 c a e) /\\ forall z, (exists w v,mem9 c w /\\ actual9 w a v /\\ M.obs9 v=z) -> exists e,forall v,mem9 e v <-> (exists w,mem9 c w /\\ actual9 w a v /\\ M.obs9 v=z).",
    "admitted": "Admitted",
    "ids": []
@@ -198,7 +209,7 @@
    "kind": "Theorem",
    "name": "C09_exact",
    "section": "",
-   "line": 95,
+   "line": 108,
    "statement": "Theorem C09_exact : (forall k c,R9 k c <-> match c with Start9=>k<=2|Seen9 _=>k<=1|_=>k=0 end) /\\ G9 Start9 M.Keep /\\ G9 Start9 M.Forget /\\ (forall e,N9 Start9 M.Keep e->R9 1 e) /\\ N9 Start9 M.Forget Blind9 /\\ ~R9 1 Blind9.",
    "admitted": "Admitted",
    "ids": [
@@ -209,7 +220,7 @@
    "kind": "Definition",
    "name": "self10",
    "section": "",
-   "line": 107,
+   "line": 120,
    "statement": "Definition self10 (w:unit)(_ :unit)(v:unit):Prop:=w=v.",
    "admitted": null,
    "ids": []
@@ -218,7 +229,7 @@
    "kind": "Definition",
    "name": "q10_old",
    "section": "",
-   "line": 108,
+   "line": 121,
    "statement": "Definition q10_old (_:unit):nat:=0.",
    "admitted": null,
    "ids": []
@@ -227,7 +238,7 @@
    "kind": "Definition",
    "name": "q10_new",
    "section": "",
-   "line": 109,
+   "line": 122,
    "statement": "Definition q10_new (_:unit):nat:=1.",
    "admitted": null,
    "ids": []
@@ -236,7 +247,7 @@
    "kind": "Definition",
    "name": "Accept10",
    "section": "",
-   "line": 110,
+   "line": 123,
    "statement": "Definition Accept10 (_:C.Pred unit)(_ _:unit):Prop:=True.",
    "admitted": null,
    "ids": []
@@ -245,7 +256,7 @@
    "kind": "Theorem",
    "name": "C10_unsound",
    "section": "",
-   "line": 111,
+   "line": 124,
    "statement": "Theorem C10_unsound : (exists p:unit,Accept10 all tt p /\\ ~C.common (C.good(fixed_contract self10 q10_old)) all tt) /\\ q10_old tt<q10_new tt /\\ ~C.good(fixed_contract self10 q10_old) tt tt /\\ ~C.good(fixed_contract self10 q10_new) tt tt.",
    "admitted": "Admitted",
    "ids": [
@@ -256,7 +267,7 @@
    "kind": "Definition",
    "name": "Bel11",
    "section": "",
-   "line": 121,
+   "line": 134,
    "statement": "Definition Bel11:=(bool*list nat)%type.",
    "admitted": null,
    "ids": []
@@ -265,7 +276,7 @@
    "kind": "Definition",
    "name": "valid11",
    "section": "",
-   "line": 122,
+   "line": 135,
    "statement": "Definition valid11 r (D:Bel11):= snd D<>[] /\\ NoDup(snd D) /\\ forall x,In x(snd D)->x<=r.",
    "admitted": null,
    "ids": []
@@ -274,7 +285,7 @@
    "kind": "Definition",
    "name": "H11",
    "section": "",
-   "line": 124,
+   "line": 137,
    "statement": "Definition H11 r (D:Bel11):= valid11 r D /\\ (fst D=false \\/ length(snd D)<=r).",
    "admitted": null,
    "ids": []
@@ -283,7 +294,7 @@
    "kind": "Definition",
    "name": "actual11",
    "section": "",
-   "line": 126,
+   "line": 139,
    "statement": "Definition actual11 (w:bool*nat)(_ :unit)(v:bool*nat):Prop:= fst w=false /\\ v=(true,snd w).",
    "admitted": null,
    "ids": []
@@ -292,7 +303,7 @@
    "kind": "Definition",
    "name": "q11",
    "section": "",
-   "line": 128,
+   "line": 141,
    "statement": "Definition q11 (w:bool*nat):nat:=if fst w then 1 else 0.",
    "admitted": null,
    "ids": []
@@ -301,7 +312,7 @@
    "kind": "Definition",
    "name": "G11",
    "section": "",
-   "line": 129,
+   "line": 142,
    "statement": "Definition G11 (D:Bel11) a:= forall x,In x(snd D)->C.good(fixed_contract actual11 q11)(fst D,x)a.",
    "admitted": null,
    "ids": []
@@ -310,7 +321,7 @@
    "kind": "Definition",
    "name": "N11",
    "section": "",
-   "line": 131,
+   "line": 144,
    "statement": "Definition N11 (D:Bel11)(_ :unit)(E:Bel11):Prop:= fst D=false /\\ E=(true,snd D).",
    "admitted": null,
    "ids": []
@@ -319,7 +330,7 @@
    "kind": "Definition",
    "name": "R11",
    "section": "",
-   "line": 133,
+   "line": 146,
    "statement": "Definition R11 r k D:=@C.R Bel11 unit (H11 r) G11 N11 k D.",
    "admitted": null,
    "ids": []
@@ -328,7 +339,7 @@
    "kind": "Theorem",
    "name": "C11_exact",
    "section": "",
-   "line": 134,
+   "line": 147,
    "statement": "Theorem C11_exact r : (forall D,valid11 r D->fst D=false-> (R11 r 1 D<->length(snd D)<=r)) /\\ ~R11 r 1 (false,seq 0 (S r)) /\\ (forall xs,NoDup xs->xs<>[]-> (forall x,In x xs->x<=r)-> (exists x,x<=r /\\ ~In x xs)->R11 r 1 (false,xs)) /\\ (forall D E,valid11 r E->fst D=fst E-> (forall x,In x(snd E)->In x(snd D))->H11 r D->H11 r E).",
    "admitted": "Admitted",
    "ids": [
@@ -339,7 +350,7 @@
    "kind": "Theorem",
    "name": "C11_singletons",
    "section": "",
-   "line": 144,
+   "line": 157,
    "statement": "Theorem C11_singletons r : 1<=r -> (forall x,x<=r->R11 r 1 (false,[x])) /\\ ~R11 r 1 (false,seq 0 (S r)).",
    "admitted": "Admitted",
    "ids": [
@@ -350,7 +361,7 @@
    "kind": "Lemma",
    "name": "C11_next_worlds",
    "section": "",
-   "line": 148,
+   "line": 161,
    "statement": "Lemma C11_next_worlds D a E : N11 D a E -> forall w, (fst w=fst E /\\ In (snd w)(snd E)) <-> exists v,fst v=fst D /\\ In(snd v)(snd D) /\\ actual11 v a w.",
    "admitted": "Admitted",
    "ids": [
@@ -361,7 +372,7 @@
    "kind": "Inductive",
    "name": "Phase12",
    "section": "",
-   "line": 155,
+   "line": 168,
    "statement": "Inductive Phase12:=Begin12|After12(b:bool)|Done12. Definition Bel12:=(Phase12*list M.Three)%type. Definition G12 (D:Bel12)(a:bool):Prop:= match fst D with | Begin12=>True | After12 first=>forall w,In w(snd D)->M.good12 w first a | Done12=>False end. Definition N12 (D:Bel12)(a:bool)(E:Bel12):Prop:= match fst D with | Begin12=>E=(After12 a,snd D) | After12 first=>E=(Done12,filter (fun w=>match w,first with | M.A,_=>negb a | M.B,false=>true | M.B,true=>a | M.C,false=>a | M.C,true=>negb a end)(snd D)) /\\ snd E<>[] | Done12=>False end. Definition H12 (D:Bel12):Prop:=snd D<>[] /\\ NoDup(snd D). Definition R12 k D:=@C.R Bel12 bool H12 G12 N12 k D. Theorem C12_horizon : (forall xs,NoDup xs->xs<>[]-> (R12 2 (Begin12,xs)<->exists a b,forall w,In w xs->M.good12 w a b)) /\\ R12 2 (Begin12,[M.A;M.B]) /\\ R12 2 (Begin12,[M.B;M.C]) /\\ R12 2 (Begin12,[M.A;M.C]) /\\ ~R12 2 (Begin12,all3).   Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -370,7 +381,7 @@
    "kind": "Inductive",
    "name": "Test13",
    "section": "",
-   "line": 186,
+   "line": 199,
    "statement": "Inductive Test13:=Group13|AOne13|BOne13. Definition answer13 (t:Test13)(w:bool*bool):bool:= match t with Group13=>M.test13 0 w|AOne13=>M.test13 1 w|BOne13=>M.test13 2 w end. Definition tests13:=[Group13;AOne13;BOne13]. Definition goal13 (B:list(bool*bool)):Prop:= exists a:bool*bool,forall w,In w B->w=a. Definition split13 B t:Prop:= exists w v,In w B /\\ In v B /\\ answer13 t w<>answer13 t v. Definition dec_goal13:forall B,{goal13 B}+{~goal13 B}.  Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -379,7 +390,7 @@
    "kind": "Definition",
    "name": "dec_split13",
    "section": "",
-   "line": 197,
+   "line": 210,
    "statement": "Definition dec_split13:forall B t,{split13 B t}+{~split13 B t}.",
    "admitted": "Admitted",
    "ids": []
@@ -388,7 +399,7 @@
    "kind": "Definition",
    "name": "value13",
    "section": "",
-   "line": 199,
+   "line": 212,
    "statement": "Definition value13 B:= @Rep.repair K.NatCost K.nat_dec (bool*bool) Test13 bool Bool.bool_dec tests13 answer13 (fun _=>1) goal13 dec_goal13 dec_split13 B.",
    "admitted": null,
    "ids": []
@@ -397,7 +408,7 @@
    "kind": "Theorem",
    "name": "C13_actual_value",
    "section": "",
-   "line": 202,
+   "line": 215,
    "statement": "Theorem C13_actual_value : value13 M.worlds13=Some 2.",
    "admitted": "Admitted",
    "ids": [
@@ -408,7 +419,7 @@
    "kind": "Definition",
    "name": "Omega14",
    "section": "",
-   "line": 211,
+   "line": 224,
    "statement": "Definition Omega14 n:Type:={x:F2.row | F2.valid n x}.",
    "admitted": null,
    "ids": []
@@ -417,7 +428,7 @@
    "kind": "Definition",
    "name": "lang14",
    "section": "",
-   "line": 212,
+   "line": 225,
    "statement": "Definition lang14 n j:Obs(Omega14 n):= fun x i=>if Nat.ltb i j then nth i (proj1_sig x) false else false.",
    "admitted": null,
    "ids": []
@@ -426,7 +437,7 @@
    "kind": "Definition",
    "name": "q14",
    "section": "",
-   "line": 214,
+   "line": 227,
    "statement": "Definition q14 n i (x:Omega14 n):Prop:=nth i (proj1_sig x) false=true.",
    "admitted": null,
    "ids": []
@@ -435,7 +446,7 @@
    "kind": "Definition",
    "name": "realized14",
    "section": "",
-   "line": 215,
+   "line": 228,
    "statement": "Definition realized14 n j (p:F2.row):Prop:= exists x:Omega14 n,firstn j (proj1_sig x)=p.",
    "admitted": null,
    "ids": []
@@ -444,7 +455,7 @@
    "kind": "Theorem",
    "name": "C14_profiles_exact",
    "section": "",
-   "line": 217,
+   "line": 230,
    "statement": "Theorem C14_profiles_exact n j:j<=n-> (forall p,realized14 n j p<->F2.valid j p) /\\ NoDup(F2.words j) /\\ length(F2.words j)=2^j /\\ (forall x y:Omega14 n, eqs(lang14 n j x)(lang14 n j y)<-> firstn j (proj1_sig x)=firstn j (proj1_sig y)).",
    "admitted": "Admitted",
    "ids": [
@@ -455,7 +466,7 @@
    "kind": "Theorem",
    "name": "C14_growth",
    "section": "",
-   "line": 224,
+   "line": 237,
    "statement": "Theorem C14_growth (D:DecProp) n j:j<n-> forall l:Ch.Level, (forall P:Pred(Omega14 n),Ch.know l (lang14 n j) P-> Ch.know l (lang14 n (S j)) P) /\\ Ch.know l (lang14 n (S j)) (q14 n j) /\\ ~Ch.know l (lang14 n j) (q14 n j).",
    "admitted": "Admitted",
    "ids": [
@@ -466,7 +477,7 @@
    "kind": "Inductive",
    "name": "Enable14",
    "section": "",
-   "line": 233,
+   "line": 246,
    "statement": "Inductive Enable14:=First14|Next14(b:bool). Definition world14 n:Type:=(Omega14 n*nat)%type. Definition actual14 n (w:world14 n)(a:Enable14)(v:world14 n):Prop:= snd w<n /\\ v=(fst w,S(snd w)) /\\ match snd w,a with | 0,First14=>True | S j,Next14 b=>nth j(proj1_sig(fst w))false=b | _,_=>False end. Definition mem14 n (p:F2.row)(w:world14 n):Prop:= snd w=length p /\\ firstn(length p)(proj1_sig(fst w))=p. Definition H14 n p:=exists w,mem14 n p w. Definition G14 n p a:= C.common (C.good(fixed_contract (actual14 n) snd)) (mem14 n p) a. Definition N14 n p a p':Prop:= H14 n p' /\\ forall v,mem14 n p' v <-> exists w,mem14 n p w /\\ actual14 n w a v /\\ firstn(snd v)(proj1_sig(fst v))=p'. Definition R14 n k p:=@C.R F2.row Enable14 (H14 n) (G14 n) (N14 n) k p. Definition policy14 (p:F2.row):Enable14:= match p with []=>First14|_=>Next14(last p false) end. Theorem C14_actual_horizon n p k:length p<=n-> (R14 n k p<->k<=n-length p).",
    "admitted": "Admitted",
    "ids": []
@@ -475,7 +486,7 @@
    "kind": "Theorem",
    "name": "C14_actual_selector",
    "section": "",
-   "line": 257,
+   "line": 270,
    "statement": "Theorem C14_actual_selector n p:length p<n-> G14 n p (policy14 p) /\\ (exists p',N14 n p (policy14 p) p') /\\ forall p',N14 n p (policy14 p) p' -> exists b,p'=p++[b].",
    "admitted": "Admitted",
    "ids": [
@@ -486,7 +497,7 @@
    "kind": "Definition",
    "name": "no15",
    "section": "",
-   "line": 265,
+   "line": 278,
    "statement": "Definition no15 (_:world14 1)(_ :unit)(_ :world14 1):Prop:=False.",
    "admitted": null,
    "ids": []
@@ -495,7 +506,7 @@
    "kind": "Definition",
    "name": "code15",
    "section": "",
-   "line": 266,
+   "line": 279,
    "statement": "Definition code15 (w:world14 1)(a:bool)(v:world14 1):Prop:= snd w=0 /\\ v=(fst w,1) /\\ nth 0(proj1_sig(fst w))false=a.",
    "admitted": null,
    "ids": []
@@ -504,7 +515,7 @@
    "kind": "Definition",
    "name": "first15",
    "section": "",
-   "line": 268,
+   "line": 281,
    "statement": "Definition first15 (w:world14 1):Prop:=snd w=0.",
    "admitted": null,
    "ids": []
@@ -513,7 +524,7 @@
    "kind": "Theorem",
    "name": "C15_unreachable",
    "section": "",
-   "line": 269,
+   "line": 282,
    "statement": "Theorem C15_unreachable (D:DecProp): Ch.profile_lt (lang14 1 0) (lang14 1 1) /\\ (forall w,first15 w->~C.good(fixed_contract no15 snd) w tt) /\\ (forall w,first15 w->exists a,C.good(fixed_contract code15 snd) w a) /\\ ~cell_choice first15 const_obs (C.good(fixed_contract code15 snd)).",
    "admitted": "Admitted",
    "ids": [
@@ -522,8 +533,8 @@
   }
  ],
  "counts": {
-  "declarations": 54,
-  "admitted": 20,
+  "declarations": 55,
+  "admitted": 21,
   "admit": 0
  }
 }

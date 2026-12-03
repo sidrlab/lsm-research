@@ -68,3 +68,9 @@ Represent realized-symbol functions with explicit extensionality on projected sy
 5. **Universe equivalence.** A signature change counts as universe-only only under the criterion of `tools/universe-audit.mjs`: same polymorphism status, positional instance bijection, equal types after renaming, and equal or mutually entailed constraint sets in the global graph. Stripping levels is never evidence (PD_FINAL_ASSUMPTION_AUDIT §3).
 6. **Classical existence over a general Field.** If a statement's truth needs a decision that the Field record does not provide (zero-test, linear dependence), it takes a visible theorem-local `∀P, P∨¬P` binder, as T38_dimensions_exist does. The premise-free direction is stated separately. A premise is added only on a rigorous reduction showing that the unconditional form is not derivable (EdgePackets.T38_packet_exists). Otherwise the obligation is recorded and the signature is unchanged (T38_packet_basis, Dual/FunChoice).
 7. **Review counterexamples.** CE05-A–E are audited against the R05 primary text (review-surk-viii-0.5 @ 4e4b321). They keep reviewer numbering, never C34+ IDs.
+
+## PD-FINAL-R2 decisions (provisional)
+
+8. **Necessity claims.** A countermodel to dropping a clause shows only that the clause cannot be dropped without replacement. Necessity is claimed only with a proof of the converse implication (`T39_goal_clause_necessary`).
+9. **Minimal classical premises.** When a Field-level statement needs data that the Prop records lack, the theorem receives the weakest local binder that is equivalent to the conclusion schema: `lem` for basis extraction, `coordinate_system` for dual separation. Global choice principles are not used.
+10. **Premise deletion audit.** Each deletion of a Section hypothesis is verified mechanically (canonicalized old type minus the binder = new type), and each strengthened statement is truth-audited.

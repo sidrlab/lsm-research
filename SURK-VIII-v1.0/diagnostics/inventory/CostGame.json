@@ -331,10 +331,21 @@
    "ids": []
   },
   {
+   "kind": "Theorem",
+   "name": "T39_goal_clause_necessary",
+   "section": "Model",
+   "line": 167,
+   "statement": "Theorem T39_goal_clause_necessary : (forall n s I I',I<>[]->I'<>[]->ell_eq I I'->J n s I=J n s I') -> forall s I I',ell_eq I I'->(Goal s I<->Goal s I').",
+   "admitted": "Admitted",
+   "ids": [
+    "T39"
+   ]
+  },
+  {
    "kind": "Definition",
    "name": "CostIndependent",
    "section": "Model",
-   "line": 164,
+   "line": 175,
    "statement": "Definition CostIndependent := forall s w d a,out s w d a=out0 s w a.",
    "admitted": null,
    "ids": []
@@ -343,7 +354,7 @@
    "kind": "Definition",
    "name": "CompressionOK",
    "section": "Model",
-   "line": 165,
+   "line": 176,
    "statement": "Definition CompressionOK := CostIndependent /\\ (forall s I J a,ell_eq I J -> (admissible s I a <-> admissible s J a)) /\\ (forall s I J,ell_eq I J -> (Goal s I <-> Goal s J)).",
    "admitted": null,
    "ids": []
@@ -352,7 +363,7 @@
    "kind": "Definition",
    "name": "maxplus_candidates",
    "section": "Model",
-   "line": 169,
+   "line": 180,
    "statement": "Definition maxplus_candidates s I a z w' : list(C K) := flat_map (fun w=> match ell I w with | None=>[] | Some d=> map(fun q=>ca K d(snd(snd q))) (filter(fun q=>if eqZ(fst q)z then if eqW(fst(snd q))w' then true else false else false) (out0 s w a)) end) (map fst I).",
    "admitted": null,
    "ids": []
@@ -361,7 +372,7 @@
    "kind": "Theorem",
    "name": "T39_maxplus",
    "section": "Model",
-   "line": 178,
+   "line": 189,
    "statement": "Theorem T39_maxplus s I a z w' : CostIndependent -> ell(update s I a z)w'=omax(maxplus_candidates s I a z w').",
    "admitted": "Admitted",
    "ids": [
@@ -372,7 +383,7 @@
    "kind": "Theorem",
    "name": "T39_ell_step",
    "section": "Model",
-   "line": 181,
+   "line": 192,
    "statement": "Theorem T39_ell_step s I I' a z : CostIndependent -> ell_eq I I' -> ell_eq(update s I a z)(update s I' a z).",
    "admitted": "Admitted",
    "ids": [
@@ -383,7 +394,7 @@
    "kind": "Theorem",
    "name": "T39_ell_value",
    "section": "Model",
-   "line": 184,
+   "line": 195,
    "statement": "Theorem T39_ell_value n s I I' : CompressionOK -> I<>[] -> I'<>[] -> ell_eq I I' -> J n s I=J n s I'.",
    "admitted": "Admitted",
    "ids": [
@@ -394,7 +405,7 @@
    "kind": "Definition",
    "name": "Policy",
    "section": "Model",
-   "line": 198,
+   "line": 209,
    "statement": "Definition Policy := Hist->option Act.",
    "admitted": null,
    "ids": []
@@ -403,7 +414,7 @@
    "kind": "Definition",
    "name": "public_at",
    "section": "Model",
-   "line": 199,
+   "line": 210,
    "statement": "Definition public_at s I h := fst(info_after s I h).",
    "admitted": null,
    "ids": []
@@ -412,7 +423,7 @@
    "kind": "Definition",
    "name": "info_at",
    "section": "Model",
-   "line": 200,
+   "line": 211,
    "statement": "Definition info_at s I h := snd(info_after s I h).",
    "admitted": null,
    "ids": []
@@ -421,7 +432,7 @@
    "kind": "Inductive",
    "name": "reachable",
    "section": "Model",
-   "line": 201,
+   "line": 212,
    "statement": "Inductive reachable (s:Public)(I:Info)(p:Policy) : Hist->Prop := | reach_empty : I<>[] -> reachable s I p [] | reach_append : forall h a z, reachable s I p h -> ~Goal(public_at s I h)(info_at s I h) -> p h=Some a -> admissible(public_at s I h)(info_at s I h)a -> In z(observations(public_at s I h)(info_at s I h)a) -> reachable s I p(h++[(a,z)]). Definition wins_history n s I (p:Policy) b := I<>[] /\\ forall h,reachable s I p h -> length h<=n /\\ (if dec_goal(public_at s I h)(info_at s I h) then p h=None /\\ cl K(terminal(public_at s I h)(info_at s I h))b else length h<n /\\ exists a,p h=Some a /\\ admissible(public_at s I h)(info_at s I h)a). Fixpoint plan_at (p:Plan)(h:Hist) : Plan := match h with | []=>p | (_,z)::tl=>match p with Stop=>Stop|Do a cont=>plan_at(cont z)tl end end. Definition plan_policy p : Policy := fun h=>match plan_at p h with Stop=>None|Do a _=>Some a end. Lemma info_append s I h a z : info_after s I(h++[(a,z)])= (nxt(public_at s I h)a z, update(public_at s I h)(info_at s I h)a z).",
    "admitted": "Admitted",
    "ids": []
@@ -430,7 +441,7 @@
    "kind": "Lemma",
    "name": "reachable_nonempty",
    "section": "Model",
-   "line": 230,
+   "line": 241,
    "statement": "Lemma reachable_nonempty s I p h : reachable s I p h -> info_at s I h<>[].",
    "admitted": "Admitted",
    "ids": []
@@ -439,7 +450,7 @@
    "kind": "Lemma",
    "name": "reached_path_exact",
    "section": "Model",
-   "line": 233,
+   "line": 244,
    "statement": "Lemma reached_path_exact s I p h wd : reachable s I p h -> (In wd(info_at s I h)<-> exists start,In start I /\\ realizes s start h wd).",
    "admitted": "Admitted",
    "ids": []
@@ -448,7 +459,7 @@
    "kind": "Lemma",
    "name": "plan_to_policy",
    "section": "Model",
-   "line": 238,
+   "line": 249,
    "statement": "Lemma plan_to_policy n s I p b : I<>[] -> bounded n p s I b -> wins_history n s I(plan_policy p)b.",
    "admitted": "Admitted",
    "ids": []
@@ -457,7 +468,7 @@
    "kind": "Lemma",
    "name": "policy_to_plan",
    "section": "Model",
-   "line": 241,
+   "line": 252,
    "statement": "Lemma policy_to_plan n s I p b : wins_history n s I p b -> exists t,bounded n t s I b.",
    "admitted": "Admitted",
    "ids": []
@@ -466,7 +477,7 @@
    "kind": "Theorem",
    "name": "T39_history_optimum",
    "section": "Model",
-   "line": 247,
+   "line": 258,
    "statement": "Theorem T39_history_optimum n s I b : ActionComplete -> I<>[] -> (ele K(J n s I)(Some b)<->exists p,wins_history n s I p b).",
    "admitted": "Admitted",
    "ids": [
@@ -477,7 +488,7 @@
    "kind": "Lemma",
    "name": "reached_can_finish",
    "section": "Model",
-   "line": 251,
+   "line": 262,
    "statement": "Lemma reached_can_finish n s I p b h : wins_history n s I p b -> reachable s I p h -> forall wd,In wd(info_at s I h) -> exists tail last, reachable s I p(h++tail) /\\ Goal(public_at s I(h++tail))(info_at s I(h++tail)) /\\ realizes(public_at s I h)wd tail last.",
    "admitted": "Admitted",
    "ids": []
@@ -486,7 +497,7 @@
    "kind": "Theorem",
    "name": "T39_all_prefix_budget",
    "section": "Model",
-   "line": 261,
+   "line": 272,
    "statement": "Theorem T39_all_prefix_budget n s I p b h wd : wins_history n s I p b -> reachable s I p h -> In wd(info_at s I h) -> cl K(ca K reserve(snd wd))b.",
    "admitted": "Admitted",
    "ids": [
@@ -497,7 +508,7 @@
    "kind": "Theorem",
    "name": "T39_initial_threshold",
    "section": "Model",
-   "line": 265,
+   "line": 276,
    "statement": "Theorem T39_initial_threshold n s I b : ActionComplete -> I<>[] -> (forall w d,In(w,d)I->d=cz K) -> (ele K(J n s I)(Some b)<-> exists p,wins_history n s I p b /\\ forall h wd,reachable s I p h -> In wd(info_at s I h) -> cl K(ca K reserve(snd wd))b).",
    "admitted": "Admitted",
    "ids": [
@@ -508,7 +519,7 @@
    "kind": "Lemma",
    "name": "value_ext",
    "section": "Model",
-   "line": 274,
+   "line": 285,
    "statement": "Lemma value_ext n s I I' : SetExtensional -> same_info I I' -> J n s I=J n s I'.",
    "admitted": "Admitted",
    "ids": []
@@ -517,7 +528,7 @@
    "kind": "Definition",
    "name": "CostsObserved",
    "section": "Model",
-   "line": 281,
+   "line": 292,
    "statement": "Definition CostsObserved := forall s w d a z v c,In(z,(v,c))(out s w d a)-> c=observed_cost s a z.",
    "admitted": null,
    "ids": []
@@ -526,7 +537,7 @@
    "kind": "Definition",
    "name": "uniform",
    "section": "Model",
-   "line": 284,
+   "line": 295,
    "statement": "Definition uniform (I:Info) (d:C K) := forall w e,In(w,e)I->e=d.",
    "admitted": null,
    "ids": []
@@ -535,7 +546,7 @@
    "kind": "Definition",
    "name": "add_extended",
    "section": "Model",
-   "line": 285,
+   "line": 296,
    "statement": "Definition add_extended c (v:ECost K) := match v with None=>None|Some x=>Some(ca K c x) end.",
    "admitted": null,
    "ids": []
@@ -544,7 +555,7 @@
    "kind": "Fixpoint",
    "name": "residual",
    "section": "Model",
-   "line": 287,
+   "line": 298,
    "statement": "Fixpoint residual (n:nat)s I : ECost K := if dec_goal s I then Some reserve else match n with 0=>None | S k=> emin_list K D(map(fun a=>emax_list K D (map(fun z=>add_extended(observed_cost s a z) (residual k(nxt s a z)(update s I a z))) (observations s I a)))(valid_actions s I)) end. Lemma observed_update s I a z d : CostsObserved -> uniform I d -> uniform(update s I a z)(ca K d(observed_cost s a z)).",
    "admitted": "Admitted",
    "ids": []
@@ -553,7 +564,7 @@
    "kind": "Theorem",
    "name": "T39_observed_residual",
    "section": "Model",
-   "line": 299,
+   "line": 310,
    "statement": "Theorem T39_observed_residual n s I d : CostsObserved -> I<>[] -> uniform I d -> J n s I=add_extended d(residual n s I).",
    "admitted": "Admitted",
    "ids": [
@@ -564,7 +575,7 @@
    "kind": "Definition",
    "name": "all_terminate",
    "section": "Model",
-   "line": 308,
+   "line": 319,
    "statement": "Definition all_terminate s I p := I<>[] /\\ (forall h,reachable s I p h -> if dec_goal(public_at s I h)(info_at s I h) then p h=None else exists a,p h=Some a /\\ admissible(public_at s I h)(info_at s I h)a) /\\ ~exists stream:nat->Act*Obs, forall n,reachable s I p(map stream(seq 0 n)).",
    "admitted": null,
    "ids": []
@@ -573,7 +584,7 @@
    "kind": "Definition",
    "name": "FiniteBranchCompact",
    "section": "Model",
-   "line": 316,
+   "line": 327,
    "statement": "Definition FiniteBranchCompact := forall s I p,all_terminate s I p -> exists n,forall h,reachable s I p h -> length h<=n.",
    "admitted": null,
    "ids": []
@@ -582,7 +593,7 @@
    "kind": "Theorem",
    "name": "T39_unbounded_conditional",
    "section": "Model",
-   "line": 322,
+   "line": 333,
    "statement": "Theorem T39_unbounded_conditional s I p b : FiniteBranchCompact -> all_terminate s I p -> (forall h,reachable s I p h -> Goal(public_at s I h)(info_at s I h) -> cl K(terminal(public_at s I h)(info_at s I h))b) -> exists n,wins_history n s I p b.",
    "admitted": "Admitted",
    "ids": [
@@ -591,8 +602,8 @@
   }
  ],
  "counts": {
-  "declarations": 57,
-  "admitted": 32,
+  "declarations": 58,
+  "admitted": 33,
   "admit": 0
  }
 }

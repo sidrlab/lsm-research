@@ -8,11 +8,11 @@
   },
   {
    "name": "GeneralContract",
-   "line": 487
+   "line": 486
   },
   {
    "name": "RelationFamily",
-   "line": 681
+   "line": 680
   }
  ],
  "binders": [
@@ -40,202 +40,139 @@
   {
    "section": "Finite",
    "line": 16,
-   "text": "Hypothesis vs_nd:NoDup vs.",
-   "kind": "Hypothesis",
-   "generalized": null
-  },
-  {
-   "section": "Finite",
-   "line": 17,
    "text": "Hypothesis vs_all:forall v,In v vs.",
    "kind": "Hypothesis",
    "generalized": null
   },
   {
    "section": "Finite",
-   "line": 18,
+   "line": 17,
    "text": "Variable es:list E.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite",
-   "line": 19,
-   "text": "Hypothesis es_nd:NoDup es.",
-   "kind": "Hypothesis",
-   "generalized": null
-  },
-  {
-   "section": "Finite",
-   "line": 20,
-   "text": "Hypothesis es_all:forall e,In e es.",
-   "kind": "Hypothesis",
-   "generalized": null
-  },
-  {
-   "section": "Finite",
-   "line": 21,
+   "line": 18,
    "text": "Variable M:list P.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite",
-   "line": 22,
-   "text": "Hypothesis M_nd:NoDup M.",
-   "kind": "Hypothesis",
-   "generalized": null
-  },
-  {
-   "section": "Finite",
-   "line": 23,
+   "line": 19,
    "text": "Variable ends:E->V*V.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite",
-   "line": 24,
+   "line": 20,
    "text": "Variable pair:P->V*V.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite",
-   "line": 25,
-   "text": "Variable side:V->bool.",
-   "kind": "Variable",
-   "generalized": null
-  },
-  {
-   "section": "Finite",
-   "line": 26,
-   "text": "Hypothesis oriented:forall e,side(fst(ends e))=false /\\ side(snd(ends e))=true.",
-   "kind": "Hypothesis",
-   "generalized": null
-  },
-  {
-   "section": "Finite",
-   "line": 27,
-   "text": "Hypothesis pair_valid:forall p,In p M-> fst(pair p)<>snd(pair p) /\\ side(fst(pair p))=side(snd(pair p)).",
-   "kind": "Hypothesis",
-   "generalized": null
-  },
-  {
-   "section": "Finite",
-   "line": 132,
+   "line": 134,
    "text": "Variable Rel:list V->Prop.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite",
-   "line": 133,
+   "line": 135,
    "text": "Variable meta:V->Meta.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite",
-   "line": 134,
+   "line": 136,
    "text": "Variable enabled:V->Act->Prop.",
    "kind": "Variable",
    "generalized": null
   },
   {
-   "section": "Finite",
-   "line": 135,
-   "text": "Variable step:V->Act->Obs->V->Prop.",
-   "kind": "Variable",
-   "generalized": null
-  },
-  {
-   "section": "Finite",
-   "line": 145,
-   "text": "Hypothesis local_stable:forall p,In p M->stable[p].",
-   "kind": "Hypothesis",
-   "generalized": null
-  },
-  {
    "section": "Finite/GeneralContract",
-   "line": 488,
+   "line": 487,
    "text": "Variable acts:list Act.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite/GeneralContract",
-   "line": 489,
+   "line": 488,
    "text": "Variable labels:list Obs.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite/GeneralContract",
-   "line": 490,
+   "line": 489,
    "text": "Variable enabledb:V->Act->bool.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite/GeneralContract",
-   "line": 491,
+   "line": 490,
    "text": "Variable stepb:V->Act->Obs->V->bool.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite/GeneralContract",
-   "line": 492,
+   "line": 491,
    "text": "Variable hm:Meta->bool.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite/GeneralContract",
-   "line": 493,
+   "line": 492,
    "text": "Variables gm sm pm:Meta->Act->bool.",
    "kind": "Variables",
    "generalized": null
   },
   {
    "section": "Finite/GeneralContract",
-   "line": 494,
+   "line": 493,
    "text": "Context {Term Cert:Type}.",
    "kind": "Context",
    "generalized": null
   },
   {
    "section": "Finite/GeneralContract",
-   "line": 635,
+   "line": 634,
    "text": "Context {CertQ:Type}.",
    "kind": "Context",
    "generalized": null
   },
   {
    "section": "Finite/GeneralContract",
-   "line": 636,
+   "line": 635,
    "text": "Variable acceptS:PublicHist->B1->Act->Cert->Prop.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite/GeneralContract",
-   "line": 637,
+   "line": 636,
    "text": "Variable acceptT:forall X:list P,PublicHist->B2 X->Act->CertQ->Prop.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite/GeneralContract",
-   "line": 638,
+   "line": 637,
    "text": "Variable toCert:PublicHist->Act->Cert->CertQ.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "Finite/GeneralContract/RelationFamily",
-   "line": 682,
+   "line": 681,
    "text": "Context {J:Type}.",
    "kind": "Context",
    "generalized": null
@@ -246,7 +183,7 @@
    "kind": "Record",
    "name": "FiniteStructure",
    "section": "Finite",
-   "line": 31,
+   "line": 33,
    "statement": "Record FiniteStructure : Prop := { fs_vertices_nodup:NoDup vs; fs_vertices_all:forall v,In v vs; fs_edges_nodup:NoDup es; fs_edges_all:forall e,In e es; fs_pairs_nodup:NoDup M; fs_oriented:forall e,side(fst(ends e))=false /\\ side(snd(ends e))=true; fs_pair_valid:forall p,In p M-> fst(pair p)<>snd(pair p) /\\ side(fst(pair p))=side(snd(pair p)) }. Definition subset (X Y:list P):=forall p,In p X->In p Y. Definition allowed X:=NoDup X /\\ subset X M. Inductive connected (L:list(V*V)):V->V->Prop:= | refl_c:forall x,connected L x x | edge_c:forall x y,In(x,y)L->connected L x y | sym_c:forall x y,connected L x y->connected L y x | trans_c:forall x y z,connected L x y->connected L y z->connected L x z. Definition conn_dec (dec:forall x y:V,{x=y}+{x<>y})(enum:list V) (cover:forall v,In v enum) L x y:{connected L x y}+{~connected L x y}.  Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -255,7 +192,7 @@
    "kind": "Definition",
    "name": "repr",
    "section": "Finite",
-   "line": 53,
+   "line": 55,
    "statement": "Definition repr L v:= match find(fun w=>if conn_dec eqV vs vs_all L v w then true else false)vs with | Some w=>w | None=>v end.",
    "admitted": null,
    "ids": []
@@ -264,7 +201,7 @@
    "kind": "Lemma",
    "name": "repr_exact",
    "section": "Finite",
-   "line": 56,
+   "line": 58,
    "statement": "Lemma repr_exact L u v:repr L u=repr L v<->connected L u v.",
    "admitted": "Admitted",
    "ids": []
@@ -273,7 +210,7 @@
    "kind": "Definition",
    "name": "original",
    "section": "Finite",
-   "line": 58,
+   "line": 60,
    "statement": "Definition original:=map ends es.",
    "admitted": null,
    "ids": []
@@ -282,7 +219,7 @@
    "kind": "Definition",
    "name": "comp",
    "section": "Finite",
-   "line": 59,
+   "line": 61,
    "statement": "Definition comp:=repr original.",
    "admitted": null,
    "ids": []
@@ -291,7 +228,7 @@
    "kind": "Definition",
    "name": "count_reps",
    "section": "Finite",
-   "line": 60,
+   "line": 62,
    "statement": "Definition count_reps L W:=length(nodup eqV(map(repr L)W)).",
    "admitted": null,
    "ids": []
@@ -300,7 +237,7 @@
    "kind": "Definition",
    "name": "base_components",
    "section": "Finite",
-   "line": 61,
+   "line": 63,
    "statement": "Definition base_components:=nodup eqV(map comp vs).",
    "admitted": null,
    "ids": []
@@ -309,7 +246,7 @@
    "kind": "Definition",
    "name": "quotient",
    "section": "Finite",
-   "line": 62,
+   "line": 64,
    "statement": "Definition quotient X:=repr(map pair X).",
    "admitted": null,
    "ids": []
@@ -318,7 +255,7 @@
    "kind": "Definition",
    "name": "comp_pairs",
    "section": "Finite",
-   "line": 63,
+   "line": 65,
    "statement": "Definition comp_pairs X:=map(fun p=>(comp(fst(pair p)),comp(snd(pair p))))X.",
    "admitted": null,
    "ids": []
@@ -327,7 +264,7 @@
    "kind": "Definition",
    "name": "rH",
    "section": "Finite",
-   "line": 64,
+   "line": 66,
    "statement": "Definition rH X:=length vs-count_reps(map pair X)vs.",
    "admitted": null,
    "ids": []
@@ -336,7 +273,7 @@
    "kind": "Definition",
    "name": "rL",
    "section": "Finite",
-   "line": 65,
+   "line": 67,
    "statement": "Definition rL X:=length base_components-count_reps(comp_pairs X)base_components.",
    "admitted": null,
    "ids": []
@@ -345,7 +282,7 @@
    "kind": "Definition",
    "name": "quotient_edges",
    "section": "Finite",
-   "line": 69,
+   "line": 71,
    "statement": "Definition quotient_edges X:=map(fun e=>(quotient X(fst(ends e)),quotient X(snd(ends e))))es.",
    "admitted": null,
    "ids": []
@@ -354,7 +291,7 @@
    "kind": "Lemma",
    "name": "vertex_count",
    "section": "Finite",
-   "line": 70,
+   "line": 72,
    "statement": "Lemma vertex_count (finite:FiniteStructure) X:allowed X->length(nodup eqV(map(quotient X)vs))+rH X=length vs.",
    "admitted": "Admitted",
    "ids": []
@@ -363,7 +300,7 @@
    "kind": "Lemma",
    "name": "component_count",
    "section": "Finite",
-   "line": 72,
+   "line": 74,
    "statement": "Lemma component_count (finite:FiniteStructure) X:allowed X-> count_reps(quotient_edges X)(nodup eqV(map(quotient X)vs))+rL X=length base_components.",
    "admitted": "Admitted",
    "ids": []
@@ -372,7 +309,7 @@
    "kind": "Definition",
    "name": "coarser",
    "section": "Finite",
-   "line": 75,
+   "line": 77,
    "statement": "Definition coarser X Y:=forall u v,quotient X u=quotient X v->quotient Y u=quotient Y v.",
    "admitted": null,
    "ids": []
@@ -381,7 +318,7 @@
    "kind": "Definition",
    "name": "equal_factor",
    "section": "Finite",
-   "line": 76,
+   "line": 78,
    "statement": "Definition equal_factor X Y:=coarser X Y /\\ coarser Y X.",
    "admitted": null,
    "ids": []
@@ -390,7 +327,7 @@
    "kind": "Definition",
    "name": "disjoint",
    "section": "Finite",
-   "line": 77,
+   "line": 79,
    "statement": "Definition disjoint M0:=forall p q,In p M0->In q M0->p<>q-> forall v,(v=fst(pair p)\\/v=snd(pair p))->v<>fst(pair q) /\\ v<>snd(pair q).",
    "admitted": null,
    "ids": []
@@ -399,7 +336,7 @@
    "kind": "Lemma",
    "name": "disjoint_rank",
    "section": "Finite",
-   "line": 79,
+   "line": 81,
    "statement": "Lemma disjoint_rank (finite:FiniteStructure) X:allowed X->disjoint M->rH X=length X.",
    "admitted": "Admitted",
    "ids": []
@@ -408,7 +345,7 @@
    "kind": "Lemma",
    "name": "comp_idempotent",
    "section": "Finite",
-   "line": 85,
+   "line": 87,
    "statement": "Lemma comp_idempotent (v:V):comp(comp v)=comp v.",
    "admitted": "Admitted",
    "ids": []
@@ -417,7 +354,7 @@
    "kind": "Definition",
    "name": "ComponentCarrier",
    "section": "Finite",
-   "line": 88,
+   "line": 90,
    "statement": "Definition ComponentCarrier := {v:V | comp v=v}.",
    "admitted": null,
    "ids": []
@@ -426,7 +363,7 @@
    "kind": "Definition",
    "name": "component_map",
    "section": "Finite",
-   "line": 89,
+   "line": 91,
    "statement": "Definition component_map (v:V):ComponentCarrier := exist _ (comp v) (comp_idempotent v).",
    "admitted": null,
    "ids": []
@@ -435,7 +372,7 @@
    "kind": "Definition",
    "name": "component_repr",
    "section": "Finite",
-   "line": 91,
+   "line": 93,
    "statement": "Definition component_repr (c:ComponentCarrier):V := proj1_sig c.",
    "admitted": null,
    "ids": []
@@ -444,7 +381,7 @@
    "kind": "Lemma",
    "name": "component_section",
    "section": "Finite",
-   "line": 92,
+   "line": 94,
    "statement": "Lemma component_section (c:ComponentCarrier): component_map(component_repr c)=c.",
    "admitted": "Admitted",
    "ids": []
@@ -453,7 +390,7 @@
    "kind": "Definition",
    "name": "component_dec",
    "section": "Finite",
-   "line": 96,
+   "line": 98,
    "statement": "Definition component_dec : forall x y:ComponentCarrier,{x=y}+{x<>y}.",
    "admitted": "Admitted",
    "ids": []
@@ -462,7 +399,7 @@
    "kind": "Definition",
    "name": "component_enum",
    "section": "Finite",
-   "line": 98,
+   "line": 100,
    "statement": "Definition component_enum := nodup component_dec (map component_map vs).",
    "admitted": null,
    "ids": []
@@ -471,7 +408,7 @@
    "kind": "Lemma",
    "name": "component_enum_nd",
    "section": "Finite",
-   "line": 99,
+   "line": 101,
    "statement": "Lemma component_enum_nd : NoDup component_enum.",
    "admitted": "Admitted",
    "ids": []
@@ -480,7 +417,7 @@
    "kind": "Lemma",
    "name": "component_enum_cover",
    "section": "Finite",
-   "line": 101,
+   "line": 103,
    "statement": "Lemma component_enum_cover : forall c:ComponentCarrier,In c component_enum.",
    "admitted": "Admitted",
    "ids": []
@@ -489,7 +426,7 @@
    "kind": "Lemma",
    "name": "component_enum_image",
    "section": "Finite",
-   "line": 103,
+   "line": 105,
    "statement": "Lemma component_enum_image : length component_enum=length base_components.",
    "admitted": "Admitted",
    "ids": []
@@ -498,7 +435,7 @@
    "kind": "Definition",
    "name": "component_ends",
    "section": "Finite",
-   "line": 107,
+   "line": 109,
    "statement": "Definition component_ends (p:P):ComponentCarrier*ComponentCarrier := (component_map(fst(pair p)),component_map(snd(pair p))).",
    "admitted": null,
    "ids": []
@@ -507,8 +444,8 @@
    "kind": "Definition",
    "name": "actual_component_rank",
    "section": "Finite",
-   "line": 109,
-   "statement": "Definition actual_component_rank (X:list P):nat := @GR.rank ComponentCarrier P component_dec component_enum component_enum_nd component_enum_cover component_ends X.",
+   "line": 111,
+   "statement": "Definition actual_component_rank (X:list P):nat := @GR.rank ComponentCarrier P component_dec component_enum component_enum_cover component_ends X.",
    "admitted": null,
    "ids": []
   },
@@ -516,8 +453,8 @@
    "kind": "Definition",
    "name": "actual_component_forest",
    "section": "Finite",
-   "line": 112,
-   "statement": "Definition actual_component_forest (X:list P):Prop := @GR.forest ComponentCarrier P component_dec component_enum component_enum_nd component_enum_cover component_ends X.",
+   "line": 114,
+   "statement": "Definition actual_component_forest (X:list P):Prop := @GR.forest ComponentCarrier P component_dec component_enum component_enum_cover component_ends X.",
    "admitted": null,
    "ids": []
   },
@@ -525,7 +462,7 @@
    "kind": "Lemma",
    "name": "component_path_exact",
    "section": "Finite",
-   "line": 115,
+   "line": 117,
    "statement": "Lemma component_path_exact (X:list P)(c d:ComponentCarrier): @GR.conn ComponentCarrier P component_ends X c d <-> connected (comp_pairs X) (component_repr c) (component_repr d).",
    "admitted": "Admitted",
    "ids": []
@@ -534,7 +471,7 @@
    "kind": "Theorem",
    "name": "T33_component_rank_bridge",
    "section": "Finite",
-   "line": 122,
+   "line": 124,
    "statement": "Theorem T33_component_rank_bridge (X:list P): actual_component_rank X=rL X.",
    "admitted": "Admitted",
    "ids": [
@@ -545,7 +482,7 @@
    "kind": "Theorem",
    "name": "T32_component_forest_bridge",
    "section": "Finite",
-   "line": 128,
+   "line": 130,
    "statement": "Theorem T32_component_forest_bridge (X:list P):allowed X-> (actual_component_forest X<->rL X=length X).",
    "admitted": "Admitted",
    "ids": [
@@ -556,7 +493,7 @@
    "kind": "Definition",
    "name": "same_image",
    "section": "Finite",
-   "line": 137,
+   "line": 138,
    "statement": "Definition same_image X v w a z t:= ((exists y,step v a z y /\\ quotient X y=t)<-> (exists y,step w a z y /\\ quotient X y=t)).",
    "admitted": null,
    "ids": []
@@ -565,7 +502,7 @@
    "kind": "Definition",
    "name": "stable",
    "section": "Finite",
-   "line": 140,
+   "line": 141,
    "statement": "Definition stable X:=forall v w,quotient X v=quotient X w-> meta v=meta w /\\ (forall a,enabled v a<->enabled w a) /\\ forall a z t,same_image X v w a z t.",
    "admitted": null,
    "ids": []
@@ -574,7 +511,7 @@
    "kind": "Definition",
    "name": "saturated",
    "section": "Finite",
-   "line": 143,
+   "line": 144,
    "statement": "Definition saturated X:=forall xs ys,map(quotient X)xs=map(quotient X)ys-> (Rel xs<->Rel ys).",
    "admitted": null,
    "ids": []
@@ -583,7 +520,7 @@
    "kind": "Record",
    "name": "LocalStructure",
    "section": "Finite",
-   "line": 147,
+   "line": 146,
    "statement": "Record LocalStructure : Prop := { ls_finite:FiniteStructure; ls_nondead:forall v a,enabled v a->exists z w,step v a z w; ls_stable:forall p,In p M->stable[p]; ls_saturated:forall p,In p M->saturated[p] }. Lemma saturation_generated (profile:LocalStructure) X:allowed X->saturated X.",
    "admitted": "Admitted",
    "ids": []
@@ -592,7 +529,7 @@
    "kind": "Lemma",
    "name": "stability_generated",
    "section": "Finite",
-   "line": 155,
+   "line": 154,
    "statement": "Lemma stability_generated (profile:LocalStructure) X:allowed X->stable X.",
    "admitted": "Admitted",
    "ids": []
@@ -601,7 +538,7 @@
    "kind": "Definition",
    "name": "coeff",
    "section": "Finite",
-   "line": 161,
+   "line": 160,
    "statement": "Definition coeff:=E->F K.",
    "admitted": null,
    "ids": []
@@ -610,7 +547,7 @@
    "kind": "Definition",
    "name": "total",
    "section": "Finite",
-   "line": 162,
+   "line": 161,
    "statement": "Definition total (L:list E)(c:coeff):=fold_right(fun e s=>fadd K(c e)s)(f0 K)L.",
    "admitted": null,
    "ids": []
@@ -619,7 +556,7 @@
    "kind": "Definition",
    "name": "boundary",
    "section": "Finite",
-   "line": 163,
+   "line": 162,
    "statement": "Definition boundary (f:V->V)(c:coeff)(v:V):= fadd K(total(filter(fun e=>if eqV(f(snd(ends e)))v then true else false)es)c) (fneg K(total(filter(fun e=>if eqV(f(fst(ends e)))v then true else false)es)c)).",
    "admitted": null,
    "ids": []
@@ -628,7 +565,7 @@
    "kind": "Definition",
    "name": "cycles",
    "section": "Finite",
-   "line": 166,
+   "line": 165,
    "statement": "Definition cycles f c:=forall v,boundary f c v=f0 K.",
    "admitted": null,
    "ids": []
@@ -637,7 +574,7 @@
    "kind": "Definition",
    "name": "cycles_exact",
    "section": "Finite",
-   "line": 167,
+   "line": 166,
    "statement": "Definition cycles_exact X:=forall c,cycles(fun x=>x)c<->cycles(quotient X)c.",
    "admitted": null,
    "ids": []
@@ -646,7 +583,7 @@
    "kind": "Definition",
    "name": "full_factor",
    "section": "Finite",
-   "line": 170,
+   "line": 169,
    "statement": "Definition full_factor X:=saturated X /\\ stable X /\\ cycles_exact X.",
    "admitted": null,
    "ids": []
@@ -655,7 +592,7 @@
    "kind": "Lemma",
    "name": "incidence_rank_field",
    "section": "Finite",
-   "line": 171,
+   "line": 170,
    "statement": "Lemma incidence_rank_field:  forall (finite:FiniteStructure) X,allowed X-> rL X<=rH X.",
    "admitted": "Admitted",
    "ids": []
@@ -664,7 +601,7 @@
    "kind": "Lemma",
    "name": "cycle_rank_criterion",
    "section": "Finite",
-   "line": 176,
+   "line": 175,
    "statement": "Lemma cycle_rank_criterion (finite:FiniteStructure) X:allowed X-> (cycles_exact X<->rH X=rL X).",
    "admitted": "Admitted",
    "ids": []
@@ -673,7 +610,7 @@
    "kind": "Theorem",
    "name": "T32",
    "section": "Finite",
-   "line": 182,
+   "line": 181,
    "statement": "Theorem T32 (profile:LocalStructure) X:allowed X->disjoint M-> (full_factor X<->rL X=length X).",
    "admitted": "Admitted",
    "ids": [
@@ -684,7 +621,7 @@
    "kind": "Theorem",
    "name": "T35",
    "section": "Finite",
-   "line": 185,
+   "line": 184,
    "statement": "Theorem T35 (profile:LocalStructure) X:allowed X->(full_factor X<->rH X=rL X).",
    "admitted": "Admitted",
    "ids": [
@@ -695,7 +632,7 @@
    "kind": "Theorem",
    "name": "T35_prefix",
    "section": "Finite",
-   "line": 187,
+   "line": 186,
    "statement": "Theorem T35_prefix (profile:LocalStructure) X:allowed X->full_factor X-> exists Y,NoDup Y /\\ subset Y X /\\ equal_factor X Y /\\ length Y=rH X /\\ forall i,i<=length Y->full_factor(firstn i Y).",
    "admitted": "Admitted",
    "ids": [
@@ -706,7 +643,7 @@
    "kind": "Definition",
    "name": "maximal_factor",
    "section": "Finite",
-   "line": 191,
+   "line": 190,
    "statement": "Definition maximal_factor X:=allowed X /\\ full_factor X /\\ forall Y,allowed Y->full_factor Y->coarser X Y->coarser Y X.",
    "admitted": null,
    "ids": []
@@ -715,7 +652,7 @@
    "kind": "Theorem",
    "name": "T35_maximal",
    "section": "Finite",
-   "line": 193,
+   "line": 192,
    "statement": "Theorem T35_maximal (profile:LocalStructure) X:maximal_factor X->rH X=rL M.",
    "admitted": "Admitted",
    "ids": [
@@ -726,7 +663,7 @@
    "kind": "Definition",
    "name": "M0",
    "section": "Finite",
-   "line": 195,
+   "line": 194,
    "statement": "Definition M0:=filter(fun p=>if eqV(comp(fst(pair p)))(comp(snd(pair p)))then false else true)M.",
    "admitted": null,
    "ids": []
@@ -735,7 +672,7 @@
    "kind": "Theorem",
    "name": "T35_greatest",
    "section": "Finite",
-   "line": 196,
+   "line": 195,
    "statement": "Theorem T35_greatest (profile:LocalStructure): (exists X,allowed X /\\ full_factor X /\\ forall Y,allowed Y->full_factor Y->coarser Y X)<->rH M0=rL M0.",
    "admitted": "Admitted",
    "ids": [
@@ -746,7 +683,7 @@
    "kind": "Theorem",
    "name": "T35_greatest_is_M0",
    "section": "Finite",
-   "line": 200,
+   "line": 199,
    "statement": "Theorem T35_greatest_is_M0 (profile:LocalStructure) X:allowed X->full_factor X-> (forall Y,allowed Y->full_factor Y->coarser Y X)->equal_factor X M0.",
    "admitted": "Admitted",
    "ids": [
@@ -757,7 +694,7 @@
    "kind": "Theorem",
    "name": "T35_perspective",
    "section": "Finite",
-   "line": 203,
+   "line": 202,
    "statement": "Theorem T35_perspective (finite:FiniteStructure) X Y:allowed X->allowed Y->subset X Y-> rH X+rL Y<=rH Y+rL X.",
    "admitted": "Admitted",
    "ids": [
@@ -768,7 +705,7 @@
    "kind": "Theorem",
    "name": "T35_independent",
    "section": "Finite",
-   "line": 206,
+   "line": 205,
    "statement": "Theorem T35_independent (profile:LocalStructure) X:allowed X-> (rL X=length X<->rH X=length X /\\ full_factor X).",
    "admitted": "Admitted",
    "ids": [
@@ -779,7 +716,7 @@
    "kind": "Definition",
    "name": "pairing",
    "section": "Finite",
-   "line": 212,
+   "line": 211,
    "statement": "Definition pairing (w c:coeff):F K := fold_right(fun e s=>fadd K(fmul K(w e)(c e))s)(f0 K)es.",
    "admitted": null,
    "ids": []
@@ -788,7 +725,7 @@
    "kind": "Definition",
    "name": "gradient",
    "section": "Finite",
-   "line": 214,
+   "line": 213,
    "statement": "Definition gradient (f:V->V)(p:V->F K)(e:E):F K := fadd K(p(f(snd(ends e))))(fneg K(p(f(fst(ends e))))).",
    "admitted": null,
    "ids": []
@@ -797,7 +734,7 @@
    "kind": "Definition",
    "name": "weight_eq",
    "section": "Finite",
-   "line": 216,
+   "line": 215,
    "statement": "Definition weight_eq (f:V->V)(w u:coeff):Prop := exists p:V->F K,forall e, fadd K(w e)(fneg K(u e))=gradient f p e.",
    "admitted": null,
    "ids": []
@@ -806,7 +743,7 @@
    "kind": "Lemma",
    "name": "pairing_gradient_zero",
    "section": "Finite",
-   "line": 219,
+   "line": 218,
    "statement": "Lemma pairing_gradient_zero (finite:FiniteStructure) f p c: cycles f c->pairing(gradient f p)c=f0 K.",
    "admitted": "Admitted",
    "ids": []
@@ -815,7 +752,7 @@
    "kind": "Lemma",
    "name": "weight_eq_iff_pairing",
    "section": "Finite",
-   "line": 223,
+   "line": 222,
    "statement": "Lemma weight_eq_iff_pairing (finite:FiniteStructure) f w u: weight_eq f w u<->forall c,cycles f c->pairing w c=pairing u c.",
    "admitted": "Admitted",
    "ids": []
@@ -824,7 +761,7 @@
    "kind": "Lemma",
    "name": "weight_pull_well_defined",
    "section": "Finite",
-   "line": 230,
+   "line": 229,
    "statement": "Lemma weight_pull_well_defined X w u: weight_eq(quotient X)w u->weight_eq(fun x=>x)w u.",
    "admitted": "Admitted",
    "ids": []
@@ -833,7 +770,7 @@
    "kind": "Definition",
    "name": "weight_pull_injective",
    "section": "Finite",
-   "line": 234,
+   "line": 233,
    "statement": "Definition weight_pull_injective X:Prop := forall w u,weight_eq(fun x=>x)w u->weight_eq(quotient X)w u.",
    "admitted": null,
    "ids": []
@@ -842,7 +779,7 @@
    "kind": "Definition",
    "name": "weight_pull",
    "section": "Finite",
-   "line": 236,
+   "line": 235,
    "statement": "Definition weight_pull (X:list P)(u:coeff):coeff := u.",
    "admitted": null,
    "ids": []
@@ -851,7 +788,7 @@
    "kind": "Lemma",
    "name": "weight_pull_surjective",
    "section": "Finite",
-   "line": 237,
+   "line": 236,
    "statement": "Lemma weight_pull_surjective (X:list P):forall w:coeff,exists u:coeff, weight_eq(fun x=>x)w(weight_pull X u).",
    "admitted": "Admitted",
    "ids": []
@@ -860,7 +797,7 @@
    "kind": "Theorem",
    "name": "retained_weight_iso",
    "section": "Finite",
-   "line": 242,
+   "line": 241,
    "statement": "Theorem retained_weight_iso (finite:FiniteStructure) X:allowed X-> (weight_pull_injective X<->cycles_exact X).",
    "admitted": "Admitted",
    "ids": []
@@ -869,7 +806,7 @@
    "kind": "Lemma",
    "name": "quotient_idempotent",
    "section": "Finite",
-   "line": 255,
+   "line": 254,
    "statement": "Lemma quotient_idempotent (X:list P) (v:V): quotient X (quotient X v)=quotient X v.",
    "admitted": "Admitted",
    "ids": []
@@ -878,7 +815,7 @@
    "kind": "Definition",
    "name": "QCarrier",
    "section": "Finite",
-   "line": 258,
+   "line": 257,
    "statement": "Definition QCarrier (X:list P) := {v:V | quotient X v=v}.",
    "admitted": null,
    "ids": []
@@ -887,7 +824,7 @@
    "kind": "Definition",
    "name": "qmap",
    "section": "Finite",
-   "line": 259,
+   "line": 258,
    "statement": "Definition qmap (X:list P)(v:V):QCarrier X := exist _ (quotient X v) (quotient_idempotent X v).",
    "admitted": null,
    "ids": []
@@ -896,7 +833,7 @@
    "kind": "Definition",
    "name": "qrepr",
    "section": "Finite",
-   "line": 261,
+   "line": 260,
    "statement": "Definition qrepr (X:list P)(t:QCarrier X):V := proj1_sig t.",
    "admitted": null,
    "ids": []
@@ -905,7 +842,7 @@
    "kind": "Lemma",
    "name": "qmap_fiber",
    "section": "Finite",
-   "line": 262,
+   "line": 261,
    "statement": "Lemma qmap_fiber (X:list P) (u v:V): qmap X u=qmap X v <-> quotient X u=quotient X v.",
    "admitted": "Admitted",
    "ids": []
@@ -914,7 +851,7 @@
    "kind": "Lemma",
    "name": "qmap_section",
    "section": "Finite",
-   "line": 266,
+   "line": 265,
    "statement": "Lemma qmap_section (X:list P)(t:QCarrier X):qmap X(qrepr X t)=t.",
    "admitted": "Admitted",
    "ids": []
@@ -923,7 +860,7 @@
    "kind": "Definition",
    "name": "qdec",
    "section": "Finite",
-   "line": 268,
+   "line": 267,
    "statement": "Definition qdec (X:list P):forall u v:QCarrier X,{u=v}+{u<>v}.",
    "admitted": "Admitted",
    "ids": []
@@ -932,7 +869,7 @@
    "kind": "Definition",
    "name": "qenum",
    "section": "Finite",
-   "line": 271,
+   "line": 270,
    "statement": "Definition qenum X := nodup(qdec X)(map(qmap X)vs).",
    "admitted": null,
    "ids": []
@@ -941,7 +878,7 @@
    "kind": "Lemma",
    "name": "qenum_cover",
    "section": "Finite",
-   "line": 272,
+   "line": 271,
    "statement": "Lemma qenum_cover (X:list P):forall t:QCarrier X,In t(qenum X).",
    "admitted": "Admitted",
    "ids": []
@@ -950,7 +887,7 @@
    "kind": "Lemma",
    "name": "qenum_nodup",
    "section": "Finite",
-   "line": 274,
+   "line": 273,
    "statement": "Lemma qenum_nodup (X:list P):NoDup(qenum X).",
    "admitted": "Admitted",
    "ids": []
@@ -959,7 +896,7 @@
    "kind": "Lemma",
    "name": "qenum_count",
    "section": "Finite",
-   "line": 276,
+   "line": 275,
    "statement": "Lemma qenum_count (X:list P):length(qenum X)=length(nodup eqV(map(quotient X)vs)).",
    "admitted": "Admitted",
    "ids": []
@@ -968,7 +905,7 @@
    "kind": "Definition",
    "name": "qrel",
    "section": "Finite",
-   "line": 278,
+   "line": 277,
    "statement": "Definition qrel (X:list P)(ys:list(QCarrier X)):Prop := exists xs,Rel xs /\\ map(qmap X)xs=ys.",
    "admitted": null,
    "ids": []
@@ -977,7 +914,7 @@
    "kind": "Definition",
    "name": "qmeta",
    "section": "Finite",
-   "line": 280,
+   "line": 279,
    "statement": "Definition qmeta (X:list P)(t:QCarrier X):Meta := meta(qrepr X t).",
    "admitted": null,
    "ids": []
@@ -986,7 +923,7 @@
    "kind": "Definition",
    "name": "qenabled",
    "section": "Finite",
-   "line": 281,
+   "line": 280,
    "statement": "Definition qenabled (X:list P)(t:QCarrier X)(a:Act):Prop := exists v,qmap X v=t /\\ enabled v a.",
    "admitted": null,
    "ids": []
@@ -995,7 +932,7 @@
    "kind": "Definition",
    "name": "qstep",
    "section": "Finite",
-   "line": 283,
+   "line": 282,
    "statement": "Definition qstep (X:list P)(t:QCarrier X)(a:Act)(z:Obs)(u:QCarrier X):Prop := exists v w,qmap X v=t /\\ step v a z w /\\ qmap X w=u.",
    "admitted": null,
    "ids": []
@@ -1004,7 +941,7 @@
    "kind": "Lemma",
    "name": "quotient_local_semantics",
    "section": "Finite",
-   "line": 285,
+   "line": 284,
    "statement": "Lemma quotient_local_semantics (profile:LocalStructure) (X:list P):allowed X-> (forall xs,Rel xs<->qrel X(map(qmap X)xs)) /\\ (forall v,qmeta X(qmap X v)=meta v) /\\ (forall v a,enabled v a<->qenabled X(qmap X v)a) /\\ (forall v a z t,qstep X(qmap X v)a z t<-> exists w,step v a z w /\\ qmap X w=t).",
    "admitted": "Admitted",
    "ids": []
@@ -1013,7 +950,7 @@
    "kind": "Definition",
    "name": "partition_vertices",
    "section": "Finite",
-   "line": 300,
+   "line": 299,
    "statement": "Definition partition_vertices := (V+V)%type.",
    "admitted": null,
    "ids": []
@@ -1022,7 +959,7 @@
    "kind": "Definition",
    "name": "partition_src",
    "section": "Finite",
-   "line": 301,
+   "line": 300,
    "statement": "Definition partition_src (v:V):partition_vertices := inl(comp v).",
    "admitted": null,
    "ids": []
@@ -1031,7 +968,7 @@
    "kind": "Definition",
    "name": "partition_dst",
    "section": "Finite",
-   "line": 302,
+   "line": 301,
    "statement": "Definition partition_dst (X:list P)(v:V):partition_vertices := inr(quotient X v).",
    "admitted": null,
    "ids": []
@@ -1040,7 +977,7 @@
    "kind": "Definition",
    "name": "partition_enum",
    "section": "Finite",
-   "line": 303,
+   "line": 302,
    "statement": "Definition partition_enum X : list partition_vertices := map (@inl V V) base_components ++ map (@inr V V)(nodup eqV(map(quotient X)vs)).",
    "admitted": null,
    "ids": []
@@ -1049,7 +986,7 @@
    "kind": "Definition",
    "name": "partition_eqdec",
    "section": "Finite",
-   "line": 305,
+   "line": 304,
    "statement": "Definition partition_eqdec (dec:forall x y:V,{x=y}+{x<>y}) : forall a b:partition_vertices,{a=b}+{a<>b}.",
    "admitted": "Admitted",
    "ids": []
@@ -1058,7 +995,7 @@
    "kind": "Definition",
    "name": "partition_beta",
    "section": "Finite",
-   "line": 308,
+   "line": 307,
    "statement": "Definition partition_beta X := @SURKVI.Forest.beta V partition_vertices (partition_eqdec eqV) partition_src (partition_dst X)(partition_enum X)vs.",
    "admitted": null,
    "ids": []
@@ -1067,7 +1004,7 @@
    "kind": "Lemma",
    "name": "partition_beta_defect",
    "section": "Finite",
-   "line": 311,
+   "line": 310,
    "statement": "Lemma partition_beta_defect (finite:FiniteStructure) X:allowed X-> partition_beta X+rL X=rH X.",
    "admitted": "Admitted",
    "ids": []
@@ -1076,7 +1013,7 @@
    "kind": "Lemma",
    "name": "partition_boundary_balance",
    "section": "Finite",
-   "line": 317,
+   "line": 316,
    "statement": "Lemma partition_boundary_balance (finite:FiniteStructure) X (c:coeff):allowed X-> cycles(quotient X)c -> (forall b,In b base_components -> fold_right(fun v s=>fadd K(boundary(fun x=>x)c v)s)(f0 K) (filter(fun v=>if eqV(comp v)b then true else false)vs)=f0 K) /\\ (forall b,In b(nodup eqV(map(quotient X)vs))-> fold_right(fun v s=>fadd K(boundary(fun x=>x)c v)s)(f0 K) (filter(fun v=>if eqV(quotient X v)b then true else false)vs)=f0 K).",
    "admitted": "Admitted",
    "ids": []
@@ -1085,7 +1022,7 @@
    "kind": "Lemma",
    "name": "cycle_exact_of_zero_partition",
    "section": "Finite",
-   "line": 328,
+   "line": 327,
    "statement": "Lemma cycle_exact_of_zero_partition (finite:FiniteStructure) X:allowed X-> partition_beta X=0 -> cycles_exact X.",
    "admitted": "Admitted",
    "ids": []
@@ -1094,7 +1031,7 @@
    "kind": "Lemma",
    "name": "partition_cycle_obstruction",
    "section": "Finite",
-   "line": 334,
+   "line": 333,
    "statement": "Lemma partition_cycle_obstruction (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X->0<partition_beta X-> exists c:coeff,cycles(quotient X)c /\\ exists v,boundary(fun x=>x)c v<>f0 K.",
    "admitted": "Admitted",
    "ids": []
@@ -1103,7 +1040,7 @@
    "kind": "Theorem",
    "name": "cycle_rank_indexed",
    "section": "Finite",
-   "line": 347,
+   "line": 346,
    "statement": "Theorem cycle_rank_indexed (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X-> (cycles_exact X<->rH X=rL X).",
    "admitted": "Admitted",
    "ids": []
@@ -1112,7 +1049,7 @@
    "kind": "Definition",
    "name": "vi_minus",
    "section": "Finite",
-   "line": 356,
+   "line": 355,
    "statement": "Definition vi_minus (a b:F K):F K := fadd K a(fneg K b).",
    "admitted": null,
    "ids": []
@@ -1121,7 +1058,7 @@
    "kind": "Lemma",
    "name": "vi_ring",
    "section": "Finite",
-   "line": 357,
+   "line": 356,
    "statement": "Lemma vi_ring : ring_theory (f0 K)(f1 K)(fadd K)(fmul K) vi_minus (fneg K) (@eq (F K)).",
    "admitted": "Admitted",
    "ids": []
@@ -1130,7 +1067,7 @@
    "kind": "Definition",
    "name": "vi_src",
    "section": "Finite",
-   "line": 362,
+   "line": 361,
    "statement": "Definition vi_src (f:V->V)(e:E):V := f(fst(ends e)).",
    "admitted": null,
    "ids": []
@@ -1139,7 +1076,7 @@
    "kind": "Definition",
    "name": "vi_dst",
    "section": "Finite",
-   "line": 363,
+   "line": 362,
    "statement": "Definition vi_dst (f:V->V)(e:E):V := f(snd(ends e)).",
    "admitted": null,
    "ids": []
@@ -1148,7 +1085,7 @@
    "kind": "Definition",
    "name": "vi_congruent",
    "section": "Finite",
-   "line": 364,
+   "line": 363,
    "statement": "Definition vi_congruent (f:V->V)(w u:coeff):Prop := @SURKVI.Coordinates.congruent E V (F K) (vi_src f)(vi_dst f) vi_minus es w u.",
    "admitted": null,
    "ids": []
@@ -1157,7 +1094,7 @@
    "kind": "Lemma",
    "name": "vi_weight_class_exact",
    "section": "Finite",
-   "line": 366,
+   "line": 365,
    "statement": "Lemma vi_weight_class_exact (finite:FiniteStructure) f w u: weight_eq f w u<->vi_congruent f w u.",
    "admitted": "Admitted",
    "ids": []
@@ -1166,7 +1103,7 @@
    "kind": "Definition",
    "name": "vi_scan",
    "section": "Finite",
-   "line": 371,
+   "line": 370,
    "statement": "Definition vi_scan (f:V->V)(vertices:list V) := @SURKVI.Forest.scan E V eqV (vi_src f)(vi_dst f) vertices es.",
    "admitted": null,
    "ids": []
@@ -1175,7 +1112,7 @@
    "kind": "Definition",
    "name": "vi_beta",
    "section": "Finite",
-   "line": 373,
+   "line": 372,
    "statement": "Definition vi_beta (f:V->V)(vertices:list V):nat := @SURKVI.Forest.beta E V eqV (vi_src f)(vi_dst f) vertices es.",
    "admitted": null,
    "ids": []
@@ -1184,7 +1121,7 @@
    "kind": "Lemma",
    "name": "vi_beta_change",
    "section": "Finite",
-   "line": 375,
+   "line": 374,
    "statement": "Lemma vi_beta_change (finite:FiniteStructure) X:allowed X-> vi_beta(quotient X)(nodup eqV(map(quotient X)vs))+rL X= vi_beta(fun x=>x)vs+rH X.",
    "admitted": "Admitted",
    "ids": []
@@ -1193,7 +1130,7 @@
    "kind": "Definition",
    "name": "EdgeIndex",
    "section": "Finite",
-   "line": 381,
+   "line": 380,
    "statement": "Definition EdgeIndex := Fin.t(length es).",
    "admitted": null,
    "ids": []
@@ -1202,7 +1139,7 @@
    "kind": "Definition",
    "name": "edge_at",
    "section": "Finite",
-   "line": 382,
+   "line": 381,
    "statement": "Definition edge_at (i:EdgeIndex):E.",
    "admitted": "Admitted",
    "ids": []
@@ -1211,7 +1148,7 @@
    "kind": "Definition",
    "name": "edge_index",
    "section": "Finite",
-   "line": 385,
+   "line": 384,
    "statement": "Definition edge_index (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d})(e:E):EdgeIndex.",
    "admitted": "Admitted",
    "ids": []
@@ -1220,7 +1157,7 @@
    "kind": "Lemma",
    "name": "edge_index_section",
    "section": "Finite",
-   "line": 389,
+   "line": 388,
    "statement": "Lemma edge_index_section (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) e: edge_at(edge_index finite eqE e)=e.",
    "admitted": "Admitted",
    "ids": []
@@ -1229,7 +1166,7 @@
    "kind": "Lemma",
    "name": "edge_index_retraction",
    "section": "Finite",
-   "line": 393,
+   "line": 392,
    "statement": "Lemma edge_index_retraction (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) i: edge_index finite eqE(edge_at i)=i.",
    "admitted": "Admitted",
    "ids": []
@@ -1238,7 +1175,7 @@
    "kind": "Definition",
    "name": "coeff_index",
    "section": "Finite",
-   "line": 398,
+   "line": 397,
    "statement": "Definition coeff_index (c:coeff)(i:EdgeIndex):F K := c(edge_at i).",
    "admitted": null,
    "ids": []
@@ -1247,7 +1184,7 @@
    "kind": "Definition",
    "name": "coeff_unindex",
    "section": "Finite",
-   "line": 399,
+   "line": 398,
    "statement": "Definition coeff_unindex (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d})(c:EdgeIndex->F K):coeff := fun e=>c(edge_index finite eqE e).",
    "admitted": null,
    "ids": []
@@ -1256,7 +1193,7 @@
    "kind": "Lemma",
    "name": "coeff_index_inverse",
    "section": "Finite",
-   "line": 402,
+   "line": 401,
    "statement": "Lemma coeff_index_inverse (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}): (forall c e,coeff_unindex finite eqE(coeff_index c)e=c e) /\\ (forall c i,coeff_index(coeff_unindex finite eqE c)i=c i).",
    "admitted": "Admitted",
    "ids": []
@@ -1265,7 +1202,7 @@
    "kind": "Fixpoint",
    "name": "route_chain",
    "section": "Finite",
-   "line": 407,
+   "line": 406,
    "statement": "Fixpoint route_chain (eqE:forall e d:E,{e=d}+{e<>d}) (w:list(E*bool))(e:E):F K := match w with | []=>f0 K | (d,b)::tail=>fadd K (if eqE d e then if b then f1 K else fneg K(f1 K) else f0 K) (route_chain eqE tail e) end. Lemma route_boundary (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) f x w y: @SURKVI.Walks.route E V (vi_src f)(vi_dst f)es x w y-> forall v,boundary f(route_chain eqE w)v= fadd K (if eqV y v then f1 K else f0 K) (fneg K(if eqV x v then f1 K else f0 K)).   Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -1274,7 +1211,7 @@
    "kind": "Lemma",
    "name": "route_pairing",
    "section": "Finite",
-   "line": 424,
+   "line": 423,
    "statement": "Lemma route_pairing (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) (w:list(E*bool))(u:coeff): (forall eb,In eb w->In(fst eb)es)-> pairing u(route_chain eqE w)= fold_right(fun (eb:E*bool) (s:F K)=>fadd K(if snd eb then u(fst eb) else fneg K(u(fst eb)))s)(f0 K)w.",
    "admitted": "Admitted",
    "ids": []
@@ -1283,7 +1220,7 @@
    "kind": "Definition",
    "name": "vi_chords",
    "section": "Finite",
-   "line": 430,
+   "line": 429,
    "statement": "Definition vi_chords (f:V->V)(vertices:list V):list E := SURKVI.Forest.chords(vi_scan f vertices).",
    "admitted": null,
    "ids": []
@@ -1292,7 +1229,7 @@
    "kind": "Definition",
    "name": "fundamental_chain_for",
    "section": "Finite",
-   "line": 432,
+   "line": 431,
    "statement": "Definition fundamental_chain_for (eqE:forall e d:E,{e=d}+{e<>d}) f vertices d (c:coeff):Prop := exists w:list(E*bool), @SURKVI.Walks.route E V (vi_src f)(vi_dst f) (SURKVI.Forest.trees(vi_scan f vertices))(vi_dst f d)w(vi_src f d) /\\ forall e,c e=route_chain eqE ((d,true)::w)e.",
    "admitted": null,
    "ids": []
@@ -1301,7 +1238,7 @@
    "kind": "Lemma",
    "name": "fundamental_chain_exists",
    "section": "Finite",
-   "line": 438,
+   "line": 437,
    "statement": "Lemma fundamental_chain_exists (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) f vertices d: In d(vi_chords f vertices)-> exists c:coeff,fundamental_chain_for eqE f vertices d c /\\ cycles f c /\\ forall e,In e(vi_chords f vertices)->c e=(if eqE d e then f1 K else f0 K).",
    "admitted": "Admitted",
    "ids": []
@@ -1310,7 +1247,7 @@
    "kind": "Theorem",
    "name": "cycle_chord_coordinates",
    "section": "Finite",
-   "line": 446,
+   "line": 445,
    "statement": "Theorem cycle_chord_coordinates (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) f vertices: exists basis:list(E*coeff), map fst basis=vi_chords f vertices /\\ (forall dc,In dc basis->fundamental_chain_for eqE f vertices(fst dc)(snd dc) /\\ cycles f(snd dc) /\\ forall e,In e(vi_chords f vertices)-> snd dc e=(if eqE(fst dc)e then f1 K else f0 K)) /\\ (forall c:coeff,cycles f c<-> forall e,c e=fold_right(fun (dc:E*coeff) (s:F K)=>fadd K(fmul K(c(fst dc))(snd dc e))s)(f0 K)basis).",
    "admitted": "Admitted",
    "ids": []
@@ -1319,7 +1256,7 @@
    "kind": "Definition",
    "name": "vi_chart",
    "section": "Finite",
-   "line": 462,
+   "line": 461,
    "statement": "Definition vi_chart (f:V->V)(vertices:list V)(w:coeff):coeff := SURKVI.Coordinates.chart eqV (vi_src f)(vi_dst f)(f0 K)(fadd K)vi_minus (SURKVI.Forest.trees(vi_scan f vertices))w.",
    "admitted": null,
    "ids": []
@@ -1328,7 +1265,7 @@
    "kind": "Lemma",
    "name": "vi_chart_pairing",
    "section": "Finite",
-   "line": 465,
+   "line": 464,
    "statement": "Lemma vi_chart_pairing (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) f vertices d w c: In d(vi_chords f vertices)->fundamental_chain_for eqE f vertices d c-> vi_chart f vertices w d=pairing w c.",
    "admitted": "Admitted",
    "ids": []
@@ -1337,7 +1274,7 @@
    "kind": "Theorem",
    "name": "vi_pairing_indexed",
    "section": "Finite",
-   "line": 472,
+   "line": 471,
    "statement": "Theorem vi_pairing_indexed (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) f w u: vi_congruent f w u<->forall c,cycles f c->pairing w c=pairing u c.",
    "admitted": "Admitted",
    "ids": []
@@ -1346,7 +1283,7 @@
    "kind": "Theorem",
    "name": "vi_weight_iso_indexed",
    "section": "Finite",
-   "line": 480,
+   "line": 479,
    "statement": "Theorem vi_weight_iso_indexed (finite:FiniteStructure) (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X-> (weight_pull_injective X<->cycles_exact X).",
    "admitted": "Admitted",
    "ids": []
@@ -1355,7 +1292,7 @@
    "kind": "Definition",
    "name": "PublicHist",
    "section": "Finite/GeneralContract",
-   "line": 496,
+   "line": 495,
    "statement": "Definition PublicHist := list(Act*Obs).",
    "admitted": null,
    "ids": []
@@ -1364,7 +1301,7 @@
    "kind": "Record",
    "name": "OperationalProfile",
    "section": "Finite/GeneralContract",
-   "line": 501,
+   "line": 500,
    "statement": "Record OperationalProfile : Prop := { op_act_cover:forall a,In a acts; op_label_cover:forall z,In z labels; op_enabled:forall v a,enabledb v a=true<->enabled v a; op_step:forall v a z w,stepb v a z w=true<->step v a z w; op_progress_safe:forall m a,pm m a=true->sm m a=true }. Definition B1 := FB.Mask(length vs). Definition B2 (X:list P) := FB.Mask(length(qenum X)). Definition pushB X := @FB.push V (QCarrier X) vs (qenum X)(qdec X)(qmap X). Definition postB1 := @FB.post V Act Obs vs enabledb stepb. Definition postB2 X := @FB.postq V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb. Definition nextB1 := @FB.next V Act Obs vs enabledb stepb. Definition nextB2 X := @FB.nextq V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb. Definition commonB1 := @FB.common V Act vs enabledb. Definition commonB2 X := @FB.commonq V (QCarrier X) Act vs (qenum X)(qdec X)(qmap X) enabledb. Definition traceB1 := @FT.trace1 V Act Obs vs enabledb stepb. Definition traceB2 X := @FT.trace2 V (QCarrier X) Act Obs vs (qenum X)(qdec X)(qmap X) enabledb stepb. Definition H1 (D:B1):Prop := FB.nonempty vs D /\\ forall v,In v(FB.members vs D)->hm(meta v)=true. Definition H2 X (D:B2 X):Prop := FB.nonempty(qenum X)D /\\ forall t,In t(FB.members(qenum X)D)->hm(qmeta X t)=true. Definition eligibility1 (p:Meta->Act->bool)(D:B1)(a:Act):Prop := commonB1 D a /\\ forall v,In v(FB.members vs D)->p(meta v)a=true. Definition eligibility2 X (p:Meta->Act->bool)(D:B2 X)(a:Act):Prop := commonB2 X D a /\\ forall t,In t(FB.members(qenum X)D)->p(qmeta X t)a=true. Definition good1 := eligibility1 gm. Definition good2 X := eligibility2 X gm. Definition safe1 := eligibility1 sm. Definition safe2 X := eligibility2 X sm. Definition progress1 := eligibility1 pm. Definition progress2 X := eligibility2 X pm. Definition accept1 (h:PublicHist)(D:B1)(a:Act)(c:Cert):Prop := FB.nonempty vs D /\\ forall v,In v(FB.members vs D)->acceptm(meta v)h a c. Definition accept2 X (h:PublicHist)(D:B2 X)(a:Act)(c:Cert):Prop := FB.nonempty(qenum X)D /\\ forall t,In t(FB.members(qenum X)D)->acceptm(qmeta X t)h a c. Lemma finite_local_bridge (local:LocalStructure)(op:OperationalProfile) X:allowed X-> @FB.range_exact V (QCarrier X) vs (qenum X)(qmap X) /\\ @FB.local_exact V (QCarrier X) Act Obs vs (qdec X)(qmap X) enabledb stepb.   Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -1373,7 +1310,7 @@
    "kind": "Lemma",
    "name": "finite_metadata_bridge",
    "section": "Finite/GeneralContract",
-   "line": 543,
+   "line": 542,
    "statement": "Lemma finite_metadata_bridge (local:LocalStructure)(op:OperationalProfile) X:allowed X-> (forall D,H1 D<->H2 X(pushB X D)) /\\ (forall p D a,eligibility1 p D a<->eligibility2 X p(pushB X D)a) /\\ (forall h D a c,accept1 h D a c<->accept2 X h(pushB X D)a c) /\\ (forall v,terminal(meta v)=terminal(qmeta X(qmap X v))).",
    "admitted": "Admitted",
    "ids": []
@@ -1382,7 +1319,7 @@
    "kind": "Definition",
    "name": "game_profile1",
    "section": "Finite/GeneralContract",
-   "line": 551,
+   "line": 550,
    "statement": "Definition game_profile1 (op:OperationalProfile) : @VIII_Games.FiniteGameProfile B1 Act (FB.masks(length vs)) acts H1 safe1 progress1 nextB1.",
    "admitted": "Admitted",
    "ids": []
@@ -1391,7 +1328,7 @@
    "kind": "Definition",
    "name": "game_profile2",
    "section": "Finite/GeneralContract",
-   "line": 556,
+   "line": 555,
    "statement": "Definition game_profile2 (op:OperationalProfile) X : @VIII_Games.FiniteGameProfile (B2 X) Act (FB.masks(length(qenum X))) acts (H2 X)(safe2 X)(progress2 X)(nextB2 X).",
    "admitted": "Admitted",
    "ids": []
@@ -1400,7 +1337,7 @@
    "kind": "Definition",
    "name": "horizon1",
    "section": "Finite/GeneralContract",
-   "line": 560,
+   "line": 559,
    "statement": "Definition horizon1 := @VIII_Games.R1 B1 Act H1 good1 nextB1.",
    "admitted": null,
    "ids": []
@@ -1409,7 +1346,7 @@
    "kind": "Definition",
    "name": "horizon2",
    "section": "Finite/GeneralContract",
-   "line": 561,
+   "line": 560,
    "statement": "Definition horizon2 X := @VIII_Games.R2 (B2 X) Act (H2 X)(good2 X)(nextB2 X).",
    "admitted": null,
    "ids": []
@@ -1418,7 +1355,7 @@
    "kind": "Definition",
    "name": "win1",
    "section": "Finite/GeneralContract",
-   "line": 562,
+   "line": 561,
    "statement": "Definition win1 := @VIII_Games.buchi_win B1 Act H1 safe1 progress1 nextB1.",
    "admitted": null,
    "ids": []
@@ -1427,7 +1364,7 @@
    "kind": "Definition",
    "name": "win2",
    "section": "Finite/GeneralContract",
-   "line": 563,
+   "line": 562,
    "statement": "Definition win2 X := @VIII_Games.buchi_win (B2 X) Act (H2 X)(safe2 X)(progress2 X)(nextB2 X).",
    "admitted": null,
    "ids": []
@@ -1436,7 +1373,7 @@
    "kind": "Fixpoint",
    "name": "protocol_run",
    "section": "Finite/GeneralContract",
-   "line": 566,
+   "line": 565,
    "statement": "Fixpoint protocol_run {B C:Type} (live:B->Prop)(eligible:B->Act->Prop) (accept:PublicHist->B->Act->C->Prop)(post:B->Act->Obs->B) (h:PublicHist)(D:B)(tr:list((Act*Obs)*C))(E:B):Prop := match tr with | []=>live D /\\ D=E | ((a,z),c)::tail=>live D /\\ eligible D a /\\ accept h D a c /\\ protocol_run live eligible accept post (h++[(a,z)]) (post D a z) tail E end. Definition cert_trace1 := @protocol_run B1 Cert (FB.nonempty vs) commonB1 accept1 postB1. Definition cert_trace2 X := @protocol_run (B2 X) Cert (FB.nonempty(qenum X)) (commonB2 X)(accept2 X)(postB2 X). Lemma local_cert_trace_generated (local:LocalStructure)(op:OperationalProfile) X: allowed X->forall h D tr E,cert_trace2 X h(pushB X D)tr E<-> exists D',cert_trace1 h D tr D' /\\ pushB X D'=E.   Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -1445,7 +1382,7 @@
    "kind": "Definition",
    "name": "semantic_factor",
    "section": "Finite/GeneralContract",
-   "line": 584,
+   "line": 583,
    "statement": "Definition semantic_factor X : Prop := (forall xs,Rel xs<->qrel X(map(qmap X)xs)) /\\ (forall v,qmeta X(qmap X v)=meta v) /\\ (forall v a,enabled v a<->qenabled X(qmap X v)a) /\\ (forall v a z t,qstep X(qmap X v)a z t<->exists w,step v a z w /\\ qmap X w=t) /\\ (forall E,exists D,pushB X D=E) /\\ (forall D a z,pushB X(postB1 D a z)=postB2 X(pushB X D)a z) /\\ (forall D a E,nextB2 X(pushB X D)a E<->exists D',nextB1 D a D' /\\ pushB X D'=E) /\\ (forall D h E,traceB2 X(pushB X D)h E<->exists D',traceB1 D h D' /\\ pushB X D'=E) /\\ (forall D,H1 D<->H2 X(pushB X D)) /\\ (forall D a,good1 D a<->good2 X(pushB X D)a) /\\ (forall D a,safe1 D a<->safe2 X(pushB X D)a) /\\ (forall D a,progress1 D a<->progress2 X(pushB X D)a) /\\ (forall v,terminal(meta v)=terminal(qmeta X(qmap X v))) /\\ (forall h D a c,accept1 h D a c<->accept2 X h(pushB X D)a c) /\\ (forall h D tr E,cert_trace2 X h(pushB X D)tr E<-> exists D',cert_trace1 h D tr D' /\\ pushB X D'=E) /\\ (forall k D,horizon1 k D<->horizon2 X k(pushB X D)) /\\ (forall D,win1 D<->win2 X(pushB X D)).",
    "admitted": null,
    "ids": []
@@ -1454,7 +1391,7 @@
    "kind": "Theorem",
    "name": "semantic_factor_generated",
    "section": "Finite/GeneralContract",
-   "line": 603,
+   "line": 602,
    "statement": "Theorem semantic_factor_generated (local:LocalStructure)(op:OperationalProfile) X: allowed X->semantic_factor X.",
    "admitted": "Admitted",
    "ids": []
@@ -1463,7 +1400,7 @@
    "kind": "Definition",
    "name": "full_contract",
    "section": "Finite/GeneralContract",
-   "line": 610,
+   "line": 609,
    "statement": "Definition full_contract X:Prop := semantic_factor X /\\ cycles_exact X /\\ weight_pull_injective X.",
    "admitted": null,
    "ids": []
@@ -1472,7 +1409,7 @@
    "kind": "Theorem",
    "name": "T35_full_local",
    "section": "Finite/GeneralContract",
-   "line": 612,
+   "line": 611,
    "statement": "Theorem T35_full_local (local:LocalStructure)(op:OperationalProfile) (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X-> (full_contract X<->rH X=rL X).",
    "admitted": "Admitted",
    "ids": [
@@ -1483,7 +1420,7 @@
    "kind": "Theorem",
    "name": "T32_full_local",
    "section": "Finite/GeneralContract",
-   "line": 619,
+   "line": 618,
    "statement": "Theorem T32_full_local (local:LocalStructure)(op:OperationalProfile) (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X->disjoint M-> (full_contract X<->rL X=length X).",
    "admitted": "Admitted",
    "ids": [
@@ -1494,7 +1431,7 @@
    "kind": "Theorem",
    "name": "full_contract_fragment",
    "section": "Finite/GeneralContract",
-   "line": 623,
+   "line": 622,
    "statement": "Theorem full_contract_fragment (local:LocalStructure)(op:OperationalProfile) (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X-> (full_contract X<->full_factor X).",
    "admitted": "Admitted",
    "ids": []
@@ -1503,7 +1440,7 @@
    "kind": "Definition",
    "name": "translator_exact",
    "section": "Finite/GeneralContract",
-   "line": 640,
+   "line": 639,
    "statement": "Definition translator_exact X:Prop := (forall h D a c,FB.nonempty vs D->acceptS h D a c-> acceptT X h(pushB X D)a(toCert h a c)) /\\ (forall h D a c,FB.nonempty vs D->acceptT X h(pushB X D)a c-> acceptS h D a(fromCert h a c)).",
    "admitted": null,
    "ids": []
@@ -1512,7 +1449,7 @@
    "kind": "Lemma",
    "name": "certificate_availability",
    "section": "Finite/GeneralContract",
-   "line": 645,
+   "line": 644,
    "statement": "Lemma certificate_availability X:translator_exact X-> forall h D a,FB.nonempty vs D-> ((exists c,acceptS h D a c)<->exists c,acceptT X h(pushB X D)a c).",
    "admitted": "Admitted",
    "ids": []
@@ -1521,7 +1458,7 @@
    "kind": "Fixpoint",
    "name": "translate_trace",
    "section": "Finite/GeneralContract",
-   "line": 649,
+   "line": 648,
    "statement": "Fixpoint translate_trace {C1 C2:Type} (f:PublicHist->Act->C1->C2)(h:PublicHist) (tr:list((Act*Obs)*C1)):list((Act*Obs)*C2) := match tr with | []=>[] | ((a,z),c)::tail=>((a,z),f h a c)::translate_trace f (h++[(a,z)]) tail end. Definition translated_runS := @protocol_run B1 Cert (FB.nonempty vs) commonB1 acceptS postB1. Definition translated_runT X := @protocol_run (B2 X) CertQ (FB.nonempty(qenum X))(commonB2 X)(acceptT X) (postB2 X). Definition translated_protocol_exact X:Prop := (forall h D tr E,translated_runS h D tr E-> translated_runT X h(pushB X D)(translate_trace toCert h tr)(pushB X E)) /\\ (forall h D tr E,translated_runT X h(pushB X D)tr E-> exists D',translated_runS h D(translate_trace fromCert h tr)D' /\\ pushB X D'=E). Lemma translated_protocol_generated (local:LocalStructure)(op:OperationalProfile) X: allowed X->translator_exact X->translated_protocol_exact X.   Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -1530,7 +1467,7 @@
    "kind": "Definition",
    "name": "certified_contract",
    "section": "Finite/GeneralContract",
-   "line": 670,
+   "line": 669,
    "statement": "Definition certified_contract X:Prop := full_contract X /\\ translator_exact X /\\ translated_protocol_exact X /\\ (forall h D a,FB.nonempty vs D-> ((exists c,acceptS h D a c)<->exists c,acceptT X h(pushB X D)a c)).",
    "admitted": null,
    "ids": []
@@ -1539,7 +1476,7 @@
    "kind": "Theorem",
    "name": "T35_full_certified",
    "section": "Finite/GeneralContract",
-   "line": 674,
+   "line": 673,
    "statement": "Theorem T35_full_certified (local:LocalStructure)(op:OperationalProfile) (eqE:forall e d:E,{e=d}+{e<>d}) X:allowed X->translator_exact X-> (certified_contract X<->rH X=rL X).",
    "admitted": "Admitted",
    "ids": [
@@ -1550,7 +1487,7 @@
    "kind": "Definition",
    "name": "family_sat",
    "section": "Finite/GeneralContract/RelationFamily",
-   "line": 684,
+   "line": 683,
    "statement": "Definition family_sat (X:list P):Prop := forall j xs ys,map(quotient X)xs=map(quotient X)ys-> (family j xs<->family j ys).",
    "admitted": null,
    "ids": []
@@ -1559,7 +1496,7 @@
    "kind": "Definition",
    "name": "family_qrel",
    "section": "Finite/GeneralContract/RelationFamily",
-   "line": 687,
+   "line": 686,
    "statement": "Definition family_qrel (X:list P)(j:J)(ys:list(QCarrier X)):Prop := exists xs,family j xs /\\ map(qmap X)xs=ys.",
    "admitted": null,
    "ids": []
@@ -1568,7 +1505,7 @@
    "kind": "Theorem",
    "name": "family_exact_generated",
    "section": "Finite/GeneralContract/RelationFamily",
-   "line": 689,
+   "line": 688,
    "statement": "Theorem family_exact_generated (X:list P): allowed X -> (forall p,In p M->family_sat [p]) -> (forall j xs,family j xs<->family_qrel X j (map(qmap X)xs)) /\\ (forall (R':J->list(QCarrier X)->Prop), (forall j xs,family j xs<->R' j(map(qmap X)xs))-> forall j ys,R' j ys<->family_qrel X j ys).",
    "admitted": "Admitted",
    "ids": []
@@ -1577,7 +1514,7 @@
    "kind": "Definition",
    "name": "between",
    "section": "Finite/GeneralContract",
-   "line": 702,
+   "line": 701,
    "statement": "Definition between (X Y:list P)(t:QCarrier X):QCarrier Y := qmap Y(qrepr X t).",
    "admitted": null,
    "ids": []
@@ -1586,7 +1523,7 @@
    "kind": "Lemma",
    "name": "between_commutes",
    "section": "Finite/GeneralContract",
-   "line": 704,
+   "line": 703,
    "statement": "Lemma between_commutes X Y:coarser X Y-> (forall v,between X Y(qmap X v)=qmap Y v) /\\ (forall t:QCarrier Y,exists u:QCarrier X,between X Y u=t).",
    "admitted": "Admitted",
    "ids": []
@@ -1595,7 +1532,7 @@
    "kind": "Definition",
    "name": "betweenB",
    "section": "Finite/GeneralContract",
-   "line": 708,
+   "line": 707,
    "statement": "Definition betweenB (X Y:list P) := @FB.push (QCarrier X) (QCarrier Y) (qenum X) (qenum Y) (qdec Y)(between X Y).",
    "admitted": null,
    "ids": []
@@ -1604,7 +1541,7 @@
    "kind": "Lemma",
    "name": "betweenB_commutes",
    "section": "Finite/GeneralContract",
-   "line": 711,
+   "line": 710,
    "statement": "Lemma betweenB_commutes X Y:coarser X Y-> (forall D,betweenB X Y(pushB X D)=pushB Y D).",
    "admitted": "Admitted",
    "ids": []
@@ -1613,7 +1550,7 @@
    "kind": "Definition",
    "name": "relative_contract",
    "section": "Finite/GeneralContract",
-   "line": 716,
+   "line": 715,
    "statement": "Definition relative_contract (X Y:list P):Prop := coarser X Y /\\ (forall t,exists u,between X Y u=t) /\\ (forall xs,qrel X xs<->qrel Y(map(between X Y)xs)) /\\ (forall t,qmeta X t=qmeta Y(between X Y t)) /\\ (forall t a,qenabled X t a<->qenabled Y(between X Y t)a) /\\ (forall t a z u,qstep Y(between X Y t)a z u<-> exists v,qstep X t a z v /\\ between X Y v=u) /\\ (forall E,exists D,betweenB X Y D=E) /\\ (forall D a z,betweenB X Y(postB2 X D a z)=postB2 Y(betweenB X Y D)a z) /\\ (forall D a E,nextB2 Y(betweenB X Y D)a E<-> exists D',nextB2 X D a D' /\\ betweenB X Y D'=E) /\\ (forall D h E,traceB2 Y(betweenB X Y D)h E<-> exists D',traceB2 X D h D' /\\ betweenB X Y D'=E) /\\ (forall D,H2 X D<->H2 Y(betweenB X Y D)) /\\ (forall D a,good2 X D a<->good2 Y(betweenB X Y D)a) /\\ (forall D a,safe2 X D a<->safe2 Y(betweenB X Y D)a) /\\ (forall D a,progress2 X D a<->progress2 Y(betweenB X Y D)a) /\\ (forall t,terminal(qmeta X t)=terminal(qmeta Y(between X Y t))) /\\ (forall h D a c,accept2 X h D a c<->accept2 Y h(betweenB X Y D)a c) /\\ (forall h D tr E,cert_trace2 Y h(betweenB X Y D)tr E<-> exists D',cert_trace2 X h D tr D' /\\ betweenB X Y D'=E) /\\ (forall k D,horizon2 X k D<->horizon2 Y k(betweenB X Y D)) /\\ (forall D,win2 X D<->win2 Y(betweenB X Y D)) /\\ (forall c,cycles(quotient X)c<->cycles(quotient Y)c) /\\ (forall w u,weight_eq(quotient X)w u<->weight_eq(quotient Y)w u).",
    "admitted": null,
    "ids": []
@@ -1622,7 +1559,7 @@
    "kind": "Theorem",
    "name": "relative_contract_generated",
    "section": "Finite/GeneralContract",
-   "line": 742,
+   "line": 741,
    "statement": "Theorem relative_contract_generated X Y: coarser X Y->full_contract X->full_contract Y->relative_contract X Y.",
    "admitted": "Admitted",
    "ids": []
@@ -1631,7 +1568,7 @@
    "kind": "Theorem",
    "name": "T35_full_prefix",
    "section": "Finite/GeneralContract",
-   "line": 751,
+   "line": 750,
    "statement": "Theorem T35_full_prefix (local:LocalStructure)(op:OperationalProfile) (eqE:forall e d:E,{e=d}+{e<>d}) X: allowed X->full_contract X-> exists Y,allowed Y /\\ subset Y X /\\ equal_factor X Y /\\ length Y=rH X /\\ (forall i,i<=length Y->full_contract(firstn i Y)) /\\ (forall i,i<length Y->relative_contract(firstn i Y)(firstn (S i) Y)).",
    "admitted": "Admitted",
    "ids": [
@@ -1642,7 +1579,7 @@
    "kind": "Definition",
    "name": "maximal_full",
    "section": "Finite/GeneralContract",
-   "line": 761,
+   "line": 760,
    "statement": "Definition maximal_full X:=allowed X /\\ full_contract X /\\ forall Y,allowed Y->full_contract Y->coarser X Y->coarser Y X.",
    "admitted": null,
    "ids": []
@@ -1651,7 +1588,7 @@
    "kind": "Theorem",
    "name": "T35_full_maximal",
    "section": "Finite/GeneralContract",
-   "line": 763,
+   "line": 762,
    "statement": "Theorem T35_full_maximal (local:LocalStructure)(op:OperationalProfile) (eqE:forall e d:E,{e=d}+{e<>d}) X: maximal_full X->rH X=rL M.",
    "admitted": "Admitted",
    "ids": [
@@ -1662,7 +1599,7 @@
    "kind": "Theorem",
    "name": "T35_full_extension",
    "section": "Finite/GeneralContract",
-   "line": 767,
+   "line": 766,
    "statement": "Theorem T35_full_extension (local:LocalStructure)(op:OperationalProfile) (eqE:forall e d:E,{e=d}+{e<>d}) X: allowed X->full_contract X-> exists Y,maximal_full Y /\\ coarser X Y /\\ rH Y=rL M.",
    "admitted": "Admitted",
    "ids": [
@@ -1673,7 +1610,7 @@
    "kind": "Definition",
    "name": "greatest_full",
    "section": "Finite/GeneralContract",
-   "line": 774,
+   "line": 773,
    "statement": "Definition greatest_full X:=allowed X /\\ full_contract X /\\ forall Y,allowed Y->full_contract Y->coarser Y X.",
    "admitted": null,
    "ids": []
@@ -1682,7 +1619,7 @@
    "kind": "Theorem",
    "name": "T35_full_greatest",
    "section": "Finite/GeneralContract",
-   "line": 776,
+   "line": 775,
    "statement": "Theorem T35_full_greatest (local:LocalStructure)(op:OperationalProfile) (eqE:forall e d:E,{e=d}+{e<>d}): (exists X,greatest_full X)<->rH M0=rL M0.",
    "admitted": "Admitted",
    "ids": [
@@ -1693,7 +1630,7 @@
    "kind": "Theorem",
    "name": "T35_full_greatest_is_M0",
    "section": "Finite/GeneralContract",
-   "line": 780,
+   "line": 779,
    "statement": "Theorem T35_full_greatest_is_M0 (local:LocalStructure)(op:OperationalProfile) (eqE:forall e d:E,{e=d}+{e<>d}) X: greatest_full X->equal_factor X M0.",
    "admitted": "Admitted",
    "ids": [
@@ -1704,7 +1641,7 @@
    "kind": "Definition",
    "name": "relative_certificate_exact",
    "section": "Finite/GeneralContract",
-   "line": 789,
+   "line": 788,
    "statement": "Definition relative_certificate_exact (X Y:list P):Prop := (forall h D a c,FB.nonempty(qenum X)D->acceptT X h D a c-> acceptT Y h(betweenB X Y D)a(toCert h a(fromCert h a c))) /\\ (forall h D a c,FB.nonempty(qenum X)D->acceptT Y h(betweenB X Y D)a c-> acceptT X h D a(toCert h a(fromCert h a c))).",
    "admitted": null,
    "ids": []
@@ -1713,7 +1650,7 @@
    "kind": "Definition",
    "name": "relative_translated_protocol",
    "section": "Finite/GeneralContract",
-   "line": 794,
+   "line": 793,
    "statement": "Definition relative_translated_protocol (X Y:list P):Prop := (forall h D tr E,translated_runT X h D tr E-> translated_runT Y h(betweenB X Y D) (translate_trace (fun hist a c=>toCert hist a(fromCert hist a c))h tr) (betweenB X Y E)) /\\ (forall h D tr E,translated_runT Y h(betweenB X Y D)tr E-> exists D',translated_runT X h D (translate_trace (fun hist a c=>toCert hist a(fromCert hist a c))h tr)D' /\\ betweenB X Y D'=E).",
    "admitted": null,
    "ids": []
@@ -1722,7 +1659,7 @@
    "kind": "Theorem",
    "name": "relative_certified_generated",
    "section": "Finite/GeneralContract",
-   "line": 803,
+   "line": 802,
    "statement": "Theorem relative_certified_generated X Y: coarser X Y->certified_contract X->certified_contract Y-> relative_contract X Y /\\ relative_certificate_exact X Y /\\ relative_translated_protocol X Y.",
    "admitted": "Admitted",
    "ids": []
@@ -1731,7 +1668,7 @@
    "kind": "Theorem",
    "name": "relative_chain_maps",
    "section": "Finite/GeneralContract",
-   "line": 818,
+   "line": 817,
    "statement": "Theorem relative_chain_maps X Y Z: coarser X Y->coarser Y Z-> (forall t,between Y Z(between X Y t)=between X Z t) /\\ (forall D,betweenB Y Z(betweenB X Y D)=betweenB X Z D).",
    "admitted": "Admitted",
    "ids": []
@@ -1740,7 +1677,7 @@
    "kind": "Definition",
    "name": "public_word",
    "section": "Finite/GeneralContract",
-   "line": 825,
+   "line": 824,
    "statement": "Definition public_word {C:Type}(tr:list((Act*Obs)*C)) : PublicHist := map fst tr.",
    "admitted": null,
    "ids": []
@@ -1749,7 +1686,7 @@
    "kind": "Lemma",
    "name": "translate_trace_public",
    "section": "Finite/GeneralContract",
-   "line": 826,
+   "line": 825,
    "statement": "Lemma translate_trace_public {C1 C2:Type} (f:PublicHist->Act->C1->C2) h tr: public_word(translate_trace f h tr)=public_word tr.",
    "admitted": "Admitted",
    "ids": []
@@ -1758,7 +1695,7 @@
    "kind": "Theorem",
    "name": "relative_certified_prefix_lift",
    "section": "Finite/GeneralContract",
-   "line": 831,
+   "line": 830,
    "statement": "Theorem relative_certified_prefix_lift (local:LocalStructure)(op:OperationalProfile) Y: (forall i,i<=length Y->allowed(firstn i Y)) -> (forall i,i<=length Y->full_contract(firstn i Y)) -> (forall i,i<=length Y->translator_exact(firstn i Y)) -> (forall i,i<length Y->coarser(firstn i Y)(firstn (S i) Y)) -> (forall i,i<=length Y->certified_contract(firstn i Y)) /\\ (forall i,i<length Y-> relative_contract(firstn i Y)(firstn (S i) Y) /\\ relative_certificate_exact(firstn i Y)(firstn (S i) Y) /\\ relative_translated_protocol(firstn i Y)(firstn (S i) Y)).",
    "admitted": "Admitted",
    "ids": []
