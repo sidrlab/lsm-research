@@ -1,0 +1,8558 @@
+{
+ "source": "art/ci-evidence.json",
+ "diff": "ref:cur",
+ "criterion": "P,I,T,C as in tools/universe-audit.mjs header",
+ "changed": 450,
+ "classes": {
+  "TYPE_CHANGED": 315,
+  "POLY_STATUS_CHANGED": 18,
+  "EQUIVALENT_MODULO_POSITIONAL_RENAMING": 49,
+  "EQUIVALENT_BY_ENTAILMENT": 5,
+  "GENERALIZED_STRICT": 62,
+  "INSTANCE_ARITY_CHANGED": 1
+ },
+ "by_old_label": {
+  "universe_only->TYPE_CHANGED": 23,
+  "universe_only->POLY_STATUS_CHANGED": 18,
+  "universe_only->EQUIVALENT_MODULO_POSITIONAL_RENAMING": 49,
+  "semantic->TYPE_CHANGED": 292,
+  "universe_only->EQUIVALENT_BY_ENTAILMENT": 5,
+  "universe_only->GENERALIZED_STRICT": 62,
+  "semantic->INSTANCE_ARITY_CHANGED": 1
+ },
+ "rows": {
+  "AccessRegression.VIII_AccessRegression.Countable.CE05_C_every_finite": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Countable.CE05_C_no_single_policy": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Countable.CE05_C_separation": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Countable.finiteC": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.Countable.guaranteeC": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Countable.infiniteC": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Countable.lookupC": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Countable.reachedC": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Countable.successC": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.C29_early_only": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.C29_sum_lower": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.C29_sum_upper": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.CE05_A_common_lower": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.CE05_A_common_upper": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.CE05_A_minimax": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.CE05_A_offline_policy": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.guarantee29": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.guaranteeA": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.lookup_row": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.offlineA": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.policy29": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.policyA": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.runA": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.success29": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Finite.successA": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "AccessRegression.VIII_AccessRegression.Policy": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.all_prefixes": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.common_code": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.completed": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.consistent": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.guaranteed": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.initial": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.mount_prefix": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.reached": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.reads_prefix": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.replay": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.run_consistent": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.run_deterministic": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "AccessRegression.VIII_AccessRegression.succeeds": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    true
+   ],
+   "arity": [
+    0,
+    2
+   ],
+   "cls": "POLY_STATUS_CHANGED"
+  },
+  "C28Semantic.VIII_C28Semantic.C28_semantic_ablation": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "C28Semantic.VIII_C28Semantic.C28_semantic_lower": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "C28Semantic.VIII_C28Semantic.semantic_guarantee": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "C28Semantic.VIII_C28Semantic.semantic_success": {
+   "old": "universe_only",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.C_in_B": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.T38_cokernel_graph": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.T38_defects": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.T38_dimensions_exist": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.T38_iso_iff": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.cycles_map": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.exact_middle": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.lift_in_B": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.lift_linear_add": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.lift_linear_scale": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.lift_surj": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.lift_total": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.lift_unique_mod": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ChainFactor.VIII_ChainFactor.loss_kernel": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Choice.VIII_Choice.T15_F": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Choice.VIII_Choice.T15_finite_image": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.CompressionOK": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.CostIndependent": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.CostsObserved": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.FiniteBranchCompact": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.Policy": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.T39_all_prefix_budget": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.T39_ell_step": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.T39_ell_value": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.T39_history_optimum": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.T39_initial_threshold": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.T39_maxplus": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.T39_observed_residual": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.T39_unbounded_conditional": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.add_extended": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.all_terminate": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.info_append": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.info_at": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.maxplus_candidates": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.observed_update": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.plan_at": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.plan_policy": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.plan_to_policy": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.policy_to_plan": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.public_at": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.reachable_nonempty": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.reached_can_finish": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.reached_path_exact": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.residual": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.uniform": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.value_ext": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "CostGame.VIII_CostGame.wins_history": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Dual.T20_all_descend": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Dual.T20_descent": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Dual.T20_dual_iso": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Dual.T20_extensions": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Dual.T20_pull_injective": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Dual.dual_separation": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "EdgePackets.T38_packet_basis": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "EdgePackets.T38_packet_exists": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "EdgePackets.T38_packet_optimum": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "EdgePackets.packet_defect": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "EdgePackets.packet_image": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ExactDynamics.VIII_ExactDynamics.T38_function_factor": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ExactDynamics.VIII_ExactDynamics.T38_horizon": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ExactDynamics.VIII_ExactDynamics.T38_policy_trace": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ExactDynamics.VIII_ExactDynamics.T38_relation": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ExactDynamics.VIII_ExactDynamics.T38_relation_unique": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ExactDynamics.VIII_ExactDynamics.T38_semantic_factor": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ExactDynamics.VIII_ExactDynamics.T38_trace": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ExactDynamics.VIII_ExactDynamics.T38_value": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U3 <= List.Lists.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ExactDynamics.VIII_ExactDynamics.bell": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [
+    "@U3 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_BY_ENTAILMENT",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ExactDynamics.VIII_ExactDynamics.bell'": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [
+    "@U3 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_BY_ENTAILMENT",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.A34": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.Belief": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.Policy": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.Pre": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.R": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.R1": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.R2": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.R_belief": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.StopPolicy": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T17_decreasing": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T17_depth": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T17_no_infinite": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T17_stabilizes": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T17_stable_at_bound": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T18": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T18_bounded": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T18_inner_fixed": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T18_outer_fixed": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T19_down": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T21_buchi_iter": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T21_horizon": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T34": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T34_fixed": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T34_goal_stop": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.T34_rank": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.W": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.attractor": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.avoids_goal": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.buchi_win": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.common": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.enabled": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.finite_depth": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.follows": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.hcount": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.infinite_depth": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.inner": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.inner1": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.inner2": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.nonempty": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.outer1": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.outer2": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.possible": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.pre1": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.pre2": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_MODULO_POSITIONAL_RENAMING",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.pre_ext": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.pre_mono": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.reach_goal": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.recurrent": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.safe_every_prefix": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Games.VIII_Games.win34": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.B2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.ComponentCarrier": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.H2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.M0": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.QCarrier": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T32": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T32_component_forest_bridge": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T32_full_local": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T33_component_rank_bridge": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_full_certified": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_full_extension": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_full_greatest": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_full_greatest_is_M0": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_full_local": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_full_maximal": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_full_prefix": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_greatest": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_greatest_is_M0": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_independent": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_maximal": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_perspective": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.T35_prefix": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.accept2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.actual_component_forest": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.actual_component_rank": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.base_components": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.between": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.betweenB": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.betweenB_commutes": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.between_commutes": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.cert_trace2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.certificate_availability": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.certified_contract": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.coarser": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.coeff_index": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.coeff_index_inverse": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.coeff_unindex": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.commonB2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.comp": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.comp_idempotent": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.comp_pairs": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.component_count": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.component_dec": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.component_ends": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.component_enum": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.component_enum_cover": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.component_enum_image": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.component_enum_nd": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.component_map": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.component_path_exact": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.component_repr": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.component_section": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.conn_dec": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.count_reps": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.cycle_chord_coordinates": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.cycle_exact_of_zero_partition": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.cycle_rank_criterion": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.cycle_rank_indexed": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.cycles_exact": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.disjoint_rank": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.edge_at": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.edge_index": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.edge_index_retraction": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.edge_index_section": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.eligibility2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.equal_factor": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.family_exact_generated": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.family_qrel": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.family_sat": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.finite_local_bridge": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.finite_metadata_bridge": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.full_contract": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.full_contract_fragment": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.full_factor": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.fundamental_chain_exists": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.game_profile1": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.game_profile2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.good2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.greatest_full": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.horizon2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.incidence_rank_field": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.local_cert_trace_generated": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.maximal_factor": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.maximal_full": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.nextB2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.pairing_gradient_zero": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.partition_beta": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.partition_beta_defect": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.partition_boundary_balance": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.partition_cycle_obstruction": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.partition_dst": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.partition_enum": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.partition_eqdec": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.partition_src": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.postB2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.progress2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.pushB": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qdec": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qenabled": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qenum": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qenum_count": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qenum_cover": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qenum_nodup": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qmap": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qmap_fiber": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qmap_section": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qmeta": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qrel": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qrepr": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.qstep": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.quotient": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.quotient_edges": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.quotient_idempotent": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.quotient_local_semantics": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.rH": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.rL": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.relative_certificate_exact": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.relative_certified_generated": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.relative_certified_prefix_lift": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.relative_chain_maps": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.relative_contract": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.relative_contract_generated": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.relative_translated_protocol": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.repr": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.repr_exact": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.retained_weight_iso": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.route_boundary": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.route_pairing": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.safe2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.same_image": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.saturated": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.saturation_generated": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.semantic_factor": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.semantic_factor_generated": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.stability_generated": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.stable": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.traceB2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.translate_trace_public": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.translated_protocol_exact": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.translated_protocol_generated": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.translated_runT": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.translator_exact": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.vertex_count": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.vi_beta_change": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.vi_chart_pairing": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.vi_pairing_indexed": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.vi_ring": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.vi_weight_class_exact": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.vi_weight_iso_indexed": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.weight_eq_iff_pairing": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.weight_pull_injective": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.weight_pull_surjective": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.weight_pull_well_defined": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphFactors.VIII_GraphFactors.win2": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.T33_exchange": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.T33_extension": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.T33_greatest": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.T33_greedy": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.T33_greedy_unique": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.T33_maximal": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.T33_ordered_positive": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.T33_ordered_signed": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.T33_ordered_unique": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.T33_prefix": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.T33_signed": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.components": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.connected_dec": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.forest": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.greedy": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.maximal": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.rank": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.rank_add": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "GraphRank.VIII_GraphRank.reps": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.Action": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    1,
+    1
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U0 <= length.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U0 <= length.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.G": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    1,
+    1
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U0 <= length.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U0 <= length.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T04_hypergraph": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T04_no_singletons": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T13_cover": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T13_minimum": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T13_old": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T13_partition": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T14_arity": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T14_compact": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    3
+   ],
+   "cls": "INSTANCE_ARITY_CHANGED",
+   "before": {
+    "name": "@Hypergraph.VIII_Hypergraph.T14_compact",
+    "poly": true,
+    "instance": [
+     "Audit.247",
+     "Audit.248",
+     "Audit.249",
+     "Audit.250"
+    ],
+    "type": "forall (W : Type@{Audit.247}) (U : Type@{Audit.248}) (G : W -> U -> Prop) (Open : (U -> Prop) -> Prop) (B : W -> Prop), (forall w : W, B w -> Open (fun u : U => ~ G w u)) -> (forall (I : Type@{Audit.249}) (P : I -> Prop) (O : I -> U -> Prop), (forall i : I, P i -> Open (O i)) -> (forall u : U, exists i : I, P i /\\ O i u) -> exists L : list I, (forall i : I, @List.In I i L -> P i) /\\ (forall u : U, exists i : I, @List.In I i L /\\ O i u)) -> (forall P : Prop, P \\/ ~ P) -> (exists _ : U, True) -> (forall w : W, B w -> Open (fun u : U => ~ G w u)) -> (forall (I : Type@{Audit.250}) (P : I -> Prop) (O : I -> U -> Prop), (forall i : I, P i -> Open (O i)) -> (forall u : U, exists i : I, P i /\\ O i u) -> exists L : list I, (forall i : I, @List.In I i L -> P i) /\\ (forall u : U, exists i : I, @List.In I i L /\\ O i u)) -> (forall P : Prop, P \\/ ~ P) -> ~ (exists u : U, forall w : W, B w -> G w u) -> exists L : list W, (forall w : W, @List.In W w L -> B w) /\\ ~ exists u : U, forall w : W, @List.In W w L -> G w u",
+    "binders": [
+     "Audit.250",
+     "Audit.249",
+     "Audit.248",
+     "Audit.247"
+    ],
+    "constraints": [
+     "Audit.247 <= List.Lists.u0",
+     "Audit.249 <= List.Lists.u0",
+     "Audit.250 <= List.Lists.u0"
+    ],
+    "comment": "{Audit.250 Audit.249 Audit.248 Audit.247} | Audit.247 <= List.Lists.u0 Audit.249 <= List.Lists.u0 Audit.250 <= List.Lists.u0"
+   },
+   "after": {
+    "name": "@Hypergraph.VIII_Hypergraph.T14_compact",
+    "poly": true,
+    "instance": [
+     "Audit.247",
+     "Audit.248",
+     "Audit.249"
+    ],
+    "type": "forall (W : Type@{Audit.247}) (U : Type@{Audit.248}) (G : W -> U -> Prop) (Open : (U -> Prop) -> Prop) (B : W -> Prop), (exists _ : U, True) -> (forall w : W, B w -> Open (fun u : U => ~ G w u)) -> (forall (I : Type@{Audit.249}) (P : I -> Prop) (O : I -> U -> Prop), (forall i : I, P i -> Open (O i)) -> (forall u : U, exists i : I, P i /\\ O i u) -> exists L : list I, (forall i : I, @List.In I i L -> P i) /\\ (forall u : U, exists i : I, @List.In I i L /\\ O i u)) -> (forall P : Prop, P \\/ ~ P) -> ~ (exists u : U, forall w : W, B w -> G w u) -> exists L : list W, (forall w : W, @List.In W w L -> B w) /\\ ~ exists u : U, forall w : W, @List.In W w L -> G w u",
+    "binders": [
+     "Audit.249",
+     "Audit.248",
+     "Audit.247"
+    ],
+    "constraints": [
+     "Audit.247 <= List.Lists.u0",
+     "Audit.249 <= List.Lists.u0"
+    ],
+    "comment": "{Audit.249 Audit.248 Audit.247} | Audit.247 <= List.Lists.u0 Audit.249 <= List.Lists.u0"
+   }
+  },
+  "Hypergraph.VIII_Hypergraph.T14_private": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T14_realize": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    1,
+    1
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= length.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T14_realize_edges": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    1,
+    1
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T14_strength": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T14_test_cover": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T14_weighted_budget": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    6,
+    6
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.T14_weighted_minimum": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    6,
+    6
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.bad": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.bad_minimum": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.colour_policy": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.colouring": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.common": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.cover": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.edge_cover": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.extra_policy": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.good_cell": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.good_count": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.gprofile": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.indep": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    1,
+    1
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U0 <= length.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U0 <= length.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.individually": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.library_selection": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.maximal": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    1,
+    1
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U0 <= length.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U0 <= length.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.minbad": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.monochrome": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.neweq": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.old_cell": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.oldmono": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.profile_count": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.profile_eq_dec": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.proper": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.splits": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.subsets_complete": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    2,
+    2
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.test_good": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Hypergraph.VIII_Hypergraph.test_price": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    6,
+    6
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Layers.VIII_Layers.T26_bound": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Layers.VIII_Layers.levels": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "Set < List.Lists.u0",
+    "Set < List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Layers.VIII_Layers.rank": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "Set < List.Lists.u0",
+    "Set < List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Layers.VIII_Layers.rank_bound": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "Set < List.Lists.u0",
+    "Set < List.ReDun.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Layers.VIII_Layers.rank_strict": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    5,
+    5
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "Set < List.ReDun.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Actual23.profile23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Actual26.profile26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.C23_generic_semantic_bridge": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genAccept23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genCertTrace23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genDec23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genEnum23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genGood23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genH23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genHorizon23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genImage23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genMap23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genNext23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genPost23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genProgress23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genRepr23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genSafe23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genTrace23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.genWin23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.sat_one23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite23.stable_one23": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.C26_generic_semantic_bridge": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genAccept26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genCertTrace26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genDec26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genEnum26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genGood26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genH26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genHorizon26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genImage26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genMap26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genNext26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genPost26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genProgress26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genRepr26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genSafe26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genTrace26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.genWin26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.sat_one26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "ModelBridges.VIII_ModelBridges.Finite26.stable_one26": {
+   "old": "semantic",
+   "poly": [
+    false,
+    false
+   ],
+   "arity": [
+    0,
+    0
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Repair.VIII_Repair.J": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_BY_ENTAILMENT",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Repair.VIII_Repair.T23_exact": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Repair.VIII_Repair.T23_recurrence": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Repair.VIII_Repair.bounded": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Repair.VIII_Repair.branch": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_BY_ENTAILMENT",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Repair.VIII_Repair.cell": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Repair.VIII_Repair.labels": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Repair.VIII_Repair.plus_cost": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Repair.VIII_Repair.repair": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "EQUIVALENT_BY_ENTAILMENT",
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Repair.VIII_Repair.split_smaller": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Repair.VIII_Repair.splits": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U2 <= List.Lists.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.Belief": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.R": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.T22": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [],
+   "added": [],
+   "removed_not_entailed": [],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.T22_count": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.area": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.child": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.index": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.no_dead_prefix": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.nodes": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.nondead": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.trees": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.tuples": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    4,
+    4
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.update": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.update_exact": {
+   "old": "semantic",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "cls": "TYPE_CHANGED",
+   "removed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "removed_not_entailed": [
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  },
+  "Strategic.VIII_Strategic.wins": {
+   "old": "universe_only",
+   "poly": [
+    true,
+    true
+   ],
+   "arity": [
+    3,
+    3
+   ],
+   "removed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added": [],
+   "extra_binders": 0,
+   "draft_global_in_constraints": false,
+   "cls": "GENERALIZED_STRICT",
+   "removed_not_entailed": [
+    "@U0 <= List.Lists.u0",
+    "@U0 <= List.ReDun.u0",
+    "@U1 <= List.Lists.u0",
+    "@U1 <= List.ReDun.u0",
+    "@U2 <= List.Lists.u0",
+    "@U2 <= List.ReDun.u0"
+   ],
+   "added_not_entailed": [],
+   "added_judged_in": "ref-graph"
+  }
+ },
+ "graph": {
+  "file": "art/cur-diag/signatures/universes.txt",
+  "edges": 5413,
+  "unparsed_lines": 0
+ },
+ "graph_ref": {
+  "file": "art/cur-diag/ref-universes.txt",
+  "edges": 5397,
+  "unparsed_lines": 0
+ },
+ "graph_diff": {
+  "levels_a": 1627,
+  "levels_b": 1643,
+  "shared_nonlocal": 1624,
+  "only_a_nonlocal": 3,
+  "only_b_nonlocal": 19,
+  "a_in_b": {
+   "edges": 5391,
+   "not_entailed": 6,
+   "sample": [
+    "EdgePackets.Packet.u2 <= List.Lists.u0",
+    "EdgePackets.Packet.u2 <= ListDef.Exists_Forall.u0",
+    "EdgePackets.Packet.u2 <= length.u0",
+    "EdgePackets.Packet.u2 <= List.ListPairs.u1",
+    "ModelBridges.VIII_ModelBridges.Finite23.H23.u0 <= List.ReDun.u0",
+    "ModelBridges.VIII_ModelBridges.Finite26.H26.u0 <= List.ReDun.u0"
+   ]
+  },
+  "b_in_a": {
+   "edges": 5392,
+   "not_entailed": 12,
+   "sample": [
+    "FiniteSupport.VIII_FiniteSupport.Chains.u0 <= ListDef.Exists_Forall.u0",
+    "FiniteSupport.VIII_FiniteSupport.Chains.u0 <= projections.u0",
+    "FiniteSupport.VIII_FiniteSupport.Chains.u0 <= List.ListPairs.u0",
+    "FiniteSupport.VIII_FiniteSupport.Chains.u0 <= List.ListPairs.u1",
+    "Dual.Dual.u0 <= projections.u0",
+    "Dual.Dual.u0 <= List.Fold_Right_Recursor.u0",
+    "Dual.Dual.u0 <= List.ListPairs.u0",
+    "Dual.Dual.u0 <= Dual.Dual.u2",
+    "Dual.Dual.u0 <= ModelBridges.VIII_ModelBridges.C17Field.u0",
+    "Dual.Dual.u2 <= Dual.Dual.u0",
+    "ModelBridges.VIII_ModelBridges.C17Field.u0 <= Dual.Dual.u0",
+    "GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u2 <= GraphFactors.VIII_GraphFactors.public_word.u0"
+   ]
+  }
+ },
+ "scope": "removed constraints judged in CUR env, added in REF env; env graphs compared on shared non-draft levels (graph_diff)",
+ "hidden_strengthening": [],
+ "census_cur": {
+  "total": 2096,
+  "poly": 646,
+  "mono": 1450,
+  "with_constraints": 405,
+  "mono_with_draft_levels": 0,
+  "comment_stripped": 0
+ }
+}
