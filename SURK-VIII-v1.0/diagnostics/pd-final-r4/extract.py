@@ -14,6 +14,10 @@ import sys
 ref, out = map(pathlib.Path, sys.argv[1:])
 out.mkdir(parents=True, exist_ok=True)
 base = ref / 'SURK-VIII-v1.0/drafts'
+# Full-file hashes at 55f35ea; refuse a changed or accidental reference.
+PINNED_INPUTS = {'F2.v.in': '8ee0afdab66bc232d143abf49f8e7d1fcbbd80e3aa9ed9239982a2a314e968be', 'LinearAccess.v.in': '9f13754fa46e3d1ab168577ae870fbd81c3e37f9cf28e45a1187431bbb8b34aa', 'C28Operational.v.in': '6bd37c544eee9ab08414d60ad12442aa31b8b714ba8d3b6e5f40fab8ceda22c9', 'AccessRegression.v.in': 'd35abef05e3f3f38940254ddfc7e5ff0d9ec84af625ade2bf284a9bce05cccc2'}
+for filename, expected in PINNED_INPUTS.items():
+    assert hashlib.sha256((base / filename).read_bytes()).hexdigest() == expected, filename
 spans = []
 
 def uncomment(s):

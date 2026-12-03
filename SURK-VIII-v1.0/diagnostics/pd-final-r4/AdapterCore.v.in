@@ -24,11 +24,12 @@ Theorem all_state_wellformed :
  (forall s, Forall (fun a=>length a=length (through k)) (rows s)) /\
  (forall s, length (offset s)=length (rows s)).
 Proof.
- repeat split; intros s.
- - unfold access; apply Forall_forall; intros a H; apply in_map_iff in H.
+ split.
+ - intros s. unfold access; apply Forall_forall; intros a H; apply in_map_iff in H.
    destruct H as [v [E _]]; subst; apply coord_length.
- - constructor; [apply coord_length|constructor].
- - reflexivity.
+ - split.
+   + intros s. constructor; [apply coord_length|constructor].
+   + intros s. reflexivity.
 Qed.
 Theorem transcript_sound s q y c v :
  consistent v q -> accept s q y c -> y=signature s v.
