@@ -39,3 +39,7 @@ defects), AdapterCore (all-state lengths и transcript soundness) находят
 и exact SHA см. [VALIDATION](SURK-VIII-v1.0/VALIDATION.md). Количество исторических
 теорем текущей ветки не увеличивается за счёт этих диагностик. Полного C28
 адаптера и новой принятой теоремы VIII не заявлено.
+
+На 048158c: **47/47 KERNEL VERIFIED** isolated claims (23 finite-carrier,
+19 counterexamples, 5 adapter-core), все assumptions замкнуты. Это не
+добавление 47 теорем в защищённый корпус и не доказательство общих C28_LA_*.

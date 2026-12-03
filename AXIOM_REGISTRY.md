@@ -17,7 +17,7 @@
 `node_dec` строится прозрачным list/bool decision, прежние admitted proofs R3
 не импортируются. У CBpolicy только для проверки control flow используется
 явно описанный unit/nat cost stand-in. Замкнутость всех диагностических
-Print Assumptions должна быть подтверждена точным CI (см.
+Print Assumptions подтверждена для 47 claims на 048158c с rocq check PASS (см.
 [VALIDATION](SURK-VIII-v1.0/VALIDATION.md)); текст Qed до этого не сертификат.
 Локальные lem/coordinate_system и realizability meta-arguments R3 остаются
 вопросами авторского/источникового согласования, а не новыми аксиомами этой ветки.

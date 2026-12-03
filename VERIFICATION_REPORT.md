@@ -75,3 +75,7 @@ Node v22.22.2. Во всех четырёх сценариях ноль расх
 [SURK-VIII VALIDATION](SURK-VIII-v1.0/VALIDATION.md). Повторная элаборация 33
 шаблонов R3 не подтверждает истинность их 805 Admitted. Старые отчёты ниже/выше
 не являются машинной приёмкой VIII или проверкой итогового R4 SHA.
+
+R4 исходники на 048158c: 47/47 isolated claims KERNEL VERIFIED, закрытые
+assumptions, rocq check PASS; reference 33/33 и 801/81/8 PASS. Сохранённый
+API-отчёт: SURK-VIII-v1.0/evidence/pd-final-r4/ci-048158c.json.

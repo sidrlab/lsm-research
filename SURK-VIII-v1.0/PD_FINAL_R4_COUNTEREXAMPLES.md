@@ -2,7 +2,11 @@
 
 Объект: `55f35ea08fb13a5366129b5e6b45458299ddfe8a`. Статусы машинной проверки
 смотреть в [VALIDATION](VALIDATION.md); наличие текста Qed само по себе
-не является KERNEL VERIFIED.
+не является KERNEL VERIFIED. На c3bd689 проверены ядром все 19 claims
+Counterexamples и 23 claims FiniteCarrier (42 замкнутых Print Assumptions);
+На 048158c дополнительно проверены 5 claims AdapterCore: всего **47/47**
+с замкнутыми assumptions и rocq check PASS. Эти claims не включают
+полные исходные run/cost/rank теоремы R3.
 
 ## Воспроизведение
 

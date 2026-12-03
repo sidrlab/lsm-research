@@ -18,6 +18,7 @@
    с флагами `--graph` и `--graph-ref` (не перепутать с `--ref-graph`).
    [Сводка/хеши входов](evidence/pd-final-r4/archived-universe-replay.json).
    Это replay прежних данных, не новый cross-environment audit R4.
+   Все 33 draft blobs 55f35ea побайтно совпадают с 09b1fc6 (пустой git diff).
 5. Повтор original id-matrix со старой `09b1fc6/signatures.tsv.gz`:
    ids=77, located=77, named=77, C2 fail none. Это traceability/typing,
    а не семантический PASS 77 результатов.
@@ -72,7 +73,8 @@ read-only исходников, версии Stdlib/OCaml, каталоги ар
 
 ## Незавершённые проверки
 
-- Точный итоговый опубликованный SHA и успешные assumptions/kernel regressions.
+- Повтор CI на точном итоговом (после отчётных правок) SHA; успешные
+  assumptions/kernel regressions исходников уже получены на 048158c.
 - Полный исходный C28↔LA run adapter (не definition-slice), все costs/ranks.
 - Новая cross-environment universe-сверка при будущих изменениях drafts.
 - Полный line/dependency/RCC audit и интеграция в R3-ветку.
@@ -91,3 +93,31 @@ SHA `c3bd68903f2c2fca34adc3dca40f60540a71a92d`:
 - reference-diagnostics **PASS**; reference-verification **PASS**, отдельная
   assertion по results.json: **801 verified proofs / 81 modules / 8 libraries; finite PASS**.
 - Это не полный R4 PASS и не интеграция C28 adapter в исходную ветку.
+
+## Успешная проверка всех регрессий на 048158c
+
+SHA **`048158c41bd948f15cbe6cafe511d1deae9d4120`**:
+
+| Проверка | Результат |
+|---|---|
+| [R4 run 47224197176](https://github.com/sidrlab/lsm-research/actions/runs/47224197176) | **SUCCESS**, все три jobs |
+| regressions | **KERNEL VERIFIED: 47 claims**, 47/47 Closed under the global context; rocq check PASS |
+| состав claims | FiniteCarrier 23, Counterexamples 19, AdapterCore 5 |
+| reference-diagnostics | **33/33 ELABORATED_WITH_HOLES**, 2096 constants, 942 closed-reported / 1154 open-other |
+| reference-verification | **801 verified proofs / 81 modules / 8 libraries**, finite PASS; отдельные assertions по свежему results.json |
+| [Research verification 47224196987](https://github.com/sidrlab/lsm-research/actions/runs/47224196987) | **SUCCESS** для исходного меньшего корпуса текущей ветки |
+
+[Сохранённые ответы API и annotations](evidence/pd-final-r4/ci-048158c.json).
+Версии проверяются самим runner: Rocq 9.3.0, OCaml 5.4.1, Stdlib 9.2.0.
+Первоначальный AdapterCore FAIL (лишний bullet после repeat split) исправлен
+явным разбором конъюнкции. Никакие исходные математические предпосылки при этом
+не менялись. Все regression candidates на этом SHA скомпилированы.
+
+**Семантический вердикт остаётся REVISION REQUIRED.** Пять доказательств
+AdapterCore не являются полной инстанциацией C28/LinearAccess и не закрывают
+общие CompleteLinear/span, run/cost/rank и graph obligations. Типизированные
+805 Admitted R3 не превращаются в доказательства от успеха изолированных тестов.
+
+Отчётный финальный коммит содержит только обновления документации/свидетельств
+поверх этих проверенных исходников. Обе проверки автоматически повторяются
+при его push; точный SHA/run указываются в финальном сообщении передачи.

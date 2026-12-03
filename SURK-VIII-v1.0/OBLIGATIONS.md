@@ -8,8 +8,8 @@
 | Задача | Статус | Диагностика / следующий атомарный шаг |
 |---|---|---|
 | R4-ENV | OPEN | Ветки/базы различны. Решить автором способ переноса R4 в R3 без работы на чужой ветке в этой сессии. |
-| R4-01 | OPEN (локальный кандидат) | FiniteCarrier: уровни/шары, NoDup/card/index/coordinates. Требуется kernel PASS и интеграция с bounded states/horizon. |
-| R4-02 | OPEN (частичное ядро) | Sound ложен, первая установка невозможна. AdapterCore разделяет Physical/q, direct verifier; полный span verifier и CompleteLinear ещё отсутствуют. |
+| R4-01 | OPEN (локальный кандидат) | FiniteCarrier: KERNEL VERIFIED на c3bd689 (23 claims), уровни/шары, NoDup/card/index/coordinates. Интеграция с bounded states/horizon OPEN. |
+| R4-02 | OPEN (частичное ядро) | Sound ложен, первая установка невозможна. AdapterCore: KERNEL VERIFIED 5 claims на 048158c, разделены Physical/q и direct verifier; полный span verifier и CompleteLinear ещё отсутствуют. |
 | R4-03 | OPEN | Все C28_LA_* перепроверить после исправления; proves runs/cost/rank, k=0/1/2, arbitrary states, policy quantifiers. |
 | R4-04 | OPEN | Coordinate и span grammar разделены; построить адаптер с точной ценой и доверенными/сырыми ответами. |
 | R4-05 | OPEN | Исправить state_of на хронологический fold, переутвердить run_projection и причинный перевод P. |
@@ -21,7 +21,7 @@
 | R4-C17 | OPEN | Проверить все proofs tuple/Space, назвать leaf sign twist; T20/T38 зависимости без admitted. |
 | R4-CE05D | OPEN | Конечное окно не заменяет общий счётный Space-адаптер; blanket impossibility canonical forms не доказана. |
 | R4-REUSE | OPEN | RCC-01–13: content-level correspondence; RCC-13 нельзя принимать из-за typing ложных экземпляров. |
-| R4-MACHINE | OPEN | Точный итоговый SHA: regressions/Print Assumptions/rocq check, reference 33/33, protected 801/81/8, CI; журналы и ограничения не смешивать. |
+| R4-MACHINE | OPEN | На 048158c все 47 claims kernel PASS, 33/33 reference и 801/81/8 PASS. Повтор CI на итоговом отчётном SHA; журнал и семантические ограничения не смешивать. |
 | PD-39 | OPEN (carried) | VI cochain/coordinate interface, основа RCC-09. |
 | PRIMARY-SOURCES | OPEN | Realizability/effective-topos meta-arguments: первичные тексты независимо не проверены. |
 | AUTHOR | OPEN | R05-05, lem, coordinate_system, §10 R3 registry (включая исправление неверной мощности closed ball). |

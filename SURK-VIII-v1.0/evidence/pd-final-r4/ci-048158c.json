@@ -1,0 +1,95 @@
+{
+  "scope": "GitHub API evidence, not downloaded artifact ZIPs",
+  "audited_reference": "55f35ea08fb13a5366129b5e6b45458299ddfe8a",
+  "implementation_sha": "048158c41bd948f15cbe6cafe511d1deae9d4120",
+  "runs": [
+    {
+      "conclusion": "success",
+      "headSha": "048158c41bd948f15cbe6cafe511d1deae9d4120",
+      "jobs": [
+        {
+          "completedAt": "2026-12-03T23:10:08Z",
+          "conclusion": "success",
+          "databaseId": 144674033862,
+          "name": "reference-diagnostics",
+          "startedAt": "2026-12-03T23:06:35Z",
+          "status": "completed",
+          "url": "https://github.com/sidrlab/lsm-research/actions/runs/47224197176/job/144674033862",
+          "evidence_annotations": [
+            {
+              "title": "R4 reference diagnostic summary",
+              "message": "LinearAccess\t90\tQUERIED_NOT_CERTIFIED\nLayers\t11\tQUERIED_NOT_CERTIFIED\nCostGame\t66\tQUERIED_NOT_CERTIFIED\nCostModels\t91\tQUERIED_NOT_CERTIFIED\nLateModels\t47\tQUERIED_NOT_CERTIFIED\nHypergraph\t49\tQUERIED_NOT_CERTIFIED\nGraphChainBridge\t27\tQUERIED_NOT_CERTIFIED\nFiniteSupport\t95\tQUERIED_NOT_CERTIFIED\nEdgePackets\t14\tQUERIED_NOT_CERTIFIED\nEarlyModels\t79\tQUERIED_NOT_CERTIFIED\nC31Graph\t58\tQUERIED_NOT_CERTIFIED\nC28Operational\t68\tQUERIED_NOT_CERTIFIED\nAccessRegression\t90\tQUERIED_NOT_CERTIFIED\nC28Semantic\t14\tQUERIED_NOT_CERTIFIED\nUniverse graph: lines=5359\nSignature inventory: modules=33 constants=2096 (not proof certificates)\nCLOSED_REPORTED 942\nOPEN_OR_OTHER_CONTEXT 1154",
+              "annotation_level": "notice"
+            }
+          ]
+        },
+        {
+          "completedAt": "2026-12-03T23:10:08Z",
+          "conclusion": "success",
+          "databaseId": 144674034377,
+          "name": "regressions",
+          "startedAt": "2026-12-03T23:06:35Z",
+          "status": "completed",
+          "url": "https://github.com/sidrlab/lsm-research/actions/runs/47224197176/job/144674034377",
+          "evidence_annotations": [
+            {
+              "title": "R4 kernel summary",
+              "message": "kernel_checked_claims=47 source=55f35ea08fb13a5366129b5e6b45458299ddfe8a compiled_modules=Extracted FiniteCarrier Counterexamples AdapterCore all_candidates_compile=1 ",
+              "annotation_level": "notice"
+            }
+          ]
+        },
+        {
+          "completedAt": "2026-12-03T23:10:08Z",
+          "conclusion": "success",
+          "databaseId": 144674034471,
+          "name": "reference-verification",
+          "startedAt": "2026-12-03T23:06:35Z",
+          "status": "completed",
+          "url": "https://github.com/sidrlab/lsm-research/actions/runs/47224197176/job/144674034471",
+          "evidence_annotations": [
+            {
+              "title": "R4 protected reference counts",
+              "message": "801 verified proofs / 81 modules / 8 libraries; finite PASS; pinned R3 only, not integrated working branch",
+              "annotation_level": "notice"
+            }
+          ]
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/sidrlab/lsm-research/actions/runs/47224197176",
+      "workflowName": "PD-FINAL-R4 isolated audit",
+      "id": 47224197176
+    },
+    {
+      "conclusion": "success",
+      "headSha": "048158c41bd948f15cbe6cafe511d1deae9d4120",
+      "jobs": [
+        {
+          "completedAt": "2026-12-03T23:08:37Z",
+          "conclusion": "success",
+          "databaseId": 144674033373,
+          "name": "finite",
+          "startedAt": "2026-12-03T23:06:35Z",
+          "status": "completed",
+          "url": "https://github.com/sidrlab/lsm-research/actions/runs/47224196987/job/144674033373",
+          "evidence_annotations": []
+        },
+        {
+          "completedAt": "2026-12-03T23:08:37Z",
+          "conclusion": "success",
+          "databaseId": 144674033718,
+          "name": "rocq",
+          "startedAt": "2026-12-03T23:06:35Z",
+          "status": "completed",
+          "url": "https://github.com/sidrlab/lsm-research/actions/runs/47224196987/job/144674033718",
+          "evidence_annotations": []
+        }
+      ],
+      "status": "completed",
+      "url": "https://github.com/sidrlab/lsm-research/actions/runs/47224196987",
+      "workflowName": "Research verification",
+      "id": 47224196987
+    }
+  ]
+}
