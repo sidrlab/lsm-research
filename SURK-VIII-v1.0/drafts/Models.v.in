@@ -127,6 +127,12 @@ Theorem C22:
  (exists p,schedule_ok 4 1(units 4)p /\ total_bound 4 1(units 4)p 1 1 5) /\
  ~(exists p,schedule_ok 4 2(units 4)p /\ total_bound 4 2(units 4)p 1 1 5).
 Admitted.
+(* PD-FINAL-R2 (C21 consequence): the exact k=2 price at a=c=1 is
+   10 = k(na+c) = 2*(4+1). It is an instance of T31_budget_nat at n=4,
+   k=2, slots=2; the side condition 2^4-4-2=10>8=2^3 holds. *)
+Theorem C21_price_k2 b:
+ (exists p,schedule_ok 4 2(units 4)p /\ total_bound 4 2(units 4)p 1 1 b) <-> 10<=b.
+Admitted.
 (* C23 cycle of four components: bridge GraphRank, no greatest forest. *)
 Theorem C24:2<=length B2 /\ forall b:bool,~(2<=length[b]).
 Admitted.

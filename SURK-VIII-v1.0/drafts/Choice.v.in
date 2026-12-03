@@ -194,6 +194,21 @@ Theorem T29_compact(classical:DecProp)
  (terminates:forall w,exists n b,execute n start(a w)=Some b):Compact a whole->FiniteQ a P.
 Admitted.
 End Program.
+(* PD-FINAL-R2 (A-T29): the noncompact counterexample as a declaration.
+   On streams with at least one 1, "the first 1 is at an even position"
+   is LocalQ (decided once the first 1 is read) but not FiniteQ: a
+   formula reads finitely many positions m, and 0^(m+1)1... and
+   0^(m+2)1... agree there but have opposite parity. The world set is
+   not Compact: the cylinders 0^n1 cover it with no finite subcover. So
+   the compactness premise of T29_compact cannot be dropped. The
+   first-one program (query 0,1,2,... until a 1) realizes P. *)
+Theorem T29_noncompact :
+ let W:={x:stream | exists n,x n=true} in
+ let a:Obs W:=fun w=>proj1_sig w in
+ let P:Pred W:=fun w=>exists n,proj1_sig w n=true /\
+   (forall i,i<n->proj1_sig w i=false) /\ Nat.even n=true in
+ LocalQ a P /\ ~FiniteQ a P /\ ~Compact a whole.
+Admitted.
 (* Family of total programs: every added atom LocalQ, T28_C => no
    C/S/D gain; compactness => every atom FiniteQ => no F gain.
    Noncompact counterexample use Streams.c01_first_gap, construct

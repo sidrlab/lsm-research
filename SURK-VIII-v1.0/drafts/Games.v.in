@@ -175,6 +175,19 @@ Theorem T34 (finite:ReachProfile):forall s,attractor s<->win34 s.
 Admitted.
 Theorem T34_goal_stop s:Goal s->win34 s.
 Admitted.
+(* PD-FINAL-R2 (A-T34): optimal price = least initial budget with a
+   winning node, under monotone resource semantics. The budget is a
+   component of State. Monotonicity is an explicit premise and is not
+   derived from a resource model. Proof: T34 makes win34 decidable via the
+   attractor (ReachProfile); filter ss by node (eqX); take the minimum
+   budget among winners; the threshold comes from mono. *)
+Theorem T34_optimal_price {X:Type}(eqX:forall x y:X,{x=y}+{x<>y})
+ (finite:ReachProfile)(node:State->X)(budget:State->nat)
+ (mono:forall s s',node s=node s'->budget s<=budget s'->win34 s->win34 s') x:
+ (exists s,node s=x /\ win34 s)->
+ exists b0,(exists s0,node s0=x /\ budget s0=b0 /\ win34 s0) /\
+ forall s,node s=x->(win34 s<->b0<=budget s).
+Admitted.
 (* Compare bounded ranks and unbounded history policy by finite
    complement adversary. No post-goal action or infinite path needed. *)
 End Finite.
@@ -253,5 +266,25 @@ Admitted.
 (* T21_Buchi: instantiate same exact predecessor for safe/progress,
    commute finite inner/outer fixed points by inverse image. Need
    stabilize at common bound max(|S1|,|S2|); no hidden resources. *)
+(* PD-FINAL-R2 (A-T21): win-region transfer. W = outer at (|ss|,|ss|)
+   up to associativity of pre/Pre. With finite profiles, the inner
+   iterates from False increase and the outer iterates from True
+   decrease. Each iterate is decidable by finite search over ss/us, so
+   both stabilize by |ss|. Hence W1 = outer1 L L and W2 = outer2 L L for
+   L = max |ss1| |ss2|; then apply T21_buchi_iter at (L,L). The proof
+   needs neither onto states nor injective actions; the same holds for
+   T21_horizon, which carries them (author's bijection profile,
+   over-premised, harmless). *)
+Theorem T21_win_transfer (ss1:list S1)(us1:list U1)(ss2:list S2)(us2:list U2)
+ (fin1:@FiniteGameProfile S1 U1 ss1 us1 H1 Safe1 Progress1 N1)
+ (fin2:@FiniteGameProfile S2 U2 ss2 us2 H2 Safe2 Progress2 N2)
+ (onto_actions:forall v,exists u,g u=v)
+ (H_exact:forall s,H1 s<->H2(q s))
+ (Safe_exact:forall s u,Safe1 s u<->Safe2(q s)(g u))
+ (Progress_exact:forall s u,Progress1 s u<->Progress2(q s)(g u))
+ (N_exact:forall s u v,N2(q s)(g u)v<->
+  exists t,N1 s u t /\ q t=v) s:
+ @W S1 U1 ss1 H1 Safe1 Progress1 N1 s <-> @W S2 U2 ss2 H2 Safe2 Progress2 N2(q s).
+Admitted.
 End Transfer.
 End VIII_Games.
