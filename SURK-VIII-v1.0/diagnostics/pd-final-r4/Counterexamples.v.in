@@ -94,3 +94,35 @@ Theorem CBpolicy_cannot_first_mount alpha f y c :
  @VIII_LinearAccess.completed Public.CBK Public.CBState unit f=[] ->
  Public.CBpolicy alpha f<>Some (@VIII_LinearAccess.Mount unit y c).
 Proof. intros H; rewrite (CBpolicy_reads_when_no_mount alpha f H); discriminate. Qed.
+
+(* The diagonal span query does NOT distinguish worlds agreeing on
+   both generating-coordinate answers, contrary to the R3 prose. *)
+Theorem parity_determined_by_coordinates x y :
+ dot [true;false] x=dot [true;false] y ->
+ dot [false;true] x=dot [false;true] y ->
+ dot [true;true] x=dot [true;true] y.
+Proof.
+ destruct x as [|a [|b xs]]; destruct y as [|c [|d ys]]; cbn; intros;
+ repeat match goal with z:bool |- _ => destruct z end; simpl in *; congruence.
+Qed.
+
+(* Exact algebraic obstruction to the R3 certificate-composition
+   argument. This is NOT yet a full GraphFactors instantiation. *)
+Definition even_cert (c:bool) := c=false.
+Definition odd_cert (c:bool) := c=true.
+Definition flip_link (A B:bool->Prop) :=
+ forall c, (A c -> B (negb c)) /\ (B c -> A (negb c)).
+Theorem certificate_composition_obstruction :
+ flip_link even_cert odd_cert /\ flip_link odd_cert even_cert /\
+ ~ flip_link even_cert even_cert.
+Proof.
+ assert (H1:flip_link even_cert odd_cert).
+ { intros []; unfold even_cert, odd_cert; simpl; split; congruence. }
+ assert (H2:flip_link odd_cert even_cert).
+ { intros []; unfold even_cert, odd_cert; simpl; split; congruence. }
+ split; [exact H1|]; split; [exact H2|].
+ intros H; destruct (H false) as [Hf _].
+ specialize (Hf eq_refl); discriminate.
+Qed.
+Theorem twice_flip_not_once : negb (negb false)<>negb false.
+Proof. discriminate. Qed.

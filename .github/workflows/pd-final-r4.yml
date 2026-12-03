@@ -31,7 +31,12 @@ jobs:
             --volume "$RUNNER_TEMP/r3:/reference:ro" \
             --volume "$RUNNER_TEMP/r4-artifacts:/artifacts" \
             rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
-            opam exec -- bash /src/SURK-VIII-v1.0/diagnostics/pd-final-r4/run.sh /reference /artifacts/regressions
+            opam exec -- bash /src/SURK-VIII-v1.0/diagnostics/pd-final-r4/run.sh /reference /artifacts/regressions 2>&1 | tee "$RUNNER_TEMP/regressions.log" || rc=$?
+          if [[ ${rc:-0} -ne 0 ]]; then
+            msg=$(tail -n 45 "$RUNNER_TEMP/regressions.log" | head -c 6000 | sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g')
+            echo "::error title=R4 regression failure::$msg"
+            exit "$rc"
+          fi
       - uses: actions/upload-artifact@v4
         if: always()
         with:
