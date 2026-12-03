@@ -419,7 +419,7 @@ Definition CBpolicy (alpha:C CBK)
  | sn::_=>match @VIII_LinearAccess.knowledge CBState sn with
           | [(_,b)]=>Some (@VIII_LinearAccess.Mount unit [b] tt)
           | _=>None end
- | _::_::_=>None end.
+ end.
 Definition CBf (alpha:C CBK) : @VIII_LinearAccess.Frame CBK CBState unit :=
  @VIII_LinearAccess.frame CBK CBState unit 1 [([true],true)]
    [@VIII_LinearAccess.snap CBState 0 [true] [([true],true)]]
