@@ -80,14 +80,14 @@ jobs:
             --env GITHUB_SHA="$ref" --env SURK_UNIVERSES_ONLY=1 \
             rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
             bash /src/diagnostics/surk-viii-elaboration.sh > "$RUNNER_TEMP/ref-run.log" 2>&1 || rc=$?
-          tail -n 200 "$RUNNER_TEMP/ref-run.log" > "$RUNNER_TEMP/draft-elaboration/signatures/ref-run.log.tail"
+          tail -n 200 "$RUNNER_TEMP/ref-run.log" > "$RUNNER_TEMP/draft-elaboration/ref-run.log.tail"
           if [[ $rc -ne 0 || ! -s "$out/signatures/universes.txt" ]]; then
-            echo "::warning title=ref graph::reference elaboration rc=$rc; see signatures/ref-run.log.tail"
+            echo "::warning title=ref graph::reference elaboration rc=$rc; see ref-run.log.tail"
             tail -n 60 "$RUNNER_TEMP/ref-run.log"; exit 0
           fi
-          cp "$out/signatures/universes.txt" "$RUNNER_TEMP/draft-elaboration/signatures/ref-universes.txt"
-          echo "ref_design=$ref" > "$RUNNER_TEMP/draft-elaboration/signatures/ref-universes.scope"
-          wc -l "$RUNNER_TEMP/draft-elaboration/signatures/ref-universes.txt"
+          cp "$out/signatures/universes.txt" "$RUNNER_TEMP/draft-elaboration/ref-universes.txt"
+          echo "ref_design=$ref" > "$RUNNER_TEMP/draft-elaboration/ref-universes.scope"
+          wc -l "$RUNNER_TEMP/draft-elaboration/ref-universes.txt"
       - name: Archive checksums
         if: always()
         shell: bash

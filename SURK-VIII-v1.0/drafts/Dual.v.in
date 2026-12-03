@@ -16,6 +16,20 @@ Variable g:Hom X Y.
 (* Local classical profile, not global axiom. Can later eliminate for
    explicit finite bases/decidable coefficient systems. *)
 Definition LocalEM:=forall A:Prop,A\/~A.
+(* PD-FINAL-R2 (O-R1-UC closed). Space has no operation V Z->F K, and
+   finite_dim/has_dim are Prop-level, so a functional f:V Z->F K can only
+   be obtained from the coordinate relation by unique choice. Cited
+   meta-argument (not proved here): CIC with classical Prop (Prop read as
+   not-not-closed truth values in the effective topos) satisfies
+   LocalEM, but maps from the uniform space Z=nabla Q (over K=Q) into the
+   modest set Q are constant. So no f with f 0=0 and f 1=1 exists, and
+   dual_separation with R=all Z, S=only0 Z, x=1 fails although its old
+   premises hold. The binder below is the Prop form of Rocq's
+   UniqueChoice_on (Stdlib ChoiceFacts), restricted to the one carrier
+   that is actually used. It holds in set semantics, so the classical
+   content is unchanged. *)
+Definition UniqueChoiceOn (A B:Type):Prop :=
+ forall R:A->B->Prop,(forall x,exists! y,R x y)->exists f,forall x,R x(f x).
 Definition linear_on {Z:Space K}(R:subspace Z)(f:V Z->F K):Prop :=
  f(v0 Z)=f0 K /\
  (forall a b,R a->R b->f(va Z a b)=fadd K(f a)(f b)) /\
@@ -28,24 +42,24 @@ Definition pull_inj:=forall f h,linear_on Q f->linear_on Q h->
  equal_on P(pull f)(pull h)->equal_on Q f h.
 Definition onto_cycles:=forall y,Q y->exists x,P x /\ app g x=y.
 Lemma dual_separation (Z:Space K)(R S:subspace Z) x:
- LocalEM->finite_dim Z->closed Z R->closed Z S->inc S R->R x->~S x->
+ LocalEM->UniqueChoiceOn(V Z)(F K)->finite_dim Z->closed Z R->closed Z S->inc S R->R x->~S x->
  exists f,linear_on R f /\ (forall y,S y->f y=f0 K) /\ f x=f1 K.
 Admitted.
 Theorem T20_pull_injective (Pc:closed X P):
- LocalEM->finite_dim Y->(pull_inj<->onto_cycles).
+ LocalEM->UniqueChoiceOn(V Y)(F K)->finite_dim Y->(pull_inj<->onto_cycles).
 Admitted.
 Theorem T20_descent f (Pc:closed X P):
- LocalEM->finite_dim Y->linear_on P f->
+ LocalEM->UniqueChoiceOn(V Y)(F K)->finite_dim Y->linear_on P f->
  (descends f<->forall x,P x->app g x=v0 Y->f x=f0 K).
 (* Factor on image, extend basis. Total functions outside subspace need
    an explicit extension construction; do not infer function from Prop. *)
 Admitted.
 Theorem T20_all_descend (Pc:closed X P):
- LocalEM->finite_dim X->finite_dim Y->
+ LocalEM->UniqueChoiceOn(V X)(F K)->UniqueChoiceOn(V Y)(F K)->finite_dim X->finite_dim Y->
  ((forall f,linear_on P f->descends f)<->inject_on g P).
 Admitted.
 Theorem T20_dual_iso (Pc:closed X P):
- LocalEM->finite_dim X->finite_dim Y->
+ LocalEM->UniqueChoiceOn(V X)(F K)->UniqueChoiceOn(V Y)(F K)->finite_dim X->finite_dim Y->
  ((pull_inj /\ forall f,linear_on P f->descends f)<->
  (onto_cycles /\ inject_on g P)).
 Admitted.

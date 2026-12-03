@@ -29,7 +29,20 @@ Variable code:nat->U.
 (* All semantic choice premises appear explicitly in statement binders. *)
 Theorem T15_D (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel D<->forall w,exists u,robust w u.
 Admitted.
-Theorem T15_F (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel F<->
+(* PD-FINAL-R2 (R-A1). T15_F: the informative D0 is replaced by Prop-level
+   EM, a strict generalization because DecProp implies EM. (=>) is
+   premise-free. (<=) builds the table over the 2^n words by finite
+   induction; for each word, EM on "some w realizes it", default code 0
+   otherwise. Some classical premise is needed: take W={b:bool|Pb b} with
+   Pb true=P, Pb false=Q, ~(P/\Q), constant observation, U=bool,
+   code i=Nat.eqb i 0, Good w u:=u=proj1_sig w. The premise holds with
+   n=0, and Sel F yields ~P\/~Q, so the premise-free form implies De
+   Morgan / weak excluded middle. T15_finite_image likewise needs only
+   EM: a separating depth exists by classical not-forall, then finite
+   table induction. D0 stays where a Type-level selector over W or nat
+   is built: D, C, S, chain (C->S needs h:nat->Table), compact,
+   countable. *)
+Theorem T15_F (enumerates:forall u,exists i,code i=u) (em:forall P:Prop,P\/~P):Sel F<->
  exists n,forall w,exists u,forall v,pref n(a w)(a v)->Good v u.
 Admitted.
 Theorem T15_C (enumerates:forall u,exists i,code i=u) (D0:DecProp):Sel C<->
@@ -56,7 +69,7 @@ Theorem T15_countable (enumerates:forall u,exists i,code i=u) (D0:DecProp):
  (exists enum:nat->stream,forall w,exists i,eqs(enum i)(a w))->
  (Sel S<->Sel D).
 Admitted.
-Theorem T15_finite_image (enumerates:forall u,exists i,code i=u) (D0:DecProp):
+Theorem T15_finite_image (enumerates:forall u,exists i,code i=u) (em:forall P:Prop,P\/~P):
  (exists xs:list stream,forall w,exists x,In x xs /\ eqs x(a w))->
  (Sel D->Sel F).
 Admitted.

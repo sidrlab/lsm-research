@@ -42,10 +42,24 @@ Theorem T38_packet_exists (aligned:forall e,In e available->app Vmap(app d(col e
  (lem:forall P:Prop,P\/~P):
  (exists S,allowed S /\ exact_packet S)<->eqsub(C available)B.
 Admitted.
-(* Constructive status (R1): extracting T decides dependence; reduction
-   only yields forall a, a<>0 \/ 1-a<>0 (true in apartness fields), so no
-   refutation of the premise-free form is claimed: obligation O-R1-PB. *)
-Theorem T38_packet_basis S:allowed S->exact_packet S->
+(* PD-FINAL-R2 (O-R1-PB closed). Instance E=bool, X=K^2, Y=K^1, Z=K^1,
+   col true=(a,0), col false=(1-a,0), d=first projection, Vmap=0,
+   available=S=[true;false]. A S=Kx0 (it contains (a,0)+(1-a,0)=(1,0)),
+   d is injective on A S, C S=span[a;1-a]=K=B: exact_packet S holds for
+   every a. A basis of the 1-dimensional B drawn from {a,1-a} is [a] or
+   [1-a] ([a;1-a] is dependent), and a spanning singleton is invertible.
+   So the premise-free statement implies forall a, a<>0 \/ 1-a<>0 for
+   every Field. Field has no apartness: a<>0 is denial. Cited
+   meta-argument (not proved here): in the effective topos the uniform
+   object nabla Q is a Field (all operations tracked, equality
+   not-not-stable). Its realizers are uniform, so a realizer of the
+   disjunction picks one fixed side for all a, which fails at a=0 or at
+   a=1 (Hyland 1982, uniformity principle; soundness of CIC there:
+   Hyland-Pitts 1989, Streicher 1991). So the premise-free form is not
+   derivable. Classically it is true, by basis extraction; A T=A S
+   because d is injective on A S. The local EM binder follows the
+   convention of T38_packet_exists. *)
+Theorem T38_packet_basis (lem:forall P:Prop,P\/~P) S:allowed S->exact_packet S->
  exists T,allowed T /\ (forall e,In e T->In e S) /\
  is_basis Y B(map(fun e=>app d(col e))T) /\ eqsub(A T)(A S).
 Admitted.
