@@ -411,10 +411,9 @@ Definition CBAccept (s:CBState) (q:list (@VIII_LinearAccess.Answer))
  exists b, In ([true],b) q /\ y=[b].
 Definition CBmake (s:CBState) (q:list (@VIII_LinearAccess.Answer))
  (y:list bool) : unit := tt.
-Definition CBpolicy (alpha:C CBK)
- (f:@VIII_LinearAccess.Frame CBK CBState unit) :
+Definition CBpolicy (alpha:C CBK) :
  @VIII_LinearAccess.Policy CBK CBState unit :=
- match @VIII_LinearAccess.completed CBK CBState unit f with
+ fun f=>match @VIII_LinearAccess.completed CBK CBState unit f with
  | []=>Some (@VIII_LinearAccess.Read unit [true])
  | sn::_=>match @VIII_LinearAccess.knowledge CBState sn with
           | [(_,b)]=>Some (@VIII_LinearAccess.Mount unit [b] tt)
