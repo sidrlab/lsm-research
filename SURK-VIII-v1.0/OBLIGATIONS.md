@@ -309,3 +309,21 @@ See [PD_FINAL_R2_RESPONSE.md](PD_FINAL_R2_RESPONSE.md).
   - L-GRAPH (c);
   - E3 written proofs (relative_contract_generated, T36/T37 L-LONG);
   - author approvals (R05-05; local binders `lem` and `coordinate_system`).
+
+## PD-FINAL-R3 delta
+
+See [PD_FINAL_R3_RESPONSE.md](PD_FINAL_R3_RESPONSE.md). Draft commit `9d7f9d7`; frozen files and protected corpus untouched; no new draft files (33/33), no new load paths (81 modules), no global axioms, no weakened statements.
+
+- **CLOSED on CI PASS of `9d7f9d7`:**
+  - O-D1 (RV-R2-01): span measurement class fix formalized (`AccessRegression.RV_R2_01_counterexample`, `pub_access`); run-projection embedding with preserved invariants; cost recoverable; Public = restricted-profile abstraction, NOT an exact factor (`Public_not_exact_factor`); three-way certificate-semantics separation; C28 as LinearAccess instance in Independent/Dependent/CutAfterFirst (`C28_LA_*`, no ∃π∀k instance per R05-06).
+  - O-D2: `Linear.VIII_KVec` tuple Spaces; `ModelBridges.C17Space` — boundaries/cycle spaces/coordinate systems/cycle-map injectivity+surjectivity/`C17_T20_dual_instance` (Dual.T20_dual_iso)/`C17_T38_iso` (ChainFactor.T38_iso_iff)/exact weight-class correspondence.
+  - O-D3: CE05-D push onto + non-reflection (`VIII_ReviewD`) and the N=0 window Space square (`VIII_ReviewDWindow`) with `W_lost_nonzero`/`W_not_cycle_iso`; adapter obstruction kept exact; `T38_defects` NOT instantiated (R05-01 by typing).
+  - Priority III: 21 named conjuncts + decompose/recompose; `relative_contract_transitive`/`relative_certified_transitive` (composition along chains); operational transfer (states/histories/policies/collective H); certificate content (translator composition, public words); `local_criterion_exact_scope` (limits). L-GRAPH (c) closed for finite chains; generalizations stay open.
+  - Priority II (L-LONG): clause-by-clause T36/T37 reconstruction in R3_RESPONSE §6 with exact template anchors; residual gaps (a)-(c) recorded, non-blocking.
+  - O-REUSE (RV-PD-03): REUSE_AUDIT "RV-PD-03 content contracts" RCC-01…RCC-13; PD-39 remains the single carried formal obligation.
+- **OPEN (exact):**
+  - primary-source check of realizability/effective-topos remarks — blocked: sandbox outbound restricted to github/npm/pypi this stage;
+  - PD-39 (VI cochain interface) — formal basis of RCC-09;
+  - author approvals: R05-05; local binders `lem`, `coordinate_system`; R3 profile changes registry (R3_RESPONSE §10, items 1–6);
+  - by standing scope: H09, general N01/N04, L-GRAPH beyond finite chains, T36 minimax beyond `target_only`.
+- **Snapshot:** one regeneration of id-matrix / design inventory / import graph against `9d7f9d7` after CI PASS; evidence commit-back under `evidence/ci/`.

@@ -13,6 +13,8 @@ jobs:
   draft-elaboration:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,6 +64,28 @@ jobs:
             echo "::error title=log tail::$(tail -n 25 "$artifacts/run.log" | enc)"
             exit "$status"
           fi
+      - name: Commit failure diagnostics ([skip ci])
+        if: failure()
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          d="SURK-VIII-v1.0/evidence/diag-failures/${GITHUB_SHA:0:7}"
+          mkdir -p "$d"
+          artifacts="$RUNNER_TEMP/draft-elaboration"
+          [[ -f "$artifacts/run.log" ]] && cp "$artifacts/run.log" "$d/run.log"
+          [[ -f "$artifacts/drafts.tsv" ]] && cp "$artifacts/drafts.tsv" "$d/drafts.tsv"
+          git config user.name "pdfinal-ci-evidence"
+          git config user.email "pdfinal-ci-evidence@users.noreply.github.com"
+          git add "$d" || true
+          git commit -m "Diagnostic failure logs for ${GITHUB_SHA:0:7} [skip ci]" || true
+          for i in 1 2 3; do
+            git pull --rebase "https://x-access-token:${GH_TOKEN}@github.com/${REPO}" "$GITHUB_REF_NAME" && \
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${REPO}" "HEAD:$GITHUB_REF_NAME" && break
+            sleep 5
+          done
       - name: Reference-environment universe graph (PD-47 drafts, RV-R1-02)
         # Same script over the PD-47 design drafts (7a9ad8d); only the global
         # universe graph is kept, so constraints can be judged in the

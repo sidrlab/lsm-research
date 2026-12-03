@@ -309,7 +309,7 @@ Definition pub_initial : PubFrame := @VIII_AccessRegression.initial row.
    list (row*bool)), and at_mount records the transcript length at
    each mount (R2 mismatch (iii)). *)
 Definition pub_frame_of (f:@VIII_LinearAccess.Frame K State Cert) : PubFrame :=
- @VIII_AccessRegression.frame row row
+ @VIII_AccessRegression.frame row
    (concat(map (fun sn=>@VIII_LinearAccess.sig_code State sn)
                (@VIII_LinearAccess.completed K State Cert f)))
    (@VIII_LinearAccess.known K State Cert f)

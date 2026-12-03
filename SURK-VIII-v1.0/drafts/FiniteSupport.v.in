@@ -262,7 +262,7 @@ Theorem W_window_square_cycle :
    setoid conditions CE05_D_push_not_reflects in VIII_ReviewD. *)
 Admitted.
 Theorem W_window_agreement (x:list(E0*F K)):
- (forall e, ~ In e [S00;S01;S10;S11] -> cE0 x e = f0 K) ->
+ (forall e, ~ In e [S00;S01;S10;S11] -> cE0 K x e = f0 K) ->
  Z K x -> wbd (mk4 (cE0 K x S00)(cE0 K x S01)(cE0 K x S10)(cE0 K x S11))
    = kv0 K 4.
 (* The four window rows are the four square-vertex rows of the

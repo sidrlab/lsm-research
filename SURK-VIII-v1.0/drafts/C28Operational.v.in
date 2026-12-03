@@ -326,18 +326,19 @@ Theorem C28_LA_dependent_coding theta :
 Admitted.
 Theorem C28_LA_dependent_span theta :
  valid_theta Dependent theta -> In [] (visited theta k) ->
- sub nC (span nC [coordC []])
-        (span nC (map dep_coord (visited theta k))).
+ sub nC [coordC []]
+        (map dep_coord (visited theta k)).
 (* dep_coord [] = coordC [] is a member of the mapped list, hence in
-   its span; the mounted-row span already determines the eliminated
-   coordinate, so the T37 rank of the paid targets is k-1. *)
+   its span (F2 sub is span-membership inclusion on lists); the
+   mounted-row span already determines the eliminated coordinate, so
+   the T37 rank of the paid targets is k-1. *)
 Admitted.
 (* CutAfterFirst: only root reads are trusted, so the mounted-row span
    collapses to the root coordinate and the second install cannot be
    paid for — the T37 rank ceiling behind C28_ablation. *)
 Theorem C28_LA_cut_rank theta P f :
  succeeds Independent CutAfterFirst theta 2 P f ->
- sub nC (span nC (LArows f))(span nC [coordC []]) /\
+ sub nC (LArows f) [coordC []] /\
  length (auth f)<=1.
 (* Every authenticated row of a CutAfterFirst run is a root row
    (trustedb mode w), so auth f maps into [coordC []]; growth only on

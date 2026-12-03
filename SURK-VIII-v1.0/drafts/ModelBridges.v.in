@@ -238,7 +238,7 @@ Admitted.
    functionals. This is the concrete reason no choice principle is
    needed here (R2 §5 O-D2 contract: evaluation functionals). *)
 Theorem C17_coordinate_system :
- VIII_Dual.coordinate_system C6 /\ VIII_Dual.coordinate_system C5.
+ Dual.coordinate_system C6 /\ Dual.coordinate_system C5.
 (* L := kbasis 6 (kbasis 5) with cf := the coordinate projections
    kproj. is_basis is VIII_KVec.kvec_is_basis; length cf = length L is
    kbasis_len; linearity of the projections is kproj_add/kproj_scale;
@@ -251,12 +251,12 @@ Admitted.
    the author's "T20 gives the exact two-sided correspondence of all
    cycle classes over any one field" for the frozen C17 graph. *)
 Theorem C17_T20_dual_instance :
- VIII_Dual.LocalEM ->
- (VIII_Dual.onto_cycles Z17 Z17q E17hom /\ inject_on E17hom Z17) ->
- VIII_Dual.pull_inj Z17 Z17q E17hom /\
- (forall f, VIII_Dual.linear_on Z17 f ->
-  VIII_Dual.descends Z17 Z17q E17hom f).
-(* Apply VIII_Dual.T20_dual_iso with Pc := the kernel closedness and
+ Dual.LocalEM ->
+ (Dual.onto_cycles Z17 Z17q E17hom /\ inject_on E17hom Z17) ->
+ Dual.pull_inj Z17 Z17q E17hom /\
+ (forall f, Dual.linear_on Z17 f ->
+  Dual.descends Z17 Z17q E17hom f).
+(* Apply Dual.T20_dual_iso with Pc := the kernel closedness and
    the two coordinate_system/finite_dim instances; the right side of
    its equivalence is the hypothesis. The converse direction of
    T20_dual_iso is not needed here and stays available. *)
@@ -276,7 +276,7 @@ Definition E17_onto : onto E17hom.
 (* The preimage of (a,b,c,d,s) is (a,b,c,d,s, f0 K); the leaf sum is
    fadd s (f0 K) = s by fac and fa0. *)
 Admitted.
-Definition C17_T38_iso :
+Definition C17_T38_iso :=
  @VIII_ChainFactor.T38_iso_iff K V6 C6 V5 C5 d17 dq17 E17hom V17hom
    E17_onto c17_commute.
 Theorem C17_cycle_iso : VIII_ChainFactor.cycle_iso d17 dq17 E17hom.
