@@ -13,25 +13,23 @@ Section Finite.
 Context {V E P Act Obs Meta:Type}.
 Variable eqV:forall x y:V,{x=y}+{x<>y}.
 Variable vs:list V.
-Hypothesis vs_nd:NoDup vs.
 Hypothesis vs_all:forall v,In v vs.
 Variable es:list E.
-Hypothesis es_nd:NoDup es.
-Hypothesis es_all:forall e,In e es.
 Variable M:list P.
-Hypothesis M_nd:NoDup M.
 Variable ends:E->V*V.
 Variable pair:P->V*V.
 Variable side:V->bool.
-Hypothesis oriented:forall e,side(fst(ends e))=false /\ side(snd(ends e))=true.
-Hypothesis pair_valid:forall p,In p M->
- fst(pair p)<>snd(pair p) /\ side(fst(pair p))=side(snd(pair p)).
-(* Explicit source profile. CORRECTION (PD-FINAL, machine-confirmed,
-   BLOCK_B_PREMISES §1): the earlier note "the old Section hypotheses
-   alone can be generalized away by an admitted proof" is wrong. Rocq
-   abstracts an Admitted declaration over ALL Section variables, so every
-   admitted statement here carries the raw hypotheses above in addition
-   to this record (over-premised, never under-premised; residual R-B2). *)
+(* Explicit source profile. PD-FINAL-R2 (R-B2 resolved): the raw Section
+   hypotheses vs_nd es_nd es_all M_nd oriented pair_valid nondead
+   local_stable local_saturated were deleted. Rocq abstracts an Admitted
+   declaration over ALL Section variables in scope, so each of them was
+   an extra premise of every later admitted statement and, via the
+   Admitted conn_dec, an argument of repr/comp/quotient/rH/rL. They
+   duplicated fields of FiniteStructure / LocalStructure, which remain
+   explicit binders wherever a statement needs them. vs_all stays: it is
+   the finite cover passed to conn_dec, i.e. computational data. The
+   per-declaration truth audit without the raw hypotheses is
+   PD_FINAL_R2_RESPONSE §2. *)
 Record FiniteStructure : Prop := {
  fs_vertices_nodup:NoDup vs;
  fs_vertices_all:forall v,In v vs;
@@ -112,10 +110,10 @@ Definition component_ends (p:P):ComponentCarrier*ComponentCarrier :=
  (component_map(fst(pair p)),component_map(snd(pair p))).
 Definition actual_component_rank (X:list P):nat :=
  @GR.rank ComponentCarrier P component_dec component_enum
-  component_enum_nd component_enum_cover component_ends X.
+  component_enum_cover component_ends X.
 Definition actual_component_forest (X:list P):Prop :=
  @GR.forest ComponentCarrier P component_dec component_enum
-  component_enum_nd component_enum_cover component_ends X.
+  component_enum_cover component_ends X.
 Lemma component_path_exact (X:list P)(c d:ComponentCarrier):
  @GR.conn ComponentCarrier P component_ends X c d <->
  connected (comp_pairs X) (component_repr c) (component_repr d).
@@ -137,7 +135,6 @@ Variable Rel:list V->Prop.
 Variable meta:V->Meta.
 Variable enabled:V->Act->Prop.
 Variable step:V->Act->Obs->V->Prop.
-Hypothesis nondead:forall v a,enabled v a->exists z w,step v a z w.
 Definition same_image X v w a z t:=
  ((exists y,step v a z y /\ quotient X y=t)<->
   (exists y,step w a z y /\ quotient X y=t)).
@@ -146,8 +143,6 @@ Definition stable X:=forall v w,quotient X v=quotient X w->
  forall a z t,same_image X v w a z t.
 Definition saturated X:=forall xs ys,map(quotient X)xs=map(quotient X)ys->
  (Rel xs<->Rel ys).
-Hypothesis local_stable:forall p,In p M->stable[p].
-Hypothesis local_saturated:forall p,In p M->saturated[p].
 Record LocalStructure : Prop := {
  ls_finite:FiniteStructure;
  ls_nondead:forall v a,enabled v a->exists z w,step v a z w;

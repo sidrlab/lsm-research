@@ -7,7 +7,12 @@ Section Graph.
 Context {V E:Type}.
 Variable veq:forall x y:V,{x=y}+{x<>y}.
 Variable vertices:list V.
-Hypothesis vertices_nd:NoDup vertices.
+(* PD-FINAL-R2 (R-B2): the Section hypothesis vertices_nd was deleted.
+   Every theorem below binds (nd:NoDup vertices) explicitly, so in those
+   12 signatures it was a literal duplicate premise. In the Admitted
+   connected_dec, and through it in reps/components/rank/forest/greedy,
+   it was a spurious argument: connectivity over a finite cover with
+   decidable equality is decidable without NoDup (bounded search). *)
 Hypothesis vertices_all:forall x,In x vertices.
 Variable ends:E->V*V.
 Inductive conn (S:list E):V->V->Prop:=

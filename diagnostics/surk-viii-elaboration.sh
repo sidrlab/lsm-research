@@ -187,10 +187,14 @@ audit_one() {
   printf '%s\t%s\tQUERIED_NOT_CERTIFIED\n' "$library" "${#names[@]}" >> "$out/signatures/status.tsv"
   echo "Signature queries: $library count=${#names[@]}"
 }
+# SURK_UNIVERSES_ONLY=1 (reference-environment graph, RV-R1-02): only the
+# global universe graph is needed, so the per-declaration audit is skipped.
+if [[ ${SURK_UNIVERSES_ONLY:-0} != 1 ]]; then
 for src in "${order[@]}"; do
   echo "Signature audit: $src"
   audit_one "$src"
 done
+fi
 cat "$out/signatures/status.tsv"
 # PD-FINAL-R1 (RV-PD-06..09): global universe graph after loading every
 # draft, so that universe constraints of the audited signatures can be

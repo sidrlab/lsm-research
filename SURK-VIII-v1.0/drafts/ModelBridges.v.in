@@ -236,16 +236,16 @@ Definition meta23 (_:V23) : unit := tt.
 Definition enable23 (_:V23)(_:unit) : Prop := True.
 Definition step23 (v:V23)(_:unit)(_:unit)(w:V23) : Prop := v=w.
 Definition allowed23 := @GF.allowed P23 stock23.
-Definition q23 := @GF.quotient V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
-Definition h23 := @GF.rH V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
-Definition l23 := @GF.rL V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
-Definition coarse23 := @GF.coarser V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
-Definition same23 := @GF.equal_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
-Definition full23 (K:Field) := @GF.full_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 K.
-Lemma profile23 : @GF.LocalStructure V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23.
+Definition q23 := @GF.quotient V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.
+Definition h23 := @GF.rH V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.
+Definition l23 := @GF.rL V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.
+Definition coarse23 := @GF.coarser V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.
+Definition same23 := @GF.equal_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.
+Definition full23 (K:Field) := @GF.full_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.
+Lemma profile23 : @GF.LocalStructure V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23.
 (* Enumerate vertices/edges/pairs; identity step lifts from each representative. *)
 Admitted.
-Definition maximal23 (K:Field) := @GF.maximal_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 K.
+Definition maximal23 (K:Field) := @GF.maximal_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.
 Definition drop23 p := remove eqP23 p stock23.
 Lemma C23_disjoint : @GF.disjoint V23 P23 pair23 stock23.
 Admitted.
@@ -321,16 +321,16 @@ Definition meta26 (_:V26) : unit := tt.
 Definition enable26 (_:V26)(_:unit) : Prop := True.
 Definition step26 (v:V26)(_:unit)(_:unit)(w:V26) : Prop := v=w.
 Definition allowed26 := @GF.allowed P26 stock26.
-Definition q26 := @GF.quotient V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
-Definition h26 := @GF.rH V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
-Definition l26 := @GF.rL V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
-Definition coarse26 := @GF.coarser V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
-Definition same26 := @GF.equal_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
-Definition full26 (K:Field) := @GF.full_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 K.
-Lemma profile26 : @GF.LocalStructure V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26.
+Definition q26 := @GF.quotient V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.
+Definition h26 := @GF.rH V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.
+Definition l26 := @GF.rL V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.
+Definition coarse26 := @GF.coarser V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.
+Definition same26 := @GF.equal_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.
+Definition full26 (K:Field) := @GF.full_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.
+Lemma profile26 : @GF.LocalStructure V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26.
 (* Enumerate vertices/edges/pairs; identity step lifts from each representative. *)
 Admitted.
-Definition maximal26 (K:Field) := @GF.maximal_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 K.
+Definition maximal26 (K:Field) := @GF.maximal_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.
 Definition drop26 p := remove eqP26 p stock26.
 Lemma C26_overlapping : ~ @GF.disjoint V26 P26 pair26 stock26.
 Admitted.
@@ -607,11 +607,11 @@ Lemma ndyn23:forall v a,enable23 v a->exists z w,step23 v a z w.
 (* Choose tt and v. *)
 Admitted.
 Lemma stable_one23:forall p,In p stock23->
- @GF.stable V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 meta23 enable23 step23 [p].
+ @GF.stable V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 meta23 enable23 step23 [p].
 (* For equal q images, identity successors have the same class. *)
 Admitted.
 Lemma sat_one23:forall p,In p stock23->
- @GF.saturated V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 [p].
+ @GF.saturated V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 [p].
 (* Constant True relation, independently of cycles. *)
 Admitted.
 Definition op_general23: @GF.OperationalProfile V23 unit unit unit
@@ -620,24 +620,24 @@ Definition op_general23: @GF.OperationalProfile V23 unit unit unit
    safety vacuously. *)
 Admitted.
 Definition generic_full23 (K:Field) :=
- @GF.full_contract V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false) unit unit (fun _=>tt) (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
-Definition genQ23 := @GF.QCarrier V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
-Definition genMap23 (K:Field) := @GF.qmap V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
-Definition genRepr23 := @GF.qrepr V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23.
-Definition genEnum23 (K:Field) := @GF.qenum V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
-Definition genDec23 (K:Field) := @GF.qdec V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
-Definition genImage23 (K:Field) := @GF.pushB V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K.
-Definition genPost23 (K:Field) := @GF.postB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
-Definition genNext23 (K:Field) := @GF.nextB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
-Definition genTrace23 (K:Field) := @GF.traceB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
-Definition genH23 (K:Field) := @GF.H2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (fun _:unit=>true).
-Definition genGood23 (K:Field) := @GF.good2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (fun (_ _:unit)=>true).
-Definition genSafe23 (K:Field) := @GF.safe2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (fun (_ _:unit)=>true).
-Definition genProgress23 (K:Field) := @GF.progress2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (fun (_ _:unit)=>false).
-Definition genAccept23 (K:Field) := @GF.accept2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
-Definition genHorizon23 (K:Field) := @GF.horizon2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true).
-Definition genWin23 (K:Field) := @GF.win2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
-Definition genCertTrace23 (K:Field) := @GF.cert_trace2 V23 E23 P23 unit unit unit eqV23 vs23 vs_nd23 vs_all23 es23 es_nd23 es_all23 stock23 stock_nd23 ends23 pair23 side23 oriented23 pair_valid23 rel23 meta23 enable23 step23 ndyn23 stable_one23 sat_one23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+ @GF.full_contract V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false) unit unit (fun _=>tt) (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genQ23 := @GF.QCarrier V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.
+Definition genMap23 (K:Field) := @GF.qmap V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.
+Definition genRepr23 := @GF.qrepr V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.
+Definition genEnum23 (K:Field) := @GF.qenum V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.
+Definition genDec23 (K:Field) := @GF.qdec V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.
+Definition genImage23 (K:Field) := @GF.pushB V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.
+Definition genPost23 (K:Field) := @GF.postB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Definition genNext23 (K:Field) := @GF.nextB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Definition genTrace23 (K:Field) := @GF.traceB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).
+Definition genH23 (K:Field) := @GF.H2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (fun _:unit=>true).
+Definition genGood23 (K:Field) := @GF.good2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (fun (_ _:unit)=>true).
+Definition genSafe23 (K:Field) := @GF.safe2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (fun (_ _:unit)=>true).
+Definition genProgress23 (K:Field) := @GF.progress2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (fun (_ _:unit)=>false).
+Definition genAccept23 (K:Field) := @GF.accept2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genHorizon23 (K:Field) := @GF.horizon2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true).
+Definition genWin23 (K:Field) := @GF.win2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
+Definition genCertTrace23 (K:Field) := @GF.cert_trace2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
 Definition forgetMask23 (K:Field)(X:list P23) :=
  @FB.push (genQ23 X) V23 (genEnum23 K X) (reps23 X) eqV23(genRepr23 X).
 Definition restoreMask23 (K:Field)(X:list P23) :=
@@ -942,11 +942,11 @@ Lemma ndyn26:forall v a,enable26 v a->exists z w,step26 v a z w.
 (* Choose tt and v. *)
 Admitted.
 Lemma stable_one26:forall p,In p stock26->
- @GF.stable V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 meta26 enable26 step26 [p].
+ @GF.stable V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 meta26 enable26 step26 [p].
 (* For equal q images, identity successors have the same class. *)
 Admitted.
 Lemma sat_one26:forall p,In p stock26->
- @GF.saturated V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 [p].
+ @GF.saturated V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 [p].
 (* Constant True relation, independently of cycles. *)
 Admitted.
 Definition op_general26: @GF.OperationalProfile V26 unit unit unit
@@ -955,24 +955,24 @@ Definition op_general26: @GF.OperationalProfile V26 unit unit unit
    safety vacuously. *)
 Admitted.
 Definition generic_full26 (K:Field) :=
- @GF.full_contract V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false) unit unit (fun _=>tt) (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
-Definition genQ26 := @GF.QCarrier V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
-Definition genMap26 (K:Field) := @GF.qmap V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
-Definition genRepr26 := @GF.qrepr V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26.
-Definition genEnum26 (K:Field) := @GF.qenum V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
-Definition genDec26 (K:Field) := @GF.qdec V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
-Definition genImage26 (K:Field) := @GF.pushB V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K.
-Definition genPost26 (K:Field) := @GF.postB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
-Definition genNext26 (K:Field) := @GF.nextB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
-Definition genTrace26 (K:Field) := @GF.traceB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
-Definition genH26 (K:Field) := @GF.H2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (fun _:unit=>true).
-Definition genGood26 (K:Field) := @GF.good2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (fun (_ _:unit)=>true).
-Definition genSafe26 (K:Field) := @GF.safe2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (fun (_ _:unit)=>true).
-Definition genProgress26 (K:Field) := @GF.progress2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (fun (_ _:unit)=>false).
-Definition genAccept26 (K:Field) := @GF.accept2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
-Definition genHorizon26 (K:Field) := @GF.horizon2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true).
-Definition genWin26 (K:Field) := @GF.win2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
-Definition genCertTrace26 (K:Field) := @GF.cert_trace2 V26 E26 P26 unit unit unit eqV26 vs26 vs_nd26 vs_all26 es26 es_nd26 es_all26 stock26 stock_nd26 ends26 pair26 side26 oriented26 pair_valid26 rel26 meta26 enable26 step26 ndyn26 stable_one26 sat_one26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+ @GF.full_contract V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false) unit unit (fun _=>tt) (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genQ26 := @GF.QCarrier V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.
+Definition genMap26 (K:Field) := @GF.qmap V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.
+Definition genRepr26 := @GF.qrepr V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.
+Definition genEnum26 (K:Field) := @GF.qenum V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.
+Definition genDec26 (K:Field) := @GF.qdec V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.
+Definition genImage26 (K:Field) := @GF.pushB V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.
+Definition genPost26 (K:Field) := @GF.postB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Definition genNext26 (K:Field) := @GF.nextB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Definition genTrace26 (K:Field) := @GF.traceB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).
+Definition genH26 (K:Field) := @GF.H2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (fun _:unit=>true).
+Definition genGood26 (K:Field) := @GF.good2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (fun (_ _:unit)=>true).
+Definition genSafe26 (K:Field) := @GF.safe2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (fun (_ _:unit)=>true).
+Definition genProgress26 (K:Field) := @GF.progress2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (fun (_ _:unit)=>false).
+Definition genAccept26 (K:Field) := @GF.accept2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
+Definition genHorizon26 (K:Field) := @GF.horizon2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true).
+Definition genWin26 (K:Field) := @GF.win2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).
+Definition genCertTrace26 (K:Field) := @GF.cert_trace2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).
 Definition forgetMask26 (K:Field)(X:list P26) :=
  @FB.push (genQ26 X) V26 (genEnum26 K X) (reps26 X) eqV26(genRepr26 X).
 Definition restoreMask26 (K:Field)(X:list P26) :=

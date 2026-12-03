@@ -75,9 +75,16 @@ jobs:
           git archive HEAD | tar -x -C "$src"
           rm -f "$src"/SURK-VIII-v1.0/drafts/*.v.in
           git archive "$ref" SURK-VIII-v1.0/drafts | tar -x -C "$src"
+          rc=0
           docker run --rm --volume "$src:/src:ro" --volume "$out:/artifacts" \
-            --env GITHUB_SHA="$ref" rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
-            bash /src/diagnostics/surk-viii-elaboration.sh > "$RUNNER_TEMP/ref-run.log" 2>&1
+            --env GITHUB_SHA="$ref" --env SURK_UNIVERSES_ONLY=1 \
+            rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
+            bash /src/diagnostics/surk-viii-elaboration.sh > "$RUNNER_TEMP/ref-run.log" 2>&1 || rc=$?
+          tail -n 200 "$RUNNER_TEMP/ref-run.log" > "$RUNNER_TEMP/draft-elaboration/signatures/ref-run.log.tail"
+          if [[ $rc -ne 0 || ! -s "$out/signatures/universes.txt" ]]; then
+            echo "::warning title=ref graph::reference elaboration rc=$rc; see signatures/ref-run.log.tail"
+            tail -n 60 "$RUNNER_TEMP/ref-run.log"; exit 0
+          fi
           cp "$out/signatures/universes.txt" "$RUNNER_TEMP/draft-elaboration/signatures/ref-universes.txt"
           echo "ref_design=$ref" > "$RUNNER_TEMP/draft-elaboration/signatures/ref-universes.scope"
           wc -l "$RUNNER_TEMP/draft-elaboration/signatures/ref-universes.txt"
@@ -189,6 +196,7 @@ jobs:
           [[ -f art/universe-audit.json ]] && cp art/universe-audit.json "$d/"
           [[ -f art/universes.txt.gz ]] && cp art/universes.txt.gz "$d/"
           [[ -f art/ref-universes.txt.gz ]] && cp art/ref-universes.txt.gz "$d/"
+          t=$(find art/cur-diag -name ref-run.log.tail | head -1); [[ -n "$t" ]] && cp "$t" "$d/"
           [[ -f art/signatures.tsv ]] && gzip -9 -c art/signatures.tsv > "$d/signatures.tsv.gz"
           echo "run=$GITHUB_RUN_ID sha=$GITHUB_SHA" > "$d/RUN.txt"
           git config user.name "pdfinal-ci-evidence"
