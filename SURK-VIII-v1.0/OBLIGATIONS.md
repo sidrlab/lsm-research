@@ -301,11 +301,11 @@ See [PD_FINAL_R2_RESPONSE.md](PD_FINAL_R2_RESPONSE.md).
   - R-A1: T15 DecProp→EM, a strict generalization; WLEM necessity.
   - R-A3: T38_defects constructive from witnesses.
   - Edge-ID: eqE ⇔ Type-level edge index; not derivable from the Prop record.
-  - Missing consequences A-T21, A-T29, A-T34, C21 (eae7f4d, runs 47003124876/914); C17 already present.
-  - Import graph and id-matrix regenerated (77/77 C2).
+  - Missing consequences A-T20, A-T21, A-T22, A-T26, A-T29, A-T34, C21 (eae7f4d, 916e29a; CI PASS); C17 already present; A-T16 DOC_ONLY (justified).
+  - E3 truth audit on paper of Hypergraph and GraphRank: no defect (over-premised: T14_compact inhabitedU, rank_add nd).
+  - Import graph, id-matrix (77/77 C2) and inventory regenerated against 916e29a (runs 47005128374/491).
 - **OPEN:**
   - Rocq instances for O-D1, C28-in-LinearAccess, O-D2, O-D3 (contracts fixed in R2 §5);
-  - A-T20, A-T22, A-T26;
   - L-GRAPH (c);
   - E3 written proofs (relative_contract_generated, T36/T37 L-LONG);
   - author approvals (R05-05; local binders `lem` and `coordinate_system`).

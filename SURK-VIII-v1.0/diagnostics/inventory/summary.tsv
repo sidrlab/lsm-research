@@ -9,7 +9,7 @@ Core.v.in	VIII_Core	5	2	46	30	0
 Cost.v.in	VIII_Cost	0	0	17	15	0
 CostGame.v.in	VIII_CostGame	1	6	58	33	0
 CostModels.v.in	VIII_CostModels	0	0	88	29	0
-Dual.v.in		1	2	14	6	0
+Dual.v.in		1	2	15	7	0
 EarlyModels.v.in	VIII_EarlyModels	0	0	55	21	0
 EdgePackets.v.in		1	6	12	6	0
 ExactDynamics.v.in	VIII_FiniteTrace	7	36	88	35	0
@@ -21,7 +21,7 @@ GraphFactors.v.in	VIII_GraphFactors	3	23	165	85	0
 GraphRank.v.in	VIII_GraphRank	4	7	22	13	0
 Hypergraph.v.in	VIII_Hypergraph	4	2	43	20	0
 LateModels.v.in	VIII_LateModels	0	0	34	8	0
-Layers.v.in	VIII_Layers	1	6	9	4	0
+Layers.v.in	VIII_Layers	1	6	11	5	0
 Linear.v.in	VIII_Linear	0	0	14	14	0
 LinearAccess.v.in	VIII_LinearAccess	1	9	70	33	0
 ModelBridges.v.in	Finite26	2	4	282	105	0
@@ -30,5 +30,5 @@ PriorityModels.v.in	VIII_PriorityModels	0	0	37	15	0
 Repair.v.in	VIII_Repair	1	6	8	3	0
 ReviewModels.v.in	VIII_ReviewModels	0	0	26	8	0
 SequentialSynthesis.v.in	VIII_SequentialSynthesis	0	0	39	20	0
-Strategic.v.in	VIII_Strategic	1	5	7	4	0
+Strategic.v.in	VIII_Strategic	1	5	10	6	0
 Synthesis.v.in	VIII_Synthesis	0	0	22	15	0

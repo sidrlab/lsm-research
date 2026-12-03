@@ -11,12 +11,14 @@
 - 23bc526: runs 47001393180 / 47001393066.
 - 3610c52: runs 47002164952 / 47002164973.
 - eae7f4d: runs 47003124876 / 47003124914 (1886 constants; hidden 0).
+- 910876d: runs 47004007139 / 47004007154.
+- **916e29a (final draft snapshot):** runs 47005128374 / 47005128491. 1892 constants (726/294/872); hidden 0; id-matrix 77/77.
+- A-T20/T22/T26 declared.
 
 **Next:**
 1. Rocq instances for O-D1/O-D2/O-D3 and C28-in-LinearAccess.
-2. A-T20/T22/T26.
-3. L-GRAPH (c).
-4. E3 written proofs.
+2. L-GRAPH (c).
+3. E3 written proofs (relative_contract_generated, T36/T37 L-LONG).
 
 **PD-FINAL-R1 (OPEN — gate not met):** This round responds to the expert verdict MAJOR REVISION REQUIRED. Deliverables: [R1 response](SURK-VIII-v1.0/PD_FINAL_R1_RESPONSE.md), [assumption and universe audit](SURK-VIII-v1.0/PD_FINAL_ASSUMPTION_AUDIT.md), [review package](SURK-VIII-v1.0/PD_FINAL_REVIEW_PACKAGE.md). All control data was verified before changes, including artifacts 15635565470 and 15636045047. **Done:**
 - RV-PD-01: CE05-A–E compared clause by clause with the R05 primary text (review-surk-viii-0.5 @ 4e4b321); A-CE05 and L-CE05 withdrawn; R05-01..06 mapped.

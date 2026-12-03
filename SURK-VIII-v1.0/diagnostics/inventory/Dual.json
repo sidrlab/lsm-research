@@ -159,11 +159,22 @@
    "ids": [
     "T20"
    ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T20_restricted_reflection",
+   "section": "Dual",
+   "line": 94,
+   "statement": "Theorem T20_restricted_reflection (L:(V Y->F K)->Prop): L(fun _=>f0 K)-> (forall h h',L h->L h'->L(fun y=>fadd K(h y)(fneg K(h' y))))-> ((forall h,L h->equal_on P(pull h)(fun _=>f0 K)->equal_on Q h(fun _=>f0 K))<-> (forall h h',L h->L h'->equal_on P(pull h)(pull h')->equal_on Q h h')).",
+   "admitted": "Admitted",
+   "ids": [
+    "T20"
+   ]
   }
  ],
  "counts": {
-  "declarations": 14,
-  "admitted": 6,
+  "declarations": 15,
+  "admitted": 7,
   "admit": 0
  }
 }

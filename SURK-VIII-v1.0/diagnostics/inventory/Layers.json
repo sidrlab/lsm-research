@@ -45,7 +45,7 @@
   },
   {
    "section": "Model",
-   "line": 28,
+   "line": 58,
    "text": "Variable ps:list(Pred Omega).  ",
    "kind": "Variable",
    "generalized": null
@@ -92,9 +92,29 @@
   },
   {
    "kind": "Definition",
+   "name": "has_cells",
+   "section": "Model",
+   "line": 46,
+   "statement": "Definition has_cells m c:=exists reps:list Omega,NoDup reps /\\ length reps=c /\\ (forall w v,In w reps->In v reps->eqs(language m w)(language m v)->w=v) /\\ forall w,exists r,In r reps /\\ eqs(language m w)(language m r).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T26_cells",
+   "section": "Model",
+   "line": 49,
+   "statement": "Theorem T26_cells (classical:forall A:Prop,A\\/~A) (omegas:list Omega)(nd:NoDup omegas)(cover:forall w,In w omegas) (full:forall p,benchmark p)(path:nat->Mechanism) k c0: has_cells(path 0)c0->(forall i,i<k->ltK(path i)(path(i+1)))-> k+c0<=length omegas.",
+   "admitted": "Admitted",
+   "ids": [
+    "T26"
+   ]
+  },
+  {
+   "kind": "Definition",
    "name": "levels",
    "section": "Model",
-   "line": 32,
+   "line": 62,
    "statement": "Definition levels:list Level:=[F;C;S;D].",
    "admitted": null,
    "ids": []
@@ -103,7 +123,7 @@
    "kind": "Definition",
    "name": "rank",
    "section": "Model",
-   "line": 33,
+   "line": 63,
    "statement": "Definition rank m:=length(filter(fun lp=>if decKnow(fst lp)m(snd lp) then true else false)(flat_map(fun l=>map(fun p=>(l,p))ps)levels)).",
    "admitted": null,
    "ids": []
@@ -112,7 +132,7 @@
    "kind": "Lemma",
    "name": "rank_bound",
    "section": "Model",
-   "line": 35,
+   "line": 65,
    "statement": "Lemma rank_bound m:rank m<=4*length ps.",
    "admitted": "Admitted",
    "ids": []
@@ -121,7 +141,7 @@
    "kind": "Lemma",
    "name": "rank_strict",
    "section": "Model",
-   "line": 37,
+   "line": 67,
    "statement": "Lemma rank_strict (covers:forall p,benchmark p<->In p ps) m n:ltK m n->rank m<rank n.",
    "admitted": "Admitted",
    "ids": []
@@ -130,7 +150,7 @@
    "kind": "Theorem",
    "name": "T26_bound",
    "section": "Model",
-   "line": 39,
+   "line": 69,
    "statement": "Theorem T26_bound (covers:forall p,benchmark p<->In p ps) (unique:NoDup ps) (path:nat->Mechanism) k: (forall i,i<k->ltK(path i)(path(i+1)))-> k<=4*length ps-rank(path 0).",
    "admitted": "Admitted",
    "ids": [
@@ -139,8 +159,8 @@
   }
  ],
  "counts": {
-  "declarations": 9,
-  "admitted": 4,
+  "declarations": 11,
+  "admitted": 5,
   "admit": 0
  }
 }

@@ -19,13 +19,13 @@
 | T17 | FOUNDATIONS.md:118 | 5 | 5 (5/0/0) | PASS | PASS |
 | T18 | FOUNDATIONS.md:122 | 4 | 4 (4/0/0) | PASS | PASS |
 | T19 | FOUNDATIONS.md:126 | 1 | 1 (1/0/0) | PASS | PASS |
-| T20 | FOUNDATIONS.md:133 | 5 | 5 (5/0/0) | PASS | PASS |
+| T20 | FOUNDATIONS.md:133 | 6 | 6 (6/0/0) | PASS | PASS |
 | T21 | FOUNDATIONS.md:137 | 3 | 3 (3/0/0) | PASS | PASS |
-| T22 | FOUNDATIONS.md:141 | 2 | 2 (2/0/0) | PASS | PASS |
+| T22 | FOUNDATIONS.md:141 | 4 | 4 (4/0/0) | PASS | PASS |
 | T23 | FOUNDATIONS.md:158 | 2 | 2 (2/0/0) | PASS | PASS |
 | T24 | FOUNDATIONS.md:174 | 3 | 3 (3/0/0) | PASS | PASS |
 | T25 | FOUNDATIONS.md:183 | 3 | 3 (3/0/0) | PASS | PASS |
-| T26 | FOUNDATIONS.md:187 | 2 | 2 (2/0/0) | PASS | PASS |
+| T26 | FOUNDATIONS.md:187 | 3 | 3 (3/0/0) | PASS | PASS |
 | T27 | FOUNDATIONS.md:193 | 2 | 2 (2/0/0) | PASS | PASS |
 | T28 | FOUNDATIONS.md:241 | 5 | 5 (5/0/0) | PASS | PASS |
 | T29 | FOUNDATIONS.md:247 | 5 | 5 (5/0/0) | PASS | PASS |

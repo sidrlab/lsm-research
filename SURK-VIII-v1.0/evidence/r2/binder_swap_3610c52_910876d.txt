@@ -1,0 +1,8 @@
+# O-R1-UC binder swap check 3610c52 -> 910876d: old type with every
+# "Dual.UniqueChoiceOn (V K Z) (F K)" replaced by "@Dual.coordinate_system K Z" must equal the new type
+Dual.dual_separation EXACT
+Dual.T20_pull_injective EXACT
+Dual.T20_descent EXACT
+Dual.T20_all_descend EXACT
+Dual.T20_dual_iso EXACT
+5/5 exact; other changes: added T29_noncompact,T21_win_transfer,T34_optimal_price,C21_price_k2,coordinate_system; removed UniqueChoiceOn; 0 other signature changes (1882 -> 1886)

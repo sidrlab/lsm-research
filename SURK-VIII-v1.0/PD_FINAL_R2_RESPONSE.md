@@ -118,6 +118,8 @@ Where the binder is placed:
 
 Classical content is unchanged: the binder holds in set semantics.
 
+**Machine check** (910876d, runs 47004007139 / 47004007154, both success; `evidence/r2/binder_swap_3610c52_910876d.txt`): in all 5 changed signatures, the old type with `Dual.UniqueChoiceOn (V K Z) (F K)` replaced by `@Dual.coordinate_system K Z` equals the new type exactly (5/5). There are no other signature changes, apart from the added declarations of eae7f4d.
+
 ### 3.5 R-A1 (T15 classical context) — closed
 
 - `T15_F` and `T15_finite_image`: the informative `D0:DecProp` is replaced by Prop-level EM. This is a strict generalization, since DecProp → EM.
@@ -194,7 +196,7 @@ Not borrowed, with reasons:
 
 | gap | declaration | status |
 |---|---|---|
-| A-T21 | `Games.T21_win_transfer`: finite profiles on both sides plus the T21_buchi_iter exactness give W1 s ↔ W2(q s). The proof stabilizes both sides at L = max\|ssᵢ\|; it needs neither onto states nor injective actions. Hence `T21_horizon` is over-premised (it carries onto_states and inject_actions, the author's bijection profile; harmless) | added |
+| A-T21 | `Games.T21_win_transfer`: finite profiles on both sides plus the T21_buchi_iter exactness give W1 s ↔ W2(q s). The proof stabilizes both sides at L = max\|ssᵢ\|; it needs neither onto states nor injective actions. Hence `T21_horizon` is over-premised (it carries onto_states and inject_actions, the author's bijection profile; harmless). The elaborated type also carries the Transfer Section variables `G1 G2`, which R1/R2 use. They are unconstrained parameters, not hypotheses. Stabilization uses the decisions in FiniteGameProfile | added; CI PASS (eae7f4d) |
 | A-T34 | `Games.T34_optimal_price`: with ReachProfile, eqX and monotone budget, ∃b₀ such that (win34 s ↔ b₀ ≤ budget s) at node x | added |
 | A-T29 | `Choice.T29_noncompact`: on streams with a 1, "first 1 at even position" is LocalQ, ¬FiniteQ, and the world set is ¬Compact | added |
 | C21 | `Models.C21_price_k2`: exact k=2 price 10 = 2(4·1+1); an instance of T31_budget_nat (n=4, side condition 10>8) | added |
@@ -211,19 +213,51 @@ Not borrowed, with reasons:
 | ed1ceaf | RV-R1-01 models, RV-R1-02 tool fix | 46999686658 / 46999686784 | elaboration PASS (1881 constants); ref step failed (permissions) |
 | 23bc526 | R-B2 | 47001393180 / 47001393066 | elaboration PASS; 214/214 premise deletions exact |
 | 3610c52 | O-R1-PB, O-R1-UC (first form), R-A1, ref fix | 47002164952 / 47002164973 | PASS incl. REF graph (5397 edges); hidden 0 |
-| eae7f4d | A-T21, A-T34, A-T29, C21 | see §6a | see §6a |
-| final | coordinate_system, doc corrections | see §6a | see §6a |
+| eae7f4d | A-T21, A-T34, A-T29, C21 | 47003124876 / 47003124914 | PASS; 1886 constants; hidden 0 |
+| 910876d | coordinate_system; RV-R1-01 doc corrections; regenerated import graph / id-matrix / inventory | 47004007139 / 47004007154 | PASS; binder swap 5/5 exact (`evidence/r2/binder_swap_3610c52_910876d.txt`) |
+| **916e29a** | A-T20, A-T22, A-T26 | **47005128374 / 47005128491** | **PASS; final draft snapshot** |
 
-§6a is filled in from the final runs (HANDOFF carries the same table).
+### 6a. Final snapshot (draft content of 916e29a; commit-back 0298fa3)
+
+- **Elaboration:**
+  - 1892 constants: ADMITTED 726 / DEPENDENT 294 / CLOSED 872;
+  - failures [];
+  - 910876d→916e29a: 6 added, 0 removed, 0 changed.
+- **Universe audit** (`evidence/ci/916e29a/universe-audit.json`):
+  - classes TYPE_CHANGED 292, EQUIV_POS 47, EQUIV_ENT 5, GEN_STRICT 62, INSTANCE_ARITY 1;
+  - hidden strengthening 0;
+  - census poly 586 / mono 1306, constraints 365, mono with draft levels 0;
+  - REF graph 5397 edges.
+  - GEN_STRICT is type-text based. It did not grow with the R-A1 generalization (DecProp→EM), which shows up as TYPE_CHANGED.
+- **Section-variable parameters:** the new declarations carry unconstrained Section-variable parameters (`G1 G2` in T21_win_transfer; `mechanism step J preserved` in T26_cells). These are parameters, not hypotheses.
+- **Regenerated from this snapshot:**
+  - `evidence/id-matrix.{json,md}` and `evidence/id-review-package.md`: 77/77 located, 77 with named declarations, C2 fail none. The stale T11 C2 FAIL of the 710e2f4 matrix is gone;
+  - `diagnostics/inventory/*`;
+  - `evidence/draft-import-graph.json`: acyclic. It adds the C31Graph→ChainFactor edge, which had been missing since 5f8aa07. Kernel-bypass tokens are only `Hypothesis` vs_all / vertices_all; no Axiom/Parameter/admit.
+- **Protected corpus:** no file outside SURK-VIII changed in R2 except the workflow, the diagnostic script and HANDOFF. No protected `.v` file changed since e50316ac; frozen theory files are unchanged since 590bb0a9; the verify run passed.
+- **Digests:** `evidence/ci/916e29a/digests.txt` (artifact API sha256 for cur-diag 15672230880 and cur-ver 15672126050, plus the reference artifacts).
 
 ## 7. Open obligations (exact)
 
 1. O-D1, C28-in-LinearAccess, O-D2, O-D3: Rocq instance declarations. The contracts are fixed in §5.
-2. A-T20, A-T22, A-T26 are declared; their elaboration is in §6a.
+2. A-T20, A-T22, A-T26: declared and elaborated (916e29a). Written proofs are part of E3.
 3. L-GRAPH (c); T32/T35 under changed codes.
 4. E3:
    - written conjunct-level proofs for `relative_contract_generated` / `relative_certified_generated`;
    - T36/T37 reconstruction (L-LONG). Signature check done: T36 has no access loss, so CE05-A is outside its profile. T37_budget requires prefix_tight, which fails for CE05-A, consistent with R05-06;
-   - Hypergraph: T14_compact, T14_realize, T14_realize_edges and T14_private checked true (`inhabitedU` in T14_compact is over-premised).
+   - Hypergraph truth check (paper):
+     - T14_private, T14_arity: the private witness of w is a tree/action good on E∖{w}; it is injective.
+     - T14_strength: the private witnesses of v≠w are good at w and distinct, so \|E\|−1 ≤ good_count w. Profiles of distinct E-members differ at the private witness, which gives NoDup and the profile_count bound.
+     - T14_sharp, T14_countable_failure: direct.
+     - T14_compact: true. `inhabitedU` is over-premised: if U is empty, take L=[].
+     - T14_realize: with an empty edge both sides are false.
+     - T14_realize_edges: minimal dependent ⇔ an edge, using the antichain and NoDup edges.
+     No defect found.
+   - GraphRank truth check (paper; 12 theorems + rank_add), no defect found:
+     - T33_exchange / maximal / extension / prefix: graphic-matroid augmentation and hereditary property.
+     - T33_greatest: (⇒) every non-loop [e] is a forest, so it lies in the greatest A, and a sublist of a forest is a forest. (⇐) a forest has no loops.
+     - T33_greedy / greedy_unique (ℕ) and T33_ordered_positive / ordered_unique: Gale optimality, i.e. the i-th largest weight of any forest is ≤ the i-th greedy weight. Sum via `wl_mono`. Equal sum with strictly positive weights gives maximality and termwise equality (`wl_strict_translate`, antisymmetry); injective weights give equal sets.
+     - T33_signed / ordered_signed: totality gives ¬(0<w) ⇒ w≤0, so deleting nonpositive edges does not lower the sum. Then the positive case applies to the filtered (still descending, NoDup) stock.
+     - `rank_add` is over-premised in `nd`: `reps` counts classes even with duplicate vertices, and `length vertices` cancels.
 5. One-snapshot regeneration of id-matrix, decl↔ID inventory and import graph.
 6. Author decisions: R05-05 (FOUNDATIONS frozen); acceptance of the local binders `lem` (T38_packet_basis) and `coordinate_system` (Dual).

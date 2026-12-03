@@ -109,11 +109,42 @@
    "ids": [
     "T22"
    ]
+  },
+  {
+   "kind": "Definition",
+   "name": "minbadR",
+   "section": "Local",
+   "line": 90,
+   "statement": "Definition minbadR k (B E:list World):=NoDup E /\\ incl E B /\\ E<>[] /\\ ~R k E /\\ forall E',NoDup E'->E'<>[]->incl E' E->~incl E E'->R k E'.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "T22_minbad_arity",
+   "section": "Local",
+   "line": 92,
+   "statement": "Theorem T22_minbad_arity (worlds_cover:forall w,In w ws) (worlds_unique:NoDup ws) (actions_cover:forall a,In a us) (actions_unique:NoDup us) (symbols_cover:forall z,In z zs) (symbols_unique:NoDup zs) (actions_nonempty:us<>[]) (symbols_nonempty:zs<>[]) (eqW:forall x y:World,{x=y}+{x<>y}) k B E: minbadR k B E->length E<=length us^nodes k.",
+   "admitted": "Admitted",
+   "ids": [
+    "T22"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "T22_strategy_cover",
+   "section": "Local",
+   "line": 100,
+   "statement": "Theorem T22_strategy_cover (worlds_cover:forall w,In w ws) (worlds_unique:NoDup ws) (actions_cover:forall a,In a us) (actions_unique:NoDup us) (symbols_cover:forall z,In z zs) (symbols_unique:NoDup zs) (actions_nonempty:us<>[]) (symbols_nonempty:zs<>[]) (eqW:forall x y:World,{x=y}+{x<>y}) (decH:forall w,{h w}+{~h w}) (decG:forall w a,{G w a}+{~G w a}) B k: (forall w,In w B->R k [w])-> exists m:nat, (exists f:World->nat,(forall w,In w B->f w<m) /\\ forall E,minbadR k B E->~(exists c,forall w,In w E->f w=c)) /\\ (exists ts,length ts=m /\\ incl ts(trees k) /\\ forall w,In w B->exists t,In t ts /\\ area k t w) /\\ (forall m'(f:World->nat),(forall w,In w B->f w<m')-> (forall E,minbadR k B E->~(exists c,forall w,In w E->f w=c))->m<=m') /\\ (forall ts,incl ts(trees k)-> (forall w,In w B->exists t,In t ts /\\ area k t w)->m<=length ts).",
+   "admitted": "Admitted",
+   "ids": [
+    "T22"
+   ]
   }
  ],
  "counts": {
-  "declarations": 7,
-  "admitted": 4,
+  "declarations": 10,
+  "admitted": 6,
   "admit": 0
  }
 }

@@ -1,5 +1,5 @@
 {
- "sigs": "evidence/ci/eae7f4d/signatures.tsv.gz",
+ "sigs": "evidence/ci/916e29a/signatures.tsv.gz",
  "rows": [
   {
    "id": "T01",
@@ -533,11 +533,12 @@
     "Dual.T20_descent:63",
     "Dual.T20_all_descend:69",
     "Dual.T20_dual_iso:73",
-    "Dual.T20_extensions:78"
+    "Dual.T20_extensions:78",
+    "Dual.T20_restricted_reflection:94"
    ],
    "machine": {
-    "constants": 5,
-    "admitted": 5,
+    "constants": 6,
+    "admitted": 6,
     "dependent": 0,
     "closed": 0,
     "names": [
@@ -545,7 +546,8 @@
      "Dual.T20_descent",
      "Dual.T20_dual_iso",
      "Dual.T20_extensions",
-     "Dual.T20_pull_injective"
+     "Dual.T20_pull_injective",
+     "Dual.T20_restricted_reflection"
     ]
    },
    "C1": true,
@@ -586,16 +588,20 @@
    },
    "source_decls": [
     "Strategic.T22_count:46",
-    "Strategic.T22:54"
+    "Strategic.T22:54",
+    "Strategic.T22_minbad_arity:92",
+    "Strategic.T22_strategy_cover:100"
    ],
    "machine": {
-    "constants": 2,
-    "admitted": 2,
+    "constants": 4,
+    "admitted": 4,
     "dependent": 0,
     "closed": 0,
     "names": [
      "Strategic.VIII_Strategic.T22",
-     "Strategic.VIII_Strategic.T22_count"
+     "Strategic.VIII_Strategic.T22_count",
+     "Strategic.VIII_Strategic.T22_minbad_arity",
+     "Strategic.VIII_Strategic.T22_strategy_cover"
     ]
    },
    "C1": true,
@@ -686,15 +692,17 @@
    },
    "source_decls": [
     "Layers.T26_trans:23",
-    "Layers.T26_bound:39"
+    "Layers.T26_cells:49",
+    "Layers.T26_bound:69"
    ],
    "machine": {
-    "constants": 2,
-    "admitted": 2,
+    "constants": 3,
+    "admitted": 3,
     "dependent": 0,
     "closed": 0,
     "names": [
      "Layers.VIII_Layers.T26_bound",
+     "Layers.VIII_Layers.T26_cells",
      "Layers.VIII_Layers.T26_trans"
     ]
    },

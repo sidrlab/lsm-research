@@ -94,8 +94,8 @@
   "module": null,
   "sections": 1,
   "binders": 2,
-  "declarations": 14,
-  "admitted": 6,
+  "declarations": 15,
+  "admitted": 7,
   "admit": 0
  },
  {
@@ -202,8 +202,8 @@
   "module": "VIII_Layers",
   "sections": 1,
   "binders": 6,
-  "declarations": 9,
-  "admitted": 4,
+  "declarations": 11,
+  "admitted": 5,
   "admit": 0
  },
  {
@@ -283,8 +283,8 @@
   "module": "VIII_Strategic",
   "sections": 1,
   "binders": 5,
-  "declarations": 7,
-  "admitted": 4,
+  "declarations": 10,
+  "admitted": 6,
   "admit": 0
  },
  {
