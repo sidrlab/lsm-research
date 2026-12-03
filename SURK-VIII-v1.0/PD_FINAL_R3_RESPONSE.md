@@ -6,9 +6,15 @@ Stage PD-FINAL-R3 of PD-FINAL. Base: PD_FINAL_R2_RESPONSE (verdict PARTIAL PASS)
 
 | commit | content | runs | result |
 |---|---|---|---|
-| 9d7f9d7 | R3 draft blocks (6 files, +1010/−6) | verify 47027452060, canonical 47027451882 | see §9 |
+| 9d7f9d7 | R3 draft blocks (6 files, +1010/−6) | 47027452060 (diag) / 47027451882 (verify) | diag failed: 6 drafts with elaboration defects; verify PASS |
+| a76cc7f | fix round 1 (Dual namespace, frame arity, F2 sub, cE0 arity) + CI failure-log capture | 47029642306 / 47029642357 | 31/33; AccessRegression `sigs` scope |
+| d781b67 | fix round 2 (qualify `VIII_AccessRegression.sigs`) | 47030431112 / 47030431111 | 31/33; redundant match branch |
+| 4d5192d | fix round 3 (drop redundant branch) | 47031254368 / 47031254356 | 31/33; universe ascription |
+| fb321f0 | fix round 4 (Policy ascription) | 47032134973 / 47032134939 | 31/33; Policy application shape |
+| 2370612 | fix round 5 (CBpolicy returns the Policy function) | 47032990365 / 47032990527 | 31/33; rigid universe instance |
+| **09b1fc6** | fix round 6 (Universe Polymorphism in AccessRegression) | **diag 47034121160 / verify 47034120979** | **both PASS; commit-back ab7992d** |
 
-Counts at `9d7f9d7`: 33/33 templates (unchanged file set; ci-evidence frozen at 33), new cross-file formal dependencies: ModelBridges→ChainFactor,Dual; FiniteSupport→ChainFactor; AccessRegression→LinearAccess; C28Operational→LinearAccess; internal: Linear.VIII_KVec consumed by ModelBridges and FiniteSupport.
+Final numbers at 09b1fc6 (evidence/ci/09b1fc6/): 33/33 templates ELABORATED_WITH_HOLES; 2096 constants — added 278, removed 0; self-holes (Admitted) 805, dependent-only 349, closed-reported 942; blob mismatch 0; draft dependency classes DRAFT 33 / REGISTERED_COMPILED 23; protected corpus 81 modules, formal checks 1267/1267 PASS. Universe audit (global graph, entailment-based): hidden strengthening 0; TYPE_CHANGED 315, POLY_STATUS_CHANGED 18 (the AccessRegression mode change), equivalent-modulo-positional-renaming 49, equivalent-by-entailment 5, strict generalizations 62, instance-arity 1. id-matrix regenerated: 77/77, C2 none. Design inventory regenerated for the six changed files. New import edges: ModelBridges→ChainFactor,Dual; FiniteSupport→ChainFactor; AccessRegression→LinearAccess; C28Operational→LinearAccess.
 
 ## 2. O-D1 / RV-R2-01 — LinearAccess ↔ AccessRegression.Public, C28 instances
 
@@ -113,7 +119,7 @@ Notation: template `W k v i` = concat of mounted rows over states 0..i−1 is th
 
 ## 9. Verification status of the R3 additions
 
-Machine evidence for `9d7f9d7`: see §1 and the commit-back under `evidence/ci/`. The templates are Admitted with proof designs as throughout PD-FINAL; the R3-specific risks controlled in review were: (i) section-discharge arities of all cross-module references (checked against the used-only discharge rule evidenced by the CI-passed `Games.R1/R2` applications); (ii) `T38_iso_iff` binder order (X0 X1 Y0 Y1 = codomain-first) in both applications; (iii) the field-arithmetic values of `RV_R2_01_counterexample`; (iv) absence of new draft files (count frozen at 33) and absence of new load paths (module count 81 preserved).
+Machine evidence for `09b1fc6`: §1 (both CI workflows PASS; the diagnostics of this stage is the elaboration-only evidence, never a proof certificate). The R3-specific risks controlled in review were: (i) section-discharge arities of all cross-module references (checked against the used-only discharge rule evidenced by the CI-passed `Games.R1/R2` applications); (ii) `T38_iso_iff` binder order (X0 X1 Y0 Y1 = codomain-first) in both applications; (iii) the field-arithmetic values of `RV_R2_01_counterexample`; (iv) absence of new draft files (count frozen at 33) and absence of new load paths (module count 81 preserved). All four held. The six fix rounds addressed defects the review had NOT predicted, and each is a controlled observation about the corpus: (1) `Dual` is a bare library, not a `VIII_Dual` module wrapper; (2) the `AccessRegression.frame` constructor takes the implicit Query plus three fields; (3) F2 `sub` is span-membership inclusion on lists, not a predicate connective; (4) `VIII_ReviewD.cE0` is discharged over the FieldModel field; (5) sibling modules do not see each other's section projections unqualified; (6) the diagnostic compiler rejects redundant match branches, and a monomorphic file cannot enforce rigid fresh instances of LinearAccess's universe-polymorphic profile types — resolved by running AccessRegression under Universe Polymorphism (POLY_STATUS_CHANGED 18 in the audit; its only consumer references it inside admitted statements, so it stays compatible). The interim failure logs of the fix rounds are in git history; the temporary `evidence/diag-failures/` capture is removed from the final snapshot.
 
 ## 10. Registry of profile changes for author decision
 
@@ -129,4 +135,4 @@ Machine evidence for `9d7f9d7`: see §1 and the commit-back under `evidence/ci/`
 - **OPEN (blocked, recorded):** primary-source check of the realizability/effective-topos remarks (network restriction of this stage).
 - **OPEN (carried):** PD-39 (VI cochain interface) as the formal basis of RCC-09; author approvals (R05-05, `lem`, `coordinate_system`).
 - **OPEN (by standing scope):** H09, general N01/N04, generalizations beyond finite chains for L-GRAPH, T36 minimax beyond `target_only` — all remain open by the author profile, not by R3 decision.
-- **Conditionally closed:** E3/L-LONG (§6, clause table), O-GRAPH design + L-GRAPH(c) for finite chains (§5), O-REUSE (§7), O-D1–O-D3 (§2–4) — each closes with the CI PASS of `9d7f9d7`; a failing run reopens the exact contract with the CI pointer.
+- **CLOSED:** E3/L-LONG (§6, clause table), O-GRAPH design + L-GRAPH(c) for finite chains (§5), O-REUSE (§7), O-D1–O-D3 (§2–4) — CI PASS of 09b1fc6 (diag 47034121160 / verify 47034120979), commit-back ab7992d.

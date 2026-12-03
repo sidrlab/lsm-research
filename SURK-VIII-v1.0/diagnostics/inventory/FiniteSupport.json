@@ -1,6 +1,6 @@
 {
  "file": "FiniteSupport.v.in",
- "module": "VIII_C28Graph",
+ "module": "VIII_ReviewDWindow",
  "sections": [
   {
    "name": "Chains",
@@ -12,7 +12,11 @@
   },
   {
    "name": "FieldModel",
-   "line": 125
+   "line": 146
+  },
+  {
+   "name": "FieldModelW",
+   "line": 186
   }
  ],
  "binders": [
@@ -383,10 +387,32 @@
    ]
   },
   {
+   "kind": "Theorem",
+   "name": "CE05_D_push_onto",
+   "section": "FieldModel",
+   "line": 119,
+   "statement": "Theorem CE05_D_push_onto (y:list(E1*F K)): exists x:list(E0*F K), forall e, cE1 (pushE x) e = cE1 y e.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_D"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "CE05_D_push_not_reflects",
+   "section": "FieldModel",
+   "line": 125,
+   "statement": "Theorem CE05_D_push_not_reflects : A square_cycle /\\ Z square_cycle /\\ (forall e, cE1 (pushE square_cycle) e = f0 K) /\\ cE0 square_cycle S00 <> f0 K.",
+   "admitted": "Admitted",
+   "ids": [
+    "CE05_D"
+   ]
+  },
+  {
    "kind": "Definition",
    "name": "Node",
    "section": "",
-   "line": 116,
+   "line": 137,
    "statement": "Definition Node:=list bool.",
    "admitted": null,
    "ids": []
@@ -395,7 +421,7 @@
    "kind": "Inductive",
    "name": "Vertex",
    "section": "",
-   "line": 117,
+   "line": 138,
    "statement": "Inductive Vertex:=Old(n:nat)|Site(v:Node)|Head(v:Node). Inductive Edge:=Square(n:nat)|Leaf(v:Node). Definition ends e:=match e with | Square n=>match n with 0=>(Old 0,Old 2)|1=>(Old 0,Old 3) |2=>(Old 1,Old 2)|_=>(Old 1,Old 3)end | Leaf v=>(Site v,Head v)end.",
    "admitted": null,
    "ids": []
@@ -404,7 +430,7 @@
    "kind": "Definition",
    "name": "eqV",
    "section": "",
-   "line": 123,
+   "line": 144,
    "statement": "Definition eqV:forall x y:Vertex,{x=y}+{x<>y}. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -413,7 +439,7 @@
    "kind": "Definition",
    "name": "eqE",
    "section": "",
-   "line": 124,
+   "line": 145,
    "statement": "Definition eqE:forall x y:Edge,{x=y}+{x<>y}. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -422,7 +448,7 @@
    "kind": "Definition",
    "name": "cE",
    "section": "FieldModel",
-   "line": 127,
+   "line": 148,
    "statement": "Definition cE:=@coeff K Edge eqE.",
    "admitted": null,
    "ids": []
@@ -431,7 +457,7 @@
    "kind": "Definition",
    "name": "cV",
    "section": "FieldModel",
-   "line": 128,
+   "line": 149,
    "statement": "Definition cV:=@coeff K Vertex eqV.",
    "admitted": null,
    "ids": []
@@ -440,7 +466,7 @@
    "kind": "Definition",
    "name": "support",
    "section": "FieldModel",
-   "line": 129,
+   "line": 150,
    "statement": "Definition support visits (x:list(Edge*F K)):= forall e,~In e(map Square(seq 0 4)++map Leaf visits)->cE x e=f0 K.",
    "admitted": null,
    "ids": []
@@ -449,7 +475,7 @@
    "kind": "Definition",
    "name": "bd",
    "section": "FieldModel",
-   "line": 131,
+   "line": 152,
    "statement": "Definition bd x:=flat_map(fun p=>[(snd(ends(fst p)),snd p); (fst(ends(fst p)),fneg K(snd p))])x.",
    "admitted": null,
    "ids": []
@@ -458,7 +484,7 @@
    "kind": "Definition",
    "name": "cyc",
    "section": "FieldModel",
-   "line": 133,
+   "line": 154,
    "statement": "Definition cyc visits x:=support visits x /\\ forall v,cV(bd x)v=f0 K.",
    "admitted": null,
    "ids": []
@@ -467,17 +493,395 @@
    "kind": "Theorem",
    "name": "C28_H1",
    "section": "FieldModel",
-   "line": 134,
+   "line": 155,
    "statement": "Theorem C28_H1 visits x: NoDup visits -> (cyc visits x<->cyc [] x).",
    "admitted": "Admitted",
    "ids": [
     "C28"
    ]
+  },
+  {
+   "kind": "Definition",
+   "name": "WC4",
+   "section": "FieldModelW",
+   "line": 188,
+   "statement": "Definition WC4 := KVecn K 4.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "WV4",
+   "section": "FieldModelW",
+   "line": 189,
+   "statement": "Definition WV4 := KVecn K 4.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "WC1",
+   "section": "FieldModelW",
+   "line": 190,
+   "statement": "Definition WC1 := KVecn K 1.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "WV2",
+   "section": "FieldModelW",
+   "line": 191,
+   "statement": "Definition WV2 := KVecn K 2.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "w1",
+   "section": "FieldModelW",
+   "line": 193,
+   "statement": "Definition w1 (x:kvec K 4) := fst x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "w2",
+   "section": "FieldModelW",
+   "line": 194,
+   "statement": "Definition w2 (x:kvec K 4) := fst (snd x).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "w3",
+   "section": "FieldModelW",
+   "line": 195,
+   "statement": "Definition w3 (x:kvec K 4) := fst (snd (snd x)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "w4",
+   "section": "FieldModelW",
+   "line": 196,
+   "statement": "Definition w4 (x:kvec K 4) := fst (snd (snd (snd x))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "mk4",
+   "section": "FieldModelW",
+   "line": 197,
+   "statement": "Definition mk4 (a b c d:F K) : kvec K 4 := (a,(b,(c,(d,tt)))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "u1",
+   "section": "FieldModelW",
+   "line": 198,
+   "statement": "Definition u1 (y:kvec K 1) := fst y.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "mk1",
+   "section": "FieldModelW",
+   "line": 199,
+   "statement": "Definition mk1 (a:F K) : kvec K 1 := (a,tt).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "v1",
+   "section": "FieldModelW",
+   "line": 200,
+   "statement": "Definition v1 (z:kvec K 2) := fst z.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "v2",
+   "section": "FieldModelW",
+   "line": 201,
+   "statement": "Definition v2 (z:kvec K 2) := fst (snd z).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "mk2",
+   "section": "FieldModelW",
+   "line": 202,
+   "statement": "Definition mk2 (a b:F K) : kvec K 2 := (a,(b,tt)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "wbd",
+   "section": "FieldModelW",
+   "line": 207,
+   "statement": "Definition wbd (x:kvec K 4) : kvec K 4 := mk4 (fadd K (fneg K (w1 x))(fneg K (w2 x))) (fadd K (w1 x)(w3 x)) (fadd K (fneg K (w3 x))(fneg K (w4 x))) (fadd K (w2 x)(w4 x)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "wbd1",
+   "section": "FieldModelW",
+   "line": 213,
+   "statement": "Definition wbd1 (y:kvec K 1) : kvec K 2 := mk2 (u1 y)(fneg K (u1 y)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "wE",
+   "section": "FieldModelW",
+   "line": 215,
+   "statement": "Definition wE (x:kvec K 4) : kvec K 1 := mk1 (fadd K (fadd K (w1 x)(w2 x))(fadd K (w3 x)(w4 x))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "wV",
+   "section": "FieldModelW",
+   "line": 218,
+   "statement": "Definition wV (r:kvec K 4) : kvec K 2 := mk2 (fadd K (w2 r)(w4 r))(fadd K (w1 r)(w3 r)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wbd_zero",
+   "section": "FieldModelW",
+   "line": 221,
+   "statement": "Lemma wbd_zero : wbd (v0 WC4) = v0 WV4.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wbd_add",
+   "section": "FieldModelW",
+   "line": 223,
+   "statement": "Lemma wbd_add (x y:kvec K 4) : wbd (va WC4 x y) = va WV4 (wbd x)(wbd y).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wbd_scale",
+   "section": "FieldModelW",
+   "line": 225,
+   "statement": "Lemma wbd_scale (a:F K) (x:kvec K 4) : wbd (sm WC4 a x) = sm WV4 a (wbd x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "wbdH",
+   "section": "FieldModelW",
+   "line": 227,
+   "statement": "Definition wbdH : Hom WC4 WV4 := @Build_Hom K WC4 WV4 wbd wbd_zero wbd_add wbd_scale.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wbd1_zero",
+   "section": "FieldModelW",
+   "line": 229,
+   "statement": "Lemma wbd1_zero : wbd1 (v0 WC1) = v0 WV2.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wbd1_add",
+   "section": "FieldModelW",
+   "line": 231,
+   "statement": "Lemma wbd1_add (x y:kvec K 1) : wbd1 (va WC1 x y) = va WV2 (wbd1 x)(wbd1 y).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wbd1_scale",
+   "section": "FieldModelW",
+   "line": 233,
+   "statement": "Lemma wbd1_scale (a:F K) (x:kvec K 1) : wbd1 (sm WC1 a x) = sm WV2 a (wbd1 x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "wbd1H",
+   "section": "FieldModelW",
+   "line": 235,
+   "statement": "Definition wbd1H : Hom WC1 WV2 := @Build_Hom K WC1 WV2 wbd1 wbd1_zero wbd1_add wbd1_scale.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wE_zero",
+   "section": "FieldModelW",
+   "line": 237,
+   "statement": "Lemma wE_zero : wE (v0 WC4) = v0 WC1.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wE_add",
+   "section": "FieldModelW",
+   "line": 239,
+   "statement": "Lemma wE_add (x y:kvec K 4) : wE (va WC4 x y) = va WC1 (wE x)(wE y).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wE_scale",
+   "section": "FieldModelW",
+   "line": 241,
+   "statement": "Lemma wE_scale (a:F K) (x:kvec K 4) : wE (sm WC4 a x) = sm WC1 a (wE x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "wEH",
+   "section": "FieldModelW",
+   "line": 243,
+   "statement": "Definition wEH : Hom WC4 WC1 := @Build_Hom K WC4 WC1 wE wE_zero wE_add wE_scale.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wV_zero",
+   "section": "FieldModelW",
+   "line": 245,
+   "statement": "Lemma wV_zero : wV (v0 WV4) = v0 WV2.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wV_add",
+   "section": "FieldModelW",
+   "line": 247,
+   "statement": "Lemma wV_add (x y:kvec K 4) : wV (va WV4 x y) = va WV2 (wV x)(wV y).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wV_scale",
+   "section": "FieldModelW",
+   "line": 249,
+   "statement": "Lemma wV_scale (a:F K) (x:kvec K 4) : wV (sm WV4 a x) = sm WV2 a (wV x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "wVH",
+   "section": "FieldModelW",
+   "line": 251,
+   "statement": "Definition wVH : Hom WV4 WV2 := @Build_Hom K WV4 WV2 wV wV_zero wV_add wV_scale.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "wsc",
+   "section": "FieldModelW",
+   "line": 256,
+   "statement": "Definition wsc : kvec K 4 := mk4 (f1 K)(fneg K (f1 K))(fneg K (f1 K))(f1 K).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "W_window_square_cycle",
+   "section": "FieldModelW",
+   "line": 258,
+   "statement": "Theorem W_window_square_cycle : wbd wsc = kv0 K 4 /\\ app wEH wsc = v0 WC1 /\\ wsc <> v0 WC4.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "W_window_agreement",
+   "section": "FieldModelW",
+   "line": 264,
+   "statement": "Theorem W_window_agreement (x:list(E0*F K)): (forall e, ~ In e [S00;S01;S10;S11] -> cE0 K x e = f0 K) -> Z K x -> wbd (mk4 (cE0 K x S00)(cE0 K x S01)(cE0 K x S10)(cE0 K x S11)) = kv0 K 4.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "wE_onto",
+   "section": "FieldModelW",
+   "line": 274,
+   "statement": "Lemma wE_onto : onto wEH.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "w_commute",
+   "section": "FieldModelW",
+   "line": 278,
+   "statement": "Theorem w_commute (x:kvec K 4) : app wbd1H (app wEH x) = app wVH (app wbdH x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "W_T38_iso",
+   "section": "FieldModelW",
+   "line": 285,
+   "statement": "Definition W_T38_iso := @VIII_ChainFactor.T38_iso_iff K WV4 WC4 WV2 WC1 wbdH wbd1H wEH wVH wE_onto w_commute.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "W_lost_nonzero",
+   "section": "FieldModelW",
+   "line": 288,
+   "statement": "Theorem W_lost_nonzero : exists t:kvec K 4, VIII_ChainFactor.lost wbdH wEH t /\\ t <> v0 WC4.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "W_not_cycle_iso",
+   "section": "FieldModelW",
+   "line": 295,
+   "statement": "Theorem W_not_cycle_iso : ~ VIII_ChainFactor.cycle_iso wbdH wbd1H wEH.",
+   "admitted": "Admitted",
+   "ids": []
   }
  ],
  "counts": {
-  "declarations": 48,
-  "admitted": 13,
+  "declarations": 92,
+  "admitted": 33,
   "admit": 0
  }
 }

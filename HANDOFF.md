@@ -1,24 +1,23 @@
 # Передача исследования ChatGPT
 
-**PD-FINAL-R2 (OPEN — gate not met):** This round responds to the R1 verdict PARTIAL PASS. Deliverable: [R2 response](SURK-VIII-v1.0/PD_FINAL_R2_RESPONSE.md).
-- RV-R1-01 closed: C33 does not witness CostIndependent. The witness is `R2_cost_dependent_breaks_ell`. Only the Goal clause is necessary.
-- RV-R1-02 closed: two-path `=`, 7 tests, REF graph in CI (3610c52).
-- R-B2 closed: 214/214 exact. O-R1-PB, O-R1-UC (`coordinate_system`), R-A1, R-A3 and edge-ID closed.
-- A-T21, A-T29, A-T34 and C21 added.
-- O-REUSE contracts (IV–VII, GSF) and O-D1–3 contracts fixed on paper.
+**PD-FINAL-R3 (gate met — CI PASS):** This round delivers the R2 contracts as concrete Rocq instances and written reconstructions. Deliverable: [R3 response](SURK-VIII-v1.0/PD_FINAL_R3_RESPONSE.md).
+- O-D1 (RV-R2-01) closed: span measurement class fix (`RV_R2_01_counterexample`), run-projection embedding, cost recoverable, Public = restricted-profile abstraction NOT an exact factor; C28 as a LinearAccess instance in Independent/Dependent/CutAfterFirst.
+- O-D2 closed: `Linear.VIII_KVec` tuple Spaces; `ModelBridges.C17Space` — boundaries, cycle spaces, coordinate systems, cycle-map injectivity/surjectivity, `C17_T20_dual_instance`, `C17_T38_iso`, exact weight-class correspondence.
+- O-D3 closed: CE05-D push onto/non-reflection + the N=0 window Space square (`W_lost_nonzero`, `W_not_cycle_iso`); `T38_defects` deliberately not instantiated (R05-01 by typing).
+- Priority III: 21 named contract conjuncts with decompose/recompose, transitivity along chains, operational transfer, certificate content, exact local-criterion scope. L-GRAPH (c) closed for finite chains.
+- Priority II: clause-by-clause T36/T37 reconstruction (R3 response §6).
+- O-REUSE closed: RV-PD-03 content contracts RCC-01…RCC-13 in REUSE_AUDIT; PD-39 remains the carried formal obligation.
 
 **Machine state:**
-- 23bc526: runs 47001393180 / 47001393066.
-- 3610c52: runs 47002164952 / 47002164973.
-- eae7f4d: runs 47003124876 / 47003124914 (1886 constants; hidden 0).
-- 910876d: runs 47004007139 / 47004007154.
-- **916e29a (final draft snapshot):** runs 47005128374 / 47005128491. 1892 constants (726/294/872); hidden 0; id-matrix 77/77.
-- A-T20/T22/T26 declared.
+- Draft content 09b1fc6: diag run 47034121160, verify run 47034120979 — both PASS. 33/33 ELABORATED_WITH_HOLES; 2096 constants (added 278, removed 0; 805 admitted / 349 dependent-only / 942 closed-reported); protected 81 modules 1267/1267 PASS; universe audit hidden 0 (TYPE_CHANGED 315, POLY_STATUS_CHANGED 18, renaming-equivalent 49, entailed 5, strict generalizations 62, instance-arity 1); id-matrix 77/77; commit-back ab7992d.
+- Six fix rounds (9d7f9d7 → 09b1fc6) address concrete elaboration defects; their logs are in git history (the temporary `evidence/diag-failures/` capture is removed from the final snapshot).
 
-**Next:**
-1. Rocq instances for O-D1/O-D2/O-D3 and C28-in-LinearAccess.
-2. L-GRAPH (c).
-3. E3 written proofs (relative_contract_generated, T36/T37 L-LONG).
+**Next (for the author):**
+1. Author approvals: R05-05; local binders `lem`, `coordinate_system`; R3 profile-change registry (R3 response §10).
+2. Primary-source check of the realizability remarks (blocked this stage: sandbox network).
+3. PD-39 as the formal basis of reuse contract RCC-09.
+
+**PD-FINAL-R2 (superseded by R3; gate not met at R2 time):** This round responds to the R1 verdict PARTIAL PASS. Deliverable: [R2 response](SURK-VIII-v1.0/PD_FINAL_R2_RESPONSE.md).
 
 **PD-FINAL-R1 (OPEN — gate not met):** This round responds to the expert verdict MAJOR REVISION REQUIRED. Deliverables: [R1 response](SURK-VIII-v1.0/PD_FINAL_R1_RESPONSE.md), [assumption and universe audit](SURK-VIII-v1.0/PD_FINAL_ASSUMPTION_AUDIT.md), [review package](SURK-VIII-v1.0/PD_FINAL_REVIEW_PACKAGE.md). All control data was verified before changes, including artifacts 15635565470 and 15636045047. **Done:**
 - RV-PD-01: CE05-A–E compared clause by clause with the R05 primary text (review-surk-viii-0.5 @ 4e4b321); A-CE05 and L-CE05 withdrawn; R05-01..06 mapped.

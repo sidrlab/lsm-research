@@ -73,6 +73,10 @@ The 690 self-holes equal the 690 `Admitted.` occurrences in the template sources
 | no axioms / kernel bypass in drafts | `evidence/draft-import-graph.json` | no `Axiom`/`Parameter`/`Conjecture`/`admit.`/unsafe flags; Section-local `Hypothesis` only (GraphFactors 10, GraphRank 2); acyclic import graph |
 | no draft registered | no `drafts/` path in any `_CoqProject` or in `verification/` inventories | holds (the elaboration script builds drafts outside all `_CoqProject` files) |
 
+## 5a. PD-FINAL-R3 snapshot
+
+Draft content `09b1fc6`, evidence commit-back `ab7992d` (`evidence/ci/09b1fc6/`, run 47034121160 diag / 47034120979 verify, both PASS). 33/33 templates ELABORATED_WITH_HOLES; 2096 constants (added 278, removed 0; 805 admitted / 349 dependent-only / 942 closed-reported); blob mismatch 0; protected 81 modules 1267/1267 PASS; universe audit hidden 0 (TYPE_CHANGED 315, POLY_STATUS_CHANGED 18, renaming-equivalent 49, entailed 5, strict generalizations 62, instance-arity 1); id-matrix 77/77 (C2 none); design inventory regenerated for the six changed files. New import edges: ModelBridges→ChainFactor,Dual; FiniteSupport→ChainFactor; AccessRegression→LinearAccess; C28Operational→LinearAccess. One-snapshot regeneration of id-matrix / inventory: done. Frozen author theory and protected corpus: unchanged (preservation step PASS in the same run).
+
 ## 6. Closure of the machine obligations
 
 | obligation | definition (OBLIGATIONS.md) | decision | evidence |

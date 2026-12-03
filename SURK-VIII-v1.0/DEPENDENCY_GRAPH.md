@@ -290,3 +290,7 @@ PD-47 candidate new direct draft edges: `GraphFactors -> GraphRank` (uses actual
 ## PD-FINAL-R1 delta (OPEN)
 
 R1 adds no import edges. The CostModels countermodel uses existing CostGame/PriorityModels imports, and EdgePackets keeps its imports. The draft-import graph (`evidence/draft-import-graph.json`) still has to be regenerated on one snapshot, because the C31Graph→ChainFactor edge from PD-FINAL is not yet in it (RV-PD-06–09, open).
+
+## PD-FINAL-R3 delta (CLOSED)
+
+R3 adds four import edges: ModelBridges→ChainFactor,Dual (C17 Space square consumes T38_iso_iff and Dual.T20_dual_iso); FiniteSupport→ChainFactor (window adapter); AccessRegression→LinearAccess and C28Operational→LinearAccess (Public bridge and C28 instance). Internal: Linear.VIII_KVec is consumed by ModelBridges.C17Space and FiniteSupport.VIII_ReviewDWindow. All 33 drafts still elaborate in dependency order (diag 47034121160, PASS); module count 81 and load paths unchanged.

@@ -1699,11 +1699,263 @@
    "statement": "Theorem relative_certified_prefix_lift (local:LocalStructure)(op:OperationalProfile) Y: (forall i,i<=length Y->allowed(firstn i Y)) -> (forall i,i<=length Y->full_contract(firstn i Y)) -> (forall i,i<=length Y->translator_exact(firstn i Y)) -> (forall i,i<length Y->coarser(firstn i Y)(firstn (S i) Y)) -> (forall i,i<=length Y->certified_contract(firstn i Y)) /\\ (forall i,i<length Y-> relative_contract(firstn i Y)(firstn (S i) Y) /\\ relative_certificate_exact(firstn i Y)(firstn (S i) Y) /\\ relative_translated_protocol(firstn i Y)(firstn (S i) Y)).",
    "admitted": "Admitted",
    "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_states",
+   "section": "Finite/GeneralContract",
+   "line": 865,
+   "statement": "Definition RCc_states X Y := coarser X Y.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_surj",
+   "section": "Finite/GeneralContract",
+   "line": 866,
+   "statement": "Definition RCc_surj X Y := forall t,exists u:QCarrier X,between X Y u=t.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_rel",
+   "section": "Finite/GeneralContract",
+   "line": 867,
+   "statement": "Definition RCc_rel X Y := forall xs,qrel X xs<->qrel Y(map(between X Y)xs).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_meta",
+   "section": "Finite/GeneralContract",
+   "line": 869,
+   "statement": "Definition RCc_meta X Y := forall t,qmeta X t=qmeta Y(between X Y t).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_enabled",
+   "section": "Finite/GeneralContract",
+   "line": 870,
+   "statement": "Definition RCc_enabled X Y := forall t a,qenabled X t a<->qenabled Y(between X Y t)a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_step",
+   "section": "Finite/GeneralContract",
+   "line": 872,
+   "statement": "Definition RCc_step X Y := forall t a z u,qstep Y(between X Y t)a z u<-> exists v,qstep X t a z v /\\ between X Y v=u.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_beliefs",
+   "section": "Finite/GeneralContract",
+   "line": 875,
+   "statement": "Definition RCc_beliefs X Y := forall E,exists D,betweenB X Y D=E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_post",
+   "section": "Finite/GeneralContract",
+   "line": 876,
+   "statement": "Definition RCc_post X Y := forall D a z,betweenB X Y(postB2 X D a z)=postB2 Y(betweenB X Y D)a z.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_next",
+   "section": "Finite/GeneralContract",
+   "line": 878,
+   "statement": "Definition RCc_next X Y := forall D a E,nextB2 Y(betweenB X Y D)a E<-> exists D',nextB2 X D a D' /\\ betweenB X Y D'=E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_trace",
+   "section": "Finite/GeneralContract",
+   "line": 881,
+   "statement": "Definition RCc_trace X Y := forall D h E,traceB2 Y(betweenB X Y D)h E<-> exists D',traceB2 X D h D' /\\ betweenB X Y D'=E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_H",
+   "section": "Finite/GeneralContract",
+   "line": 884,
+   "statement": "Definition RCc_H X Y := forall D,H2 X D<->H2 Y(betweenB X Y D).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_good",
+   "section": "Finite/GeneralContract",
+   "line": 885,
+   "statement": "Definition RCc_good X Y := forall D a,good2 X D a<->good2 Y(betweenB X Y D)a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_safe",
+   "section": "Finite/GeneralContract",
+   "line": 886,
+   "statement": "Definition RCc_safe X Y := forall D a,safe2 X D a<->safe2 Y(betweenB X Y D)a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_progress",
+   "section": "Finite/GeneralContract",
+   "line": 887,
+   "statement": "Definition RCc_progress X Y := forall D a,progress2 X D a<->progress2 Y(betweenB X Y D)a.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_terminal",
+   "section": "Finite/GeneralContract",
+   "line": 889,
+   "statement": "Definition RCc_terminal X Y := forall t,terminal(qmeta X t)=terminal(qmeta Y(between X Y t)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_accept",
+   "section": "Finite/GeneralContract",
+   "line": 891,
+   "statement": "Definition RCc_accept X Y := forall h D a c,accept2 X h D a c<->accept2 Y h(betweenB X Y D)a c.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_cert",
+   "section": "Finite/GeneralContract",
+   "line": 893,
+   "statement": "Definition RCc_cert X Y := forall h D tr E,cert_trace2 Y h(betweenB X Y D)tr E<-> exists D',cert_trace2 X h D tr D' /\\ betweenB X Y D'=E.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_horizon",
+   "section": "Finite/GeneralContract",
+   "line": 896,
+   "statement": "Definition RCc_horizon X Y := forall k D,horizon2 X k D<->horizon2 Y k(betweenB X Y D).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_win",
+   "section": "Finite/GeneralContract",
+   "line": 898,
+   "statement": "Definition RCc_win X Y := forall D,win2 X D<->win2 Y(betweenB X Y D).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_cycles",
+   "section": "Finite/GeneralContract",
+   "line": 899,
+   "statement": "Definition RCc_cycles X Y := forall c,cycles(quotient X)c<->cycles(quotient Y)c.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "RCc_weight",
+   "section": "Finite/GeneralContract",
+   "line": 901,
+   "statement": "Definition RCc_weight X Y := forall w u,weight_eq(quotient X)w u<->weight_eq(quotient Y)w u.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "relative_contract_decompose",
+   "section": "Finite/GeneralContract",
+   "line": 906,
+   "statement": "Theorem relative_contract_decompose X Y : relative_contract X Y -> RCc_states X Y /\\ RCc_surj X Y /\\ RCc_rel X Y /\\ RCc_meta X Y /\\ RCc_enabled X Y /\\ RCc_step X Y /\\ RCc_beliefs X Y /\\ RCc_post X Y /\\ RCc_next X Y /\\ RCc_trace X Y /\\ RCc_H X Y /\\ RCc_good X Y /\\ RCc_safe X Y /\\ RCc_progress X Y /\\ RCc_terminal X Y /\\ RCc_accept X Y /\\ RCc_cert X Y /\\ RCc_horizon X Y /\\ RCc_win X Y /\\ RCc_cycles X Y /\\ RCc_weight X Y.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "relative_contract_recompose",
+   "section": "Finite/GeneralContract",
+   "line": 917,
+   "statement": "Theorem relative_contract_recompose X Y : RCc_states X Y /\\ RCc_surj X Y /\\ RCc_rel X Y /\\ RCc_meta X Y /\\ RCc_enabled X Y /\\ RCc_step X Y /\\ RCc_beliefs X Y /\\ RCc_post X Y /\\ RCc_next X Y /\\ RCc_trace X Y /\\ RCc_H X Y /\\ RCc_good X Y /\\ RCc_safe X Y /\\ RCc_progress X Y /\\ RCc_terminal X Y /\\ RCc_accept X Y /\\ RCc_cert X Y /\\ RCc_horizon X Y /\\ RCc_win X Y /\\ RCc_cycles X Y /\\ RCc_weight X Y -> relative_contract X Y.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "relative_contract_transitive",
+   "section": "Finite/GeneralContract",
+   "line": 932,
+   "statement": "Theorem relative_contract_transitive X Y Z : coarser X Y -> coarser Y Z -> relative_contract X Y -> relative_contract Y Z -> relative_contract X Z.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "relative_certified_transitive",
+   "section": "Finite/GeneralContract",
+   "line": 945,
+   "statement": "Theorem relative_certified_transitive X Y Z : coarser X Y -> coarser Y Z -> relative_contract X Y -> relative_contract Y Z -> relative_certificate_exact X Y -> relative_certificate_exact Y Z -> relative_translated_protocol X Y -> relative_translated_protocol Y Z -> relative_contract X Z /\\ relative_certificate_exact X Z /\\ relative_translated_protocol X Z.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "relative_contract_operational_transfer",
+   "section": "Finite/GeneralContract",
+   "line": 973,
+   "statement": "Theorem relative_contract_operational_transfer X Y : RCc_surj X Y -> ((RCc_enabled X Y /\\ RCc_step X Y /\\ RCc_next X Y /\\ RCc_trace X Y /\\ RCc_good X Y /\\ RCc_safe X Y /\\ RCc_progress X Y /\\ RCc_terminal X Y /\\ RCc_H X Y /\\ RCc_horizon X Y /\\ RCc_win X Y) <-> ((forall k D,horizon2 X k D->horizon2 Y k(betweenB X Y D)) /\\ (forall D,win2 X D->win2 Y(betweenB X Y D)) /\\ (forall k D,horizon2 Y k D->exists D',horizon2 X k D'/\\ betweenB X Y D'=D) /\\ (forall D,win2 Y D->exists D',win2 X D'/\\ betweenB X Y D'=D))).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "relative_contract_certificate_content",
+   "section": "Finite/GeneralContract",
+   "line": 997,
+   "statement": "Theorem relative_contract_certificate_content X Y : relative_certificate_exact X Y -> (forall h D a c,FB.nonempty(qenum X)D->acceptT X h D a c-> acceptT Y h(betweenB X Y D)a(toCert h a(fromCert h a c))) /\\ (forall h D tr E,translated_runT X h D tr E -> public_word(translate_trace (fun hist a c=>toCert hist a(fromCert hist a c))h tr)=public_word tr).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "local_criterion_exact_scope",
+   "section": "Finite/GeneralContract",
+   "line": 1017,
+   "statement": "Theorem local_criterion_exact_scope Y : (forall i,i<=length Y->allowed(firstn i Y)) -> (forall i,i<=length Y->full_contract(firstn i Y)) -> (forall i,i<=length Y->translator_exact(firstn i Y)) -> (forall i,i<length Y->coarser(firstn i Y)(firstn (S i) Y)) -> (forall i,i<=length Y->certified_contract(firstn i Y)) /\\ (forall i,i<length Y->relative_contract(firstn i Y)(firstn (S i) Y)).",
+   "admitted": "Admitted",
+   "ids": []
   }
  ],
  "counts": {
-  "declarations": 165,
-  "admitted": 85,
+  "declarations": 193,
+  "admitted": 92,
   "admit": 0
  }
 }

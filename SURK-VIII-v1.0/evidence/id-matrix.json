@@ -1,5 +1,5 @@
 {
- "sigs": "evidence/ci/916e29a/signatures.tsv.gz",
+ "sigs": null,
  "rows": [
   {
    "id": "T01",
@@ -13,19 +13,9 @@
     "Core.T01_decoder:53",
     "Core.T01_factive:58"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Core.VIII_Core.T01_decoder",
-     "Core.VIII_Core.T01_factive",
-     "Core.VIII_Core.T01_graph"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T02",
@@ -40,20 +30,9 @@
     "Core.T02_determined:68",
     "Core.T02_common:72"
    ],
-   "machine": {
-    "constants": 4,
-    "admitted": 4,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Core.VIII_Core.T02_cells",
-     "Core.VIII_Core.T02_common",
-     "Core.VIII_Core.T02_determined",
-     "Core.VIII_Core.T02_kernel"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T03",
@@ -71,23 +50,9 @@
     "Core.T03_certified:112",
     "Core.T03_certificate_selector:120"
    ],
-   "machine": {
-    "constants": 7,
-    "admitted": 7,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Core.VIII_Core.T03_certificate_selector",
-     "Core.VIII_Core.T03_certified",
-     "Core.VIII_Core.T03_choice",
-     "Core.VIII_Core.T03_finite",
-     "Core.VIII_Core.T03_graph",
-     "Core.VIII_Core.T03_necessary",
-     "Core.VIII_Core.T03_selector"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T04",
@@ -102,20 +67,9 @@
     "Hypergraph.T04_hypergraph:43",
     "Hypergraph.T04_no_singletons:47"
    ],
-   "machine": {
-    "constants": 4,
-    "admitted": 4,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Core.VIII_Core.T04_mono",
-     "Core.VIII_Core.T04_new",
-     "Hypergraph.VIII_Hypergraph.T04_hypergraph",
-     "Hypergraph.VIII_Hypergraph.T04_no_singletons"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T05",
@@ -127,17 +81,9 @@
    "source_decls": [
     "Core.T05:146"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Core.VIII_Core.T05"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T06",
@@ -149,17 +95,9 @@
    "source_decls": [
     "Core.T06:172"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Core.VIII_Core.T06"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T07",
@@ -171,17 +109,9 @@
    "source_decls": [
     "Core.T07:180"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Core.VIII_Core.T07"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T08",
@@ -195,19 +125,9 @@
     "Core.T08_not_effective:196",
     "Core.T08_search:201"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Core.VIII_Core.T08_not_effective",
-     "Core.VIII_Core.T08_search",
-     "Core.VIII_Core.T08_semantic"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T09",
@@ -220,18 +140,9 @@
     "Core.T09:207",
     "Core.T09_strength:209"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Core.VIII_Core.T09",
-     "Core.VIII_Core.T09_strength"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T10",
@@ -245,19 +156,9 @@
     "Core.T10_bound:155",
     "Core.T10_wf:160"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Core.VIII_Core.T10_bound",
-     "Core.VIII_Core.T10_nodup",
-     "Core.VIII_Core.T10_wf"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T11",
@@ -268,20 +169,11 @@
    },
    "source_decls": [
     "EarlyModels.T11_separations:73",
-    "ModelBridges.T11:12"
+    "ModelBridges.T11:13"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.T11_separations",
-     "ModelBridges.VIII_ModelBridges.T11"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T12",
@@ -295,19 +187,9 @@
     "Core.T12_complete_finite:234",
     "Core.T12_optional_finite:249"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Core.VIII_Core.T12_complete_finite",
-     "Core.VIII_Core.T12_optional_finite",
-     "Core.VIII_Core.T12_sound"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T13",
@@ -322,20 +204,9 @@
     "Hypergraph.T13_minimum:69",
     "Hypergraph.T13_old:81"
    ],
-   "machine": {
-    "constants": 4,
-    "admitted": 4,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Hypergraph.VIII_Hypergraph.T13_cover",
-     "Hypergraph.VIII_Hypergraph.T13_minimum",
-     "Hypergraph.VIII_Hypergraph.T13_old",
-     "Hypergraph.VIII_Hypergraph.T13_partition"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T14",
@@ -357,27 +228,9 @@
     "Hypergraph.T14_realize:199",
     "Hypergraph.T14_realize_edges:205"
    ],
-   "machine": {
-    "constants": 11,
-    "admitted": 11,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Hypergraph.VIII_Hypergraph.T14_arity",
-     "Hypergraph.VIII_Hypergraph.T14_compact",
-     "Hypergraph.VIII_Hypergraph.T14_countable_failure",
-     "Hypergraph.VIII_Hypergraph.T14_private",
-     "Hypergraph.VIII_Hypergraph.T14_realize",
-     "Hypergraph.VIII_Hypergraph.T14_realize_edges",
-     "Hypergraph.VIII_Hypergraph.T14_sharp",
-     "Hypergraph.VIII_Hypergraph.T14_strength",
-     "Hypergraph.VIII_Hypergraph.T14_test_cover",
-     "Hypergraph.VIII_Hypergraph.T14_weighted_budget",
-     "Hypergraph.VIII_Hypergraph.T14_weighted_minimum"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T15",
@@ -396,24 +249,9 @@
     "Choice.T15_countable:68",
     "Choice.T15_finite_image:72"
    ],
-   "machine": {
-    "constants": 8,
-    "admitted": 8,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Choice.VIII_Choice.T15_C",
-     "Choice.VIII_Choice.T15_D",
-     "Choice.VIII_Choice.T15_F",
-     "Choice.VIII_Choice.T15_S",
-     "Choice.VIII_Choice.T15_chain",
-     "Choice.VIII_Choice.T15_compact",
-     "Choice.VIII_Choice.T15_countable",
-     "Choice.VIII_Choice.T15_finite_image"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T16",
@@ -427,19 +265,9 @@
     "Choice.T16_indicators:82",
     "Choice.T16_countable_S:99"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Choice.VIII_Choice.T16_always",
-     "Choice.VIII_Choice.T16_countable_S",
-     "Choice.VIII_Choice.T16_indicators"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T17",
@@ -455,21 +283,9 @@
     "Games.T17_depth:66",
     "Games.T17_no_infinite:113"
    ],
-   "machine": {
-    "constants": 5,
-    "admitted": 5,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Games.VIII_Games.T17_decreasing",
-     "Games.VIII_Games.T17_depth",
-     "Games.VIII_Games.T17_no_infinite",
-     "Games.VIII_Games.T17_stabilizes",
-     "Games.VIII_Games.T17_stable_at_bound"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T18",
@@ -484,20 +300,9 @@
     "Games.T18:95",
     "Games.T18_bounded:130"
    ],
-   "machine": {
-    "constants": 4,
-    "admitted": 4,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Games.VIII_Games.T18",
-     "Games.VIII_Games.T18_bounded",
-     "Games.VIII_Games.T18_inner_fixed",
-     "Games.VIII_Games.T18_outer_fixed"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T19",
@@ -509,17 +314,9 @@
    "source_decls": [
     "Games.T19_down:210"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Games.VIII_Games.T19_down"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T20",
@@ -536,22 +333,9 @@
     "Dual.T20_extensions:78",
     "Dual.T20_restricted_reflection:94"
    ],
-   "machine": {
-    "constants": 6,
-    "admitted": 6,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Dual.T20_all_descend",
-     "Dual.T20_descent",
-     "Dual.T20_dual_iso",
-     "Dual.T20_extensions",
-     "Dual.T20_pull_injective",
-     "Dual.T20_restricted_reflection"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T21",
@@ -565,19 +349,9 @@
     "Games.T21_buchi_iter:257",
     "Games.T21_win_transfer:278"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Games.VIII_Games.T21_buchi_iter",
-     "Games.VIII_Games.T21_horizon",
-     "Games.VIII_Games.T21_win_transfer"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T22",
@@ -592,20 +366,9 @@
     "Strategic.T22_minbad_arity:92",
     "Strategic.T22_strategy_cover:100"
    ],
-   "machine": {
-    "constants": 4,
-    "admitted": 4,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Strategic.VIII_Strategic.T22",
-     "Strategic.VIII_Strategic.T22_count",
-     "Strategic.VIII_Strategic.T22_minbad_arity",
-     "Strategic.VIII_Strategic.T22_strategy_cover"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T23",
@@ -618,18 +381,9 @@
     "Repair.T23_exact:48",
     "Repair.T23_recurrence:56"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Repair.VIII_Repair.T23_exact",
-     "Repair.VIII_Repair.T23_recurrence"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T24",
@@ -643,19 +397,9 @@
     "Choice.T24_D_kernel:122",
     "Choice.T24_finite:126"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Choice.VIII_Choice.T24",
-     "Choice.VIII_Choice.T24_D_kernel",
-     "Choice.VIII_Choice.T24_finite"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T25",
@@ -669,19 +413,9 @@
     "Choice.T25_no_D_gain:168",
     "Choice.T25_finite_family:219"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Choice.VIII_Choice.T25_closed",
-     "Choice.VIII_Choice.T25_finite_family",
-     "Choice.VIII_Choice.T25_no_D_gain"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T26",
@@ -695,19 +429,9 @@
     "Layers.T26_cells:49",
     "Layers.T26_bound:69"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Layers.VIII_Layers.T26_bound",
-     "Layers.VIII_Layers.T26_cells",
-     "Layers.VIII_Layers.T26_trans"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T27",
@@ -717,21 +441,12 @@
     "text": "**VIII-T27. Разделение критериев и связь с LSM-N01.** Три компонента сравнения должны быть независимы по смыслу: (a) строгое функциональное "
    },
    "source_decls": [
-    "ModelBridges.T27:18",
-    "ModelBridges.T27_epistemic_expansion:142"
+    "ModelBridges.T27:19",
+    "ModelBridges.T27_epistemic_expansion:363"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "ModelBridges.VIII_ModelBridges.T27",
-     "ModelBridges.VIII_ModelBridges.T27_epistemic_expansion"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T28",
@@ -747,21 +462,9 @@
     "Choice.T28_strict:148",
     "Choice.T28_C:151"
    ],
-   "machine": {
-    "constants": 5,
-    "admitted": 5,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Choice.VIII_Choice.T28_C",
-     "Choice.VIII_Choice.T28_F_atoms",
-     "Choice.VIII_Choice.T28_F_translate",
-     "Choice.VIII_Choice.T28_order",
-     "Choice.VIII_Choice.T28_strict"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T29",
@@ -777,21 +480,9 @@
     "Choice.T29_family_atoms:232",
     "Choice.T29_family:241"
    ],
-   "machine": {
-    "constants": 5,
-    "admitted": 5,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Choice.VIII_Choice.T29_compact",
-     "Choice.VIII_Choice.T29_family",
-     "Choice.VIII_Choice.T29_family_atoms",
-     "Choice.VIII_Choice.T29_local",
-     "Choice.VIII_Choice.T29_noncompact"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T30",
@@ -805,19 +496,9 @@
     "Synthesis.T30_mono:30",
     "Synthesis.T30_strict_one:33"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Synthesis.VIII_Synthesis.T30",
-     "Synthesis.VIII_Synthesis.T30_mono",
-     "Synthesis.VIII_Synthesis.T30_strict_one"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T31",
@@ -837,25 +518,9 @@
     "Synthesis.T31_budget_nat:93",
     "Synthesis.T31_ablation:101"
    ],
-   "machine": {
-    "constants": 9,
-    "admitted": 9,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "SequentialSynthesis.VIII_SequentialSynthesis.T31_affine",
-     "SequentialSynthesis.VIII_SequentialSynthesis.T31_amortization_nat",
-     "SequentialSynthesis.VIII_SequentialSynthesis.T31_budget_general",
-     "SequentialSynthesis.VIII_SequentialSynthesis.T31_evaluation_minimum",
-     "SequentialSynthesis.VIII_SequentialSynthesis.T31_posterior_singleton",
-     "SequentialSynthesis.VIII_SequentialSynthesis.T31_restricted",
-     "Synthesis.VIII_Synthesis.T31_ablation",
-     "Synthesis.VIII_Synthesis.T31_budget_nat",
-     "Synthesis.VIII_Synthesis.T31_stage"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T32",
@@ -869,19 +534,9 @@
     "GraphFactors.T32:181",
     "GraphFactors.T32_full_local:618"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "GraphFactors.VIII_GraphFactors.T32",
-     "GraphFactors.VIII_GraphFactors.T32_component_forest_bridge",
-     "GraphFactors.VIII_GraphFactors.T32_full_local"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T33",
@@ -904,28 +559,9 @@
     "GraphRank.T33_ordered_unique:142",
     "GraphRank.T33_ordered_signed:151"
    ],
-   "machine": {
-    "constants": 12,
-    "admitted": 12,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "GraphFactors.VIII_GraphFactors.T33_component_rank_bridge",
-     "GraphRank.VIII_GraphRank.T33_exchange",
-     "GraphRank.VIII_GraphRank.T33_extension",
-     "GraphRank.VIII_GraphRank.T33_greatest",
-     "GraphRank.VIII_GraphRank.T33_greedy",
-     "GraphRank.VIII_GraphRank.T33_greedy_unique",
-     "GraphRank.VIII_GraphRank.T33_maximal",
-     "GraphRank.VIII_GraphRank.T33_ordered_positive",
-     "GraphRank.VIII_GraphRank.T33_ordered_signed",
-     "GraphRank.VIII_GraphRank.T33_ordered_unique",
-     "GraphRank.VIII_GraphRank.T33_prefix",
-     "GraphRank.VIII_GraphRank.T33_signed"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T34",
@@ -941,21 +577,9 @@
     "Games.T34_goal_stop:176",
     "Games.T34_optimal_price:184"
    ],
-   "machine": {
-    "constants": 5,
-    "admitted": 5,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Games.VIII_Games.T34",
-     "Games.VIII_Games.T34_fixed",
-     "Games.VIII_Games.T34_goal_stop",
-     "Games.VIII_Games.T34_optimal_price",
-     "Games.VIII_Games.T34_rank"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T35",
@@ -980,30 +604,9 @@
     "GraphFactors.T35_full_greatest:775",
     "GraphFactors.T35_full_greatest_is_M0:779"
    ],
-   "machine": {
-    "constants": 14,
-    "admitted": 14,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "GraphFactors.VIII_GraphFactors.T35",
-     "GraphFactors.VIII_GraphFactors.T35_full_certified",
-     "GraphFactors.VIII_GraphFactors.T35_full_extension",
-     "GraphFactors.VIII_GraphFactors.T35_full_greatest",
-     "GraphFactors.VIII_GraphFactors.T35_full_greatest_is_M0",
-     "GraphFactors.VIII_GraphFactors.T35_full_local",
-     "GraphFactors.VIII_GraphFactors.T35_full_maximal",
-     "GraphFactors.VIII_GraphFactors.T35_full_prefix",
-     "GraphFactors.VIII_GraphFactors.T35_greatest",
-     "GraphFactors.VIII_GraphFactors.T35_greatest_is_M0",
-     "GraphFactors.VIII_GraphFactors.T35_independent",
-     "GraphFactors.VIII_GraphFactors.T35_maximal",
-     "GraphFactors.VIII_GraphFactors.T35_perspective",
-     "GraphFactors.VIII_GraphFactors.T35_prefix"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T36",
@@ -1022,24 +625,9 @@
     "Synthesis.T36_rank_lower:121",
     "Synthesis.T36_extension:126"
    ],
-   "machine": {
-    "constants": 8,
-    "admitted": 8,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "SequentialSynthesis.VIII_SequentialSynthesis.T36_mandatory_minimax",
-     "SequentialSynthesis.VIII_SequentialSynthesis.T36_mount_bridge",
-     "SequentialSynthesis.VIII_SequentialSynthesis.T36_prefix_exact",
-     "SequentialSynthesis.VIII_SequentialSynthesis.T36_prefix_lower",
-     "SequentialSynthesis.VIII_SequentialSynthesis.T36_price_exact",
-     "Synthesis.VIII_Synthesis.T36_extension",
-     "Synthesis.VIII_Synthesis.T36_necessary",
-     "Synthesis.VIII_Synthesis.T36_rank_lower"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T37",
@@ -1064,30 +652,9 @@
     "LinearAccess.T37_factor_price:231",
     "LinearAccess.T37_physical_feasibility:375"
    ],
-   "machine": {
-    "constants": 14,
-    "admitted": 14,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "LinearAccess.VIII_LinearAccess.T37_ablation",
-     "LinearAccess.VIII_LinearAccess.T37_accumulate",
-     "LinearAccess.VIII_LinearAccess.T37_budget",
-     "LinearAccess.VIII_LinearAccess.T37_exact_prefix",
-     "LinearAccess.VIII_LinearAccess.T37_factor_price",
-     "LinearAccess.VIII_LinearAccess.T37_feasible",
-     "LinearAccess.VIII_LinearAccess.T37_increment",
-     "LinearAccess.VIII_LinearAccess.T37_minimal_factor",
-     "LinearAccess.VIII_LinearAccess.T37_physical_feasibility",
-     "LinearAccess.VIII_LinearAccess.T37_rank_lower",
-     "LinearAccess.VIII_LinearAccess.T37_signature_factor",
-     "LinearAccess.VIII_LinearAccess.T37_two_attains",
-     "LinearAccess.VIII_LinearAccess.T37_two_budget",
-     "LinearAccess.VIII_LinearAccess.T37_two_lower"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T38",
@@ -1119,37 +686,9 @@
     "GraphChainBridge.T38_joint_exact:94",
     "GraphChainBridge.T38_joint_finite:102"
    ],
-   "machine": {
-    "constants": 21,
-    "admitted": 21,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "ChainFactor.VIII_ChainFactor.T38_cokernel_graph",
-     "ChainFactor.VIII_ChainFactor.T38_comp_coker",
-     "ChainFactor.VIII_ChainFactor.T38_comp_iso",
-     "ChainFactor.VIII_ChainFactor.T38_comp_kernel",
-     "ChainFactor.VIII_ChainFactor.T38_defects",
-     "ChainFactor.VIII_ChainFactor.T38_dimensions_exist",
-     "ChainFactor.VIII_ChainFactor.T38_iso_iff",
-     "EdgePackets.T38_packet_basis",
-     "EdgePackets.T38_packet_exists",
-     "EdgePackets.T38_packet_exists_necessary",
-     "EdgePackets.T38_packet_optimum",
-     "ExactDynamics.VIII_ExactDynamics.T38_function_factor",
-     "ExactDynamics.VIII_ExactDynamics.T38_horizon",
-     "ExactDynamics.VIII_ExactDynamics.T38_policy_trace",
-     "ExactDynamics.VIII_ExactDynamics.T38_relation",
-     "ExactDynamics.VIII_ExactDynamics.T38_relation_unique",
-     "ExactDynamics.VIII_ExactDynamics.T38_semantic_factor",
-     "ExactDynamics.VIII_ExactDynamics.T38_trace",
-     "ExactDynamics.VIII_ExactDynamics.T38_value",
-     "GraphChainBridge.VIII_GraphChainBridge.T38_joint_exact",
-     "GraphChainBridge.VIII_GraphChainBridge.T38_joint_finite"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "T39",
@@ -1174,30 +713,9 @@
     "CostGame.T39_observed_residual:310",
     "CostGame.T39_unbounded_conditional:333"
    ],
-   "machine": {
-    "constants": 14,
-    "admitted": 14,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "CostGame.VIII_CostGame.T39_all_prefix_budget",
-     "CostGame.VIII_CostGame.T39_attains",
-     "CostGame.VIII_CostGame.T39_ell_step",
-     "CostGame.VIII_CostGame.T39_ell_value",
-     "CostGame.VIII_CostGame.T39_exact",
-     "CostGame.VIII_CostGame.T39_goal_clause_necessary",
-     "CostGame.VIII_CostGame.T39_history",
-     "CostGame.VIII_CostGame.T39_history_optimum",
-     "CostGame.VIII_CostGame.T39_infinity",
-     "CostGame.VIII_CostGame.T39_initial_threshold",
-     "CostGame.VIII_CostGame.T39_maxplus",
-     "CostGame.VIII_CostGame.T39_observed_residual",
-     "CostGame.VIII_CostGame.T39_prefix_budget",
-     "CostGame.VIII_CostGame.T39_unbounded_conditional"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C01",
@@ -1210,18 +728,9 @@
     "EarlyModels.C01_cells:21",
     "Models.C01:9"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C01_cells",
-     "Models.VIII_Models.C01"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C02",
@@ -1234,18 +743,9 @@
     "EarlyModels.C02_actual_hypergraph:27",
     "Models.C02:14"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C02_actual_hypergraph",
-     "Models.VIII_Models.C02"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C03",
@@ -1258,18 +758,9 @@
     "EarlyModels.C03_kernel:36",
     "Models.C03:18"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C03_kernel",
-     "Models.VIII_Models.C03"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C04",
@@ -1282,18 +773,9 @@
     "EarlyModels.C04_fixed:58",
     "Models.C04:24"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C04_fixed",
-     "Models.VIII_Models.C04"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C05",
@@ -1306,18 +788,9 @@
     "EarlyModels.C05_fixed:63",
     "Models.C05:27"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C05_fixed",
-     "Models.VIII_Models.C05"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C06",
@@ -1327,19 +800,11 @@
     "text": "C06 (T08): единственный правильный бит — характеристическая функция проблемы остановки. Семантический селектор существует классически, вычис"
    },
    "source_decls": [
-    "ModelBridges.C06:26"
+    "ModelBridges.C06:27"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "ModelBridges.VIII_ModelBridges.C06"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C07",
@@ -1349,19 +814,11 @@
     "text": "C07 (T09): вопрос о наличии единицы на двоичном потоке. Префиксный ответ на нулевом потоке стабилен, но не удостоверим конечным наблюдением."
    },
    "source_decls": [
-    "ModelBridges.C07:30"
+    "ModelBridges.C07:31"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "ModelBridges.VIII_ModelBridges.C07"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C08",
@@ -1373,17 +830,9 @@
    "source_decls": [
     "Models.C08:32"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Models.VIII_Models.C08"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C09",
@@ -1397,19 +846,9 @@
     "EarlyModels.C09_exact:108",
     "Models.C09:51"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C09_actual_updates",
-     "EarlyModels.VIII_EarlyModels.C09_exact",
-     "Models.VIII_Models.C09"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C10",
@@ -1422,18 +861,9 @@
     "EarlyModels.C10_unsound:124",
     "Models.C10:57"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C10_unsound",
-     "Models.VIII_Models.C10"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C11",
@@ -1448,20 +878,9 @@
     "EarlyModels.C11_next_worlds:161",
     "Models.C11:61"
    ],
-   "machine": {
-    "constants": 4,
-    "admitted": 4,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C11_exact",
-     "EarlyModels.VIII_EarlyModels.C11_next_worlds",
-     "EarlyModels.VIII_EarlyModels.C11_singletons",
-     "Models.VIII_Models.C11"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C12",
@@ -1474,18 +893,9 @@
     "EarlyModels.C12_horizon:186",
     "Models.C12:74"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C12_horizon",
-     "Models.VIII_Models.C12"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C13",
@@ -1498,18 +908,9 @@
     "EarlyModels.C13_actual_value:215",
     "Models.C13:85"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C13_actual_value",
-     "Models.VIII_Models.C13"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C14",
@@ -1525,21 +926,9 @@
     "EarlyModels.C14_actual_selector:270",
     "Models.C14_profiles:91"
    ],
-   "machine": {
-    "constants": 5,
-    "admitted": 5,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C14_actual_horizon",
-     "EarlyModels.VIII_EarlyModels.C14_actual_selector",
-     "EarlyModels.VIII_EarlyModels.C14_growth",
-     "EarlyModels.VIII_EarlyModels.C14_profiles_exact",
-     "Models.VIII_Models.C14_profiles"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C15",
@@ -1552,18 +941,9 @@
     "EarlyModels.C15_unreachable:282",
     "Models.C15:98"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "EarlyModels.VIII_EarlyModels.C15_unreachable",
-     "Models.VIII_Models.C15"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C16",
@@ -1575,17 +955,9 @@
    "source_decls": [
     "Models.C16:108"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Models.VIII_Models.C16"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C17",
@@ -1595,29 +967,25 @@
     "text": "C17 (T27, положительная модель N01): двудольный квадрат плюс два листа a2,a3, каждый соединён с b0. Склеить листья в a*. Граф 6→5 рёбер; цик"
    },
    "source_decls": [
-    "ModelBridges.C17_labels:42",
-    "ModelBridges.C17:66",
-    "ModelBridges.C17_weight:87",
-    "ModelBridges.C17_phase:111",
-    "ModelBridges.C17_T21_instance:131",
-    "ModelBridges.C17_leaf_distinction_impossible:137"
+    "ModelBridges.C17_labels:43",
+    "ModelBridges.C17:67",
+    "ModelBridges.C17_weight:88",
+    "ModelBridges.C17_cycles_closed:218",
+    "ModelBridges.C17_cycle_map_injective:225",
+    "ModelBridges.C17_cycle_map_surjective:231",
+    "ModelBridges.C17_coordinate_system:240",
+    "ModelBridges.C17_T20_dual_instance:253",
+    "ModelBridges.C17_T38_iso:279",
+    "ModelBridges.C17_cycle_iso:282",
+    "ModelBridges.C17_T38_conclusion:287",
+    "ModelBridges.C17_weight_instance:302",
+    "ModelBridges.C17_phase:332",
+    "ModelBridges.C17_T21_instance:352",
+    "ModelBridges.C17_leaf_distinction_impossible:358"
    ],
-   "machine": {
-    "constants": 6,
-    "admitted": 6,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "ModelBridges.VIII_ModelBridges.C17",
-     "ModelBridges.VIII_ModelBridges.C17_T21_instance",
-     "ModelBridges.VIII_ModelBridges.C17_labels",
-     "ModelBridges.VIII_ModelBridges.C17_leaf_distinction_impossible",
-     "ModelBridges.VIII_ModelBridges.C17_phase",
-     "ModelBridges.VIII_ModelBridges.C17_weight"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C18",
@@ -1627,19 +995,11 @@
     "text": "C18 (T24/T25): на полном пространстве двоичных потоков старые тесты — координаты, новый тест p=«встречается единица». p∈S_A\\C_A в классическ"
    },
    "source_decls": [
-    "ModelBridges.C18:154"
+    "ModelBridges.C18:375"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "ModelBridges.VIII_ModelBridges.C18"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C19",
@@ -1649,19 +1009,11 @@
     "text": "C19 (ограниченный P): Ω=2^N, P={exists1}, A постоянный, B координатный. F-профили равны и пусты на P, S и D различны: конечный префикс нулей"
    },
    "source_decls": [
-    "ModelBridges.C19:159"
+    "ModelBridges.C19:380"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "ModelBridges.VIII_ModelBridges.C19"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C20",
@@ -1673,17 +1025,9 @@
    "source_decls": [
     "Models.C20:116"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Models.VIII_Models.C20"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C21",
@@ -1696,18 +1040,9 @@
     "Models.C21:121",
     "Models.C21_price_k2:133"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Models.VIII_Models.C21",
-     "Models.VIII_Models.C21_price_k2"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C22",
@@ -1719,17 +1054,9 @@
    "source_decls": [
     "Models.C22:125"
    ],
-   "machine": {
-    "constants": 1,
-    "admitted": 1,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "Models.VIII_Models.C22"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C23",
@@ -1739,61 +1066,32 @@
     "text": "C23 (неединственность совместимого фактора): CE06, четыре исходные компоненты; вспомогательный L — цикл из четырёх рёбер. Любые три пары скл"
    },
    "source_decls": [
-    "ModelBridges.C23:173",
-    "ModelBridges.C23_disjoint:250",
-    "ModelBridges.C23_actual_ranks:252",
-    "ModelBridges.C23_actual:258",
-    "ModelBridges.C23_optimal:271",
-    "ModelBridges.C23_deleted_stock:275",
-    "ModelBridges.C23_finite_semantics:374",
-    "ModelBridges.C23_game_transfer:401",
-    "ModelBridges.C23_trace_transfer:429",
-    "ModelBridges.C23_weight_bridge:444",
-    "ModelBridges.C23_contract:459",
-    "ModelBridges.C23_actual_buchi:494",
-    "ModelBridges.C23_metadata:516",
-    "ModelBridges.C23_good_horizon:527",
-    "ModelBridges.C23_final_contract:545",
-    "ModelBridges.C23_full_maximal:559",
-    "ModelBridges.C23_full_equal_positive_optima:573",
-    "ModelBridges.C23_full_deleted:588",
-    "ModelBridges.C23_generic_mask_iso:648",
-    "ModelBridges.C23_generic_semantic_bridge:656",
-    "ModelBridges.C23_generic_full_bridge:683",
-    "ModelBridges.C23_generic_ordered_optima:704"
+    "ModelBridges.C23:394",
+    "ModelBridges.C23_disjoint:471",
+    "ModelBridges.C23_actual_ranks:473",
+    "ModelBridges.C23_actual:479",
+    "ModelBridges.C23_optimal:492",
+    "ModelBridges.C23_deleted_stock:496",
+    "ModelBridges.C23_finite_semantics:595",
+    "ModelBridges.C23_game_transfer:622",
+    "ModelBridges.C23_trace_transfer:650",
+    "ModelBridges.C23_weight_bridge:665",
+    "ModelBridges.C23_contract:680",
+    "ModelBridges.C23_actual_buchi:715",
+    "ModelBridges.C23_metadata:737",
+    "ModelBridges.C23_good_horizon:748",
+    "ModelBridges.C23_final_contract:766",
+    "ModelBridges.C23_full_maximal:780",
+    "ModelBridges.C23_full_equal_positive_optima:794",
+    "ModelBridges.C23_full_deleted:809",
+    "ModelBridges.C23_generic_mask_iso:869",
+    "ModelBridges.C23_generic_semantic_bridge:877",
+    "ModelBridges.C23_generic_full_bridge:904",
+    "ModelBridges.C23_generic_ordered_optima:925"
    ],
-   "machine": {
-    "constants": 22,
-    "admitted": 22,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "ModelBridges.VIII_ModelBridges.Actual23.C23_actual",
-     "ModelBridges.VIII_ModelBridges.Actual23.C23_actual_ranks",
-     "ModelBridges.VIII_ModelBridges.Actual23.C23_deleted_stock",
-     "ModelBridges.VIII_ModelBridges.Actual23.C23_disjoint",
-     "ModelBridges.VIII_ModelBridges.Actual23.C23_optimal",
-     "ModelBridges.VIII_ModelBridges.C23",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_actual_buchi",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_contract",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_final_contract",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_finite_semantics",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_full_deleted",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_full_equal_positive_optima",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_full_maximal",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_game_transfer",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_generic_full_bridge",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_generic_mask_iso",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_generic_ordered_optima",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_generic_semantic_bridge",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_good_horizon",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_metadata",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_trace_transfer",
-     "ModelBridges.VIII_ModelBridges.Finite23.C23_weight_bridge"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C24",
@@ -1806,18 +1104,9 @@
     "LateModels.C24_actual:29",
     "Models.C24:137"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "LateModels.VIII_LateModels.C24_actual",
-     "Models.VIII_Models.C24"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C25",
@@ -1830,18 +1119,9 @@
     "LateModels.C25_dynamic:76",
     "Models.C25:142"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "LateModels.VIII_LateModels.C25_dynamic",
-     "Models.VIII_Models.C25"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C26",
@@ -1851,51 +1131,27 @@
     "text": "C26 (избыточная пара): три разные компоненты G, по одной отмеченной вершине одной доли; M — все три пары, постоянные метки, тождественная ди"
    },
    "source_decls": [
-    "ModelBridges.C26:189",
-    "ModelBridges.C26_overlapping:335",
-    "ModelBridges.C26_actual_ranks:337",
-    "ModelBridges.C26_actual:341",
-    "ModelBridges.C26_finite_semantics:739",
-    "ModelBridges.C26_game_transfer:766",
-    "ModelBridges.C26_trace_transfer:794",
-    "ModelBridges.C26_weight_bridge:809",
-    "ModelBridges.C26_contract:824",
-    "ModelBridges.C26_actual_buchi:859",
-    "ModelBridges.C26_metadata:881",
-    "ModelBridges.C26_good_horizon:892",
-    "ModelBridges.C26_final_contract:910",
-    "ModelBridges.C26_full_redundant:918",
-    "ModelBridges.C26_generic_mask_iso:983",
-    "ModelBridges.C26_generic_semantic_bridge:991",
-    "ModelBridges.C26_generic_full_bridge:1018"
+    "ModelBridges.C26:410",
+    "ModelBridges.C26_overlapping:556",
+    "ModelBridges.C26_actual_ranks:558",
+    "ModelBridges.C26_actual:562",
+    "ModelBridges.C26_finite_semantics:960",
+    "ModelBridges.C26_game_transfer:987",
+    "ModelBridges.C26_trace_transfer:1015",
+    "ModelBridges.C26_weight_bridge:1030",
+    "ModelBridges.C26_contract:1045",
+    "ModelBridges.C26_actual_buchi:1080",
+    "ModelBridges.C26_metadata:1102",
+    "ModelBridges.C26_good_horizon:1113",
+    "ModelBridges.C26_final_contract:1131",
+    "ModelBridges.C26_full_redundant:1139",
+    "ModelBridges.C26_generic_mask_iso:1204",
+    "ModelBridges.C26_generic_semantic_bridge:1212",
+    "ModelBridges.C26_generic_full_bridge:1239"
    ],
-   "machine": {
-    "constants": 17,
-    "admitted": 17,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "ModelBridges.VIII_ModelBridges.Actual26.C26_actual",
-     "ModelBridges.VIII_ModelBridges.Actual26.C26_actual_ranks",
-     "ModelBridges.VIII_ModelBridges.Actual26.C26_overlapping",
-     "ModelBridges.VIII_ModelBridges.C26",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_actual_buchi",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_contract",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_final_contract",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_finite_semantics",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_full_redundant",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_game_transfer",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_generic_full_bridge",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_generic_mask_iso",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_generic_semantic_bridge",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_good_horizon",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_metadata",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_trace_transfer",
-     "ModelBridges.VIII_ModelBridges.Finite26.C26_weight_bridge"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C27",
@@ -1911,21 +1167,9 @@
     "LateModels.C27_reference:148",
     "Models.C27:149"
    ],
-   "machine": {
-    "constants": 5,
-    "admitted": 5,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "LateModels.VIII_LateModels.C27_all_trace_erasure",
-     "LateModels.VIII_LateModels.C27_fresh_stage",
-     "LateModels.VIII_LateModels.C27_readable_code",
-     "LateModels.VIII_LateModels.C27_reference",
-     "Models.VIII_Models.C27"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C28",
@@ -1949,12 +1193,18 @@
     "C28Operational.C28_odd_prefix:208",
     "C28Operational.C28_supply_explicit:212",
     "C28Operational.C28_replenished:219",
+    "C28Operational.C28_LA_wellformed:282",
+    "C28Operational.C28_LA_sound:291",
+    "C28Operational.C28_LA_independent:303",
+    "C28Operational.C28_LA_dependent_coding:317",
+    "C28Operational.C28_LA_dependent_span:327",
+    "C28Operational.C28_LA_cut_rank:339",
     "C28Semantic.C28_semantic_lower:18",
     "C28Semantic.C28_semantic_ablation:28",
     "C28Semantic.C28_realized_finite:37",
     "C28Semantic.C28_kernel_refines:42",
     "C28Semantic.C28_profile_growth:47",
-    "FiniteSupport.C28_H1:134",
+    "FiniteSupport.C28_H1:155",
     "PriorityModels.C28_single_policy:38",
     "PriorityModels.C28_channel_correct:45",
     "PriorityModels.C28_profile_full:48",
@@ -1962,42 +1212,9 @@
     "PriorityModels.C28_ablation:58",
     "PriorityModels.C28_paths:70"
    ],
-   "machine": {
-    "constants": 26,
-    "admitted": 26,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "C28Operational.VIII_C28Operational.C28_ablation",
-     "C28Operational.VIII_C28Operational.C28_budget",
-     "C28Operational.VIII_C28Operational.C28_catalog",
-     "C28Operational.VIII_C28Operational.C28_dependent",
-     "C28Operational.VIII_C28Operational.C28_finite",
-     "C28Operational.VIII_C28Operational.C28_independent_toggle",
-     "C28Operational.VIII_C28Operational.C28_mount_correct",
-     "C28Operational.VIII_C28Operational.C28_odd_prefix",
-     "C28Operational.VIII_C28Operational.C28_profiles",
-     "C28Operational.VIII_C28Operational.C28_read_lower",
-     "C28Operational.VIII_C28Operational.C28_replenished",
-     "C28Operational.VIII_C28Operational.C28_single_infinite",
-     "C28Operational.VIII_C28Operational.C28_strict",
-     "C28Operational.VIII_C28Operational.C28_supply_explicit",
-     "C28Semantic.VIII_C28Semantic.C28_kernel_refines",
-     "C28Semantic.VIII_C28Semantic.C28_profile_growth",
-     "C28Semantic.VIII_C28Semantic.C28_realized_finite",
-     "C28Semantic.VIII_C28Semantic.C28_semantic_ablation",
-     "C28Semantic.VIII_C28Semantic.C28_semantic_lower",
-     "FiniteSupport.VIII_C28Graph.C28_H1",
-     "PriorityModels.VIII_PriorityModels.C28_ablation",
-     "PriorityModels.VIII_PriorityModels.C28_channel_correct",
-     "PriorityModels.VIII_PriorityModels.C28_paths",
-     "PriorityModels.VIII_PriorityModels.C28_profile_full",
-     "PriorityModels.VIII_PriorityModels.C28_single_policy",
-     "PriorityModels.VIII_PriorityModels.C28_strict"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C29",
@@ -2007,25 +1224,14 @@
     "text": "### C29. Утрата направления и обязательное заблаговременное измерение"
    },
    "source_decls": [
-    "AccessRegression.C29_sum_upper:153",
-    "AccessRegression.C29_sum_lower:158",
-    "AccessRegression.C29_early_only:162",
+    "AccessRegression.C29_sum_upper:157",
+    "AccessRegression.C29_sum_lower:162",
+    "AccessRegression.C29_early_only:166",
     "PriorityModels.C29:76"
    ],
-   "machine": {
-    "constants": 4,
-    "admitted": 4,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "AccessRegression.VIII_AccessRegression.Finite.C29_early_only",
-     "AccessRegression.VIII_AccessRegression.Finite.C29_sum_lower",
-     "AccessRegression.VIII_AccessRegression.Finite.C29_sum_upper",
-     "PriorityModels.VIII_PriorityModels.C29"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C30",
@@ -2035,23 +1241,13 @@
     "text": "### C30. Для монтажа может быть достаточно собственного свойства структуры"
    },
    "source_decls": [
-    "AccessRegression.C30_exact:179",
-    "AccessRegression.C30_alternative:187",
+    "AccessRegression.C30_exact:183",
+    "AccessRegression.C30_alternative:191",
     "PriorityModels.C30:85"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "AccessRegression.VIII_AccessRegression.Finite.C30_alternative",
-     "AccessRegression.VIII_AccessRegression.Finite.C30_exact",
-     "PriorityModels.VIII_PriorityModels.C30"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C31",
@@ -2070,24 +1266,9 @@
     "C31Graph.C31_T38_composition_instance:145",
     "PriorityModels.C31:99"
    ],
-   "machine": {
-    "constants": 8,
-    "admitted": 8,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "C31Graph.VIII_C31Graph.C31_T38_composition_instance",
-     "C31Graph.VIII_C31Graph.C31_composite_exact",
-     "C31Graph.VIII_C31Graph.C31_cycle0",
-     "C31Graph.VIII_C31Graph.C31_cycle1",
-     "C31Graph.VIII_C31Graph.C31_cycle2",
-     "C31Graph.VIII_C31Graph.C31_first_defect",
-     "C31Graph.VIII_C31Graph.C31_second_defect",
-     "PriorityModels.VIII_PriorityModels.C31"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C32",
@@ -2107,25 +1288,9 @@
     "PriorityModels.C32_cheap_dead:121",
     "PriorityModels.C32:123"
    ],
-   "machine": {
-    "constants": 9,
-    "admitted": 9,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "CostModels.VIII_CostModels.C32_action_limit",
-     "CostModels.VIII_CostModels.C32_actions_complete",
-     "CostModels.VIII_CostModels.C32_cheap_no_second",
-     "CostModels.VIII_CostModels.C32_profile_equal",
-     "CostModels.VIII_CostModels.C32_profile_growth",
-     "CostModels.VIII_CostModels.C32_value_one",
-     "CostModels.VIII_CostModels.C32_value_two",
-     "PriorityModels.VIII_PriorityModels.C32",
-     "PriorityModels.VIII_PriorityModels.C32_cheap_dead"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "C33",
@@ -2140,20 +1305,9 @@
     "CostModels.C33_values:127",
     "PriorityModels.C33:135"
    ],
-   "machine": {
-    "constants": 4,
-    "admitted": 4,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "CostModels.VIII_CostModels.C33_actions_complete",
-     "CostModels.VIII_CostModels.C33_reached",
-     "CostModels.VIII_CostModels.C33_values",
-     "PriorityModels.VIII_PriorityModels.C33"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "CE05-A",
@@ -2163,31 +1317,17 @@
     "text": "| CE05-A | AccessRegression.Finite.CE05_A_* | Individual trace rank 2 vs one public policy minimax 3 |"
    },
    "source_decls": [
-    "AccessRegression.CE05_A_offline_policy:102",
-    "AccessRegression.CE05_A_common_upper:109",
-    "AccessRegression.CE05_A_common_lower:114",
-    "AccessRegression.CE05_A_minimax:124",
+    "AccessRegression.CE05_A_offline_policy:106",
+    "AccessRegression.CE05_A_common_upper:113",
+    "AccessRegression.CE05_A_common_lower:118",
+    "AccessRegression.CE05_A_minimax:128",
     "ReviewModels.CE05_A_offline:13",
     "ReviewModels.CE05_A_early:19",
     "ReviewModels.CE05_A_replay:23"
    ],
-   "machine": {
-    "constants": 7,
-    "admitted": 7,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "AccessRegression.VIII_AccessRegression.Finite.CE05_A_common_lower",
-     "AccessRegression.VIII_AccessRegression.Finite.CE05_A_common_upper",
-     "AccessRegression.VIII_AccessRegression.Finite.CE05_A_minimax",
-     "AccessRegression.VIII_AccessRegression.Finite.CE05_A_offline_policy",
-     "ReviewModels.VIII_ReviewModels.CE05_A_early",
-     "ReviewModels.VIII_ReviewModels.CE05_A_offline",
-     "ReviewModels.VIII_ReviewModels.CE05_A_replay"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "CE05-B",
@@ -2201,19 +1341,9 @@
     "ReviewModels.CE05_B_minimal:39",
     "ReviewModels.CE05_B_no_least:41"
    ],
-   "machine": {
-    "constants": 3,
-    "admitted": 3,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "ReviewModels.VIII_ReviewModels.CE05_B",
-     "ReviewModels.VIII_ReviewModels.CE05_B_minimal",
-     "ReviewModels.VIII_ReviewModels.CE05_B_no_least"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "CE05-C",
@@ -2223,27 +1353,15 @@
     "text": "| CE05-C | AccessRegression.Countable.CE05_C_* | Each finite horizon vs one policy with every finite prefix |"
    },
    "source_decls": [
-    "AccessRegression.CE05_C_every_finite:219",
-    "AccessRegression.CE05_C_no_single_policy:222",
-    "AccessRegression.CE05_C_separation:233",
+    "AccessRegression.CE05_C_every_finite:223",
+    "AccessRegression.CE05_C_no_single_policy:226",
+    "AccessRegression.CE05_C_separation:237",
     "ReviewModels.CE05_C_finite:52",
     "ReviewModels.CE05_C_missed:56"
    ],
-   "machine": {
-    "constants": 5,
-    "admitted": 5,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "AccessRegression.VIII_AccessRegression.Countable.CE05_C_every_finite",
-     "AccessRegression.VIII_AccessRegression.Countable.CE05_C_no_single_policy",
-     "AccessRegression.VIII_AccessRegression.Countable.CE05_C_separation",
-     "ReviewModels.VIII_ReviewModels.CE05_C_finite",
-     "ReviewModels.VIII_ReviewModels.CE05_C_missed"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "CE05-D",
@@ -2256,22 +1374,13 @@
     "FiniteSupport.CE05_D_commute:88",
     "FiniteSupport.CE05_D_A_basis:91",
     "FiniteSupport.CE05_D_C_basis:97",
-    "FiniteSupport.CE05_D_lost:108"
+    "FiniteSupport.CE05_D_lost:108",
+    "FiniteSupport.CE05_D_push_onto:119",
+    "FiniteSupport.CE05_D_push_not_reflects:125"
    ],
-   "machine": {
-    "constants": 4,
-    "admitted": 4,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "FiniteSupport.VIII_ReviewD.CE05_D_A_basis",
-     "FiniteSupport.VIII_ReviewD.CE05_D_C_basis",
-     "FiniteSupport.VIII_ReviewD.CE05_D_commute",
-     "FiniteSupport.VIII_ReviewD.CE05_D_lost"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   },
   {
    "id": "CE05-E",
@@ -2284,18 +1393,9 @@
     "CostModels.CE05_E_value:156",
     "PriorityModels.CE05_E:145"
    ],
-   "machine": {
-    "constants": 2,
-    "admitted": 2,
-    "dependent": 0,
-    "closed": 0,
-    "names": [
-     "CostModels.VIII_CostModels.CE05_E_value",
-     "PriorityModels.VIII_PriorityModels.CE05_E"
-    ]
-   },
+   "machine": null,
    "C1": true,
-   "C2": true
+   "C2": null
   }
  ]
 }

@@ -4,38 +4,42 @@
  "sections": [
   {
    "name": "C17Field",
-   "line": 47
+   "line": 48
+  },
+  {
+   "name": "C17Space",
+   "line": 114
   },
   {
    "name": "OrderedC23",
-   "line": 696
+   "line": 917
   }
  ],
  "binders": [
   {
    "section": "OrderedC23",
-   "line": 697,
+   "line": 918,
    "text": "Context {W:Type}.",
    "kind": "Context",
    "generalized": null
   },
   {
    "section": "OrderedC23",
-   "line": 698,
+   "line": 919,
    "text": "Variable wz:W.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "OrderedC23",
-   "line": 699,
+   "line": 920,
    "text": "Variable wadd:W->W->W.",
    "kind": "Variable",
    "generalized": null
   },
   {
    "section": "OrderedC23",
-   "line": 700,
+   "line": 921,
    "text": "Variable wle:W->W->Prop.",
    "kind": "Variable",
    "generalized": null
@@ -46,7 +50,7 @@
    "kind": "Theorem",
    "name": "T11",
    "section": "",
-   "line": 12,
+   "line": 13,
    "statement": "Theorem T11: (0<1 /\\ VIII_Models.determined(fun b:bool=>b)(fun b=>b) /\\ ~VIII_Models.determined(fun _:bool=>tt)(fun b=>b)) /\\ (~(0<0) /\\ ~VIII_Models.determined(fun _:bool=>tt)(fun b=>b) /\\ VIII_Models.determined(fun b:bool=>b)(fun b=>b)).",
    "admitted": "Admitted",
    "ids": [
@@ -57,7 +61,7 @@
    "kind": "Theorem",
    "name": "T27",
    "section": "",
-   "line": 18,
+   "line": 19,
    "statement": "Theorem T27 (a b c:bool): ((if a then 1 else 0)>0<->a=true) /\\ (VIII_Models.preserve16 b c<->b=true) /\\ (VIII_Models.determined(VIII_Models.obs16 c)snd<->c=true).",
    "admitted": "Admitted",
    "ids": [
@@ -68,7 +72,7 @@
    "kind": "Theorem",
    "name": "C06",
    "section": "",
-   "line": 26,
+   "line": 27,
    "statement": "Theorem C06 (D:DecProp): (exists b:stream,names haltset b) /\\ ~exists b:stream,names haltset b /\\ computes empty_oracle(fun n=>bitnum(b n)).",
    "admitted": "Admitted",
    "ids": [
@@ -79,7 +83,7 @@
    "kind": "Theorem",
    "name": "C07",
    "section": "",
-   "line": 30,
+   "line": 31,
    "statement": "Theorem C07:stream_LPO->StableQ full has_one /\\ ~LocalQ full has_one.",
    "admitted": "Admitted",
    "ids": [
@@ -90,7 +94,7 @@
    "kind": "Inductive",
    "name": "E17",
    "section": "",
-   "line": 34,
+   "line": 35,
    "statement": "Inductive E17:=E00|E01|E10|E11|Leaf2|Leaf3. Inductive Q17:=Q00|Q01|Q10|Q11|LeafQ. Definition phi17 e:=match e with | E00=>Q00|E01=>Q01|E10=>Q10|E11=>Q11|_=>LeafQ end. Definition right17 e:=match e with E01|E11=>true|_=>false end. Definition qright17 e:=match e with Q01|Q11=>true|_=>false end. Definition R17 e f:=right17 e=right17 f. Definition qR17 e f:=qright17 e=qright17 f. Theorem C17_labels: (forall e,right17 e=qright17(phi17 e)) /\\ (forall e f,R17 e f<->qR17(phi17 e)(phi17 f)) /\\ (forall q,exists e,phi17 e=q) /\\ Leaf2<>Leaf3 /\\ phi17 Leaf2=phi17 Leaf3.",
    "admitted": "Admitted",
    "ids": []
@@ -99,7 +103,7 @@
    "kind": "Definition",
    "name": "z17",
    "section": "C17Field",
-   "line": 49,
+   "line": 50,
    "statement": "Definition z17 (x:E17->F K):Prop:= fadd K(x E00)(x E01)=f0 K /\\ fadd K(x E10)(x E11)=f0 K /\\ x Leaf2=f0 K /\\ x Leaf3=f0 K /\\ fadd K(fadd K(x E00)(x E10))(fadd K(x Leaf2)(x Leaf3))=f0 K /\\ fadd K(x E01)(x E11)=f0 K.",
    "admitted": null,
    "ids": []
@@ -108,7 +112,7 @@
    "kind": "Definition",
    "name": "qz17",
    "section": "C17Field",
-   "line": 55,
+   "line": 56,
    "statement": "Definition qz17(x:Q17->F K):Prop:= fadd K(x Q00)(x Q01)=f0 K /\\ fadd K(x Q10)(x Q11)=f0 K /\\ x LeafQ=f0 K /\\ fadd K(fadd K(x Q00)(x Q10))(x LeafQ)=f0 K /\\ fadd K(x Q01)(x Q11)=f0 K.",
    "admitted": null,
    "ids": []
@@ -117,7 +121,7 @@
    "kind": "Definition",
    "name": "push17",
    "section": "C17Field",
-   "line": 61,
+   "line": 62,
    "statement": "Definition push17(x:E17->F K) q:=match q with | Q00=>x E00|Q01=>x E01|Q10=>x E10|Q11=>x E11 | LeafQ=>fadd K(x Leaf2)(x Leaf3)end.",
    "admitted": null,
    "ids": []
@@ -126,7 +130,7 @@
    "kind": "Definition",
    "name": "cycle17",
    "section": "C17Field",
-   "line": 64,
+   "line": 65,
    "statement": "Definition cycle17 (t:F K) e:=match e with | E00|E11=>t|E01|E10=>fneg K t|_=>f0 K end.",
    "admitted": null,
    "ids": []
@@ -135,7 +139,7 @@
    "kind": "Theorem",
    "name": "C17",
    "section": "C17Field",
-   "line": 66,
+   "line": 67,
    "statement": "Theorem C17: (forall t,z17(cycle17 t)) /\\ (forall x,z17 x->exists t,forall e,x e=cycle17 t e) /\\ (forall x,z17 x->qz17(push17 x)) /\\ (forall x y,z17 x->z17 y-> (forall q,push17 x q=push17 y q)->forall e,x e=y e) /\\ (forall y,qz17 y->exists x,z17 x /\\ forall q,push17 x q=y q) /\\ cycle17(f1 K)E00<>f0 K.",
    "admitted": "Admitted",
    "ids": [
@@ -146,7 +150,7 @@
    "kind": "Definition",
    "name": "weight17",
    "section": "C17Field",
-   "line": 79,
+   "line": 80,
    "statement": "Definition weight17 e:=match e with E00=>f1 K|_=>f0 K end.",
    "admitted": null,
    "ids": []
@@ -155,7 +159,7 @@
    "kind": "Definition",
    "name": "qweight17",
    "section": "C17Field",
-   "line": 80,
+   "line": 81,
    "statement": "Definition qweight17 e:=match e with Q00=>f1 K|_=>f0 K end.",
    "admitted": null,
    "ids": []
@@ -164,7 +168,7 @@
    "kind": "Definition",
    "name": "e17s",
    "section": "C17Field",
-   "line": 81,
+   "line": 82,
    "statement": "Definition e17s:=[E00;E01;E10;E11;Leaf2;Leaf3].",
    "admitted": null,
    "ids": []
@@ -173,7 +177,7 @@
    "kind": "Definition",
    "name": "q17s",
    "section": "C17Field",
-   "line": 82,
+   "line": 83,
    "statement": "Definition q17s:=[Q00;Q01;Q10;Q11;LeafQ].",
    "admitted": null,
    "ids": []
@@ -182,7 +186,7 @@
    "kind": "Definition",
    "name": "pairing17",
    "section": "C17Field",
-   "line": 83,
+   "line": 84,
    "statement": "Definition pairing17 (x:E17->F K):= fold_right(fun e a=>fadd K(fmul K(weight17 e)(x e))a)(f0 K)e17s.",
    "admitted": null,
    "ids": []
@@ -191,7 +195,7 @@
    "kind": "Definition",
    "name": "qpairing17",
    "section": "C17Field",
-   "line": 85,
+   "line": 86,
    "statement": "Definition qpairing17 (x:Q17->F K):= fold_right(fun e a=>fadd K(fmul K(qweight17 e)(x e))a)(f0 K)q17s.",
    "admitted": null,
    "ids": []
@@ -200,8 +204,521 @@
    "kind": "Theorem",
    "name": "C17_weight",
    "section": "C17Field",
-   "line": 87,
+   "line": 88,
    "statement": "Theorem C17_weight : (forall e,weight17 e=qweight17(phi17 e)) /\\ (forall x,pairing17 x=qpairing17(push17 x)) /\\ z17(cycle17(f1 K)) /\\ pairing17(cycle17(f1 K))=f1 K /\\ pairing17(cycle17(f1 K))<>f0 K.",
+   "admitted": "Admitted",
+   "ids": [
+    "C17"
+   ]
+  },
+  {
+   "kind": "Definition",
+   "name": "C6",
+   "section": "C17Space",
+   "line": 117,
+   "statement": "Definition C6 := KVecn K 6.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "C5",
+   "section": "C17Space",
+   "line": 118,
+   "statement": "Definition C5 := KVecn K 5.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "V6",
+   "section": "C17Space",
+   "line": 119,
+   "statement": "Definition V6 := KVecn K 6.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "V5",
+   "section": "C17Space",
+   "line": 120,
+   "statement": "Definition V5 := KVecn K 5.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "c1",
+   "section": "C17Space",
+   "line": 122,
+   "statement": "Definition c1 (x:kvec K 6) := fst x.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "c2",
+   "section": "C17Space",
+   "line": 123,
+   "statement": "Definition c2 (x:kvec K 6) := fst (snd x).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "c3",
+   "section": "C17Space",
+   "line": 124,
+   "statement": "Definition c3 (x:kvec K 6) := fst (snd (snd x)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "c4",
+   "section": "C17Space",
+   "line": 125,
+   "statement": "Definition c4 (x:kvec K 6) := fst (snd (snd (snd x))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "c5",
+   "section": "C17Space",
+   "line": 126,
+   "statement": "Definition c5 (x:kvec K 6) := fst (snd (snd (snd (snd x)))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "c6",
+   "section": "C17Space",
+   "line": 127,
+   "statement": "Definition c6 (x:kvec K 6) := fst (snd (snd (snd (snd (snd x))))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "mk6",
+   "section": "C17Space",
+   "line": 128,
+   "statement": "Definition mk6 (a b c d u v:F K) : kvec K 6 := (a,(b,(c,(d,(u,(v,tt)))))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "d1",
+   "section": "C17Space",
+   "line": 129,
+   "statement": "Definition d1 (y:kvec K 5) := fst y.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "d2",
+   "section": "C17Space",
+   "line": 130,
+   "statement": "Definition d2 (y:kvec K 5) := fst (snd y).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "d3",
+   "section": "C17Space",
+   "line": 131,
+   "statement": "Definition d3 (y:kvec K 5) := fst (snd (snd y)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "d4",
+   "section": "C17Space",
+   "line": 132,
+   "statement": "Definition d4 (y:kvec K 5) := fst (snd (snd (snd y))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "d5",
+   "section": "C17Space",
+   "line": 133,
+   "statement": "Definition d5 (y:kvec K 5) := fst (snd (snd (snd (snd y)))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "mk5",
+   "section": "C17Space",
+   "line": 134,
+   "statement": "Definition mk5 (a b c d u:F K) : kvec K 5 := (a,(b,(c,(d,(u,tt))))).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "coord17",
+   "section": "C17Space",
+   "line": 136,
+   "statement": "Definition coord17 (x:E17->F K) : kvec K 6 := mk6 (x E00)(x E01)(x E10)(x E11)(x Leaf2)(x Leaf3).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "coordq17",
+   "section": "C17Space",
+   "line": 138,
+   "statement": "Definition coordq17 (y:Q17->F K) : kvec K 5 := mk5 (y Q00)(y Q01)(y Q10)(y Q11)(y LeafQ).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "d17f",
+   "section": "C17Space",
+   "line": 143,
+   "statement": "Definition d17f (x:kvec K 6) : kvec K 6 := mk6 (fadd K (fneg K (c1 x))(fneg K (c2 x))) (fadd K (fneg K (c3 x))(fneg K (c4 x))) (c5 x)(c6 x) (fadd K (fadd K (c1 x)(c3 x))(fadd K (c5 x)(c6 x))) (fadd K (c2 x)(c4 x)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dq17f",
+   "section": "C17Space",
+   "line": 150,
+   "statement": "Definition dq17f (y:kvec K 5) : kvec K 5 := mk5 (fadd K (fneg K (d1 y))(fneg K (d2 y))) (fadd K (fneg K (d3 y))(fneg K (d4 y))) (d5 y) (fadd K (fadd K (d1 y)(d3 y))(d5 y)) (fadd K (d2 y)(d4 y)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "E17f",
+   "section": "C17Space",
+   "line": 157,
+   "statement": "Definition E17f (x:kvec K 6) : kvec K 5 := mk5 (c1 x)(c2 x)(c3 x)(c4 x)(fadd K (c5 x)(c6 x)).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "V17f",
+   "section": "C17Space",
+   "line": 160,
+   "statement": "Definition V17f (r:kvec K 6) : kvec K 5 := mk5 (c1 r)(c2 r)(fadd K (c3 r)(c4 r))(c5 r)(c6 r).",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "d17f_zero",
+   "section": "C17Space",
+   "line": 163,
+   "statement": "Lemma d17f_zero : d17f (v0 C6) = v0 V6.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "d17f_add",
+   "section": "C17Space",
+   "line": 167,
+   "statement": "Lemma d17f_add (x y:kvec K 6) : d17f (va C6 x y) = va V6 (d17f x)(d17f y).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "d17f_scale",
+   "section": "C17Space",
+   "line": 171,
+   "statement": "Lemma d17f_scale (a:F K) (x:kvec K 6) : d17f (sm C6 a x) = sm V6 a (d17f x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "d17",
+   "section": "C17Space",
+   "line": 175,
+   "statement": "Definition d17 : Hom C6 V6 := @Build_Hom K C6 V6 d17f d17f_zero d17f_add d17f_scale.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "dq17f_zero",
+   "section": "C17Space",
+   "line": 176,
+   "statement": "Lemma dq17f_zero : dq17f (v0 C5) = v0 V5.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "dq17f_add",
+   "section": "C17Space",
+   "line": 178,
+   "statement": "Lemma dq17f_add (x y:kvec K 5) : dq17f (va C5 x y) = va V5 (dq17f x)(dq17f y).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "dq17f_scale",
+   "section": "C17Space",
+   "line": 180,
+   "statement": "Lemma dq17f_scale (a:F K) (x:kvec K 5) : dq17f (sm C5 a x) = sm V5 a (dq17f x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "dq17",
+   "section": "C17Space",
+   "line": 182,
+   "statement": "Definition dq17 : Hom C5 V5 := @Build_Hom K C5 V5 dq17f dq17f_zero dq17f_add dq17f_scale.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "E17f_zero",
+   "section": "C17Space",
+   "line": 184,
+   "statement": "Lemma E17f_zero : E17f (v0 C6) = v0 C5.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "E17f_add",
+   "section": "C17Space",
+   "line": 186,
+   "statement": "Lemma E17f_add (x y:kvec K 6) : E17f (va C6 x y) = va C5 (E17f x)(E17f y).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "E17f_scale",
+   "section": "C17Space",
+   "line": 188,
+   "statement": "Lemma E17f_scale (a:F K) (x:kvec K 6) : E17f (sm C6 a x) = sm C5 a (E17f x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "E17hom",
+   "section": "C17Space",
+   "line": 190,
+   "statement": "Definition E17hom : Hom C6 C5 := @Build_Hom K C6 C5 E17f E17f_zero E17f_add E17f_scale.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "V17f_zero",
+   "section": "C17Space",
+   "line": 192,
+   "statement": "Lemma V17f_zero : V17f (v0 V6) = v0 V5.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "V17f_add",
+   "section": "C17Space",
+   "line": 194,
+   "statement": "Lemma V17f_add (x y:kvec K 6) : V17f (va V6 x y) = va V5 (V17f x)(V17f y).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Lemma",
+   "name": "V17f_scale",
+   "section": "C17Space",
+   "line": 196,
+   "statement": "Lemma V17f_scale (a:F K) (x:kvec K 6) : V17f (sm V6 a x) = sm V5 a (V17f x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "V17hom",
+   "section": "C17Space",
+   "line": 198,
+   "statement": "Definition V17hom : Hom V6 V5 := @Build_Hom K V6 V5 V17f V17f_zero V17f_add V17f_scale.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "z17_kernel_char",
+   "section": "C17Space",
+   "line": 202,
+   "statement": "Theorem z17_kernel_char (x:E17->F K) : z17 K x <-> d17f (coord17 x) = kv0 K 6.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "qz17_kernel_char",
+   "section": "C17Space",
+   "line": 208,
+   "statement": "Theorem qz17_kernel_char (y:Q17->F K) : qz17 K y <-> dq17f (coordq17 y) = kv0 K 5.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "push17_coord",
+   "section": "C17Space",
+   "line": 211,
+   "statement": "Theorem push17_coord (x:E17->F K) : coordq17 (fun q=>push17 K x q) = E17f (coord17 x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Z17",
+   "section": "C17Space",
+   "line": 216,
+   "statement": "Definition Z17 : subspace C6 := ker d17.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "Z17q",
+   "section": "C17Space",
+   "line": 217,
+   "statement": "Definition Z17q : subspace C5 := ker dq17.",
+   "admitted": null,
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C17_cycles_closed",
+   "section": "C17Space",
+   "line": 218,
+   "statement": "Theorem C17_cycles_closed : closed C6 Z17 /\\ closed C5 Z17q.",
+   "admitted": "Admitted",
+   "ids": [
+    "C17"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C17_cycle_map_injective",
+   "section": "C17Space",
+   "line": 225,
+   "statement": "Theorem C17_cycle_map_injective : inject_on E17hom Z17.",
+   "admitted": "Admitted",
+   "ids": [
+    "C17"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C17_cycle_map_surjective",
+   "section": "C17Space",
+   "line": 231,
+   "statement": "Theorem C17_cycle_map_surjective : eqsub (image E17hom Z17) Z17q.",
+   "admitted": "Admitted",
+   "ids": [
+    "C17"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C17_coordinate_system",
+   "section": "C17Space",
+   "line": 240,
+   "statement": "Theorem C17_coordinate_system : Dual.coordinate_system C6 /\\ Dual.coordinate_system C5.",
+   "admitted": "Admitted",
+   "ids": [
+    "C17"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C17_T20_dual_instance",
+   "section": "C17Space",
+   "line": 253,
+   "statement": "Theorem C17_T20_dual_instance : Dual.LocalEM -> (Dual.onto_cycles Z17 Z17q E17hom /\\ inject_on E17hom Z17) -> Dual.pull_inj Z17 Z17q E17hom /\\ (forall f, Dual.linear_on Z17 f -> Dual.descends Z17 Z17q E17hom f).",
+   "admitted": "Admitted",
+   "ids": [
+    "C17"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "c17_commute",
+   "section": "C17Space",
+   "line": 268,
+   "statement": "Theorem c17_commute (x:kvec K 6) : app dq17 (app E17hom x) = app V17hom (app d17 x).",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "E17_onto",
+   "section": "C17Space",
+   "line": 275,
+   "statement": "Definition E17_onto : onto E17hom.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Definition",
+   "name": "C17_T38_iso",
+   "section": "C17Space",
+   "line": 279,
+   "statement": "Definition C17_T38_iso := @VIII_ChainFactor.T38_iso_iff K V6 C6 V5 C5 d17 dq17 E17hom V17hom E17_onto c17_commute.",
+   "admitted": null,
+   "ids": [
+    "C17"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C17_cycle_iso",
+   "section": "C17Space",
+   "line": 282,
+   "statement": "Theorem C17_cycle_iso : VIII_ChainFactor.cycle_iso d17 dq17 E17hom.",
+   "admitted": "Admitted",
+   "ids": [
+    "C17"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C17_T38_conclusion",
+   "section": "C17Space",
+   "line": 287,
+   "statement": "Theorem C17_T38_conclusion : eqsub (VIII_ChainFactor.lost d17 E17hom)(only0 C6) /\\ eqsub (VIII_ChainFactor.B d17 V17hom)(VIII_ChainFactor.C d17 E17hom).",
+   "admitted": "Admitted",
+   "ids": [
+    "C17"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C17_weight_instance",
+   "section": "C17Space",
+   "line": 302,
+   "statement": "Theorem C17_weight_instance : (forall t:kvec K 6, c1 t = d1 (app E17hom t)) /\\ (forall t t':kvec K 6, Z17 t -> Z17 t' -> app E17hom t = app E17hom t' -> c1 t = c1 t') /\\ weight17 K E00 = f1 K /\\ pairing17 K (cycle17 K (f1 K)) = f1 K /\\ pairing17 K (cycle17 K (f1 K)) <> f0 K.",
    "admitted": "Admitted",
    "ids": [
     "C17"
@@ -211,7 +728,7 @@
    "kind": "Definition",
    "name": "phase_state17",
    "section": "",
-   "line": 100,
+   "line": 321,
    "statement": "Definition phase_state17:=(E17*bool)%type.",
    "admitted": null,
    "ids": []
@@ -220,7 +737,7 @@
    "kind": "Definition",
    "name": "phase_target17",
    "section": "",
-   "line": 101,
+   "line": 322,
    "statement": "Definition phase_target17:=(Q17*bool)%type.",
    "admitted": null,
    "ids": []
@@ -229,7 +746,7 @@
    "kind": "Definition",
    "name": "phase_map17",
    "section": "",
-   "line": 102,
+   "line": 323,
    "statement": "Definition phase_map17 (s:phase_state17):phase_target17:=(phi17(fst s),snd s).",
    "admitted": null,
    "ids": []
@@ -238,7 +755,7 @@
    "kind": "Definition",
    "name": "phase_meta17",
    "section": "",
-   "line": 103,
+   "line": 324,
    "statement": "Definition phase_meta17 (s:phase_state17):bool*bool:=(snd s,right17(fst s)).",
    "admitted": null,
    "ids": []
@@ -247,7 +764,7 @@
    "kind": "Definition",
    "name": "phase_enabled17",
    "section": "",
-   "line": 104,
+   "line": 325,
    "statement": "Definition phase_enabled17 (s:phase_state17)(_:unit):Prop:=snd s=false.",
    "admitted": null,
    "ids": []
@@ -256,7 +773,7 @@
    "kind": "Definition",
    "name": "phase_step17",
    "section": "",
-   "line": 105,
+   "line": 326,
    "statement": "Definition phase_step17 (s:phase_state17)(_:unit)(z:bool*bool)(t:phase_state17):Prop:= snd s=false /\\ t=(fst s,true) /\\ z=(true,right17(fst s)).",
    "admitted": null,
    "ids": []
@@ -265,7 +782,7 @@
    "kind": "Definition",
    "name": "phase_meta_q17",
    "section": "",
-   "line": 107,
+   "line": 328,
    "statement": "Definition phase_meta_q17 (s:phase_target17):bool*bool:=(snd s,qright17(fst s)).",
    "admitted": null,
    "ids": []
@@ -274,7 +791,7 @@
    "kind": "Definition",
    "name": "phase_enabled_q17",
    "section": "",
-   "line": 108,
+   "line": 329,
    "statement": "Definition phase_enabled_q17 (s:phase_target17)(_:unit):Prop:=snd s=false.",
    "admitted": null,
    "ids": []
@@ -283,7 +800,7 @@
    "kind": "Definition",
    "name": "phase_step_q17",
    "section": "",
-   "line": 109,
+   "line": 330,
    "statement": "Definition phase_step_q17 (s:phase_target17)(_:unit)(z:bool*bool)(t:phase_target17):Prop:= snd s=false /\\ t=(fst s,true) /\\ z=(true,qright17(fst s)).",
    "admitted": null,
    "ids": []
@@ -292,7 +809,7 @@
    "kind": "Theorem",
    "name": "C17_phase",
    "section": "",
-   "line": 111,
+   "line": 332,
    "statement": "Theorem C17_phase : (forall t,exists s,phase_map17 s=t) /\\ (forall s,phase_meta17 s=phase_meta_q17(phase_map17 s)) /\\ (forall s a,phase_enabled17 s a<->phase_enabled_q17(phase_map17 s)a) /\\ (forall s a,phase_enabled17 s a->exists z v,phase_step17 s a z v) /\\ (forall s a z t, (exists v,phase_step17 s a z v /\\ phase_map17 v=t) <-> phase_step_q17(phase_map17 s)a z t) /\\ (forall e,phase_enabled17(e,false)tt /\\ ~phase_enabled17(e,true)tt) /\\ (forall e,phase_step17(e,false)tt(true,right17 e)(e,true)).",
    "admitted": "Admitted",
    "ids": [
@@ -303,7 +820,7 @@
    "kind": "Theorem",
    "name": "C17_T21_instance",
    "section": "",
-   "line": 131,
+   "line": 352,
    "statement": "Theorem C17_T21_instance k s : @VIII_Games.R1 phase_state17 unit (fun _=>True) phase_enabled17 (fun s a t=>exists z,phase_step17 s a z t) k s <-> @VIII_Games.R2 phase_target17 unit (fun _=>True) phase_enabled_q17 (fun s a t=>exists z,phase_step_q17 s a z t) k (phase_map17 s).",
    "admitted": "Admitted",
    "ids": [
@@ -314,7 +831,7 @@
    "kind": "Theorem",
    "name": "C17_leaf_distinction_impossible",
    "section": "",
-   "line": 137,
+   "line": 358,
    "statement": "Theorem C17_leaf_distinction_impossible : ~ (exists t:Q17->bool,forall e,t(phi17 e)= match e with Leaf2=>true|_=>false end).",
    "admitted": "Admitted",
    "ids": [
@@ -325,7 +842,7 @@
    "kind": "Theorem",
    "name": "T27_epistemic_expansion",
    "section": "",
-   "line": 142,
+   "line": 363,
    "statement": "Theorem T27_epistemic_expansion : ~VIII_Models.determined(fun _:bool*bool=>tt)snd /\\ VIII_Models.determined(VIII_Models.obs16 true)snd /\\ ~VIII_Models.preserve16 false true /\\ ~(0<0).",
    "admitted": "Admitted",
    "ids": [
@@ -336,7 +853,7 @@
    "kind": "Definition",
    "name": "const_obs",
    "section": "",
-   "line": 150,
+   "line": 371,
    "statement": "Definition const_obs:Obs stream:=fun _ _=>false.",
    "admitted": null,
    "ids": []
@@ -345,7 +862,7 @@
    "kind": "Definition",
    "name": "with_one",
    "section": "",
-   "line": 151,
+   "line": 372,
    "statement": "Definition with_one (D:DecProp):Obs stream:= fun w n=>match n with 0=>if D(has_one w)then true else false | S k=>w k end.",
    "admitted": null,
    "ids": []
@@ -354,7 +871,7 @@
    "kind": "Theorem",
    "name": "C18",
    "section": "",
-   "line": 154,
+   "line": 375,
    "statement": "Theorem C18 (D:DecProp)(lpo:stream_LPO): StableQ full has_one /\\ ~LocalQ full has_one /\\ FiniteQ(with_one D)has_one /\\ (forall x y,eqs(full x)(full y)<->eqs(with_one D x)(with_one D y)).",
    "admitted": "Admitted",
    "ids": [
@@ -365,7 +882,7 @@
    "kind": "Theorem",
    "name": "C19",
    "section": "",
-   "line": 159,
+   "line": 380,
    "statement": "Theorem C19 (lpo:stream_LPO): ~FiniteQ const_obs has_one /\\ ~FiniteQ full has_one /\\ ~StableQ const_obs has_one /\\ StableQ full has_one /\\ ~DetQ const_obs has_one /\\ DetQ full has_one.",
    "admitted": "Admitted",
    "ids": [
@@ -376,7 +893,7 @@
    "kind": "Inductive",
    "name": "P4",
    "section": "",
-   "line": 167,
+   "line": 388,
    "statement": "Inductive P4:=P01|P12|P23|P30. Definition all4:=[P01;P12;P23;P30]. Definition ends4 e:=match e with P01=>(0,1)|P12=>(1,2)|P23=>(2,3)|P30=>(3,0)end. Definition eq4:forall a b:P4,{a=b}+{a<>b}.",
    "admitted": "Admitted",
    "ids": []
@@ -385,7 +902,7 @@
    "kind": "Definition",
    "name": "forests4",
    "section": "",
-   "line": 172,
+   "line": 393,
    "statement": "Definition forests4 (L:list P4):=NoDup L /\\ (forall p,In p L->In p all4) /\\ length L<=3.",
    "admitted": null,
    "ids": []
@@ -394,7 +911,7 @@
    "kind": "Theorem",
    "name": "C23",
    "section": "",
-   "line": 173,
+   "line": 394,
    "statement": "Theorem C23: (forall p,In p all4->forests4(remove eq4 p all4)) /\\ ~forests4 all4 /\\ ~(exists L,forests4 L /\\ forall M,forests4 M->forall p,In p M->In p L).",
    "admitted": "Admitted",
    "ids": [
@@ -405,7 +922,7 @@
    "kind": "Definition",
    "name": "tri_pairs",
    "section": "",
-   "line": 182,
+   "line": 403,
    "statement": "Definition tri_pairs:=[(0,1);(1,2);(0,2)].",
    "admitted": null,
    "ids": []
@@ -414,7 +931,7 @@
    "kind": "Definition",
    "name": "tri_generators",
    "section": "",
-   "line": 183,
+   "line": 404,
    "statement": "Definition tri_generators:=[(0,1);(1,2)].",
    "admitted": null,
    "ids": []
@@ -423,7 +940,7 @@
    "kind": "Inductive",
    "name": "tri_conn",
    "section": "",
-   "line": 184,
+   "line": 405,
    "statement": "Inductive tri_conn (L:list(nat*nat)):nat->nat->Prop:= | t_refl:forall x,tri_conn L x x | t_edge:forall x y,In(x,y)L->tri_conn L x y | t_sym:forall x y,tri_conn L x y->tri_conn L y x | t_trans:forall x y z,tri_conn L x y->tri_conn L y z->tri_conn L x z. Theorem C26: (forall x y,tri_conn tri_pairs x y<->tri_conn tri_generators x y) /\\ (forall x y,x<3->y<3->tri_conn tri_pairs x y) /\\ length tri_pairs=3 /\\ length tri_generators=2.   Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -432,7 +949,7 @@
    "kind": "Inductive",
    "name": "V23",
    "section": "",
-   "line": 202,
+   "line": 423,
    "statement": "Inductive V23 := L23_0|L23_1|L23_2|L23_3|R23_0|R23_1|R23_2|R23_3. Inductive E23 := E23_0|E23_1|E23_2|E23_3. Inductive P23 := P23_0|P23_1|P23_2|P23_3. Definition vs23 := [L23_0;L23_1;L23_2;L23_3;R23_0;R23_1;R23_2;R23_3]. Definition es23 := [E23_0;E23_1;E23_2;E23_3]. Definition stock23 := [P23_0;P23_1;P23_2;P23_3]. Definition ends23 (e:E23) : V23*V23 := match e with | E23_0 => (L23_0,R23_0) | E23_1 => (L23_1,R23_1) | E23_2 => (L23_2,R23_2) | E23_3 => (L23_3,R23_3) end. Definition pair23 (p:P23) : V23*V23 := match p with | P23_0 => (L23_0,L23_1) | P23_1 => (R23_1,R23_3) | P23_2 => (L23_3,L23_2) | P23_3 => (R23_2,R23_0) end. Definition side23 (v:V23) : bool := match v with L23_0|L23_1|L23_2|L23_3=>false | _=>true end.",
    "admitted": null,
    "ids": []
@@ -441,7 +958,7 @@
    "kind": "Definition",
    "name": "eqV23",
    "section": "",
-   "line": 220,
+   "line": 441,
    "statement": "Definition eqV23 : forall x y:V23,{x=y}+{x<>y}. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -450,7 +967,7 @@
    "kind": "Definition",
    "name": "eqP23",
    "section": "",
-   "line": 221,
+   "line": 442,
    "statement": "Definition eqP23 : forall x y:P23,{x=y}+{x<>y}. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -459,7 +976,7 @@
    "kind": "Lemma",
    "name": "vs_nd23",
    "section": "",
-   "line": 222,
+   "line": 443,
    "statement": "Lemma vs_nd23 : NoDup vs23. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -468,7 +985,7 @@
    "kind": "Lemma",
    "name": "vs_all23",
    "section": "",
-   "line": 223,
+   "line": 444,
    "statement": "Lemma vs_all23 : forall v:V23,In v vs23. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -477,7 +994,7 @@
    "kind": "Lemma",
    "name": "es_nd23",
    "section": "",
-   "line": 224,
+   "line": 445,
    "statement": "Lemma es_nd23 : NoDup es23. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -486,7 +1003,7 @@
    "kind": "Lemma",
    "name": "es_all23",
    "section": "",
-   "line": 225,
+   "line": 446,
    "statement": "Lemma es_all23 : forall e:E23,In e es23. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -495,7 +1012,7 @@
    "kind": "Lemma",
    "name": "stock_nd23",
    "section": "",
-   "line": 226,
+   "line": 447,
    "statement": "Lemma stock_nd23 : NoDup stock23. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -504,7 +1021,7 @@
    "kind": "Lemma",
    "name": "oriented23",
    "section": "",
-   "line": 227,
+   "line": 448,
    "statement": "Lemma oriented23 : forall e,side23(fst(ends23 e))=false /\\ side23(snd(ends23 e))=true. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -513,7 +1030,7 @@
    "kind": "Lemma",
    "name": "pair_valid23",
    "section": "",
-   "line": 229,
+   "line": 450,
    "statement": "Lemma pair_valid23 : forall p,In p stock23 -> fst(pair23 p)<>snd(pair23 p) /\\ side23(fst(pair23 p))=side23(snd(pair23 p)).",
    "admitted": "Admitted",
    "ids": []
@@ -522,7 +1039,7 @@
    "kind": "Definition",
    "name": "rel23",
    "section": "",
-   "line": 234,
+   "line": 455,
    "statement": "Definition rel23 (_:list V23) : Prop := True.",
    "admitted": null,
    "ids": []
@@ -531,7 +1048,7 @@
    "kind": "Definition",
    "name": "meta23",
    "section": "",
-   "line": 235,
+   "line": 456,
    "statement": "Definition meta23 (_:V23) : unit := tt.",
    "admitted": null,
    "ids": []
@@ -540,7 +1057,7 @@
    "kind": "Definition",
    "name": "enable23",
    "section": "",
-   "line": 236,
+   "line": 457,
    "statement": "Definition enable23 (_:V23)(_:unit) : Prop := True.",
    "admitted": null,
    "ids": []
@@ -549,7 +1066,7 @@
    "kind": "Definition",
    "name": "step23",
    "section": "",
-   "line": 237,
+   "line": 458,
    "statement": "Definition step23 (v:V23)(_:unit)(_:unit)(w:V23) : Prop := v=w.",
    "admitted": null,
    "ids": []
@@ -558,7 +1075,7 @@
    "kind": "Definition",
    "name": "allowed23",
    "section": "",
-   "line": 238,
+   "line": 459,
    "statement": "Definition allowed23 := @GF.allowed P23 stock23.",
    "admitted": null,
    "ids": []
@@ -567,7 +1084,7 @@
    "kind": "Definition",
    "name": "q23",
    "section": "",
-   "line": 239,
+   "line": 460,
    "statement": "Definition q23 := @GF.quotient V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.",
    "admitted": null,
    "ids": []
@@ -576,7 +1093,7 @@
    "kind": "Definition",
    "name": "h23",
    "section": "",
-   "line": 240,
+   "line": 461,
    "statement": "Definition h23 := @GF.rH V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.",
    "admitted": null,
    "ids": []
@@ -585,7 +1102,7 @@
    "kind": "Definition",
    "name": "l23",
    "section": "",
-   "line": 241,
+   "line": 462,
    "statement": "Definition l23 := @GF.rL V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.",
    "admitted": null,
    "ids": []
@@ -594,7 +1111,7 @@
    "kind": "Definition",
    "name": "coarse23",
    "section": "",
-   "line": 242,
+   "line": 463,
    "statement": "Definition coarse23 := @GF.coarser V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.",
    "admitted": null,
    "ids": []
@@ -603,7 +1120,7 @@
    "kind": "Definition",
    "name": "same23",
    "section": "",
-   "line": 243,
+   "line": 464,
    "statement": "Definition same23 := @GF.equal_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.",
    "admitted": null,
    "ids": []
@@ -612,7 +1129,7 @@
    "kind": "Definition",
    "name": "full23",
    "section": "",
-   "line": 244,
+   "line": 465,
    "statement": "Definition full23 (K:Field) := @GF.full_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.",
    "admitted": null,
    "ids": []
@@ -621,7 +1138,7 @@
    "kind": "Lemma",
    "name": "profile23",
    "section": "",
-   "line": 245,
+   "line": 466,
    "statement": "Lemma profile23 : @GF.LocalStructure V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23.",
    "admitted": "Admitted",
    "ids": []
@@ -630,7 +1147,7 @@
    "kind": "Definition",
    "name": "maximal23",
    "section": "",
-   "line": 248,
+   "line": 469,
    "statement": "Definition maximal23 (K:Field) := @GF.maximal_factor V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.",
    "admitted": null,
    "ids": []
@@ -639,7 +1156,7 @@
    "kind": "Definition",
    "name": "drop23",
    "section": "",
-   "line": 249,
+   "line": 470,
    "statement": "Definition drop23 p := remove eqP23 p stock23.",
    "admitted": null,
    "ids": []
@@ -648,7 +1165,7 @@
    "kind": "Lemma",
    "name": "C23_disjoint",
    "section": "",
-   "line": 250,
+   "line": 471,
    "statement": "Lemma C23_disjoint : @GF.disjoint V23 P23 pair23 stock23.",
    "admitted": "Admitted",
    "ids": [
@@ -659,7 +1176,7 @@
    "kind": "Lemma",
    "name": "C23_actual_ranks",
    "section": "",
-   "line": 252,
+   "line": 473,
    "statement": "Lemma C23_actual_ranks : forall X,allowed23 X -> h23 X=length X /\\ l23 X=Nat.min 3 (length X).",
    "admitted": "Admitted",
    "ids": [
@@ -670,7 +1187,7 @@
    "kind": "Theorem",
    "name": "C23_actual",
    "section": "",
-   "line": 258,
+   "line": 479,
    "statement": "Theorem C23_actual (K:Field) : (forall X,allowed23 X -> (full23 K X <-> length X<=3)) /\\ ~full23 K stock23 /\\ (forall p,In p stock23 -> maximal23 K (drop23 p)) /\\ (forall p q,In p stock23 -> In q stock23 -> p<>q -> ~same23 (drop23 p) (drop23 q)) /\\ (forall X,maximal23 K X -> exists p,In p stock23 /\\ same23 X (drop23 p)) /\\ ~(exists X,allowed23 X /\\ full23 K X /\\ forall Y,allowed23 Y -> full23 K Y -> coarse23 Y X).",
    "admitted": "Admitted",
    "ids": [
@@ -681,7 +1198,7 @@
    "kind": "Definition",
    "name": "weight23",
    "section": "",
-   "line": 270,
+   "line": 491,
    "statement": "Definition weight23 (X:list P23) := length X.",
    "admitted": null,
    "ids": []
@@ -690,7 +1207,7 @@
    "kind": "Theorem",
    "name": "C23_optimal",
    "section": "",
-   "line": 271,
+   "line": 492,
    "statement": "Theorem C23_optimal (K:Field) : forall p,In p stock23 -> allowed23 (drop23 p) /\\ full23 K (drop23 p) /\\ weight23(drop23 p)=3 /\\ forall X,allowed23 X -> full23 K X -> weight23 X<=weight23(drop23 p).",
    "admitted": "Admitted",
    "ids": [
@@ -701,7 +1218,7 @@
    "kind": "Theorem",
    "name": "C23_deleted_stock",
    "section": "",
-   "line": 275,
+   "line": 496,
    "statement": "Theorem C23_deleted_stock (K:Field) : forall p,In p stock23 -> allowed23(drop23 p) /\\ full23 K(drop23 p) /\\ (forall X,NoDup X -> (forall q,In q X->In q(drop23 p)) -> full23 K X /\\ coarse23 X (drop23 p)) /\\ (forall X,NoDup X -> (forall q,In q X->In q(drop23 p)) -> full23 K X -> (forall Y,NoDup Y -> (forall q,In q Y->In q(drop23 p)) -> full23 K Y -> coarse23 Y X) -> same23 X(drop23 p)).",
    "admitted": "Admitted",
    "ids": [
@@ -712,7 +1229,7 @@
    "kind": "Inductive",
    "name": "V26",
    "section": "",
-   "line": 289,
+   "line": 510,
    "statement": "Inductive V26 := L26_0|L26_1|L26_2|R26_0|R26_1|R26_2. Inductive E26 := E26_0|E26_1|E26_2. Inductive P26 := P26_0|P26_1|P26_2. Definition vs26 := [L26_0;L26_1;L26_2;R26_0;R26_1;R26_2]. Definition es26 := [E26_0;E26_1;E26_2]. Definition stock26 := [P26_0;P26_1;P26_2]. Definition ends26 (e:E26) : V26*V26 := match e with | E26_0 => (L26_0,R26_0) | E26_1 => (L26_1,R26_1) | E26_2 => (L26_2,R26_2) end. Definition pair26 (p:P26) : V26*V26 := match p with | P26_0 => (L26_0,L26_1) | P26_1 => (L26_1,L26_2) | P26_2 => (L26_0,L26_2) end. Definition side26 (v:V26) : bool := match v with L26_0|L26_1|L26_2=>false | _=>true end.",
    "admitted": null,
    "ids": []
@@ -721,7 +1238,7 @@
    "kind": "Definition",
    "name": "eqV26",
    "section": "",
-   "line": 305,
+   "line": 526,
    "statement": "Definition eqV26 : forall x y:V26,{x=y}+{x<>y}. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -730,7 +1247,7 @@
    "kind": "Definition",
    "name": "eqP26",
    "section": "",
-   "line": 306,
+   "line": 527,
    "statement": "Definition eqP26 : forall x y:P26,{x=y}+{x<>y}. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -739,7 +1256,7 @@
    "kind": "Lemma",
    "name": "vs_nd26",
    "section": "",
-   "line": 307,
+   "line": 528,
    "statement": "Lemma vs_nd26 : NoDup vs26. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -748,7 +1265,7 @@
    "kind": "Lemma",
    "name": "vs_all26",
    "section": "",
-   "line": 308,
+   "line": 529,
    "statement": "Lemma vs_all26 : forall v:V26,In v vs26. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -757,7 +1274,7 @@
    "kind": "Lemma",
    "name": "es_nd26",
    "section": "",
-   "line": 309,
+   "line": 530,
    "statement": "Lemma es_nd26 : NoDup es26. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -766,7 +1283,7 @@
    "kind": "Lemma",
    "name": "es_all26",
    "section": "",
-   "line": 310,
+   "line": 531,
    "statement": "Lemma es_all26 : forall e:E26,In e es26. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -775,7 +1292,7 @@
    "kind": "Lemma",
    "name": "stock_nd26",
    "section": "",
-   "line": 311,
+   "line": 532,
    "statement": "Lemma stock_nd26 : NoDup stock26. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -784,7 +1301,7 @@
    "kind": "Lemma",
    "name": "oriented26",
    "section": "",
-   "line": 312,
+   "line": 533,
    "statement": "Lemma oriented26 : forall e,side26(fst(ends26 e))=false /\\ side26(snd(ends26 e))=true. Admitted.",
    "admitted": "Admitted",
    "ids": []
@@ -793,7 +1310,7 @@
    "kind": "Lemma",
    "name": "pair_valid26",
    "section": "",
-   "line": 314,
+   "line": 535,
    "statement": "Lemma pair_valid26 : forall p,In p stock26 -> fst(pair26 p)<>snd(pair26 p) /\\ side26(fst(pair26 p))=side26(snd(pair26 p)).",
    "admitted": "Admitted",
    "ids": []
@@ -802,7 +1319,7 @@
    "kind": "Definition",
    "name": "rel26",
    "section": "",
-   "line": 319,
+   "line": 540,
    "statement": "Definition rel26 (_:list V26) : Prop := True.",
    "admitted": null,
    "ids": []
@@ -811,7 +1328,7 @@
    "kind": "Definition",
    "name": "meta26",
    "section": "",
-   "line": 320,
+   "line": 541,
    "statement": "Definition meta26 (_:V26) : unit := tt.",
    "admitted": null,
    "ids": []
@@ -820,7 +1337,7 @@
    "kind": "Definition",
    "name": "enable26",
    "section": "",
-   "line": 321,
+   "line": 542,
    "statement": "Definition enable26 (_:V26)(_:unit) : Prop := True.",
    "admitted": null,
    "ids": []
@@ -829,7 +1346,7 @@
    "kind": "Definition",
    "name": "step26",
    "section": "",
-   "line": 322,
+   "line": 543,
    "statement": "Definition step26 (v:V26)(_:unit)(_:unit)(w:V26) : Prop := v=w.",
    "admitted": null,
    "ids": []
@@ -838,7 +1355,7 @@
    "kind": "Definition",
    "name": "allowed26",
    "section": "",
-   "line": 323,
+   "line": 544,
    "statement": "Definition allowed26 := @GF.allowed P26 stock26.",
    "admitted": null,
    "ids": []
@@ -847,7 +1364,7 @@
    "kind": "Definition",
    "name": "q26",
    "section": "",
-   "line": 324,
+   "line": 545,
    "statement": "Definition q26 := @GF.quotient V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.",
    "admitted": null,
    "ids": []
@@ -856,7 +1373,7 @@
    "kind": "Definition",
    "name": "h26",
    "section": "",
-   "line": 325,
+   "line": 546,
    "statement": "Definition h26 := @GF.rH V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.",
    "admitted": null,
    "ids": []
@@ -865,7 +1382,7 @@
    "kind": "Definition",
    "name": "l26",
    "section": "",
-   "line": 326,
+   "line": 547,
    "statement": "Definition l26 := @GF.rL V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.",
    "admitted": null,
    "ids": []
@@ -874,7 +1391,7 @@
    "kind": "Definition",
    "name": "coarse26",
    "section": "",
-   "line": 327,
+   "line": 548,
    "statement": "Definition coarse26 := @GF.coarser V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.",
    "admitted": null,
    "ids": []
@@ -883,7 +1400,7 @@
    "kind": "Definition",
    "name": "same26",
    "section": "",
-   "line": 328,
+   "line": 549,
    "statement": "Definition same26 := @GF.equal_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.",
    "admitted": null,
    "ids": []
@@ -892,7 +1409,7 @@
    "kind": "Definition",
    "name": "full26",
    "section": "",
-   "line": 329,
+   "line": 550,
    "statement": "Definition full26 (K:Field) := @GF.full_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.",
    "admitted": null,
    "ids": []
@@ -901,7 +1418,7 @@
    "kind": "Lemma",
    "name": "profile26",
    "section": "",
-   "line": 330,
+   "line": 551,
    "statement": "Lemma profile26 : @GF.LocalStructure V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26.",
    "admitted": "Admitted",
    "ids": []
@@ -910,7 +1427,7 @@
    "kind": "Definition",
    "name": "maximal26",
    "section": "",
-   "line": 333,
+   "line": 554,
    "statement": "Definition maximal26 (K:Field) := @GF.maximal_factor V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.",
    "admitted": null,
    "ids": []
@@ -919,7 +1436,7 @@
    "kind": "Definition",
    "name": "drop26",
    "section": "",
-   "line": 334,
+   "line": 555,
    "statement": "Definition drop26 p := remove eqP26 p stock26.",
    "admitted": null,
    "ids": []
@@ -928,7 +1445,7 @@
    "kind": "Lemma",
    "name": "C26_overlapping",
    "section": "",
-   "line": 335,
+   "line": 556,
    "statement": "Lemma C26_overlapping : ~ @GF.disjoint V26 P26 pair26 stock26.",
    "admitted": "Admitted",
    "ids": [
@@ -939,7 +1456,7 @@
    "kind": "Lemma",
    "name": "C26_actual_ranks",
    "section": "",
-   "line": 337,
+   "line": 558,
    "statement": "Lemma C26_actual_ranks : forall X,allowed26 X -> h26 X=Nat.min 2 (length X) /\\ l26 X=Nat.min 2 (length X).",
    "admitted": "Admitted",
    "ids": [
@@ -950,7 +1467,7 @@
    "kind": "Theorem",
    "name": "C26_actual",
    "section": "",
-   "line": 341,
+   "line": 562,
    "statement": "Theorem C26_actual (K:Field) : h26 stock26=2 /\\ l26 stock26=2 /\\ length stock26=3 /\\ full26 K stock26 /\\ (forall X,allowed26 X -> full26 K X /\\ coarse26 X stock26) /\\ (forall p,In p stock26 -> length(drop26 p)=2 /\\ full26 K(drop26 p) /\\ same26 (drop26 p) stock26) /\\ ~(@GF.disjoint V26 P26 pair26 stock26).",
    "admitted": "Admitted",
    "ids": [
@@ -961,7 +1478,7 @@
    "kind": "Definition",
    "name": "reps23",
    "section": "",
-   "line": 360,
+   "line": 581,
    "statement": "Definition reps23 (X:list P23) := @FB.reps V23 vs23 eqV23 (q23 X).",
    "admitted": null,
    "ids": []
@@ -970,7 +1487,7 @@
    "kind": "Definition",
    "name": "image23",
    "section": "",
-   "line": 361,
+   "line": 582,
    "statement": "Definition image23 (X:list P23) := @FB.push_id V23 vs23 eqV23 (q23 X).",
    "admitted": null,
    "ids": []
@@ -979,7 +1496,7 @@
    "kind": "Definition",
    "name": "post23",
    "section": "",
-   "line": 362,
+   "line": 583,
    "statement": "Definition post23 := @FB.id_post V23 vs23 eqV23.",
    "admitted": null,
    "ids": []
@@ -988,7 +1505,7 @@
    "kind": "Definition",
    "name": "postq23",
    "section": "",
-   "line": 363,
+   "line": 584,
    "statement": "Definition postq23 (X:list P23) := @FB.id_postq V23 vs23 eqV23 (q23 X).",
    "admitted": null,
    "ids": []
@@ -997,7 +1514,7 @@
    "kind": "Definition",
    "name": "next23",
    "section": "",
-   "line": 364,
+   "line": 585,
    "statement": "Definition next23 := @FB.id_next V23 vs23 eqV23.",
    "admitted": null,
    "ids": []
@@ -1006,7 +1523,7 @@
    "kind": "Definition",
    "name": "nextq23",
    "section": "",
-   "line": 365,
+   "line": 586,
    "statement": "Definition nextq23 (X:list P23) := @FB.id_nextq V23 vs23 eqV23 (q23 X).",
    "admitted": null,
    "ids": []
@@ -1015,7 +1532,7 @@
    "kind": "Lemma",
    "name": "actual_step23",
    "section": "",
-   "line": 366,
+   "line": 587,
    "statement": "Lemma actual_step23:forall w a z v, enable23 w a /\\ step23 w a z v <-> @FB.id_enabled V23 w a=true /\\ @FB.id_step V23 eqV23 w a z v=true.",
    "admitted": "Admitted",
    "ids": []
@@ -1024,7 +1541,7 @@
    "kind": "Definition",
    "name": "H23",
    "section": "",
-   "line": 370,
+   "line": 591,
    "statement": "Definition H23 (D:FB.Mask(length vs23)) := FB.nonempty vs23 D.",
    "admitted": null,
    "ids": []
@@ -1033,7 +1550,7 @@
    "kind": "Definition",
    "name": "Hq23",
    "section": "",
-   "line": 371,
+   "line": 592,
    "statement": "Definition Hq23 X (D:FB.Mask(length(reps23 X))) := FB.nonempty(reps23 X)D.",
    "admitted": null,
    "ids": []
@@ -1042,7 +1559,7 @@
    "kind": "Definition",
    "name": "Accept23",
    "section": "",
-   "line": 372,
+   "line": 593,
    "statement": "Definition Accept23 (_:list(unit*unit))(D:FB.Mask(length vs23))(_:unit)(_:unit):Prop := H23 D.",
    "admitted": null,
    "ids": []
@@ -1051,7 +1568,7 @@
    "kind": "Definition",
    "name": "Acceptq23",
    "section": "",
-   "line": 373,
+   "line": 594,
    "statement": "Definition Acceptq23 X (_:list(unit*unit))(D:FB.Mask(length(reps23 X)))(_:unit)(_:unit):Prop := Hq23 X D.",
    "admitted": null,
    "ids": []
@@ -1060,7 +1577,7 @@
    "kind": "Theorem",
    "name": "C23_finite_semantics",
    "section": "",
-   "line": 374,
+   "line": 595,
    "statement": "Theorem C23_finite_semantics : forall X:list P23,allowed23 X -> (forall E,exists D,image23 X D=E) /\\ (forall D,H23 D<->Hq23 X(image23 X D)) /\\ (forall D a z,image23 X(post23 D a z)=postq23 X(image23 X D)a z) /\\ (forall D a E,nextq23 X(image23 X D)a E<-> exists D',next23 D a D' /\\ image23 X D'=E) /\\ (forall hist D a cert,Accept23 hist D a cert<-> Acceptq23 X hist(image23 X D)a cert).",
    "admitted": "Admitted",
    "ids": [
@@ -1071,7 +1588,7 @@
    "kind": "Definition",
    "name": "game_states23",
    "section": "",
-   "line": 390,
+   "line": 611,
    "statement": "Definition game_states23 := FB.masks(length vs23).",
    "admitted": null,
    "ids": []
@@ -1080,7 +1597,7 @@
    "kind": "Definition",
    "name": "game_statesq23",
    "section": "",
-   "line": 391,
+   "line": 612,
    "statement": "Definition game_statesq23 X := FB.masks(length(reps23 X)).",
    "admitted": null,
    "ids": []
@@ -1089,7 +1606,7 @@
    "kind": "Definition",
    "name": "safe23",
    "section": "",
-   "line": 392,
+   "line": 613,
    "statement": "Definition safe23 (_:FB.Mask(length vs23))(_:unit):Prop := True.",
    "admitted": null,
    "ids": []
@@ -1098,7 +1615,7 @@
    "kind": "Definition",
    "name": "progress23",
    "section": "",
-   "line": 393,
+   "line": 614,
    "statement": "Definition progress23 (_:FB.Mask(length vs23))(_:unit):Prop := False.",
    "admitted": null,
    "ids": []
@@ -1107,7 +1624,7 @@
    "kind": "Definition",
    "name": "safeq23",
    "section": "",
-   "line": 394,
+   "line": 615,
    "statement": "Definition safeq23 X (_:FB.Mask(length(reps23 X)))(_:unit):Prop := True.",
    "admitted": null,
    "ids": []
@@ -1116,7 +1633,7 @@
    "kind": "Definition",
    "name": "progressq23",
    "section": "",
-   "line": 395,
+   "line": 616,
    "statement": "Definition progressq23 X (_:FB.Mask(length(reps23 X)))(_:unit):Prop := False.",
    "admitted": null,
    "ids": []
@@ -1125,7 +1642,7 @@
    "kind": "Definition",
    "name": "gameR23",
    "section": "",
-   "line": 396,
+   "line": 617,
    "statement": "Definition gameR23 := @VIII_Games.R1 (FB.Mask(length vs23)) unit H23 progress23 next23.",
    "admitted": null,
    "ids": []
@@ -1134,7 +1651,7 @@
    "kind": "Definition",
    "name": "gameRq23",
    "section": "",
-   "line": 397,
+   "line": 618,
    "statement": "Definition gameRq23 X := @VIII_Games.R2 (FB.Mask(length(reps23 X))) unit (Hq23 X) (progressq23 X) (nextq23 X).",
    "admitted": null,
    "ids": []
@@ -1143,7 +1660,7 @@
    "kind": "Definition",
    "name": "gameW23",
    "section": "",
-   "line": 398,
+   "line": 619,
    "statement": "Definition gameW23 := @VIII_Games.outer1 (FB.Mask(length vs23)) unit H23 next23 safe23 progress23.",
    "admitted": null,
    "ids": []
@@ -1152,7 +1669,7 @@
    "kind": "Definition",
    "name": "gameWq23",
    "section": "",
-   "line": 399,
+   "line": 620,
    "statement": "Definition gameWq23 X := @VIII_Games.outer2 (FB.Mask(length(reps23 X))) unit (Hq23 X) (nextq23 X) (safeq23 X) (progressq23 X).",
    "admitted": null,
    "ids": []
@@ -1161,7 +1678,7 @@
    "kind": "Definition",
    "name": "game_bound23",
    "section": "",
-   "line": 400,
+   "line": 621,
    "statement": "Definition game_bound23 X := Nat.max(length game_states23)(length(game_statesq23 X)).",
    "admitted": null,
    "ids": []
@@ -1170,7 +1687,7 @@
    "kind": "Theorem",
    "name": "C23_game_transfer",
    "section": "",
-   "line": 401,
+   "line": 622,
    "statement": "Theorem C23_game_transfer X:allowed23 X-> (forall k D,gameR23 k D<->gameRq23 X k(image23 X D)) /\\ (forall m k D,gameW23 m k D<->gameWq23 X m k(image23 X D)) /\\ (forall D,gameR23 0 D<->H23 D) /\\ (forall k D,~gameR23 (S k) D) /\\ (forall D,~gameW23 (game_bound23 X) (game_bound23 X) D).",
    "admitted": "Admitted",
    "ids": [
@@ -1181,7 +1698,7 @@
    "kind": "Definition",
    "name": "Hdec23",
    "section": "",
-   "line": 416,
+   "line": 637,
    "statement": "Definition Hdec23 : forall D:FB.Mask(length vs23),{H23 D}+{~H23 D}.",
    "admitted": "Admitted",
    "ids": []
@@ -1190,7 +1707,7 @@
    "kind": "Definition",
    "name": "Hdecq23",
    "section": "",
-   "line": 418,
+   "line": 639,
    "statement": "Definition Hdecq23 X : forall D:FB.Mask(length(reps23 X)),{Hq23 X D}+{~Hq23 X D}.",
    "admitted": "Admitted",
    "ids": []
@@ -1199,7 +1716,7 @@
    "kind": "Definition",
    "name": "nextdec23",
    "section": "",
-   "line": 420,
+   "line": 641,
    "statement": "Definition nextdec23 : forall D a E,{next23 D a E}+{~next23 D a E}.",
    "admitted": "Admitted",
    "ids": []
@@ -1208,7 +1725,7 @@
    "kind": "Definition",
    "name": "nextdecq23",
    "section": "",
-   "line": 423,
+   "line": 644,
    "statement": "Definition nextdecq23 X : forall D a E,{nextq23 X D a E}+{~nextq23 X D a E}.",
    "admitted": "Admitted",
    "ids": []
@@ -1217,7 +1734,7 @@
    "kind": "Definition",
    "name": "trace23",
    "section": "",
-   "line": 425,
+   "line": 646,
    "statement": "Definition trace23 := @VIII_FiniteTrace.trace1 V23 unit unit vs23 (@FB.id_enabled V23) (@FB.id_step V23 eqV23).",
    "admitted": null,
    "ids": []
@@ -1226,7 +1743,7 @@
    "kind": "Definition",
    "name": "traceq23",
    "section": "",
-   "line": 427,
+   "line": 648,
    "statement": "Definition traceq23 X := @VIII_FiniteTrace.trace2 V23 V23 unit unit vs23 (reps23 X) eqV23 (q23 X) (@FB.id_enabled V23) (@FB.id_step V23 eqV23).",
    "admitted": null,
    "ids": []
@@ -1235,7 +1752,7 @@
    "kind": "Theorem",
    "name": "C23_trace_transfer",
    "section": "",
-   "line": 429,
+   "line": 650,
    "statement": "Theorem C23_trace_transfer X:allowed23 X-> forall D h E,traceq23 X(image23 X D)h E<-> exists D',trace23 D h D' /\\ image23 X D'=E.",
    "admitted": "Admitted",
    "ids": [
@@ -1246,7 +1763,7 @@
    "kind": "Definition",
    "name": "weights23",
    "section": "",
-   "line": 436,
+   "line": 657,
    "statement": "Definition weights23 (K:Field) := E23->F K.",
    "admitted": null,
    "ids": []
@@ -1255,7 +1772,7 @@
    "kind": "Definition",
    "name": "weightclass23",
    "section": "",
-   "line": 437,
+   "line": 658,
    "statement": "Definition weightclass23 (K:Field)(f:V23->V23)(w u:weights23 K):Prop := exists p:V23->F K,forall e:E23, fadd K(w e)(fneg K(u e))= fadd K(p(f(snd(ends23 e))))(fneg K(p(f(fst(ends23 e))))).",
    "admitted": null,
    "ids": []
@@ -1264,7 +1781,7 @@
    "kind": "Definition",
    "name": "weight_exact23",
    "section": "",
-   "line": 441,
+   "line": 662,
    "statement": "Definition weight_exact23 (K:Field)(X:list P23):Prop := forall w u:weights23 K, weightclass23 K(fun v=>v)w u<->weightclass23 K(q23 X)w u.",
    "admitted": null,
    "ids": []
@@ -1273,7 +1790,7 @@
    "kind": "Theorem",
    "name": "C23_weight_bridge",
    "section": "",
-   "line": 444,
+   "line": 665,
    "statement": "Theorem C23_weight_bridge (K:Field) X:allowed23 X-> (full23 K X<->weight_exact23 K X).",
    "admitted": "Admitted",
    "ids": [
@@ -1284,7 +1801,7 @@
    "kind": "Definition",
    "name": "contract23",
    "section": "",
-   "line": 450,
+   "line": 671,
    "statement": "Definition contract23 (K:Field)(X:list P23):Prop := full23 K X /\\ weight_exact23 K X /\\ (forall D,H23 D<->Hq23 X(image23 X D)) /\\ (forall D h E,traceq23 X(image23 X D)h E<-> exists D',trace23 D h D' /\\ image23 X D'=E) /\\ (forall hist D a cert,Accept23 hist D a cert<-> Acceptq23 X hist(image23 X D)a cert) /\\ (forall k D,gameR23 k D<->gameRq23 X k(image23 X D)) /\\ (forall m k D,gameW23 m k D<->gameWq23 X m k(image23 X D)).",
    "admitted": null,
    "ids": []
@@ -1293,7 +1810,7 @@
    "kind": "Theorem",
    "name": "C23_contract",
    "section": "",
-   "line": 459,
+   "line": 680,
    "statement": "Theorem C23_contract (K:Field) X:allowed23 X-> (contract23 K X<->length X<=3).",
    "admitted": "Admitted",
    "ids": [
@@ -1304,7 +1821,7 @@
    "kind": "Definition",
    "name": "actions23",
    "section": "",
-   "line": 469,
+   "line": 690,
    "statement": "Definition actions23:list unit := [tt].",
    "admitted": null,
    "ids": []
@@ -1313,7 +1830,7 @@
    "kind": "Definition",
    "name": "safe_dec23",
    "section": "",
-   "line": 470,
+   "line": 691,
    "statement": "Definition safe_dec23:forall D a,{safe23 D a}+{~safe23 D a}.",
    "admitted": "Admitted",
    "ids": []
@@ -1322,7 +1839,7 @@
    "kind": "Definition",
    "name": "progress_dec23",
    "section": "",
-   "line": 472,
+   "line": 693,
    "statement": "Definition progress_dec23:forall D a,{progress23 D a}+{~progress23 D a}.",
    "admitted": "Admitted",
    "ids": []
@@ -1331,7 +1848,7 @@
    "kind": "Definition",
    "name": "safe_decq23",
    "section": "",
-   "line": 474,
+   "line": 695,
    "statement": "Definition safe_decq23 X:forall D a,{safeq23 X D a}+{~safeq23 X D a}.",
    "admitted": "Admitted",
    "ids": []
@@ -1340,7 +1857,7 @@
    "kind": "Definition",
    "name": "progress_decq23",
    "section": "",
-   "line": 476,
+   "line": 697,
    "statement": "Definition progress_decq23 X:forall D a,{progressq23 X D a}+{~progressq23 X D a}.",
    "admitted": "Admitted",
    "ids": []
@@ -1349,7 +1866,7 @@
    "kind": "Definition",
    "name": "profile_game23",
    "section": "",
-   "line": 478,
+   "line": 699,
    "statement": "Definition profile_game23: @VIII_Games.FiniteGameProfile (FB.Mask(length vs23)) unit game_states23 actions23 H23 safe23 progress23 next23.",
    "admitted": "Admitted",
    "ids": []
@@ -1358,7 +1875,7 @@
    "kind": "Definition",
    "name": "profile_gameq23",
    "section": "",
-   "line": 484,
+   "line": 705,
    "statement": "Definition profile_gameq23 X: @VIII_Games.FiniteGameProfile (FB.Mask(length(reps23 X))) unit (game_statesq23 X) actions23 (Hq23 X) (safeq23 X) (progressq23 X) (nextq23 X).",
    "admitted": "Admitted",
    "ids": []
@@ -1367,7 +1884,7 @@
    "kind": "Definition",
    "name": "win23",
    "section": "",
-   "line": 488,
+   "line": 709,
    "statement": "Definition win23:= @VIII_Games.buchi_win (FB.Mask(length vs23)) unit H23 safe23 progress23 next23.",
    "admitted": null,
    "ids": []
@@ -1376,7 +1893,7 @@
    "kind": "Definition",
    "name": "winq23",
    "section": "",
-   "line": 489,
+   "line": 710,
    "statement": "Definition winq23 X:= @VIII_Games.buchi_win (FB.Mask(length(reps23 X))) unit (Hq23 X) (safeq23 X) (progressq23 X) (nextq23 X).",
    "admitted": null,
    "ids": []
@@ -1385,7 +1902,7 @@
    "kind": "Definition",
    "name": "fixedW23",
    "section": "",
-   "line": 491,
+   "line": 712,
    "statement": "Definition fixedW23:= @VIII_Games.W (FB.Mask(length vs23)) unit game_states23 H23 safe23 progress23 next23.",
    "admitted": null,
    "ids": []
@@ -1394,7 +1911,7 @@
    "kind": "Definition",
    "name": "fixedWq23",
    "section": "",
-   "line": 492,
+   "line": 713,
    "statement": "Definition fixedWq23 X:= @VIII_Games.W (FB.Mask(length(reps23 X))) unit (game_statesq23 X) (Hq23 X) (safeq23 X) (progressq23 X) (nextq23 X).",
    "admitted": null,
    "ids": []
@@ -1403,7 +1920,7 @@
    "kind": "Theorem",
    "name": "C23_actual_buchi",
    "section": "",
-   "line": 494,
+   "line": 715,
    "statement": "Theorem C23_actual_buchi X:allowed23 X-> (forall D,fixedW23 D<->win23 D) /\\ (forall E,fixedWq23 X E<->winq23 X E) /\\ (forall D,win23 D<->winq23 X(image23 X D)) /\\ (forall D,~win23 D) /\\ (forall E,~winq23 X E).",
    "admitted": "Admitted",
    "ids": [
@@ -1414,7 +1931,7 @@
    "kind": "Definition",
    "name": "terminal23",
    "section": "",
-   "line": 510,
+   "line": 731,
    "statement": "Definition terminal23 (_:FB.Mask(length vs23)):unit:=tt.",
    "admitted": null,
    "ids": []
@@ -1423,7 +1940,7 @@
    "kind": "Definition",
    "name": "terminalq23",
    "section": "",
-   "line": 511,
+   "line": 732,
    "statement": "Definition terminalq23 X (_:FB.Mask(length(reps23 X))):unit:=tt.",
    "admitted": null,
    "ids": []
@@ -1432,7 +1949,7 @@
    "kind": "Definition",
    "name": "publicGood23",
    "section": "",
-   "line": 512,
+   "line": 733,
    "statement": "Definition publicGood23 (D:FB.Mask(length vs23))(a:unit):Prop := @FB.common V23 unit vs23 (@FB.id_enabled V23) D a.",
    "admitted": null,
    "ids": []
@@ -1441,7 +1958,7 @@
    "kind": "Definition",
    "name": "publicGoodq23",
    "section": "",
-   "line": 514,
+   "line": 735,
    "statement": "Definition publicGoodq23 X (D:FB.Mask(length(reps23 X)))(a:unit):Prop := @FB.commonq V23 V23 unit vs23 (reps23 X) eqV23 (q23 X) (@FB.id_enabled V23) D a.",
    "admitted": null,
    "ids": []
@@ -1450,7 +1967,7 @@
    "kind": "Theorem",
    "name": "C23_metadata",
    "section": "",
-   "line": 516,
+   "line": 737,
    "statement": "Theorem C23_metadata X:allowed23 X-> (forall D,terminal23 D=terminalq23 X(image23 X D)) /\\ (forall D a,publicGood23 D a<->publicGoodq23 X(image23 X D)a) /\\ (forall D a,safe23 D a<->safeq23 X(image23 X D)a) /\\ (forall D a,progress23 D a<->progressq23 X(image23 X D)a).",
    "admitted": "Admitted",
    "ids": [
@@ -1461,7 +1978,7 @@
    "kind": "Definition",
    "name": "goodR23",
    "section": "",
-   "line": 525,
+   "line": 746,
    "statement": "Definition goodR23:= @VIII_Games.R1 (FB.Mask(length vs23)) unit H23 publicGood23 next23.",
    "admitted": null,
    "ids": []
@@ -1470,7 +1987,7 @@
    "kind": "Definition",
    "name": "goodRq23",
    "section": "",
-   "line": 526,
+   "line": 747,
    "statement": "Definition goodRq23 X:= @VIII_Games.R2 (FB.Mask(length(reps23 X))) unit (Hq23 X) (publicGoodq23 X) (nextq23 X).",
    "admitted": null,
    "ids": []
@@ -1479,7 +1996,7 @@
    "kind": "Theorem",
    "name": "C23_good_horizon",
    "section": "",
-   "line": 527,
+   "line": 748,
    "statement": "Theorem C23_good_horizon X:allowed23 X-> (forall k D,goodR23 k D<->goodRq23 X k(image23 X D)) /\\ (forall k D,goodR23 k D<->H23 D).",
    "admitted": "Admitted",
    "ids": [
@@ -1490,7 +2007,7 @@
    "kind": "Definition",
    "name": "final_contract23",
    "section": "",
-   "line": 533,
+   "line": 754,
    "statement": "Definition final_contract23 (K:Field)(X:list P23):Prop := contract23 K X /\\ (forall E,exists D,image23 X D=E) /\\ (forall D a z,image23 X(post23 D a z)=postq23 X(image23 X D)a z) /\\ (forall D a E,nextq23 X(image23 X D)a E<-> exists D',next23 D a D' /\\ image23 X D'=E) /\\ (forall D,terminal23 D=terminalq23 X(image23 X D)) /\\ (forall D a,publicGood23 D a<->publicGoodq23 X(image23 X D)a) /\\ (forall D a,safe23 D a<->safeq23 X(image23 X D)a) /\\ (forall D a,progress23 D a<->progressq23 X(image23 X D)a) /\\ (forall k D,goodR23 k D<->goodRq23 X k(image23 X D)) /\\ (forall D,win23 D<->winq23 X(image23 X D)).",
    "admitted": null,
    "ids": []
@@ -1499,7 +2016,7 @@
    "kind": "Theorem",
    "name": "C23_final_contract",
    "section": "",
-   "line": 545,
+   "line": 766,
    "statement": "Theorem C23_final_contract (K:Field) X:allowed23 X-> (final_contract23 K X<->length X<=3).",
    "admitted": "Admitted",
    "ids": [
@@ -1510,7 +2027,7 @@
    "kind": "Definition",
    "name": "maximal_final23",
    "section": "",
-   "line": 555,
+   "line": 776,
    "statement": "Definition maximal_final23 (K:Field)(X:list P23):Prop := allowed23 X /\\ final_contract23 K X /\\ forall Y,allowed23 Y->final_contract23 K Y-> coarse23 X Y->coarse23 Y X.",
    "admitted": null,
    "ids": []
@@ -1519,7 +2036,7 @@
    "kind": "Theorem",
    "name": "C23_full_maximal",
    "section": "",
-   "line": 559,
+   "line": 780,
    "statement": "Theorem C23_full_maximal (K:Field): (forall p,In p stock23->maximal_final23 K(drop23 p)) /\\ (forall p q,In p stock23->In q stock23->p<>q-> ~same23(drop23 p)(drop23 q)) /\\ (forall X,maximal_final23 K X-> exists p,In p stock23 /\\ same23 X(drop23 p)) /\\ ~ (exists X,allowed23 X /\\ final_contract23 K X /\\ forall Y,allowed23 Y->final_contract23 K Y->coarse23 Y X).",
    "admitted": "Admitted",
    "ids": [
@@ -1530,7 +2047,7 @@
    "kind": "Definition",
    "name": "equal_cost23",
    "section": "",
-   "line": 571,
+   "line": 792,
    "statement": "Definition equal_cost23 (w:nat)(X:list P23):nat := fold_right(fun _ n=>w+n)0 X.",
    "admitted": null,
    "ids": []
@@ -1539,7 +2056,7 @@
    "kind": "Theorem",
    "name": "C23_full_equal_positive_optima",
    "section": "",
-   "line": 573,
+   "line": 794,
    "statement": "Theorem C23_full_equal_positive_optima (K:Field)(w:nat):0<w-> (forall X,allowed23 X->final_contract23 K X-> (length X=3 <-> forall Y,allowed23 Y->final_contract23 K Y-> equal_cost23 w Y<=equal_cost23 w X)) /\\ (forall p,In p stock23-> allowed23(drop23 p) /\\ final_contract23 K(drop23 p) /\\ equal_cost23 w(drop23 p)=3*w).",
    "admitted": "Admitted",
    "ids": [
@@ -1550,7 +2067,7 @@
    "kind": "Definition",
    "name": "allowed_deleted23",
    "section": "",
-   "line": 586,
+   "line": 807,
    "statement": "Definition allowed_deleted23 (p:P23)(X:list P23):Prop := NoDup X /\\ forall q,In q X->In q(drop23 p).",
    "admitted": null,
    "ids": []
@@ -1559,7 +2076,7 @@
    "kind": "Theorem",
    "name": "C23_full_deleted",
    "section": "",
-   "line": 588,
+   "line": 809,
    "statement": "Theorem C23_full_deleted (K:Field) p:In p stock23-> allowed_deleted23 p(drop23 p) /\\ final_contract23 K(drop23 p) /\\ (forall X,allowed_deleted23 p X-> final_contract23 K X /\\ coarse23 X(drop23 p)) /\\ (forall X,allowed_deleted23 p X->final_contract23 K X-> (forall Y,allowed_deleted23 p Y->final_contract23 K Y->coarse23 Y X)-> same23 X(drop23 p)).",
    "admitted": "Admitted",
    "ids": [
@@ -1570,7 +2087,7 @@
    "kind": "Definition",
    "name": "eqEdge23",
    "section": "",
-   "line": 604,
+   "line": 825,
    "statement": "Definition eqEdge23 : forall e d:E23,{e=d}+{e<>d}.",
    "admitted": "Admitted",
    "ids": []
@@ -1579,7 +2096,7 @@
    "kind": "Lemma",
    "name": "ndyn23",
    "section": "",
-   "line": 606,
+   "line": 827,
    "statement": "Lemma ndyn23:forall v a,enable23 v a->exists z w,step23 v a z w.",
    "admitted": "Admitted",
    "ids": []
@@ -1588,7 +2105,7 @@
    "kind": "Lemma",
    "name": "stable_one23",
    "section": "",
-   "line": 609,
+   "line": 830,
    "statement": "Lemma stable_one23:forall p,In p stock23-> @GF.stable V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 meta23 enable23 step23 [p].",
    "admitted": "Admitted",
    "ids": []
@@ -1597,7 +2114,7 @@
    "kind": "Lemma",
    "name": "sat_one23",
    "section": "",
-   "line": 613,
+   "line": 834,
    "statement": "Lemma sat_one23:forall p,In p stock23-> @GF.saturated V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 [p].",
    "admitted": "Admitted",
    "ids": []
@@ -1606,7 +2123,7 @@
    "kind": "Definition",
    "name": "op_general23",
    "section": "",
-   "line": 617,
+   "line": 838,
    "statement": "Definition op_general23: @GF.OperationalProfile V23 unit unit unit enable23 step23 [tt] [tt] (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).",
    "admitted": "Admitted",
    "ids": []
@@ -1615,7 +2132,7 @@
    "kind": "Definition",
    "name": "generic_full23",
    "section": "",
-   "line": 622,
+   "line": 843,
    "statement": "Definition generic_full23 (K:Field) := @GF.full_contract V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false) unit unit (fun _=>tt) (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).",
    "admitted": null,
    "ids": []
@@ -1624,7 +2141,7 @@
    "kind": "Definition",
    "name": "genQ23",
    "section": "",
-   "line": 624,
+   "line": 845,
    "statement": "Definition genQ23 := @GF.QCarrier V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.",
    "admitted": null,
    "ids": []
@@ -1633,7 +2150,7 @@
    "kind": "Definition",
    "name": "genMap23",
    "section": "",
-   "line": 625,
+   "line": 846,
    "statement": "Definition genMap23 (K:Field) := @GF.qmap V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.",
    "admitted": null,
    "ids": []
@@ -1642,7 +2159,7 @@
    "kind": "Definition",
    "name": "genRepr23",
    "section": "",
-   "line": 626,
+   "line": 847,
    "statement": "Definition genRepr23 := @GF.qrepr V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23.",
    "admitted": null,
    "ids": []
@@ -1651,7 +2168,7 @@
    "kind": "Definition",
    "name": "genEnum23",
    "section": "",
-   "line": 627,
+   "line": 848,
    "statement": "Definition genEnum23 (K:Field) := @GF.qenum V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.",
    "admitted": null,
    "ids": []
@@ -1660,7 +2177,7 @@
    "kind": "Definition",
    "name": "genDec23",
    "section": "",
-   "line": 628,
+   "line": 849,
    "statement": "Definition genDec23 (K:Field) := @GF.qdec V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.",
    "admitted": null,
    "ids": []
@@ -1669,7 +2186,7 @@
    "kind": "Definition",
    "name": "genImage23",
    "section": "",
-   "line": 629,
+   "line": 850,
    "statement": "Definition genImage23 (K:Field) := @GF.pushB V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K.",
    "admitted": null,
    "ids": []
@@ -1678,7 +2195,7 @@
    "kind": "Definition",
    "name": "genPost23",
    "section": "",
-   "line": 630,
+   "line": 851,
    "statement": "Definition genPost23 (K:Field) := @GF.postB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).",
    "admitted": null,
    "ids": []
@@ -1687,7 +2204,7 @@
    "kind": "Definition",
    "name": "genNext23",
    "section": "",
-   "line": 631,
+   "line": 852,
    "statement": "Definition genNext23 (K:Field) := @GF.nextB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).",
    "admitted": null,
    "ids": []
@@ -1696,7 +2213,7 @@
    "kind": "Definition",
    "name": "genTrace23",
    "section": "",
-   "line": 632,
+   "line": 853,
    "statement": "Definition genTrace23 (K:Field) := @GF.traceB2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23).",
    "admitted": null,
    "ids": []
@@ -1705,7 +2222,7 @@
    "kind": "Definition",
    "name": "genH23",
    "section": "",
-   "line": 633,
+   "line": 854,
    "statement": "Definition genH23 (K:Field) := @GF.H2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (fun _:unit=>true).",
    "admitted": null,
    "ids": []
@@ -1714,7 +2231,7 @@
    "kind": "Definition",
    "name": "genGood23",
    "section": "",
-   "line": 634,
+   "line": 855,
    "statement": "Definition genGood23 (K:Field) := @GF.good2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (fun (_ _:unit)=>true).",
    "admitted": null,
    "ids": []
@@ -1723,7 +2240,7 @@
    "kind": "Definition",
    "name": "genSafe23",
    "section": "",
-   "line": 635,
+   "line": 856,
    "statement": "Definition genSafe23 (K:Field) := @GF.safe2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (fun (_ _:unit)=>true).",
    "admitted": null,
    "ids": []
@@ -1732,7 +2249,7 @@
    "kind": "Definition",
    "name": "genProgress23",
    "section": "",
-   "line": 636,
+   "line": 857,
    "statement": "Definition genProgress23 (K:Field) := @GF.progress2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (fun (_ _:unit)=>false).",
    "admitted": null,
    "ids": []
@@ -1741,7 +2258,7 @@
    "kind": "Definition",
    "name": "genAccept23",
    "section": "",
-   "line": 637,
+   "line": 858,
    "statement": "Definition genAccept23 (K:Field) := @GF.accept2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).",
    "admitted": null,
    "ids": []
@@ -1750,7 +2267,7 @@
    "kind": "Definition",
    "name": "genHorizon23",
    "section": "",
-   "line": 638,
+   "line": 859,
    "statement": "Definition genHorizon23 (K:Field) := @GF.horizon2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true).",
    "admitted": null,
    "ids": []
@@ -1759,7 +2276,7 @@
    "kind": "Definition",
    "name": "genWin23",
    "section": "",
-   "line": 639,
+   "line": 860,
    "statement": "Definition genWin23 (K:Field) := @GF.win2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).",
    "admitted": null,
    "ids": []
@@ -1768,7 +2285,7 @@
    "kind": "Definition",
    "name": "genCertTrace23",
    "section": "",
-   "line": 640,
+   "line": 861,
    "statement": "Definition genCertTrace23 (K:Field) := @GF.cert_trace2 V23 E23 P23 unit unit unit eqV23 vs23 vs_all23 es23 stock23 ends23 pair23 side23 rel23 meta23 enable23 step23 K (@FB.id_enabled V23) (@FB.id_step V23 eqV23) unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).",
    "admitted": null,
    "ids": []
@@ -1777,7 +2294,7 @@
    "kind": "Definition",
    "name": "forgetMask23",
    "section": "",
-   "line": 641,
+   "line": 862,
    "statement": "Definition forgetMask23 (K:Field)(X:list P23) := @FB.push (genQ23 X) V23 (genEnum23 K X) (reps23 X) eqV23(genRepr23 X).",
    "admitted": null,
    "ids": []
@@ -1786,7 +2303,7 @@
    "kind": "Definition",
    "name": "restoreMask23",
    "section": "",
-   "line": 643,
+   "line": 864,
    "statement": "Definition restoreMask23 (K:Field)(X:list P23) := @FB.push V23 (genQ23 X) (reps23 X) (genEnum23 K X)(genDec23 K X)(genMap23 K X).",
    "admitted": null,
    "ids": []
@@ -1795,7 +2312,7 @@
    "kind": "Definition",
    "name": "modelCertTrace23",
    "section": "",
-   "line": 645,
+   "line": 866,
    "statement": "Definition modelCertTrace23 (X:list P23) := @GF.protocol_run unit unit (FB.Mask(length(reps23 X))) unit (Hq23 X)(publicGoodq23 X)(Acceptq23 X)(postq23 X).",
    "admitted": null,
    "ids": []
@@ -1804,7 +2321,7 @@
    "kind": "Lemma",
    "name": "C23_generic_mask_iso",
    "section": "",
-   "line": 648,
+   "line": 869,
    "statement": "Lemma C23_generic_mask_iso (K:Field) X:allowed23 X-> (forall D,restoreMask23 K X(forgetMask23 K X D)=D) /\\ (forall E,forgetMask23 K X(restoreMask23 K X E)=E) /\\ (forall A,forgetMask23 K X(genImage23 K X A)=image23 X A).",
    "admitted": "Admitted",
    "ids": [
@@ -1815,7 +2332,7 @@
    "kind": "Theorem",
    "name": "C23_generic_semantic_bridge",
    "section": "",
-   "line": 656,
+   "line": 877,
    "statement": "Theorem C23_generic_semantic_bridge (K:Field) X:allowed23 X-> (forall D a z,forgetMask23 K X(genPost23 K X D a z)= postq23 X(forgetMask23 K X D)a z) /\\ (forall D a E,genNext23 K X D a E<-> nextq23 X(forgetMask23 K X D)a(forgetMask23 K X E)) /\\ (forall D h E,genTrace23 K X D h E<-> traceq23 X(forgetMask23 K X D)h(forgetMask23 K X E)) /\\ (forall D,genH23 K X D<->Hq23 X(forgetMask23 K X D)) /\\ (forall D a,genGood23 K X D a<->publicGoodq23 X(forgetMask23 K X D)a) /\\ (forall D a,genSafe23 K X D a<->safeq23 X(forgetMask23 K X D)a) /\\ (forall D a,genH23 K X D->(genProgress23 K X D a<-> progressq23 X(forgetMask23 K X D)a)) /\\ (forall h D a c,genAccept23 K X h D a c<-> Acceptq23 X h(forgetMask23 K X D)a c) /\\ (forall h D tr E,genCertTrace23 K X h D tr E<-> modelCertTrace23 X h(forgetMask23 K X D)tr(forgetMask23 K X E)) /\\ (forall k D,genHorizon23 K X k D<->goodRq23 X k(forgetMask23 K X D)) /\\ (forall D,genWin23 K X D<->winq23 X(forgetMask23 K X D)).",
    "admitted": "Admitted",
    "ids": [
@@ -1826,7 +2343,7 @@
    "kind": "Theorem",
    "name": "C23_generic_full_bridge",
    "section": "",
-   "line": 683,
+   "line": 904,
    "statement": "Theorem C23_generic_full_bridge (K:Field) X:allowed23 X-> (generic_full23 K X<->final_contract23 K X).",
    "admitted": "Admitted",
    "ids": [
@@ -1837,7 +2354,7 @@
    "kind": "Definition",
    "name": "equal_ordered23",
    "section": "OrderedC23",
-   "line": 702,
+   "line": 923,
    "statement": "Definition equal_ordered23 (X:list P23):W := fold_right(fun _ s=>wadd w s)wz X.",
    "admitted": null,
    "ids": []
@@ -1846,7 +2363,7 @@
    "kind": "Theorem",
    "name": "C23_generic_ordered_optima",
    "section": "OrderedC23",
-   "line": 704,
+   "line": 925,
    "statement": "Theorem C23_generic_ordered_optima (K:Field) (laws:@VIII_GraphRank.WeightLaws W wz wadd wle) (positive:@VIII_GraphRank.wstrict W wle wz w): (forall X,allowed23 X->generic_full23 K X-> (length X=3 <-> forall Y,allowed23 Y->generic_full23 K Y-> wle(equal_ordered23 Y)(equal_ordered23 X))) /\\ (forall p,In p stock23-> allowed23(drop23 p) /\\ generic_full23 K(drop23 p) /\\ equal_ordered23(drop23 p)=wadd w(wadd w(wadd w wz))).",
    "admitted": "Admitted",
    "ids": [
@@ -1857,7 +2374,7 @@
    "kind": "Definition",
    "name": "reps26",
    "section": "",
-   "line": 725,
+   "line": 946,
    "statement": "Definition reps26 (X:list P26) := @FB.reps V26 vs26 eqV26 (q26 X).",
    "admitted": null,
    "ids": []
@@ -1866,7 +2383,7 @@
    "kind": "Definition",
    "name": "image26",
    "section": "",
-   "line": 726,
+   "line": 947,
    "statement": "Definition image26 (X:list P26) := @FB.push_id V26 vs26 eqV26 (q26 X).",
    "admitted": null,
    "ids": []
@@ -1875,7 +2392,7 @@
    "kind": "Definition",
    "name": "post26",
    "section": "",
-   "line": 727,
+   "line": 948,
    "statement": "Definition post26 := @FB.id_post V26 vs26 eqV26.",
    "admitted": null,
    "ids": []
@@ -1884,7 +2401,7 @@
    "kind": "Definition",
    "name": "postq26",
    "section": "",
-   "line": 728,
+   "line": 949,
    "statement": "Definition postq26 (X:list P26) := @FB.id_postq V26 vs26 eqV26 (q26 X).",
    "admitted": null,
    "ids": []
@@ -1893,7 +2410,7 @@
    "kind": "Definition",
    "name": "next26",
    "section": "",
-   "line": 729,
+   "line": 950,
    "statement": "Definition next26 := @FB.id_next V26 vs26 eqV26.",
    "admitted": null,
    "ids": []
@@ -1902,7 +2419,7 @@
    "kind": "Definition",
    "name": "nextq26",
    "section": "",
-   "line": 730,
+   "line": 951,
    "statement": "Definition nextq26 (X:list P26) := @FB.id_nextq V26 vs26 eqV26 (q26 X).",
    "admitted": null,
    "ids": []
@@ -1911,7 +2428,7 @@
    "kind": "Lemma",
    "name": "actual_step26",
    "section": "",
-   "line": 731,
+   "line": 952,
    "statement": "Lemma actual_step26:forall w a z v, enable26 w a /\\ step26 w a z v <-> @FB.id_enabled V26 w a=true /\\ @FB.id_step V26 eqV26 w a z v=true.",
    "admitted": "Admitted",
    "ids": []
@@ -1920,7 +2437,7 @@
    "kind": "Definition",
    "name": "H26",
    "section": "",
-   "line": 735,
+   "line": 956,
    "statement": "Definition H26 (D:FB.Mask(length vs26)) := FB.nonempty vs26 D.",
    "admitted": null,
    "ids": []
@@ -1929,7 +2446,7 @@
    "kind": "Definition",
    "name": "Hq26",
    "section": "",
-   "line": 736,
+   "line": 957,
    "statement": "Definition Hq26 X (D:FB.Mask(length(reps26 X))) := FB.nonempty(reps26 X)D.",
    "admitted": null,
    "ids": []
@@ -1938,7 +2455,7 @@
    "kind": "Definition",
    "name": "Accept26",
    "section": "",
-   "line": 737,
+   "line": 958,
    "statement": "Definition Accept26 (_:list(unit*unit))(D:FB.Mask(length vs26))(_:unit)(_:unit):Prop := H26 D.",
    "admitted": null,
    "ids": []
@@ -1947,7 +2464,7 @@
    "kind": "Definition",
    "name": "Acceptq26",
    "section": "",
-   "line": 738,
+   "line": 959,
    "statement": "Definition Acceptq26 X (_:list(unit*unit))(D:FB.Mask(length(reps26 X)))(_:unit)(_:unit):Prop := Hq26 X D.",
    "admitted": null,
    "ids": []
@@ -1956,7 +2473,7 @@
    "kind": "Theorem",
    "name": "C26_finite_semantics",
    "section": "",
-   "line": 739,
+   "line": 960,
    "statement": "Theorem C26_finite_semantics : forall X:list P26,allowed26 X -> (forall E,exists D,image26 X D=E) /\\ (forall D,H26 D<->Hq26 X(image26 X D)) /\\ (forall D a z,image26 X(post26 D a z)=postq26 X(image26 X D)a z) /\\ (forall D a E,nextq26 X(image26 X D)a E<-> exists D',next26 D a D' /\\ image26 X D'=E) /\\ (forall hist D a cert,Accept26 hist D a cert<-> Acceptq26 X hist(image26 X D)a cert).",
    "admitted": "Admitted",
    "ids": [
@@ -1967,7 +2484,7 @@
    "kind": "Definition",
    "name": "game_states26",
    "section": "",
-   "line": 755,
+   "line": 976,
    "statement": "Definition game_states26 := FB.masks(length vs26).",
    "admitted": null,
    "ids": []
@@ -1976,7 +2493,7 @@
    "kind": "Definition",
    "name": "game_statesq26",
    "section": "",
-   "line": 756,
+   "line": 977,
    "statement": "Definition game_statesq26 X := FB.masks(length(reps26 X)).",
    "admitted": null,
    "ids": []
@@ -1985,7 +2502,7 @@
    "kind": "Definition",
    "name": "safe26",
    "section": "",
-   "line": 757,
+   "line": 978,
    "statement": "Definition safe26 (_:FB.Mask(length vs26))(_:unit):Prop := True.",
    "admitted": null,
    "ids": []
@@ -1994,7 +2511,7 @@
    "kind": "Definition",
    "name": "progress26",
    "section": "",
-   "line": 758,
+   "line": 979,
    "statement": "Definition progress26 (_:FB.Mask(length vs26))(_:unit):Prop := False.",
    "admitted": null,
    "ids": []
@@ -2003,7 +2520,7 @@
    "kind": "Definition",
    "name": "safeq26",
    "section": "",
-   "line": 759,
+   "line": 980,
    "statement": "Definition safeq26 X (_:FB.Mask(length(reps26 X)))(_:unit):Prop := True.",
    "admitted": null,
    "ids": []
@@ -2012,7 +2529,7 @@
    "kind": "Definition",
    "name": "progressq26",
    "section": "",
-   "line": 760,
+   "line": 981,
    "statement": "Definition progressq26 X (_:FB.Mask(length(reps26 X)))(_:unit):Prop := False.",
    "admitted": null,
    "ids": []
@@ -2021,7 +2538,7 @@
    "kind": "Definition",
    "name": "gameR26",
    "section": "",
-   "line": 761,
+   "line": 982,
    "statement": "Definition gameR26 := @VIII_Games.R1 (FB.Mask(length vs26)) unit H26 progress26 next26.",
    "admitted": null,
    "ids": []
@@ -2030,7 +2547,7 @@
    "kind": "Definition",
    "name": "gameRq26",
    "section": "",
-   "line": 762,
+   "line": 983,
    "statement": "Definition gameRq26 X := @VIII_Games.R2 (FB.Mask(length(reps26 X))) unit (Hq26 X) (progressq26 X) (nextq26 X).",
    "admitted": null,
    "ids": []
@@ -2039,7 +2556,7 @@
    "kind": "Definition",
    "name": "gameW26",
    "section": "",
-   "line": 763,
+   "line": 984,
    "statement": "Definition gameW26 := @VIII_Games.outer1 (FB.Mask(length vs26)) unit H26 next26 safe26 progress26.",
    "admitted": null,
    "ids": []
@@ -2048,7 +2565,7 @@
    "kind": "Definition",
    "name": "gameWq26",
    "section": "",
-   "line": 764,
+   "line": 985,
    "statement": "Definition gameWq26 X := @VIII_Games.outer2 (FB.Mask(length(reps26 X))) unit (Hq26 X) (nextq26 X) (safeq26 X) (progressq26 X).",
    "admitted": null,
    "ids": []
@@ -2057,7 +2574,7 @@
    "kind": "Definition",
    "name": "game_bound26",
    "section": "",
-   "line": 765,
+   "line": 986,
    "statement": "Definition game_bound26 X := Nat.max(length game_states26)(length(game_statesq26 X)).",
    "admitted": null,
    "ids": []
@@ -2066,7 +2583,7 @@
    "kind": "Theorem",
    "name": "C26_game_transfer",
    "section": "",
-   "line": 766,
+   "line": 987,
    "statement": "Theorem C26_game_transfer X:allowed26 X-> (forall k D,gameR26 k D<->gameRq26 X k(image26 X D)) /\\ (forall m k D,gameW26 m k D<->gameWq26 X m k(image26 X D)) /\\ (forall D,gameR26 0 D<->H26 D) /\\ (forall k D,~gameR26 (S k) D) /\\ (forall D,~gameW26 (game_bound26 X) (game_bound26 X) D).",
    "admitted": "Admitted",
    "ids": [
@@ -2077,7 +2594,7 @@
    "kind": "Definition",
    "name": "Hdec26",
    "section": "",
-   "line": 781,
+   "line": 1002,
    "statement": "Definition Hdec26 : forall D:FB.Mask(length vs26),{H26 D}+{~H26 D}.",
    "admitted": "Admitted",
    "ids": []
@@ -2086,7 +2603,7 @@
    "kind": "Definition",
    "name": "Hdecq26",
    "section": "",
-   "line": 783,
+   "line": 1004,
    "statement": "Definition Hdecq26 X : forall D:FB.Mask(length(reps26 X)),{Hq26 X D}+{~Hq26 X D}.",
    "admitted": "Admitted",
    "ids": []
@@ -2095,7 +2612,7 @@
    "kind": "Definition",
    "name": "nextdec26",
    "section": "",
-   "line": 785,
+   "line": 1006,
    "statement": "Definition nextdec26 : forall D a E,{next26 D a E}+{~next26 D a E}.",
    "admitted": "Admitted",
    "ids": []
@@ -2104,7 +2621,7 @@
    "kind": "Definition",
    "name": "nextdecq26",
    "section": "",
-   "line": 788,
+   "line": 1009,
    "statement": "Definition nextdecq26 X : forall D a E,{nextq26 X D a E}+{~nextq26 X D a E}.",
    "admitted": "Admitted",
    "ids": []
@@ -2113,7 +2630,7 @@
    "kind": "Definition",
    "name": "trace26",
    "section": "",
-   "line": 790,
+   "line": 1011,
    "statement": "Definition trace26 := @VIII_FiniteTrace.trace1 V26 unit unit vs26 (@FB.id_enabled V26) (@FB.id_step V26 eqV26).",
    "admitted": null,
    "ids": []
@@ -2122,7 +2639,7 @@
    "kind": "Definition",
    "name": "traceq26",
    "section": "",
-   "line": 792,
+   "line": 1013,
    "statement": "Definition traceq26 X := @VIII_FiniteTrace.trace2 V26 V26 unit unit vs26 (reps26 X) eqV26 (q26 X) (@FB.id_enabled V26) (@FB.id_step V26 eqV26).",
    "admitted": null,
    "ids": []
@@ -2131,7 +2648,7 @@
    "kind": "Theorem",
    "name": "C26_trace_transfer",
    "section": "",
-   "line": 794,
+   "line": 1015,
    "statement": "Theorem C26_trace_transfer X:allowed26 X-> forall D h E,traceq26 X(image26 X D)h E<-> exists D',trace26 D h D' /\\ image26 X D'=E.",
    "admitted": "Admitted",
    "ids": [
@@ -2142,7 +2659,7 @@
    "kind": "Definition",
    "name": "weights26",
    "section": "",
-   "line": 801,
+   "line": 1022,
    "statement": "Definition weights26 (K:Field) := E26->F K.",
    "admitted": null,
    "ids": []
@@ -2151,7 +2668,7 @@
    "kind": "Definition",
    "name": "weightclass26",
    "section": "",
-   "line": 802,
+   "line": 1023,
    "statement": "Definition weightclass26 (K:Field)(f:V26->V26)(w u:weights26 K):Prop := exists p:V26->F K,forall e:E26, fadd K(w e)(fneg K(u e))= fadd K(p(f(snd(ends26 e))))(fneg K(p(f(fst(ends26 e))))).",
    "admitted": null,
    "ids": []
@@ -2160,7 +2677,7 @@
    "kind": "Definition",
    "name": "weight_exact26",
    "section": "",
-   "line": 806,
+   "line": 1027,
    "statement": "Definition weight_exact26 (K:Field)(X:list P26):Prop := forall w u:weights26 K, weightclass26 K(fun v=>v)w u<->weightclass26 K(q26 X)w u.",
    "admitted": null,
    "ids": []
@@ -2169,7 +2686,7 @@
    "kind": "Theorem",
    "name": "C26_weight_bridge",
    "section": "",
-   "line": 809,
+   "line": 1030,
    "statement": "Theorem C26_weight_bridge (K:Field) X:allowed26 X-> (full26 K X<->weight_exact26 K X).",
    "admitted": "Admitted",
    "ids": [
@@ -2180,7 +2697,7 @@
    "kind": "Definition",
    "name": "contract26",
    "section": "",
-   "line": 815,
+   "line": 1036,
    "statement": "Definition contract26 (K:Field)(X:list P26):Prop := full26 K X /\\ weight_exact26 K X /\\ (forall D,H26 D<->Hq26 X(image26 X D)) /\\ (forall D h E,traceq26 X(image26 X D)h E<-> exists D',trace26 D h D' /\\ image26 X D'=E) /\\ (forall hist D a cert,Accept26 hist D a cert<-> Acceptq26 X hist(image26 X D)a cert) /\\ (forall k D,gameR26 k D<->gameRq26 X k(image26 X D)) /\\ (forall m k D,gameW26 m k D<->gameWq26 X m k(image26 X D)).",
    "admitted": null,
    "ids": []
@@ -2189,7 +2706,7 @@
    "kind": "Theorem",
    "name": "C26_contract",
    "section": "",
-   "line": 824,
+   "line": 1045,
    "statement": "Theorem C26_contract (K:Field) X:allowed26 X-> (contract26 K X<->True).",
    "admitted": "Admitted",
    "ids": [
@@ -2200,7 +2717,7 @@
    "kind": "Definition",
    "name": "actions26",
    "section": "",
-   "line": 834,
+   "line": 1055,
    "statement": "Definition actions26:list unit := [tt].",
    "admitted": null,
    "ids": []
@@ -2209,7 +2726,7 @@
    "kind": "Definition",
    "name": "safe_dec26",
    "section": "",
-   "line": 835,
+   "line": 1056,
    "statement": "Definition safe_dec26:forall D a,{safe26 D a}+{~safe26 D a}.",
    "admitted": "Admitted",
    "ids": []
@@ -2218,7 +2735,7 @@
    "kind": "Definition",
    "name": "progress_dec26",
    "section": "",
-   "line": 837,
+   "line": 1058,
    "statement": "Definition progress_dec26:forall D a,{progress26 D a}+{~progress26 D a}.",
    "admitted": "Admitted",
    "ids": []
@@ -2227,7 +2744,7 @@
    "kind": "Definition",
    "name": "safe_decq26",
    "section": "",
-   "line": 839,
+   "line": 1060,
    "statement": "Definition safe_decq26 X:forall D a,{safeq26 X D a}+{~safeq26 X D a}.",
    "admitted": "Admitted",
    "ids": []
@@ -2236,7 +2753,7 @@
    "kind": "Definition",
    "name": "progress_decq26",
    "section": "",
-   "line": 841,
+   "line": 1062,
    "statement": "Definition progress_decq26 X:forall D a,{progressq26 X D a}+{~progressq26 X D a}.",
    "admitted": "Admitted",
    "ids": []
@@ -2245,7 +2762,7 @@
    "kind": "Definition",
    "name": "profile_game26",
    "section": "",
-   "line": 843,
+   "line": 1064,
    "statement": "Definition profile_game26: @VIII_Games.FiniteGameProfile (FB.Mask(length vs26)) unit game_states26 actions26 H26 safe26 progress26 next26.",
    "admitted": "Admitted",
    "ids": []
@@ -2254,7 +2771,7 @@
    "kind": "Definition",
    "name": "profile_gameq26",
    "section": "",
-   "line": 849,
+   "line": 1070,
    "statement": "Definition profile_gameq26 X: @VIII_Games.FiniteGameProfile (FB.Mask(length(reps26 X))) unit (game_statesq26 X) actions26 (Hq26 X) (safeq26 X) (progressq26 X) (nextq26 X).",
    "admitted": "Admitted",
    "ids": []
@@ -2263,7 +2780,7 @@
    "kind": "Definition",
    "name": "win26",
    "section": "",
-   "line": 853,
+   "line": 1074,
    "statement": "Definition win26:= @VIII_Games.buchi_win (FB.Mask(length vs26)) unit H26 safe26 progress26 next26.",
    "admitted": null,
    "ids": []
@@ -2272,7 +2789,7 @@
    "kind": "Definition",
    "name": "winq26",
    "section": "",
-   "line": 854,
+   "line": 1075,
    "statement": "Definition winq26 X:= @VIII_Games.buchi_win (FB.Mask(length(reps26 X))) unit (Hq26 X) (safeq26 X) (progressq26 X) (nextq26 X).",
    "admitted": null,
    "ids": []
@@ -2281,7 +2798,7 @@
    "kind": "Definition",
    "name": "fixedW26",
    "section": "",
-   "line": 856,
+   "line": 1077,
    "statement": "Definition fixedW26:= @VIII_Games.W (FB.Mask(length vs26)) unit game_states26 H26 safe26 progress26 next26.",
    "admitted": null,
    "ids": []
@@ -2290,7 +2807,7 @@
    "kind": "Definition",
    "name": "fixedWq26",
    "section": "",
-   "line": 857,
+   "line": 1078,
    "statement": "Definition fixedWq26 X:= @VIII_Games.W (FB.Mask(length(reps26 X))) unit (game_statesq26 X) (Hq26 X) (safeq26 X) (progressq26 X) (nextq26 X).",
    "admitted": null,
    "ids": []
@@ -2299,7 +2816,7 @@
    "kind": "Theorem",
    "name": "C26_actual_buchi",
    "section": "",
-   "line": 859,
+   "line": 1080,
    "statement": "Theorem C26_actual_buchi X:allowed26 X-> (forall D,fixedW26 D<->win26 D) /\\ (forall E,fixedWq26 X E<->winq26 X E) /\\ (forall D,win26 D<->winq26 X(image26 X D)) /\\ (forall D,~win26 D) /\\ (forall E,~winq26 X E).",
    "admitted": "Admitted",
    "ids": [
@@ -2310,7 +2827,7 @@
    "kind": "Definition",
    "name": "terminal26",
    "section": "",
-   "line": 875,
+   "line": 1096,
    "statement": "Definition terminal26 (_:FB.Mask(length vs26)):unit:=tt.",
    "admitted": null,
    "ids": []
@@ -2319,7 +2836,7 @@
    "kind": "Definition",
    "name": "terminalq26",
    "section": "",
-   "line": 876,
+   "line": 1097,
    "statement": "Definition terminalq26 X (_:FB.Mask(length(reps26 X))):unit:=tt.",
    "admitted": null,
    "ids": []
@@ -2328,7 +2845,7 @@
    "kind": "Definition",
    "name": "publicGood26",
    "section": "",
-   "line": 877,
+   "line": 1098,
    "statement": "Definition publicGood26 (D:FB.Mask(length vs26))(a:unit):Prop := @FB.common V26 unit vs26 (@FB.id_enabled V26) D a.",
    "admitted": null,
    "ids": []
@@ -2337,7 +2854,7 @@
    "kind": "Definition",
    "name": "publicGoodq26",
    "section": "",
-   "line": 879,
+   "line": 1100,
    "statement": "Definition publicGoodq26 X (D:FB.Mask(length(reps26 X)))(a:unit):Prop := @FB.commonq V26 V26 unit vs26 (reps26 X) eqV26 (q26 X) (@FB.id_enabled V26) D a.",
    "admitted": null,
    "ids": []
@@ -2346,7 +2863,7 @@
    "kind": "Theorem",
    "name": "C26_metadata",
    "section": "",
-   "line": 881,
+   "line": 1102,
    "statement": "Theorem C26_metadata X:allowed26 X-> (forall D,terminal26 D=terminalq26 X(image26 X D)) /\\ (forall D a,publicGood26 D a<->publicGoodq26 X(image26 X D)a) /\\ (forall D a,safe26 D a<->safeq26 X(image26 X D)a) /\\ (forall D a,progress26 D a<->progressq26 X(image26 X D)a).",
    "admitted": "Admitted",
    "ids": [
@@ -2357,7 +2874,7 @@
    "kind": "Definition",
    "name": "goodR26",
    "section": "",
-   "line": 890,
+   "line": 1111,
    "statement": "Definition goodR26:= @VIII_Games.R1 (FB.Mask(length vs26)) unit H26 publicGood26 next26.",
    "admitted": null,
    "ids": []
@@ -2366,7 +2883,7 @@
    "kind": "Definition",
    "name": "goodRq26",
    "section": "",
-   "line": 891,
+   "line": 1112,
    "statement": "Definition goodRq26 X:= @VIII_Games.R2 (FB.Mask(length(reps26 X))) unit (Hq26 X) (publicGoodq26 X) (nextq26 X).",
    "admitted": null,
    "ids": []
@@ -2375,7 +2892,7 @@
    "kind": "Theorem",
    "name": "C26_good_horizon",
    "section": "",
-   "line": 892,
+   "line": 1113,
    "statement": "Theorem C26_good_horizon X:allowed26 X-> (forall k D,goodR26 k D<->goodRq26 X k(image26 X D)) /\\ (forall k D,goodR26 k D<->H26 D).",
    "admitted": "Admitted",
    "ids": [
@@ -2386,7 +2903,7 @@
    "kind": "Definition",
    "name": "final_contract26",
    "section": "",
-   "line": 898,
+   "line": 1119,
    "statement": "Definition final_contract26 (K:Field)(X:list P26):Prop := contract26 K X /\\ (forall E,exists D,image26 X D=E) /\\ (forall D a z,image26 X(post26 D a z)=postq26 X(image26 X D)a z) /\\ (forall D a E,nextq26 X(image26 X D)a E<-> exists D',next26 D a D' /\\ image26 X D'=E) /\\ (forall D,terminal26 D=terminalq26 X(image26 X D)) /\\ (forall D a,publicGood26 D a<->publicGoodq26 X(image26 X D)a) /\\ (forall D a,safe26 D a<->safeq26 X(image26 X D)a) /\\ (forall D a,progress26 D a<->progressq26 X(image26 X D)a) /\\ (forall k D,goodR26 k D<->goodRq26 X k(image26 X D)) /\\ (forall D,win26 D<->winq26 X(image26 X D)).",
    "admitted": null,
    "ids": []
@@ -2395,7 +2912,7 @@
    "kind": "Theorem",
    "name": "C26_final_contract",
    "section": "",
-   "line": 910,
+   "line": 1131,
    "statement": "Theorem C26_final_contract (K:Field) X:allowed26 X-> (final_contract26 K X<->True).",
    "admitted": "Admitted",
    "ids": [
@@ -2406,7 +2923,7 @@
    "kind": "Theorem",
    "name": "C26_full_redundant",
    "section": "",
-   "line": 918,
+   "line": 1139,
    "statement": "Theorem C26_full_redundant (K:Field): allowed26 stock26 /\\ h26 stock26=2 /\\ l26 stock26=2 /\\ length stock26=3 /\\ final_contract26 K stock26 /\\ (forall X,allowed26 X->final_contract26 K X /\\ coarse26 X stock26) /\\ (forall p,In p stock26-> allowed26(drop26 p) /\\ length(drop26 p)=2 /\\ final_contract26 K(drop26 p) /\\ same26(drop26 p)stock26) /\\ (forall X,allowed26 X->final_contract26 K X-> (forall Y,allowed26 Y->final_contract26 K Y->coarse26 Y X)-> same26 X stock26) /\\ ~(@GF.disjoint V26 P26 pair26 stock26).",
    "admitted": "Admitted",
    "ids": [
@@ -2417,7 +2934,7 @@
    "kind": "Definition",
    "name": "eqEdge26",
    "section": "",
-   "line": 939,
+   "line": 1160,
    "statement": "Definition eqEdge26 : forall e d:E26,{e=d}+{e<>d}.",
    "admitted": "Admitted",
    "ids": []
@@ -2426,7 +2943,7 @@
    "kind": "Lemma",
    "name": "ndyn26",
    "section": "",
-   "line": 941,
+   "line": 1162,
    "statement": "Lemma ndyn26:forall v a,enable26 v a->exists z w,step26 v a z w.",
    "admitted": "Admitted",
    "ids": []
@@ -2435,7 +2952,7 @@
    "kind": "Lemma",
    "name": "stable_one26",
    "section": "",
-   "line": 944,
+   "line": 1165,
    "statement": "Lemma stable_one26:forall p,In p stock26-> @GF.stable V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 meta26 enable26 step26 [p].",
    "admitted": "Admitted",
    "ids": []
@@ -2444,7 +2961,7 @@
    "kind": "Lemma",
    "name": "sat_one26",
    "section": "",
-   "line": 948,
+   "line": 1169,
    "statement": "Lemma sat_one26:forall p,In p stock26-> @GF.saturated V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 [p].",
    "admitted": "Admitted",
    "ids": []
@@ -2453,7 +2970,7 @@
    "kind": "Definition",
    "name": "op_general26",
    "section": "",
-   "line": 952,
+   "line": 1173,
    "statement": "Definition op_general26: @GF.OperationalProfile V26 unit unit unit enable26 step26 [tt] [tt] (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).",
    "admitted": "Admitted",
    "ids": []
@@ -2462,7 +2979,7 @@
    "kind": "Definition",
    "name": "generic_full26",
    "section": "",
-   "line": 957,
+   "line": 1178,
    "statement": "Definition generic_full26 (K:Field) := @GF.full_contract V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false) unit unit (fun _=>tt) (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).",
    "admitted": null,
    "ids": []
@@ -2471,7 +2988,7 @@
    "kind": "Definition",
    "name": "genQ26",
    "section": "",
-   "line": 959,
+   "line": 1180,
    "statement": "Definition genQ26 := @GF.QCarrier V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.",
    "admitted": null,
    "ids": []
@@ -2480,7 +2997,7 @@
    "kind": "Definition",
    "name": "genMap26",
    "section": "",
-   "line": 960,
+   "line": 1181,
    "statement": "Definition genMap26 (K:Field) := @GF.qmap V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.",
    "admitted": null,
    "ids": []
@@ -2489,7 +3006,7 @@
    "kind": "Definition",
    "name": "genRepr26",
    "section": "",
-   "line": 961,
+   "line": 1182,
    "statement": "Definition genRepr26 := @GF.qrepr V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26.",
    "admitted": null,
    "ids": []
@@ -2498,7 +3015,7 @@
    "kind": "Definition",
    "name": "genEnum26",
    "section": "",
-   "line": 962,
+   "line": 1183,
    "statement": "Definition genEnum26 (K:Field) := @GF.qenum V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.",
    "admitted": null,
    "ids": []
@@ -2507,7 +3024,7 @@
    "kind": "Definition",
    "name": "genDec26",
    "section": "",
-   "line": 963,
+   "line": 1184,
    "statement": "Definition genDec26 (K:Field) := @GF.qdec V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.",
    "admitted": null,
    "ids": []
@@ -2516,7 +3033,7 @@
    "kind": "Definition",
    "name": "genImage26",
    "section": "",
-   "line": 964,
+   "line": 1185,
    "statement": "Definition genImage26 (K:Field) := @GF.pushB V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K.",
    "admitted": null,
    "ids": []
@@ -2525,7 +3042,7 @@
    "kind": "Definition",
    "name": "genPost26",
    "section": "",
-   "line": 965,
+   "line": 1186,
    "statement": "Definition genPost26 (K:Field) := @GF.postB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).",
    "admitted": null,
    "ids": []
@@ -2534,7 +3051,7 @@
    "kind": "Definition",
    "name": "genNext26",
    "section": "",
-   "line": 966,
+   "line": 1187,
    "statement": "Definition genNext26 (K:Field) := @GF.nextB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).",
    "admitted": null,
    "ids": []
@@ -2543,7 +3060,7 @@
    "kind": "Definition",
    "name": "genTrace26",
    "section": "",
-   "line": 967,
+   "line": 1188,
    "statement": "Definition genTrace26 (K:Field) := @GF.traceB2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26).",
    "admitted": null,
    "ids": []
@@ -2552,7 +3069,7 @@
    "kind": "Definition",
    "name": "genH26",
    "section": "",
-   "line": 968,
+   "line": 1189,
    "statement": "Definition genH26 (K:Field) := @GF.H2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (fun _:unit=>true).",
    "admitted": null,
    "ids": []
@@ -2561,7 +3078,7 @@
    "kind": "Definition",
    "name": "genGood26",
    "section": "",
-   "line": 969,
+   "line": 1190,
    "statement": "Definition genGood26 (K:Field) := @GF.good2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (fun (_ _:unit)=>true).",
    "admitted": null,
    "ids": []
@@ -2570,7 +3087,7 @@
    "kind": "Definition",
    "name": "genSafe26",
    "section": "",
-   "line": 970,
+   "line": 1191,
    "statement": "Definition genSafe26 (K:Field) := @GF.safe2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (fun (_ _:unit)=>true).",
    "admitted": null,
    "ids": []
@@ -2579,7 +3096,7 @@
    "kind": "Definition",
    "name": "genProgress26",
    "section": "",
-   "line": 971,
+   "line": 1192,
    "statement": "Definition genProgress26 (K:Field) := @GF.progress2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (fun (_ _:unit)=>false).",
    "admitted": null,
    "ids": []
@@ -2588,7 +3105,7 @@
    "kind": "Definition",
    "name": "genAccept26",
    "section": "",
-   "line": 972,
+   "line": 1193,
    "statement": "Definition genAccept26 (K:Field) := @GF.accept2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).",
    "admitted": null,
    "ids": []
@@ -2597,7 +3114,7 @@
    "kind": "Definition",
    "name": "genHorizon26",
    "section": "",
-   "line": 973,
+   "line": 1194,
    "statement": "Definition genHorizon26 (K:Field) := @GF.horizon2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true).",
    "admitted": null,
    "ids": []
@@ -2606,7 +3123,7 @@
    "kind": "Definition",
    "name": "genWin26",
    "section": "",
-   "line": 974,
+   "line": 1195,
    "statement": "Definition genWin26 (K:Field) := @GF.win2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) (fun _:unit=>true) (fun (_ _:unit)=>true) (fun (_ _:unit)=>false).",
    "admitted": null,
    "ids": []
@@ -2615,7 +3132,7 @@
    "kind": "Definition",
    "name": "genCertTrace26",
    "section": "",
-   "line": 975,
+   "line": 1196,
    "statement": "Definition genCertTrace26 (K:Field) := @GF.cert_trace2 V26 E26 P26 unit unit unit eqV26 vs26 vs_all26 es26 stock26 ends26 pair26 side26 rel26 meta26 enable26 step26 K (@FB.id_enabled V26) (@FB.id_step V26 eqV26) unit (fun (_:unit)(_:list(unit*unit))(_ _:unit)=>True).",
    "admitted": null,
    "ids": []
@@ -2624,7 +3141,7 @@
    "kind": "Definition",
    "name": "forgetMask26",
    "section": "",
-   "line": 976,
+   "line": 1197,
    "statement": "Definition forgetMask26 (K:Field)(X:list P26) := @FB.push (genQ26 X) V26 (genEnum26 K X) (reps26 X) eqV26(genRepr26 X).",
    "admitted": null,
    "ids": []
@@ -2633,7 +3150,7 @@
    "kind": "Definition",
    "name": "restoreMask26",
    "section": "",
-   "line": 978,
+   "line": 1199,
    "statement": "Definition restoreMask26 (K:Field)(X:list P26) := @FB.push V26 (genQ26 X) (reps26 X) (genEnum26 K X)(genDec26 K X)(genMap26 K X).",
    "admitted": null,
    "ids": []
@@ -2642,7 +3159,7 @@
    "kind": "Definition",
    "name": "modelCertTrace26",
    "section": "",
-   "line": 980,
+   "line": 1201,
    "statement": "Definition modelCertTrace26 (X:list P26) := @GF.protocol_run unit unit (FB.Mask(length(reps26 X))) unit (Hq26 X)(publicGoodq26 X)(Acceptq26 X)(postq26 X).",
    "admitted": null,
    "ids": []
@@ -2651,7 +3168,7 @@
    "kind": "Lemma",
    "name": "C26_generic_mask_iso",
    "section": "",
-   "line": 983,
+   "line": 1204,
    "statement": "Lemma C26_generic_mask_iso (K:Field) X:allowed26 X-> (forall D,restoreMask26 K X(forgetMask26 K X D)=D) /\\ (forall E,forgetMask26 K X(restoreMask26 K X E)=E) /\\ (forall A,forgetMask26 K X(genImage26 K X A)=image26 X A).",
    "admitted": "Admitted",
    "ids": [
@@ -2662,7 +3179,7 @@
    "kind": "Theorem",
    "name": "C26_generic_semantic_bridge",
    "section": "",
-   "line": 991,
+   "line": 1212,
    "statement": "Theorem C26_generic_semantic_bridge (K:Field) X:allowed26 X-> (forall D a z,forgetMask26 K X(genPost26 K X D a z)= postq26 X(forgetMask26 K X D)a z) /\\ (forall D a E,genNext26 K X D a E<-> nextq26 X(forgetMask26 K X D)a(forgetMask26 K X E)) /\\ (forall D h E,genTrace26 K X D h E<-> traceq26 X(forgetMask26 K X D)h(forgetMask26 K X E)) /\\ (forall D,genH26 K X D<->Hq26 X(forgetMask26 K X D)) /\\ (forall D a,genGood26 K X D a<->publicGoodq26 X(forgetMask26 K X D)a) /\\ (forall D a,genSafe26 K X D a<->safeq26 X(forgetMask26 K X D)a) /\\ (forall D a,genH26 K X D->(genProgress26 K X D a<-> progressq26 X(forgetMask26 K X D)a)) /\\ (forall h D a c,genAccept26 K X h D a c<-> Acceptq26 X h(forgetMask26 K X D)a c) /\\ (forall h D tr E,genCertTrace26 K X h D tr E<-> modelCertTrace26 X h(forgetMask26 K X D)tr(forgetMask26 K X E)) /\\ (forall k D,genHorizon26 K X k D<->goodRq26 X k(forgetMask26 K X D)) /\\ (forall D,genWin26 K X D<->winq26 X(forgetMask26 K X D)).",
    "admitted": "Admitted",
    "ids": [
@@ -2673,7 +3190,7 @@
    "kind": "Theorem",
    "name": "C26_generic_full_bridge",
    "section": "",
-   "line": 1018,
+   "line": 1239,
    "statement": "Theorem C26_generic_full_bridge (K:Field) X:allowed26 X-> (generic_full26 K X<->final_contract26 K X).",
    "admitted": "Admitted",
    "ids": [
@@ -2682,8 +3199,8 @@
   }
  ],
  "counts": {
-  "declarations": 282,
-  "admitted": 105,
+  "declarations": 337,
+  "admitted": 130,
   "admit": 0
  }
 }

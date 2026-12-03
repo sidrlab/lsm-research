@@ -1,6 +1,6 @@
 file	module	sections	binders	declarations	admitted	admit
-AccessRegression.v.in	Countable	1	4	48	18	0
-C28Operational.v.in	VIII_C28Operational	1	1	37	19	0
+AccessRegression.v.in	VIII_PublicBridge	3	5	70	22	0
+C28Operational.v.in	VIII_C28LinearInstance	3	1	43	25	0
 C28Semantic.v.in	VIII_C28Semantic	0	0	14	5	0
 C31Graph.v.in	VIII_C31Graph	1	0	54	26	0
 ChainFactor.v.in	VIII_ChainFactor	2	6	26	17	0
@@ -14,17 +14,17 @@ EarlyModels.v.in	VIII_EarlyModels	0	0	55	21	0
 EdgePackets.v.in		1	6	12	6	0
 ExactDynamics.v.in	VIII_FiniteTrace	7	36	88	35	0
 F2.v.in	VIII_F2	0	0	30	23	0
-FiniteSupport.v.in	VIII_C28Graph	3	2	48	13	0
+FiniteSupport.v.in	VIII_ReviewDWindow	4	2	92	33	0
 Games.v.in	VIII_Games	4	15	41	20	0
 GraphChainBridge.v.in	VIII_GraphChainBridge	2	10	26	7	0
-GraphFactors.v.in	VIII_GraphFactors	3	23	165	85	0
+GraphFactors.v.in	VIII_GraphFactors	3	23	193	92	0
 GraphRank.v.in	VIII_GraphRank	4	7	22	13	0
 Hypergraph.v.in	VIII_Hypergraph	4	2	43	20	0
 LateModels.v.in	VIII_LateModels	0	0	34	8	0
 Layers.v.in	VIII_Layers	1	6	11	5	0
-Linear.v.in	VIII_Linear	0	0	14	14	0
+Linear.v.in	VIII_KVec	1	0	32	31	0
 LinearAccess.v.in	VIII_LinearAccess	1	9	70	33	0
-ModelBridges.v.in	Finite26	2	4	282	105	0
+ModelBridges.v.in	Finite26	3	4	337	130	0
 Models.v.in	VIII_Models	0	0	42	21	0
 PriorityModels.v.in	VIII_PriorityModels	0	0	37	15	0
 Repair.v.in	VIII_Repair	1	6	8	3	0

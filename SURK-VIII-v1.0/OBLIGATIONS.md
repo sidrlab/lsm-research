@@ -312,9 +312,9 @@ See [PD_FINAL_R2_RESPONSE.md](PD_FINAL_R2_RESPONSE.md).
 
 ## PD-FINAL-R3 delta
 
-See [PD_FINAL_R3_RESPONSE.md](PD_FINAL_R3_RESPONSE.md). Draft commit `9d7f9d7`; frozen files and protected corpus untouched; no new draft files (33/33), no new load paths (81 modules), no global axioms, no weakened statements.
+See [PD_FINAL_R3_RESPONSE.md](PD_FINAL_R3_RESPONSE.md). Draft content `09b1fc6` (fix rounds 9d7f9d7 → a76cc7f → d781b67 → 4d5192d → fb321f0 → 2370612 → 09b1fc6); frozen files and protected corpus untouched; no new draft files (33/33), no new load paths (81 modules), no global axioms, no weakened statements.
 
-- **CLOSED on CI PASS of `9d7f9d7`:**
+- **CLOSED on CI PASS of `09b1fc6` (runs 47034121160 / 47034120979, commit-back ab7992d):**
   - O-D1 (RV-R2-01): span measurement class fix formalized (`AccessRegression.RV_R2_01_counterexample`, `pub_access`); run-projection embedding with preserved invariants; cost recoverable; Public = restricted-profile abstraction, NOT an exact factor (`Public_not_exact_factor`); three-way certificate-semantics separation; C28 as LinearAccess instance in Independent/Dependent/CutAfterFirst (`C28_LA_*`, no ∃π∀k instance per R05-06).
   - O-D2: `Linear.VIII_KVec` tuple Spaces; `ModelBridges.C17Space` — boundaries/cycle spaces/coordinate systems/cycle-map injectivity+surjectivity/`C17_T20_dual_instance` (Dual.T20_dual_iso)/`C17_T38_iso` (ChainFactor.T38_iso_iff)/exact weight-class correspondence.
   - O-D3: CE05-D push onto + non-reflection (`VIII_ReviewD`) and the N=0 window Space square (`VIII_ReviewDWindow`) with `W_lost_nonzero`/`W_not_cycle_iso`; adapter obstruction kept exact; `T38_defects` NOT instantiated (R05-01 by typing).
@@ -326,4 +326,4 @@ See [PD_FINAL_R3_RESPONSE.md](PD_FINAL_R3_RESPONSE.md). Draft commit `9d7f9d7`; 
   - PD-39 (VI cochain interface) — formal basis of RCC-09;
   - author approvals: R05-05; local binders `lem`, `coordinate_system`; R3 profile changes registry (R3_RESPONSE §10, items 1–6);
   - by standing scope: H09, general N01/N04, L-GRAPH beyond finite chains, T36 minimax beyond `target_only`.
-- **Snapshot:** one regeneration of id-matrix / design inventory / import graph against `9d7f9d7` after CI PASS; evidence commit-back under `evidence/ci/`.
+- **Snapshot:** done — id-matrix (77/77, C2 none) and design inventory regenerated against 09b1fc6; evidence commit-back `ab7992d` under `evidence/ci/`; the temporary `evidence/diag-failures/` capture removed from the final snapshot.

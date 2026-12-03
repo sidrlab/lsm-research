@@ -1,20 +1,20 @@
 [
  {
   "file": "AccessRegression.v.in",
-  "module": "Countable",
-  "sections": 1,
-  "binders": 4,
-  "declarations": 48,
-  "admitted": 18,
+  "module": "VIII_PublicBridge",
+  "sections": 3,
+  "binders": 5,
+  "declarations": 70,
+  "admitted": 22,
   "admit": 0
  },
  {
   "file": "C28Operational.v.in",
-  "module": "VIII_C28Operational",
-  "sections": 1,
+  "module": "VIII_C28LinearInstance",
+  "sections": 3,
   "binders": 1,
-  "declarations": 37,
-  "admitted": 19,
+  "declarations": 43,
+  "admitted": 25,
   "admit": 0
  },
  {
@@ -136,11 +136,11 @@
  },
  {
   "file": "FiniteSupport.v.in",
-  "module": "VIII_C28Graph",
-  "sections": 3,
+  "module": "VIII_ReviewDWindow",
+  "sections": 4,
   "binders": 2,
-  "declarations": 48,
-  "admitted": 13,
+  "declarations": 92,
+  "admitted": 33,
   "admit": 0
  },
  {
@@ -166,8 +166,8 @@
   "module": "VIII_GraphFactors",
   "sections": 3,
   "binders": 23,
-  "declarations": 165,
-  "admitted": 85,
+  "declarations": 193,
+  "admitted": 92,
   "admit": 0
  },
  {
@@ -208,11 +208,11 @@
  },
  {
   "file": "Linear.v.in",
-  "module": "VIII_Linear",
-  "sections": 0,
+  "module": "VIII_KVec",
+  "sections": 1,
   "binders": 0,
-  "declarations": 14,
-  "admitted": 14,
+  "declarations": 32,
+  "admitted": 31,
   "admit": 0
  },
  {
@@ -227,10 +227,10 @@
  {
   "file": "ModelBridges.v.in",
   "module": "Finite26",
-  "sections": 2,
+  "sections": 3,
   "binders": 4,
-  "declarations": 282,
-  "admitted": 105,
+  "declarations": 337,
+  "admitted": 130,
   "admit": 0
  },
  {

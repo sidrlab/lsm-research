@@ -1,10 +1,18 @@
 {
  "file": "C28Operational.v.in",
- "module": "VIII_C28Operational",
+ "module": "VIII_C28LinearInstance",
  "sections": [
   {
    "name": "Money",
    "line": 182
+  },
+  {
+   "name": "Inst",
+   "line": 246
+  },
+  {
+   "name": "Costs",
+   "line": 277
   }
  ],
  "binders": [
@@ -375,11 +383,75 @@
    "ids": [
     "C28"
    ]
+  },
+  {
+   "kind": "Fixpoint",
+   "name": "words",
+   "section": "Inst",
+   "line": 248,
+   "statement": "Fixpoint words (m:nat):list Node:= match m with | 0=>[] | S j=>let w:=words j in w++map(fun v=>v++[false])w++map(fun v=>v++[true])w end. Fixpoint pos (l:list Node)(v:Node):nat:= match l with []=>0|u::tl=>if node_dec u v then 0 else S(pos tl v) end. Definition nC := length (words k). Definition coordC (v:Node):row:= repeat false (pos (words k) v) ++(true::repeat false (nC-S(pos (words k) v))). Definition enc (theta:Theta):row:=map theta (words k). Definition dep_coord (v:Node):row:= if node_dec v [false] then coordC [] else coordC v. Definition LArows (f:Frame):list row:=map(fun p=>coordC(fst p))(auth f). Definition LAoffset (f:Frame):list bool:=repeat false(length(LArows f)). Definition LAphi (f:Frame)(y:list bool):Frame:= match y with | [b]=>frame(child(current f)b)(heads f++[current f])(auth f) (log f++[(Install b Direct,None)])(reads f) | _=>f end. Definition LAA (f:Frame):list row:=map coordC (current f::heads f). Definition LAAccept (f:Frame)(q:list (@VIII_LinearAccess.Answer)) (y:list bool)(c:Evidence):Prop:= exists p, y=[p] /\\ accepts Independent f p Direct=true. Definition LAmk (f:Frame)(q:list (@VIII_LinearAccess.Answer)) (y:list bool):Evidence:=Direct. Definition LAinstall (f:Frame)(y:list bool):C K:=cz K.   Theorem C28_LA_wellformed : @VIII_LinearAccess.WellFormed nC Frame LArows LAoffset LAA /\\ (forall theta,valid nC (enc theta)).   Admitted.",
+   "admitted": "Admitted",
+   "ids": []
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_LA_sound",
+   "section": "Inst/Costs",
+   "line": 291,
+   "statement": "Theorem C28_LA_sound : @VIII_LinearAccess.Sound nC Frame Evidence LArows LAoffset LAAccept.",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_LA_independent",
+   "section": "Inst/Costs",
+   "line": 303,
+   "statement": "Theorem C28_LA_independent theta : valid_theta Independent theta -> (exists f,succeeds Independent Live theta k (finite_policy Independent k) f) <-> (exists P f,@VIII_LinearAccess.succeeds nC K Frame Evidence initial LArows LAoffset LAphi alpha LAinstall LAAccept LAA k P (enc theta) f).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_LA_dependent_coding",
+   "section": "Inst/Costs",
+   "line": 317,
+   "statement": "Theorem C28_LA_dependent_coding theta : valid_theta Dependent theta -> dep_coord []=coordC [] /\\ dep_coord [false]=coordC [] /\\ dot (coordC []) (enc theta)=theta [] /\\ dot (coordC [false]) (enc theta)=theta [false] /\\ theta []=theta [false].",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_LA_dependent_span",
+   "section": "Inst/Costs",
+   "line": 327,
+   "statement": "Theorem C28_LA_dependent_span theta : valid_theta Dependent theta -> In [] (visited theta k) -> sub nC [coordC []] (map dep_coord (visited theta k)).",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
+  },
+  {
+   "kind": "Theorem",
+   "name": "C28_LA_cut_rank",
+   "section": "Inst/Costs",
+   "line": 339,
+   "statement": "Theorem C28_LA_cut_rank theta P f : succeeds Independent CutAfterFirst theta 2 P f -> sub nC (LArows f) [coordC []] /\\ length (auth f)<=1.",
+   "admitted": "Admitted",
+   "ids": [
+    "C28"
+   ]
   }
  ],
  "counts": {
-  "declarations": 37,
-  "admitted": 19,
+  "declarations": 43,
+  "admitted": 25,
   "admit": 0
  }
 }
