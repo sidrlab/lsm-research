@@ -1,6 +1,13 @@
 # PD-FINAL-R4 · атомарная контрольная точка · 2026-12-03
 
-R4 **OPEN / REVISION REQUIRED**. Ветка сессии `arena/6fed99c5-lsm-research`, база `9da5efb0bb619fb3c89973a6a1143ef61f69eb70`, НЕ ветка R3. Аудируется read-only снимок `55f35ea08fb13a5366129b5e6b45458299ddfe8a`, доступный через `git fetch origin <sha>` и `git archive`. SURK-VIII и корпус 801/81/8 не импортированы в текущую ветку; её прежний корпус сохранён. Начаты изолированные регрессии в `SURK-VIII-v1.0/diagnostics/pd-final-r4/`; `.v.in` превращаются в `.v` только во временном каталоге. Результат CI и полный реестр незавершённых задач будут записаны в R4-отчётах. Не считать R3 semantic gate закрытым по успешной элаборации. Без merge, без 0.6, без новых аксиом.
+R4 **OPEN / REVISION REQUIRED**. Ветка сессии `arena/6fed99c5-lsm-research`, база `9da5efb0bb619fb3c89973a6a1143ef61f69eb70`, НЕ ветка R3. Аудируется read-only снимок `55f35ea08fb13a5366129b5e6b45458299ddfe8a`, доступный через `git fetch origin <sha>` и `git archive`. Исходный R3 и корпус 801/81/8 не импортированы в текущую ветку; её прежний корпус сохранён. Добавлены только R4-overlay документы и изолированная диагностика.
+
+- Читать [AUDIT](SURK-VIII-v1.0/PD_FINAL_R4_AUDIT.md), [COUNTEREXAMPLES](SURK-VIII-v1.0/PD_FINAL_R4_COUNTEREXAMPLES.md), [RESPONSE](SURK-VIII-v1.0/PD_FINAL_R4_RESPONSE.md), затем [OBLIGATIONS](SURK-VIII-v1.0/OBLIGATIONS.md) и [VALIDATION](SURK-VIII-v1.0/VALIDATION.md).
+- Подтверждены: words=[] и неверные координаты; нет первого LA-монтажа; Sound ложен; типы не утверждают обещанный cost/rank transfer; state_of разворачивает историю; CBpolicy не монтирует. Графовый operational-transfer теряет условия; certified composition даёт F², не обещанный F.
+- Локальные кандидаты: раздельные уровни/шары и тотальные координаты; transcript-based direct verifier. Полный C28↔LA адаптер, CompleteLinear/span, uniform policy/cost/rank и графовая контринстанциация/ремонт ещё OPEN.
+- `diagnostics/pd-final-r4/*.v.in` создают `.v` только во временном каталоге. Rocq 9.3.0 / OCaml 5.4.1 / Stdlib 9.2.0 проверяются в GitHub CI; локально этих инструментов нет. Команды и exact-SHA CI — в VALIDATION. Не считать промежуточные failing proofs KERNEL VERIFIED.
+- Source inventory: 204 entries, большинство OPEN/NOT_REVIEWED; это НЕ полный построчный аудит 278 compiler additions. Не повторять закрытие O-D1/O-REUSE/L-GRAPH только по элаборации 33/33.
+- PD-39, H09, общие N01/N04, realizability primary sources и авторские R05-05/lem/coordinate_system/§10 R3 остаются OPEN. Без merge, без 0.6, без новых аксиом и полной механизации.
 
 ---
 

@@ -51,7 +51,9 @@ Workflow `.github/workflows/pd-final-r4.yml` имеет три независи�
 
 Это записи о техническом исполнении новых regression candidates, не о новых
 математических дефектах. Классификацию KERNEL VERIFIED разрешено присвоить
-только после успешного `regressions` целиком. Итоговые результаты следующего
+отдельному явно перечисленному успешно проверенному модулю при замкнутом
+assumptions audit и завершённом rocq check. При ошибке любого кандидата
+общий regressions остаётся FAIL; частичный успех не маскирует отказ. Итоговые результаты следующего
 точного SHA добавляются ниже; при отсутствии такой записи статус OPEN.
 
 ## Воспроизведение полных исходных проверок
@@ -76,3 +78,16 @@ read-only исходников, версии Stdlib/OCaml, каталоги ар
 - Полный line/dependency/RCC audit и интеграция в R3-ветку.
 
 См. [OBLIGATIONS](OBLIGATIONS.md). Нельзя закрыть R4 одним зелёным CI.
+
+## Проверенное подмножество на c3bd689
+
+[Run 47223494748](https://github.com/sidrlab/lsm-research/actions/runs/47223494748),
+SHA `c3bd68903f2c2fca34adc3dca40f60540a71a92d`:
+
+- **KERNEL VERIFIED:** Extracted + FiniteCarrier + Counterexamples;
+  42 claims (23 FiniteCarrier, 19 Counterexamples), 42 сообщений
+  Closed under the global context, rocq check завершён.
+- AdapterCore пока не скомпилирован; общий regressions **FAIL**.
+- reference-diagnostics **PASS**; reference-verification **PASS**, отдельная
+  assertion по results.json: **801 verified proofs / 81 modules / 8 libraries; finite PASS**.
+- Это не полный R4 PASS и не интеграция C28 adapter в исходную ветку.

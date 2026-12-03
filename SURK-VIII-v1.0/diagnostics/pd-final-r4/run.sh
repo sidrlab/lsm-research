@@ -19,12 +19,14 @@ for name in FiniteCarrier Counterexamples AdapterCore; do cp "$here/$name.v.in" 
 cd "$work"
 status=0
 compiled=()
+failed=()
 for name in Extracted FiniteCarrier Counterexamples AdapterCore; do
   if rocq compile -q "$name.v" 2>&1 | tee "$out/$name.log"; then
     echo "COMPILED $name"
     compiled+=("$name")
   else
     status=1
+    failed+=("$name")
   fi
 done
 python3 - "${compiled[@]}" <<'PY' > Audit.v
@@ -48,4 +50,5 @@ cp Audit.v "$out/Audit.v.txt"
 printf 'kernel_checked_claims=%s\nsource=55f35ea08fb13a5366129b5e6b45458299ddfe8a\n' "$expected" | tee "$out/summary.txt"
 printf 'compiled_modules=%s\nall_candidates_compile=%s\n' "${compiled[*]}" "$((1-status))" | tee -a "$out/summary.txt"
 sha256sum ./*.v > "$out/source-sha256.txt"
+for name in "${failed[@]}"; do echo "FAILED $name"; cat "$out/$name.log"; done
 exit "$status"
