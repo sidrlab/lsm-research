@@ -37,6 +37,7 @@ jobs:
             echo "::error title=R4 regression failure::$msg"
             exit "$rc"
           fi
+          echo "::notice title=R4 kernel summary::$(tr '\n' ' ' < "$RUNNER_TEMP/r4-artifacts/regressions/summary.txt")"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -62,7 +63,10 @@ jobs:
             --volume "$RUNNER_TEMP/r3-artifacts:/artifacts" \
             --env GITHUB_SHA="$ref" \
             rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
-            opam exec -- bash /src/diagnostics/surk-viii-elaboration.sh
+            opam exec -- bash /src/diagnostics/surk-viii-elaboration.sh 2>&1 | tee "$RUNNER_TEMP/reference-diagnostics.log" || rc=$?
+          msg=$(tail -n 18 "$RUNNER_TEMP/reference-diagnostics.log" | head -c 4000 | sed ':a;N;$!ba;s/%/%25/g;s/\r//g;s/\n/%0A/g')
+          echo "::notice title=R4 reference diagnostic summary::$msg"
+          exit "${rc:-0}"
       - uses: actions/upload-artifact@v4
         if: always()
         with:

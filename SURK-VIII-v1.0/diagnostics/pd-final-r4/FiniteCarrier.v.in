@@ -58,7 +58,10 @@ Proof.
 Qed.
 Lemma at_card k : length (at_depth k)=2^k.
 Proof.
- induction k; simpl; auto. rewrite app_length, !map_length, IHk; lia.
+ induction k as [|k IH].
+ - reflexivity.
+ - change (length (map (cons false) (at_depth k) ++ map (cons true) (at_depth k))=2^(S k)).
+   rewrite length_app, !length_map. cbn [Nat.pow]. lia.
 Qed.
 Lemma below_exact k v : In v (below k) <-> length v<k.
 Proof.
@@ -74,7 +77,10 @@ Proof.
 Qed.
 Lemma below_card_plus_one k : S (length (below k))=2^k.
 Proof.
- induction k as [|k IH]; simpl; auto. rewrite app_length, at_card; lia.
+ induction k as [|k IH].
+ - reflexivity.
+ - change (S (length (at_depth k ++ below k))=2^(S k)).
+   rewrite length_app, at_card. cbn [Nat.pow]. lia.
 Qed.
 Lemma through_exact k v : In v (through k) <-> length v<=k.
 Proof. unfold through; rewrite below_exact; lia. Qed.
