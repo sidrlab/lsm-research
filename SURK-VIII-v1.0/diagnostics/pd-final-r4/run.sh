@@ -17,9 +17,15 @@ python3 "$here/extract.py" "$ref" "$work"
 cp "$work/extraction.json" "$out/"
 for name in FiniteCarrier Counterexamples AdapterCore; do cp "$here/$name.v.in" "$work/$name.v"; done
 cd "$work"
+status=0
 for name in Extracted FiniteCarrier Counterexamples AdapterCore; do
-  rocq compile -q "$name.v" 2>&1 | tee "$out/$name.log"
+  if rocq compile -q "$name.v" 2>&1 | tee "$out/$name.log"; then
+    echo "COMPILED $name"
+  else
+    status=1
+  fi
 done
+[[ $status -eq 0 ]]
 python3 - <<'PY' > Audit.v
 import pathlib,re
 for module in ['FiniteCarrier','Counterexamples','AdapterCore']:

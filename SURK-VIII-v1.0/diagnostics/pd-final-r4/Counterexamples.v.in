@@ -3,7 +3,12 @@ Require Import Extracted.
 Import ListNotations Extracted.F2.
 
 Lemma words_empty m : C28.words m=[].
-Proof. induction m; simpl; auto. now rewrite IHm. Qed.
+Proof.
+ induction m as [|m IH]; [reflexivity|].
+ change (C28.words m ++ map (fun v=>v++[false]) (C28.words m) ++
+         map (fun v=>v++[true]) (C28.words m)=[]).
+ now rewrite IH.
+Qed.
 Lemma dimension_zero k : C28.nC k=0.
 Proof. unfold C28.nC; now rewrite words_empty. Qed.
 Lemma coordinate_nonempty k v : C28.coordC k v=[true].
@@ -52,7 +57,8 @@ Proof.
  { exists true; split; reflexivity. }
  specialize (H forged [] [true] C28.Direct [] Hv Ha Hc Hx).
  unfold sig, VIII_LinearAccess.signature, C28.LAoffset, C28.LArows, forged in H.
- simpl in H. rewrite coordinate_nonempty in H. discriminate.
+ change ([true]=[dot (C28.coordC k []) []]) in H.
+ rewrite coordinate_nonempty in H. discriminate.
 Qed.
 (* CompleteLinear also fails: the zero target is always in an empty
    target list, but the required empty signature can never be accepted. *)
