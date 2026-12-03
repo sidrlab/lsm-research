@@ -67,5 +67,53 @@ Admitted.
    nonempty areas; if singleton impossible, handle separately.
    Must prove pruning duplicates/included areas does not alter cover.
    No bound |U| for k>=2 (C12). *)
+(* PD-FINAL-R2, gap A-T22: corollaries 1-2 of FOUNDATIONS T22, stated
+   directly on R/area (no Hypergraph import edge). minbadR k B E: minimal
+   bad initial group within B for horizon k.
+   T22_minbad_arity (corollary 2, bound |P_k|). Proof: if |E|=1 use
+   us<>[]. Otherwise, for w in E the list E minus w (built with eqW) is
+   proper and nonempty, so R k holds on it, and by T22 some tree t_w wins on it;
+   t_w does not win at w (else T22 gives R k E); t_w=t_v with w<>v
+   would make t_w win at w. So w|->t_w is injective into trees k,
+   and NoDup_incl_length with T22_count gives the bound. Needs eqW only
+   beyond the T22 premises; no decision of h/G.
+   T22_strategy_cover (corollary 1, free initial observer): under
+   individual viability, the least number of colours with no monochrome
+   minimal bad group equals the least number of strategy trees covering B
+   (= chi(H_k) = minimal cover by areas A_pi). Colouring -> cover: each
+   class is good (a bad class contains a minbad by finite descent, which
+   needs R k decidable: decH, decG with decT, eqZ and the finite covers).
+   Cover -> colouring: first good index; areas are hereditary. The minimum
+   exists by bounded search up to |trees k|. Weaker refinement
+   max(1, #distinct maximal nonempty areas) is not declared. The bound
+   |U| is false for k>=2 (C12). *)
+Definition minbadR k (B E:list World):=NoDup E /\ incl E B /\ E<>[] /\ ~R k E /\
+ forall E',NoDup E'->E'<>[]->incl E' E->~incl E E'->R k E'.
+Theorem T22_minbad_arity
+ (worlds_cover:forall w,In w ws) (worlds_unique:NoDup ws)
+ (actions_cover:forall a,In a us) (actions_unique:NoDup us)
+ (symbols_cover:forall z,In z zs) (symbols_unique:NoDup zs)
+ (actions_nonempty:us<>[]) (symbols_nonempty:zs<>[])
+ (eqW:forall x y:World,{x=y}+{x<>y}) k B E:
+ minbadR k B E->length E<=length us^nodes k.
+Admitted.
+Theorem T22_strategy_cover
+ (worlds_cover:forall w,In w ws) (worlds_unique:NoDup ws)
+ (actions_cover:forall a,In a us) (actions_unique:NoDup us)
+ (symbols_cover:forall z,In z zs) (symbols_unique:NoDup zs)
+ (actions_nonempty:us<>[]) (symbols_nonempty:zs<>[])
+ (eqW:forall x y:World,{x=y}+{x<>y})
+ (decH:forall w,{h w}+{~h w}) (decG:forall w a,{G w a}+{~G w a}) B k:
+ (forall w,In w B->R k [w])->
+ exists m:nat,
+ (exists f:World->nat,(forall w,In w B->f w<m) /\
+   forall E,minbadR k B E->~(exists c,forall w,In w E->f w=c)) /\
+ (exists ts,length ts=m /\ incl ts(trees k) /\
+   forall w,In w B->exists t,In t ts /\ area k t w) /\
+ (forall m'(f:World->nat),(forall w,In w B->f w<m')->
+   (forall E,minbadR k B E->~(exists c,forall w,In w E->f w=c))->m<=m') /\
+ (forall ts,incl ts(trees k)->
+   (forall w,In w B->exists t,In t ts /\ area k t w)->m<=length ts).
+Admitted.
 End Local.
 End VIII_Strategic.

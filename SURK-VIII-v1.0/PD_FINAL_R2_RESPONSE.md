@@ -200,9 +200,9 @@ Not borrowed, with reasons:
 | C21 | `Models.C21_price_k2`: exact k=2 price 10 = 2(4·1+1); an instance of T31_budget_nat (n=4, side condition 10>8) | added |
 | C17 | `ModelBridges.C17_T21_instance` already exists (Block D). Premises = C17_phase conjuncts 1/3/5, with g = id on unit | present (audit text was stale) |
 | A-T16 | DOC_ONLY; justified in §4 | unchanged |
-| A-T20 | L∩ker φ*={0} ⇒ descent: a linear-algebra corollary of `T20_dual_iso` | OPEN |
-| A-T22 | strategies via the Hypergraph Section at U := subtype of `trees k` | OPEN |
-| A-T26 | finite-Ω bound \|Ω\| − #cells | OPEN |
+| A-T20 | `Dual.T20_restricted_reflection`: for a family L of functionals containing 0 and closed under pointwise difference, (L∩ker φ* = 0 on Q) ↔ (φ* reflects equality on L). The author states (→); (←) holds too, so the condition is exact. Constructive; no closedness, linearity, maps P→Q or LocalEM. Pointwise closure is used because mod-Q closure would need the maps:P→Q premise removed in Block B | added |
+| A-T22 | `Strategic.T22_minbad_arity`: a minimal bad initial group has size ≤ \|us\|^nodes k = \|P_k\| (private-witness injection into trees k; needs eqW only). `Strategic.T22_strategy_cover`: under individual viability, least colouring = least tree cover of B (χ(H_k)); needs decH/decG, so that R k is decidable for finite descent. Stated on R/area directly, no import edge. The max(1, #maximal areas) refinement is not declared | added |
+| A-T26 | `Layers.T26_cells`: full benchmark, finite Ω gives k + c₀ ≤ \|Ω\| for every strict ltK chain. Over a finite image all four levels coincide with DetQ, ltK is strict partition refinement, and cells increase. `full` is necessary: Ω={0,1,2}, P={{0},{1}}, m0={0,1}\|{2} ≺ m1={0}\|{1,2} ≺ m2 discrete gives k + c₀ = 4 > 3. Placed before `decKnow` in the Section, so no Type-level decision premise is added. The classical binder is plausibly eliminable (decidable goal), but this is not claimed | added |
 
 ## 6. Machine evidence (snapshot)
 
@@ -219,7 +219,7 @@ Not borrowed, with reasons:
 ## 7. Open obligations (exact)
 
 1. O-D1, C28-in-LinearAccess, O-D2, O-D3: Rocq instance declarations. The contracts are fixed in §5.
-2. A-T20, A-T22, A-T26 declarations.
+2. A-T20, A-T22, A-T26 are declared; their elaboration is in §6a.
 3. L-GRAPH (c); T32/T35 under changed codes.
 4. E3:
    - written conjunct-level proofs for `relative_contract_generated` / `relative_certified_generated`;

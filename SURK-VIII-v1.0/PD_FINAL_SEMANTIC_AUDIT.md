@@ -174,14 +174,14 @@ None of these is a premise of another declaration. Each is either an instance de
 | code | author statement | route / status |
 |---|---|---|
 | A-T16 | VII-C03 illustration (D∖S) | protected VII result, DOC_ONLY reuse; no VIII dependency |
-| A-T20 | sufficient condition L∩ker φ*={0} | linear-algebra corollary of `T20_dual_iso`; not stated |
-| A-T21 | win-region transfer W1 s ↔ W2(q s) | `T21_buchi_iter` + `T18_outer_fixed` at max of the two bounds |
-| A-T22 | corollaries 1–2 (T13/T14 for strategies) | Hypergraph Section at U := subtype of `trees k`, G := `area k` |
-| A-T26 | finite-Ω bound \|Ω\| − #cells | not stated |
-| A-T29 | noncompact counterexample (reviewer CE05 of REVIEW_RESPONSE) | comment only, Choice.v.in:187 |
-| A-T34 | optimal price = minimal initial b under monotone resources | Games declaration absent; the cost-game counterpart is `CostGame.T39_initial_threshold` |
-| C17 | depth preservation via T21 | `T21_horizon` instantiated with `C17_phase` |
-| C21 | k=2 exact price 10 | `T31_budget_nat` instance |
+| A-T20 | sufficient condition L∩ker φ*={0} | **R2: declared** `Dual.T20_restricted_reflection`, a two-sided criterion; constructive, premise-free (PD_FINAL_R2_RESPONSE §5) |
+| A-T21 | win-region transfer W1 s ↔ W2(q s) | **R2: declared** `Games.T21_win_transfer` (eae7f4d, CI PASS) |
+| A-T22 | corollaries 1–2 (T13/T14 for strategies) | **R2: declared** `Strategic.T22_minbad_arity` (bound \|P_k\|) and `Strategic.T22_strategy_cover` (χ(H_k) = minimum cover by trees), stated on R/area directly |
+| A-T26 | finite-Ω bound \|Ω\| − #cells | **R2: declared** `Layers.T26_cells` (k + c₀ ≤ \|Ω\|, full benchmark; necessity of `full` by a 3-point countermodel in the comment) |
+| A-T29 | noncompact counterexample (reviewer CE05 of REVIEW_RESPONSE) | **R2: declared** `Choice.T29_noncompact` (eae7f4d, CI PASS) |
+| A-T34 | optimal price = minimal initial b under monotone resources | **R2: declared** `Games.T34_optimal_price` (eae7f4d, CI PASS) |
+| C17 | depth preservation via T21 | present: `ModelBridges.C17_T21_instance` (Block D); gap row was stale |
+| C21 | k=2 exact price 10 | **R2: declared** `Models.C21_price_k2` (eae7f4d, CI PASS) |
 
 ### 3.4 Notes (N): explicit refinements, justified
 

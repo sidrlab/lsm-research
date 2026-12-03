@@ -22,6 +22,36 @@ Definition LayerGood w a:=(exists v,step w a v) /\
    exact chosen R, future tests and cycles only when contract requires. *)
 Theorem T26_trans m n p:ltK m n->ltK n p->ltK m p.
 Admitted.
+(* PD-FINAL-R2, gap A-T26 (FOUNDATIONS T26 proof: "for P=2^Omega with
+   finite Omega the stronger bound |Omega| - number of initial cells").
+   Placed before ps/decKnow so Section abstraction adds no Type-level
+   decision premise. has_cells m c: c pairwise indistinguishable-free
+   representatives covering Omega up to eqs under language m.
+   Paper proof (classical): with a finite image, DetQ -> FiniteQ
+   (SURKVII t02_finite_image route: finitely many positions separate the
+   finitely many distinct streams), and FiniteQ -> LocalQ, StableQ -> DetQ,
+   so all four levels coincide with DetQ, which depends only on the
+   eqs-partition. With full benchmark, leK m n at level D applied to the
+   m-class predicates gives: partition(n) refines partition(m); ltK gives
+   strict refinement, so the class count rises by >=1 per step; the count
+   is <=|Omega|. Stated as k+c0<=length omegas (no nat truncation).
+   full is necessary: Omega={0,1,2}, benchmark={{0},{1}}, partitions
+   m0={0,1}|{2} (c0=2, K0 empty), m1={0}|{1,2} (K1={{0}}), m2 discrete
+   (K2=both); m0<m1<m2 under ltK (all four levels coincide on finite
+   Omega), k+c0=4>3. Under full, m0<=m1 fails ({0,1} is lost). The
+   4|P|-rank bound T26_bound still holds there. Classical binder as in
+   T15 (DetQ -> FiniteQ over a finite image). The goal is a decidable
+   nat inequality, so the binder is plausibly eliminable through the
+   double-negation monad; this is NOT claimed (no checked proof). *)
+Definition has_cells m c:=exists reps:list Omega,NoDup reps /\ length reps=c /\
+ (forall w v,In w reps->In v reps->eqs(language m w)(language m v)->w=v) /\
+ forall w,exists r,In r reps /\ eqs(language m w)(language m r).
+Theorem T26_cells (classical:forall A:Prop,A\/~A)
+ (omegas:list Omega)(nd:NoDup omegas)(cover:forall w,In w omegas)
+ (full:forall p,benchmark p)(path:nat->Mechanism) k c0:
+ has_cells(path 0)c0->(forall i,i<k->ltK(path i)(path(i+1)))->
+ k+c0<=length omegas.
+Admitted.
 (* Reuse Core.T03, Hypergraph.T13/T14, Games.R, Strategic.T22
    by instantiation, after proving their local hypotheses;
    no axiom claiming existence of LayerGood. *)

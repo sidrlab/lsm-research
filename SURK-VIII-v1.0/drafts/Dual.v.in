@@ -79,6 +79,24 @@ Theorem T20_extensions f h h':
  linear_on Q h->linear_on Q h'->equal_on P f(pull h)->
  (equal_on P f(pull h')<->equal_on P(pull h)(pull h')).
 Admitted.
+(* PD-FINAL-R2, gap A-T20 (FOUNDATIONS T20, "for a chosen subspace
+   L of H_G' it suffices that L meets ker phi^* only in 0 for reflection
+   of classes"). Functionals are compared on Q (classes), pulled back
+   and compared on P. L is a family of functionals closed under pointwise
+   difference and containing the zero functional. The author's sufficient
+   direction is (->); (<-) also holds, so the condition is exact.
+   Proof (->): for h,h' in L, k:=h-h' is in L; pull k = pull h - pull h'
+   pointwise, so it vanishes on P, hence k vanishes on Q, so h=h' on Q
+   (from fan, faa, fa0, fac). (<-): take h'=0, since pull 0 = 0.
+   Constructive; needs no closedness of P, Q, no linearity, no maps P->Q,
+   no LocalEM. Pointwise (not mod-Q) closure is used because Block B
+   removed maps:P->Q, which mod-Q closure would require. *)
+Theorem T20_restricted_reflection (L:(V Y->F K)->Prop):
+ L(fun _=>f0 K)->
+ (forall h h',L h->L h'->L(fun y=>fadd K(h y)(fneg K(h' y))))->
+ ((forall h,L h->equal_on P(pull h)(fun _=>f0 K)->equal_on Q h(fun _=>f0 K))<->
+  (forall h h',L h->L h'->equal_on P(pull h)(pull h')->equal_on Q h h')).
+Admitted.
 End Dual.
 (* Additional obligations: pair actual edge weights with cycles,
    annihilator of ker boundary = image transpose; identify SURK-VI
