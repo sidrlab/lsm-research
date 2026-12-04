@@ -399,7 +399,7 @@ Fixpoint old_words (m:nat):list Node:=
 Lemma old_words_empty m : old_words m = [].
 (* R4-01 repro: the degenerate base case [] makes every enumeration empty,
    so nC=0 and coordC had length 0 - a vacuous zero carrier. *)
-Proof. induction m; simpl; [reflexivity| rewrite IH; simpl; reflexivity]. Qed.
+Proof. induction m as [|m IHm]; simpl; [reflexivity| rewrite IHm; simpl; reflexivity]. Qed.
 Lemma words_le_root m : In [] (words_le m).
 Proof. induction m; simpl; [left; reflexivity| right; apply IHm]. Qed.
 Lemma words_le_nonempty m : words_le m <> [].
