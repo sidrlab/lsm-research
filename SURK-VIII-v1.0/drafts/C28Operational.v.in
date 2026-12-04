@@ -403,11 +403,11 @@ Proof. induction m as [|m IHm]; simpl; [reflexivity| rewrite IHm; simpl; reflexi
 Lemma words_le_root m : In [] (words_le m).
 Proof. induction m; simpl; [left; reflexivity| right; apply IHm]. Qed.
 Lemma words_le_nonempty m : words_le m <> [].
-Proof. intros H; assert (Hin := words_le_root m); rewrite H in Hin; inversion Hin. Qed.
+Proof. intros H; assert (Hin := words_le_root m); rewrite H in Hin; contradiction. Qed.
 Lemma nC_positive : nC > 0.
 Proof.
   unfold nC.
-  assert (Hn: words_le k <> []) by apply words_le_nonempty.
+  assert (Hn: words_le k <> []). { apply words_le_nonempty. }
   apply Nat.neq_0_lt_0.
   intros Heq. apply length_zero_iff_nil in Heq. apply Hn; exact Heq.
 Qed.
