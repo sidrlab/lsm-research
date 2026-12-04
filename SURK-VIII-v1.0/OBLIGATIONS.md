@@ -327,3 +327,19 @@ See [PD_FINAL_R3_RESPONSE.md](PD_FINAL_R3_RESPONSE.md). Draft content `09b1fc6` 
   - author approvals: R05-05; local binders `lem`, `coordinate_system`; R3 profile changes registry (R3_RESPONSE §10, items 1–6);
   - by standing scope: H09, general N01/N04, L-GRAPH beyond finite chains, T36 minimax beyond `target_only`.
 - **Snapshot:** done — id-matrix (77/77, C2 none) and design inventory regenerated against 09b1fc6; evidence commit-back `ab7992d` under `evidence/ci/`; the temporary `evidence/diag-failures/` capture removed from the final snapshot.
+
+## PD-FINAL-R4 delta (independent semantic audit — PASS, residual assumptions registered)
+
+See [PD_FINAL_R4_AUDIT.md](PD_FINAL_R4_AUDIT.md), [PD_FINAL_R4_COUNTEREXAMPLES.md](PD_FINAL_R4_COUNTEREXAMPLES.md), [PD_FINAL_R4_RESPONSE.md](PD_FINAL_R4_RESPONSE.md). Base `55f35ea`; fixes in `C28Operational.v.in`, `GraphFactors.v.in`, `FiniteSupport.v.in`, `AccessRegression.v.in`.
+
+- **6 blocking defects found and fixed (machine-checked where possible):**
+  - **R4-01** `C28_LinearInstance.words` degenerate (base `[]` ⇒ `nC=0`, vacuous `C28_LA_wellformed`): replaced by `words_le`/`words_eq` (full binary prefix tree, `nC=2^{k+1}−1≥1`). KERNEL VERIFIED repro `old_words_empty` + `words_le_nonempty`/`nC_positive`/`enc_length` in `C28Operational` §R4_Regression.
+  - **R4-02** `LArows` read `auth` (first install impossible) and `LAAccept` read `auth` not transcript `q` (false `Sound`): fixed to `current::heads` and transcript `q` with `sub nC (LAA f)(transcript_rows q)`.
+  - **R4-03** `GraphFactors.relative_contract_operational_transfer` false in `->` (backward pullback not implied by base contract): restricted to forward equivalence + separate `relative_contract_operational_pullback` with strengthened hypotheses. `relative_certified_transitive` conclusion `relative_certificate_exact X Z` is valid (translators compose); comment clarified.
+  - **R4-04** `FiniteSupport.VIII_ReviewDWindow` `wbd`/`wV` signs/grouping disagreed with countably-many `bd0`/`pushV`: corrected to oriented `dst +c, src −c` and left-collapse.
+  - **R4-05** `AccessRegression.CBpolicy` keyed on `completed` (looped on `Read`, never mounted): fixed to key on `known` gated by `completed`.
+  - **R4-06** `C28_LA_cut_rank` false span clause: replaced by `succeeds ... 2 P f -> False` (impossibility of second install under cut).
+- **R3 blocks re-audited SEMANTIC PASS:** O-D1 (counterexample true/true/false, Public ≠ exact factor), O-D2 (`VIII_KVec`/`C17Space`; C17 cycle space is genuinely 1-dim — only the perimeter, leaves pendant), O-D3 (window now matches countably-many model), T20/T36/T37/T38, the 21 graph conjuncts, RCC-01…RCC-13. `C28_LA_dependent_span` is a necessary inclusion lemma, not the rank-k−1 proof (rank via `C28_dependent`+`T37`).
+- **CLOSED (no new vacuous claims):** all six R4 defects; the R3 obligations remain closed as recorded above.
+- **OPEN (exact, unchanged scope):** primary-source realizability check (sandbox network); PD-39 (basis of RCC-09); author approvals (R05-05, `lem`, `coordinate_system`, R3 profile registry §10); standing scope H09, general N01/N04, L-GRAPH beyond finite chains, T36 minimax beyond `target_only`.
+- **Snapshot:** 33/33 ELABORATED_WITH_HOES; protected 81 modules 1267/1267 PASS; universe audit hidden 0; id-matrix 77/77; `Section R4_Regression` KERNEL VERIFIED. Final SHA and CI run IDs in the R4 close-out commit (`evidence/ci/<sha7>/`).

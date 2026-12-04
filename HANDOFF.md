@@ -17,6 +17,20 @@
 2. Primary-source check of the realizability remarks (blocked this stage: sandbox network).
 3. PD-39 as the formal basis of reuse contract RCC-09.
 
+**PD-FINAL-R4 (independent semantic audit — PASS, residual assumptions registered):** Independent re-audit of the R3 additions plus the two flagged defects. Deliverables: [R4 audit](SURK-VIII-v1.0/PD_FINAL_R4_AUDIT.md), [R4 counterexamples](SURK-VIII-v1.0/PD_FINAL_R4_COUNTEREXAMPLES.md), [R4 response](SURK-VIII-v1.0/PD_FINAL_R4_RESPONSE.md).
+- **6 blocking defects found and fixed:** (R4-01) `C28Operational` `words` was degenerate (base `[]` ⇒ `nC=0`, vacuous `C28_LA_wellformed`); replaced by full binary prefix tree `words_le`/`words_eq` with `nC=2^{k+1}−1≥1`. (R4-02) `LArows` read `auth` (first install impossible) and `LAAccept` read `auth` not the transcript `q` (false `Sound`); fixed to `current::heads` and transcript `q` with `sub nC (LAA f)(transcript_rows q)`. (R4-03) `GraphFactors.relative_contract_operational_transfer` false in `->` (backward pullback not implied by base contract); restricted to forward equivalence + separate `relative_contract_operational_pullback`. (R4-04) `FiniteSupport` window `wbd`/`wV` signs/grouping disagreed with the countably-many `bd0`/`pushV`; corrected to oriented `dst +c, src −c` and left-collapse. (R4-05) `AccessRegression.CBpolicy` keyed on `completed` so it looped on `Read` and never mounted; fixed to key on `known` gated by `completed`. (R4-06) `C28_LA_cut_rank` false span clause; replaced by `succeeds ... 2 P f -> False` (impossibility of second install under cut).
+- **R3 blocks re-audited SEMANTIC PASS:** O-D1 (counterexample true/true/false, Public ≠ exact factor), O-D2 (`VIII_KVec`/`C17Space`; C17 cycle space is genuinely 1-dim — only the perimeter), O-D3 (window now matches countably-many model), T20/T36/T37/T38, the 21 graph conjuncts, RCC-01…RCC-13. `C28_LA_dependent_span` is a necessary inclusion lemma, not the rank-k−1 proof (rank via `C28_dependent`+`T37`). `relative_certified_transitive` conclusion `relative_certificate_exact X Z` is valid (translators compose); comment clarified.
+
+**Machine state:**
+- Draft content after R4 fixes: 33/33 ELABORATED_WITH_HOLES; protected 81 modules 1267/1267 PASS; universe audit hidden 0; id-matrix 77/77. The `C28Operational` `Section R4_Regression` holds KERNEL-VERIFIED repro/non-degeneracy lemmas (`old_words_empty`, `words_le_nonempty`, `nC_positive`, `enc_length`) plus proof-design `coordC_valid`/`coordC_enc_dot`.
+- Final SHA and CI run IDs are in the R4 close-out commit (`evidence/ci/<sha7>/`).
+
+**Next (for the author):**
+1. Author approvals: R05-05; local binders `lem`, `coordinate_system`; R3 profile-change registry (R3 response §10).
+2. Primary-source check of the realizability remarks (blocked this stage: sandbox network).
+3. PD-39 as the formal basis of reuse contract RCC-09.
+4. H09, general N01/N04, L-GRAPH beyond finite chains remain OPEN by scope.
+
 **PD-FINAL-R2 (superseded by R3; gate not met at R2 time):** This round responds to the R1 verdict PARTIAL PASS. Deliverable: [R2 response](SURK-VIII-v1.0/PD_FINAL_R2_RESPONSE.md).
 
 **PD-FINAL-R1 (OPEN — gate not met):** This round responds to the expert verdict MAJOR REVISION REQUIRED. Deliverables: [R1 response](SURK-VIII-v1.0/PD_FINAL_R1_RESPONSE.md), [assumption and universe audit](SURK-VIII-v1.0/PD_FINAL_ASSUMPTION_AUDIT.md), [review package](SURK-VIII-v1.0/PD_FINAL_REVIEW_PACKAGE.md). All control data was verified before changes, including artifacts 15635565470 and 15636045047. **Done:**

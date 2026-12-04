@@ -299,7 +299,12 @@ Definition LAA (f:Frame):list row:=map coordC (current f::heads f).
    run). This makes LinearAccess.Sound hold for the transcript q. *)
 Definition LAAccept (f:Frame)(q:list (@VIII_LinearAccess.Answer))
  (y:list bool)(c:Evidence):Prop:=
- c = Direct /\ (exists v, consistent v q /\ y = @VIII_LinearAccess.signature Frame LAA LAoffset f v) /\ sub nC (LAA f) (transcript_rows q).
+ c = Direct /\
+ (exists v:row,
+   (forall a b, In (a,b) q -> dot a v = b) /\
+   y = map (fun p=>xorb (fst p)(snd p))
+          (combine (LAoffset f)(map (fun a=>dot a v)(LAA f)))) /\
+ sub nC (LAA f) (map fst q).
 Definition LAmk (f:Frame)(q:list (@VIII_LinearAccess.Answer))
  (y:list bool):Evidence:=Direct.
 Section Costs.

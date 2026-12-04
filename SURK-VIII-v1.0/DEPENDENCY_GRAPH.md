@@ -294,3 +294,7 @@ R1 adds no import edges. The CostModels countermodel uses existing CostGame/Prio
 ## PD-FINAL-R3 delta (CLOSED)
 
 R3 adds four import edges: ModelBridges→ChainFactor,Dual (C17 Space square consumes T38_iso_iff and Dual.T20_dual_iso); FiniteSupport→ChainFactor (window adapter); AccessRegression→LinearAccess and C28Operational→LinearAccess (Public bridge and C28 instance). Internal: Linear.VIII_KVec is consumed by ModelBridges.C17Space and FiniteSupport.VIII_ReviewDWindow. All 33 drafts still elaborate in dependency order (diag 47034121160, PASS); module count 81 and load paths unchanged.
+
+## PD-FINAL-R4 delta (CLOSED)
+
+R4 fixes semantic defects inside existing R3 draft blocks; **no new import edges and no new load paths** (module count 81, draft count 33 unchanged). Concrete edits: `C28Operational.v.in` `VIII_C28LinearInstance` (`words`→`words_le`/`words_eq`, `LArows`, `LAAccept`, `coordC`, `C28_LA_cut_rank`, added `Section R4_Regression` with KERNEL-VERIFIED repro/non-degeneracy lemmas); `GraphFactors.v.in` (`relative_contract_operational_transfer` forward-only + new `relative_contract_operational_pullback`, clarified `relative_certified_transitive` comment); `FiniteSupport.v.in` `VIII_ReviewDWindow` (`wbd`/`wV` oriented-boundary signs); `AccessRegression.v.in` `CostBlind.CBpolicy` (now mounts once). The four R3 import edges above remain the only cross-module dependencies. CI PASS on the R4 close-out SHA; protected corpus 1267/1267 unchanged.
