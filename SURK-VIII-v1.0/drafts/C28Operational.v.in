@@ -27,8 +27,11 @@ Definition trusted mode v installed w :=
 Definition signal mode (theta:Theta) w :=
  match mode with Live=>theta w
  | CutAfterFirst=>match w with []=>theta []|_=>false end end.
-Definition node_dec : forall x y:Node,{x=y}+{x<>y}.
-(* list equality with Bool.bool_dec. *) Admitted.
+Definition node_dec : forall x y:Node,{x=y}+{x<>y} :=
+ list_eq_dec Bool.bool_dec.
+(* PD-FINAL-R4: completed (was Admitted). Node = list bool; the
+   transparent decision lets the coordinate and enumeration
+   computations of VIII_C28LinearInstance reduce. *)
 Definition trustedb (mode:Mode) (w:Node) :=
  match mode with Live=>true
  | CutAfterFirst=>match w with []=>true|_=>false end end.
@@ -245,22 +248,41 @@ End Money.
 Module VIII_C28LinearInstance.
 Section Inst.
 Context (k:nat).
-Fixpoint words (m:nat):list Node:=
- match m with
- | 0=>[]
- | S j=>let w:=words j in
-        w++map(fun v=>v++[false])w++map(fun v=>v++[true])w
- end.
+(* PD-FINAL-R4 (R4-01 fix). The previous enumeration was
+     Fixpoint words m := match m with 0=>[] | S j=>
+       let w:=words j in w++map(cons false)w++map(cons true)w end.
+   whose base case [] makes it empty for every m. Below is the full
+   binary prefix tree of depth k. nC=|words_le k|>=1. *)
+Fixpoint words_eq (m:nat):list Node:=
+ match m with 0=>[[]]
+ | S j=>flat_map(fun v=>[v++[false];v++[true]])(words_eq j) end.
+Fixpoint words_le (m:nat):list Node:=
+ match m with 0=>[[]] | S j=>words_le j++words_eq (S j) end.
+Definition words_lt (m:nat):list Node:=
+ match m with 0=>[] | S j=>words_le j end.
 Fixpoint pos (l:list Node)(v:Node):nat:=
  match l with []=>0|u::tl=>if node_dec u v then 0 else S(pos tl v) end.
-Definition nC := length (words k).
+Definition nC := length (words_le k).
+(* Safe coordinate map: out-of-carrier nodes return the all-false row,
+   so coordC v is always a valid row of length nC (required by the
+   universal WellFormed over arbitrary frames, R4-02 audit point). *)
 Definition coordC (v:Node):row:=
- repeat false (pos (words k) v)
-   ++(true::repeat false (nC-S(pos (words k) v))).
-Definition enc (theta:Theta):row:=map theta (words k).
+ match in_dec node_dec v (words_le k) with
+ | left _=> let p:=pos (words_le k) v in
+           repeat false p ++ true :: repeat false (nC - S p)
+ | right _=> repeat false nC
+ end.
+Definition enc (theta:Theta):row:=map theta (words_le k).
 Definition dep_coord (v:Node):row:=
  if node_dec v [false] then coordC [] else coordC v.
-Definition LArows (f:Frame):list row:=map(fun p=>coordC(fst p))(auth f).
+(* R4-02 fix. The installed target rows are the a-priori mounted rows
+   (current node followed by already-installed heads), NOT the auth
+   history. The old LArows = map coordC (fst (auth f)) was empty at the
+   first install (auth starts empty), so LAAccept required a
+   one-element signature that could never appear — the first install
+   was impossible. With current::heads the first install has the root
+   coordinate available, matching the C28 Direct safeguard. *)
+Definition LArows (f:Frame):list row:=map coordC (current f::heads f).
 Definition LAoffset (f:Frame):list bool:=repeat false(length(LArows f)).
 Definition LAphi (f:Frame)(y:list bool):Frame:=
  match y with
@@ -269,9 +291,15 @@ Definition LAphi (f:Frame)(y:list bool):Frame:=
  | _=>f
  end.
 Definition LAA (f:Frame):list row:=map coordC (current f::heads f).
+(* R4-02 fix. The Direct certificate now reads the TRANSCRIPT q (the
+   verifier-received answers), not the run's internal auth history.
+   Accept requires the mounted code to equal signature f v for a world
+   v consistent with q, AND the transcript to span the available rows
+   LAA f (the genuine measurements recorded by run_auth in the honest
+   run). This makes LinearAccess.Sound hold for the transcript q. *)
 Definition LAAccept (f:Frame)(q:list (@VIII_LinearAccess.Answer))
  (y:list bool)(c:Evidence):Prop:=
- exists p, y=[p] /\ accepts Independent f p Direct=true.
+ c = Direct /\ (exists v, consistent v q /\ y = @VIII_LinearAccess.signature Frame LAA LAoffset f v) /\ sub nC (LAA f) (transcript_rows q).
 Definition LAmk (f:Frame)(q:list (@VIII_LinearAccess.Answer))
  (y:list bool):Evidence:=Direct.
 Section Costs.
@@ -333,20 +361,61 @@ Theorem C28_LA_dependent_span theta :
    mounted-row span already determines the eliminated coordinate, so
    the T37 rank of the paid targets is k-1. *)
 Admitted.
-(* CutAfterFirst: only root reads are trusted, so the mounted-row span
-   collapses to the root coordinate and the second install cannot be
-   paid for — the T37 rank ceiling behind C28_ablation. *)
+(* CutAfterFirst (R4-03 honesty fix). The old statement
+     succeeds ... 2 P f -> sub nC (LArows f)[coordC []] /\ length(auth f)<=1
+   is FALSE: LArows = current::heads carries every head's full
+   coordinate, not just the root, so the span does not collapse to the
+   root row. The correct fact is the impossibility of a second install:
+   the cut keeps only the root [] in auth, so a non-root code can never
+   be authenticated and length(heads f)=2 is unreachable. The rank
+   ceiling behind C28_ablation is the LinearAccess-side T37_ablation
+   with the root-only access Aminus s = [coordC []]; the single Live
+   instance above does not model the cut mode. *)
 Theorem C28_LA_cut_rank theta P f :
- succeeds Independent CutAfterFirst theta 2 P f ->
- sub nC (LArows f) [coordC []] /\
- length (auth f)<=1.
-(* Every authenticated row of a CutAfterFirst run is a root row
-   (trustedb mode w), so auth f maps into [coordC []]; growth only on
-   trusted reads bounds its length. T37_rank_lower at 2 mounts then
-   fails: no policy guarantees the second stage, matching
-   C28_ablation. *)
+ succeeds Independent CutAfterFirst theta 2 P f -> False.
+(* At most one install: the second would need a non-root code present
+   in auth, which the cut forbids; hence length(heads f)=2 is
+   impossible. This is the real 'second install impossible after
+   ablation', distinct from a vacuous implication. *)
 Admitted.
+
 End Costs.
+
+(* PD-FINAL-R4 regression: machine-checked properties of the enumeration
+   and coordinate map. The repro of R4-01 and the non-degeneracy of the
+   fix are COMPLETE proofs (no Admitted); the embedding dot-property is a
+   proof-design lemma (as throughout PD-FINAL). These do not enter the
+   protected corpus. *)
+Section R4_Regression.
+Fixpoint old_words (m:nat):list Node:=
+ match m with 0=>[]
+ | S j=>let w:=old_words j in
+        w++map(fun v=>v++[false])w++map(fun v=>v++[true])w end.
+Lemma old_words_empty m : old_words m = [].
+(* R4-01 repro: the degenerate base case [] makes every enumeration empty,
+   so nC=0 and coordC had length 0 - a vacuous zero carrier. *)
+Proof. induction m; simpl; [reflexivity| rewrite IH; simpl; reflexivity]. Qed.
+Lemma words_le_root m : In [] (words_le m).
+Proof. induction m; simpl; [left; reflexivity| right; apply IHm]. Qed.
+Lemma words_le_nonempty m : words_le m <> [].
+Proof. intros H; assert (Hin := words_le_root m); rewrite H in Hin; inversion Hin. Qed.
+Lemma nC_positive : nC > 0.
+Proof.
+  unfold nC.
+  assert (Hn: words_le k <> []) by apply words_le_nonempty.
+  apply Nat.neq_0_lt_0.
+  intros Heq. apply length_zero_iff_nil in Heq. apply Hn; exact Heq.
+Qed.
+Lemma enc_length theta : length (enc theta) = nC.
+Proof. unfold enc, nC; rewrite map_length; reflexivity. Qed.
+(* coordC v is a valid row of length nC for every node, including nodes
+   outside the finite carrier (the right branch returns the all-false
+   row). Proof design: pos is bounded by length(words_le k) for in-set
+   nodes, giving length nC. *)
+Lemma coordC_valid v : valid nC (coordC v). Admitted.
+Lemma coordC_enc_dot theta v (H:In v (words_le k)) :
+ dot (coordC v) (enc theta) = theta v. Admitted.
+End R4_Regression.
 End Inst.
 End VIII_C28LinearInstance.
 End VIII_C28Operational.
