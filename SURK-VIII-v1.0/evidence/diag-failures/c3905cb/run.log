@@ -1,0 +1,293 @@
+Unable to find image 'rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda' locally
+9.3.0-ocaml-5.4.1-flambda: Pulling from rocq/rocq-prover
+dd051e1b8c92: Pulling fs layer
+6cd65a68dd8e: Pulling fs layer
+cbbee17df872: Pulling fs layer
+ad0ddae1af55: Pulling fs layer
+4f4fb700ef54: Pulling fs layer
+978c1420812b: Pulling fs layer
+b1ba5efb3217: Pulling fs layer
+4f4fb700ef54: Waiting
+978c1420812b: Waiting
+b1ba5efb3217: Waiting
+ad0ddae1af55: Waiting
+cbbee17df872: Verifying Checksum
+cbbee17df872: Download complete
+dd051e1b8c92: Verifying Checksum
+dd051e1b8c92: Download complete
+ad0ddae1af55: Verifying Checksum
+ad0ddae1af55: Download complete
+4f4fb700ef54: Verifying Checksum
+4f4fb700ef54: Download complete
+6cd65a68dd8e: Verifying Checksum
+6cd65a68dd8e: Download complete
+978c1420812b: Verifying Checksum
+978c1420812b: Download complete
+dd051e1b8c92: Pull complete
+b1ba5efb3217: Verifying Checksum
+b1ba5efb3217: Download complete
+6cd65a68dd8e: Pull complete
+cbbee17df872: Pull complete
+ad0ddae1af55: Pull complete
+4f4fb700ef54: Pull complete
+978c1420812b: Pull complete
+b1ba5efb3217: Pull complete
+Digest: sha256:422fe43e02a45cd88d0830bc49d79e43fa83f862f7d376cb487727d8a457f69f
+Status: Downloaded newer image for rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda
+The Rocq Prover, version 9.3.0
+compiled with OCaml 5.4.1
+# Packages matching: installed
+# Name               # Version
+base-bigarray        base
+base-domains         base
+base-effects         base
+base-nnp             base
+base-threads         base
+base-unix            base
+conf-gmp             5
+conf-linux-libc-dev  0
+conf-pkg-config      5
+coqide-server        9.3.0
+dune                 3.21.1
+num                  1.6
+ocaml                5.4.1
+ocaml-compiler       5.4.1
+ocaml-config         3
+ocaml-option-flambda 1
+ocaml-variants       5.4.1+options
+ocamlfind            1.9.6
+opam-depext          1.2.3
+rocq-bignums         9.0.0+rocq9.2
+rocq-core            9.3.0
+rocq-runtime         9.3.0
+rocq-stdlib          9.2.0
+zarith               1.14
+Discovered load-path entries=24 sources=81
+Baseline dependency: ./SURK-VII-v1.0/formal/Language.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Semantics.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Substitution.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Levels.v
+Baseline dependency: ./SURK-VII-v1.0/formal/JointApprox.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Extension.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Streams.v
+Baseline dependency: ./SURK-VII-v1.0/formal/C02.v
+Baseline dependency: ./SURK-VII-v1.0/formal/MachineModel.v
+Baseline dependency: ./SURK-VII-v1.0/formal/MachineTrace.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Jump.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Blocks.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Numeric.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Search.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Arithmetic.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Machine.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Interpreter.v
+Baseline dependency: ./SURK-VII-v1.0/formal/FormulaFold.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Effective.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Specialize.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Limit.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Assembly.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Resources.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Representation.v
+Baseline dependency: ./SURK-VII-v1.0/formal/DescriptiveSpec.v
+Baseline dependency: ./SURK-VII-v1.0/formal/JRReduction.v
+Baseline dependency: ./SURK-VII-v1.0/formal/ExternalJR.v
+Baseline dependency: ./SURK-VII-v1.0/formal/CompactBridge.v
+Baseline dependency: ./SURK-VII-v1.0/formal/ExternalAssembly.v
+Baseline dependency: ./SURK-VII-v1.0/formal/Boundaries.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Joint.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Additive.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Audit.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Examples.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Information.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Profiles.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Forest.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Walks.v
+Baseline dependency: ./SURK-VI-v1.0/formal/ForestWalk.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Coordinates.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Basis.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Restriction.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Spanning.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Dimension.v
+Baseline dependency: ./SURK-VI-v1.0/formal/Abelian.v
+Baseline dependency: ./SURK-V-v1.0/formal/Epistemic.v
+Baseline dependency: ./SURK-V-v1.0/formal/Evidence.v
+Baseline dependency: ./SURK-V-v1.0/formal/Knowledge.v
+Baseline dependency: ./SURK-V-v1.0/formal/Certificates.v
+Baseline dependency: ./SURK-V-v1.0/formal/Futures.v
+Baseline dependency: ./SURK-V-v1.0/formal/Revision.v
+Baseline dependency: ./SURK-V-v1.0/formal/Countermodels.v
+Baseline dependency: ./SURK-V-v1.0/formal/Audit.v
+Baseline dependency: ./SURK-IV-v1.0/formal/Invariant.v
+Baseline dependency: ./SURK-IV-v1.0/formal/Factor.v
+Baseline dependency: ./SURK-IV-v1.0/formal/Families.v
+Baseline dependency: ./SURK-IV-v1.0/formal/Limits.v
+Baseline dependency: ./SURK-IV-v1.0/formal/Countermodels.v
+Baseline dependency: ./SURK-IV-v1.0/formal/Audit.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk3/Maps.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk3/Logic.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk3/Quotient.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk3/Countermodels.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk3/Audit.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk2/Interpretations.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk2/Common.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk2/Dynamics.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk2/Countermodels.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk2/Audit.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk/Reconstruction.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk/Behavior.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk/Countermodels.v
+Baseline dependency: ./SURK-III-v1.0/formal/surk/Audit.v
+Baseline dependency: ./SURK-III-v1.0/formal/rocq/System.v
+Baseline dependency: ./SURK-III-v1.0/formal/rocq/Reach.v
+Baseline dependency: ./SURK-III-v1.0/formal/rocq/Simulation.v
+Baseline dependency: ./SURK-III-v1.0/formal/rocq/Observation.v
+Baseline dependency: ./SURK-III-v1.0/formal/rocq/Abstraction.v
+Baseline dependency: ./SURK-III-v1.0/formal/rocq/Product.v
+Baseline dependency: ./SURK-III-v1.0/formal/rocq/Countermodels.v
+Baseline dependency: ./SURK-III-v1.0/formal/rocq/Audit.v
+Draft dependencies: total=56 drafts=33 registered=23
+Draft elaboration: F2.v
+Draft elaboration: Synthesis.v
+Draft elaboration: Strategic.v
+Draft elaboration: Cost.v
+Draft elaboration: SequentialSynthesis.v
+Draft elaboration: ReviewModels.v
+Draft elaboration: Repair.v
+Draft elaboration: PriorityModels.v
+Draft elaboration: Models.v
+Draft elaboration: Core.v
+Draft elaboration: Choice.v
+Draft elaboration: Linear.v
+Draft elaboration: ExactDynamics.v
+Draft elaboration: Games.v
+Draft elaboration: GraphRank.v
+Draft elaboration: GraphFactors.v
+Draft elaboration: ChainFactor.v
+Draft elaboration: Dual.v
+Draft elaboration: ModelBridges.v
+Draft elaboration: LinearAccess.v
+Draft elaboration: Layers.v
+Draft elaboration: CostGame.v
+Draft elaboration: CostModels.v
+Draft elaboration: LateModels.v
+Draft elaboration: Hypergraph.v
+Draft elaboration: GraphChainBridge.v
+Draft elaboration: FiniteSupport.v
+Draft elaboration: EdgePackets.v
+Draft elaboration: EarlyModels.v
+Draft elaboration: C31Graph.v
+Draft elaboration: C28Operational.v
+File "./C28Operational.v", line 79, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 104, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 109, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 111, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 123, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 128, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 135, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 143, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 152, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 159, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 164, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 169, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 176, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 183, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 201, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 214, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 221, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 230, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 320, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 330, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 346, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 359, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 368, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 385, characters 0-9:
+Warning: This interactive proof is not started by the "Proof" command.
+[missing-proof-command,fragile,default]
+File "./C28Operational.v", line 404, characters 47-52:
+Error: Not an inductive definition.
+
+Draft elaboration: AccessRegression.v
+Draft elaboration: C28Semantic.v
+File "./C28Semantic.v", line 5, characters 25-39:
+Error: Unable to locate library
+C28Operational (while searching for a .vos file).
+
+module	status
+F2.v	ELABORATED_WITH_HOLES
+Synthesis.v	ELABORATED_WITH_HOLES
+Strategic.v	ELABORATED_WITH_HOLES
+Cost.v	ELABORATED_WITH_HOLES
+SequentialSynthesis.v	ELABORATED_WITH_HOLES
+ReviewModels.v	ELABORATED_WITH_HOLES
+Repair.v	ELABORATED_WITH_HOLES
+PriorityModels.v	ELABORATED_WITH_HOLES
+Models.v	ELABORATED_WITH_HOLES
+Core.v	ELABORATED_WITH_HOLES
+Choice.v	ELABORATED_WITH_HOLES
+Linear.v	ELABORATED_WITH_HOLES
+ExactDynamics.v	ELABORATED_WITH_HOLES
+Games.v	ELABORATED_WITH_HOLES
+GraphRank.v	ELABORATED_WITH_HOLES
+GraphFactors.v	ELABORATED_WITH_HOLES
+ChainFactor.v	ELABORATED_WITH_HOLES
+Dual.v	ELABORATED_WITH_HOLES
+ModelBridges.v	ELABORATED_WITH_HOLES
+LinearAccess.v	ELABORATED_WITH_HOLES
+Layers.v	ELABORATED_WITH_HOLES
+CostGame.v	ELABORATED_WITH_HOLES
+CostModels.v	ELABORATED_WITH_HOLES
+LateModels.v	ELABORATED_WITH_HOLES
+Hypergraph.v	ELABORATED_WITH_HOLES
+GraphChainBridge.v	ELABORATED_WITH_HOLES
+FiniteSupport.v	ELABORATED_WITH_HOLES
+EdgePackets.v	ELABORATED_WITH_HOLES
+EarlyModels.v	ELABORATED_WITH_HOLES
+C31Graph.v	ELABORATED_WITH_HOLES
+C28Operational.v	ERROR_OR_BLOCKED_DEPENDENCY
+AccessRegression.v	ELABORATED_WITH_HOLES
+C28Semantic.v	ERROR_OR_BLOCKED_DEPENDENCY
