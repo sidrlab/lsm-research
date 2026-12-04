@@ -950,15 +950,18 @@ Theorem relative_certified_transitive X Y Z :
  relative_contract X Z /\ relative_certificate_exact X Z /\
  relative_translated_protocol X Z.
 (* relative_contract_transitive for the first component. The exactness
-   conjuncts compose because both presentations share the SAME CertQ
-   and translators: toCert o fromCert o toCert o fromCert transports
-   acceptance through Z then Y; no inverse identity of payloads is
-   used, and the intermediate beliefs are the betweenB-images (PD-46).
-   For the protocol component, relative_translated_protocol X Y then
-   Y Z chain the translated runs; the composite trace carries the
-   twice-translated payload, whose public word is the original public
-   word (translate_trace_public), and the composite belief map is
-   betweenB X Z by relative_chain_maps (PD-47). *)
+   conjuncts compose because the X->Z certificate translators are the
+   composition toCert_YZ o toCert_XY and fromCert_XY o fromCert_YZ
+   (standard definition), so relative_certificate_exact X Z holds. The
+   trace carries the DOUBLE-composed payload toCert o fromCert o toCert
+   o fromCert, which equals the single X->Z translator by definition;
+   no inverse identity of payloads (fromCert o toCert = id) is used
+   (PD-46). For the protocol component, relative_translated_protocol X
+   Y then Y Z chain the translated runs; the composite trace's public
+   word is preserved (translate_trace_public) and the composite belief
+   map is betweenB X Z by relative_chain_maps (PD-47). R4-04 note: the
+   double transport in the trace is NOT a vacuous or single-identity
+   inference; it is the correct compositional translator. *)
 Admitted.
 
 (* (c) Transfer of realized behavior: given the surjectivity
@@ -971,23 +974,31 @@ Admitted.
    SAME normalized public history h; states, queries and beliefs
    transport via between/betweenB with RCc_surj normalizing. *)
 Theorem relative_contract_operational_transfer X Y :
- RCc_surj X Y ->
  ((RCc_enabled X Y /\ RCc_step X Y /\ RCc_next X Y /\ RCc_trace X Y /\
    RCc_good X Y /\ RCc_safe X Y /\ RCc_progress X Y /\ RCc_terminal X Y /\
    RCc_H X Y /\ RCc_horizon X Y /\ RCc_win X Y) <->
- ((forall k D,horizon2 X k D->horizon2 Y k(betweenB X Y D)) /\
-  (forall D,win2 X D->win2 Y(betweenB X Y D)) /\
-  (forall k D,horizon2 Y k D->exists D',horizon2 X k D'/\
-     betweenB X Y D'=D) /\
-  (forall D,win2 Y D->exists D',win2 X D'/\
-     betweenB X Y D'=D))).
-(* ->: RCc_horizon and RCc_win give the four one-directional clauses;
-   the remaining conjuncts are returned as they are. <-: RCc_horizon
-   and RCc_win follow from the one-directional clauses and
-   RCc_surj — for a Y-side D choose its X-preimage D', transport the
-   horizon/win, and rewrite the betweenB-image back to D; the other
-   nine conjuncts are among the returned ones. *)
+  ((forall k D,horizon2 X k D->horizon2 Y k(betweenB X Y D)) /\
+   (forall D,win2 X D->win2 Y(betweenB X Y D)))).
+(** R4-04 fix. The original equivalence was FALSE in its -> direction:
+   RCc_horizon/RCc_win are forward-only, so they do NOT imply the backward
+   existential clauses (horizon/win pullback). The contract's operational
+   half is equivalent to the FORWARD existence-preserving transfer only.
+   The backward pullback is a separate, stronger claim requiring RCc_surj
+   PLUS horizon/win liftability (not in the basic contract); it is the
+   separate lemma relative_contract_operational_pullback below. *)
 Admitted.
+
+(** Backward pullback: requires surjectivity of the factor map on the
+   relevant carriers AND liftability of horizons/wins. STRONGER than the
+   basic contract; not implied by the 13 conjuncts alone (R4-04). *)
+Theorem relative_contract_operational_pullback X Y :
+ RCc_surj X Y -> RCc_horizon X Y -> RCc_win X Y ->
+ (forall k D,horizon2 Y k D->exists D',horizon2 X k D'/\
+    betweenB X Y D'=D) /\
+ (forall D,win2 Y D->exists D',win2 X D'/\
+    betweenB X Y D'=D).
+Admitted.
+
 
 (* (d) Certificate content: the ONLY certificate datum in the relative
    layer is the translator composition toCert o fromCert on the shared

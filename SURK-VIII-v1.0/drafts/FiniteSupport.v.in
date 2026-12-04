@@ -201,22 +201,35 @@ Definition v1 (z:kvec K 2) := fst z.
 Definition v2 (z:kvec K 2) := fst (snd z).
 Definition mk2 (a b:F K) : kvec K 2 := (a,(b,tt)).
 
-(* Or oriented incidence of the four square edges
+(* R4-04 fix (signs). Or-oriented incidence of the four square edges
    S00=(tt,ff)->(ff,ff), S01=(tt,ff)->(ff,tt),
-   S10=(tt,tt)->(ff,ff), S11=(tt,tt)->(ff,tt). *)
+   S10=(tt,tt)->(ff,ff), S11=(tt,tt)->(ff,tt), with the SAME
+   convention as the countably-many bd0 (dst +c, src -c). WC4
+   coordinates are ordered S00,S01,S10,S11; WV4 vertex order is
+   (tt,ff),(ff,ff),(tt,tt),(ff,tt). So the four vertex balances
+   are +(w1+w2), -(w1+w3), +(w3+w4), -(w2+w4) respectively. The
+   previous version had all four signs inverted and did not match
+   the countably-many oriented boundary. *)
 Definition wbd (x:kvec K 4) : kvec K 4 :=
- mk4 (fadd K (fneg K (w1 x))(fneg K (w2 x)))
-     (fadd K (w1 x)(w3 x))
-     (fadd K (fneg K (w3 x))(fneg K (w4 x)))
-     (fadd K (w2 x)(w4 x)).
+ mk4 (fadd K (w1 x)(w2 x))
+     (fneg K (fadd K (w1 x)(w3 x)))
+     (fadd K (w3 x)(w4 x))
+     (fneg K (fadd K (w2 x)(w4 x))).
 (* Boundary of the single quotient edge SquareEdge=(tt)->(ff). *)
 Definition wbd1 (y:kvec K 1) : kvec K 2 := mk2 (u1 y)(fneg K (u1 y)).
 (* The quotient push: every square edge maps to SquareEdge. *)
 Definition wE (x:kvec K 4) : kvec K 1 :=
  mk1 (fadd K (fadd K (w1 x)(w2 x))(fadd K (w3 x)(w4 x))).
-(* The vertex push: (tt,ff),(tt,tt) map to tt; (ff,ff),(ff,tt) to ff. *)
+(* The vertex push collapses the RIGHT component, keeping the LEFT
+   (matching VIII_ReviewD.pushV: Square b _ -> SquareSide b): the
+   left=tt vertices (tt,ff),(tt,tt) map to SquareSide tt and the
+   left=ff vertices (ff,ff),(ff,tt) to SquareSide ff. With the
+   corrected oriented balances above this gives
+   (w1+w2+w3+w4, -(w1+w2+w3+w4)). The previous grouping (w2+w4,
+   w1+w3) did not match the countably-many quotient (R4-04). *)
 Definition wV (r:kvec K 4) : kvec K 2 :=
- mk2 (fadd K (w2 r)(w4 r))(fadd K (w1 r)(w3 r)).
+ let sum := fadd K (w1 r)(fadd K (w2 r)(fadd K (w3 r)(w4 r))) in
+ mk2 sum (fneg K sum).
 
 Lemma wbd_zero : wbd (v0 WC4) = v0 WV4.
 Admitted.

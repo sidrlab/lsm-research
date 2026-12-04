@@ -415,14 +415,23 @@ Definition CBAccept (s:CBState) (q:list (@VIII_LinearAccess.Answer))
  exists b, In ([true],b) q /\ y=[b].
 Definition CBmake (s:CBState) (q:list (@VIII_LinearAccess.Answer))
  (y:list bool) : unit := tt.
+(* R4 fix: the original policy keyed on `completed`; but completed stays
+   empty until a Mount occurs, so after the first Read it issued Read
+   again forever and never mounted (CostBlind never terminates its
+   single install). The corrected policy decides on the reading
+   history `known` and gates the mount on `completed` being empty, so
+   it reads once, mounts once, then stops. *)
 Definition CBpolicy (alpha:C CBK) :
  @VIII_LinearAccess.Policy CBK CBState unit :=
- fun f=>match @VIII_LinearAccess.completed CBK CBState unit f with
- | []=>Some (@VIII_LinearAccess.Read unit [true])
- | sn::_=>match @VIII_LinearAccess.knowledge CBState sn with
-          | [(_,b)]=>Some (@VIII_LinearAccess.Mount unit [b] tt)
-          | _=>None end
- end.
+ fun f=>
+  let reads := @VIII_LinearAccess.known CBK CBState unit f in
+  let mounts := @VIII_LinearAccess.completed CBK CBState unit f in
+  if Nat.eqb (length mounts) 0
+  then match reads with
+       | []=>Some (@VIII_LinearAccess.Read unit [true])
+       | (_,b)::_=>Some (@VIII_LinearAccess.Mount unit [b] tt)
+       end
+  else None.
 Definition CBf (alpha:C CBK) : @VIII_LinearAccess.Frame CBK CBState unit :=
  @VIII_LinearAccess.frame CBK CBState unit 1 [([true],true)]
    [@VIII_LinearAccess.snap CBState 0 [true] [([true],true)]]
