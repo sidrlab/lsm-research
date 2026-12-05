@@ -1,5 +1,7 @@
 # Передача исследования ChatGPT
 
+Передача RAC-01A для PD-47 `7a9ad8d9d548ea5a5635cafb916f9a215bed1f36` содержит проверенные результаты, ошибки, воспроизведение и границы аудита. Математический этап VIII сохраняет статус OPEN. [Передача аудитору](audit/RAC-01/HANDOFF.md)
+
 **PD-47 (OPEN):** [semantic audit](SURK-VIII-v1.0/PD47_SEMANTIC_AUDIT.md). Exact PD-46 canonical/diagnostic archives independently hashed; E1 33/33, 1796 queried constants, 677 admitted, 275 dependent-only, 844 closed-reported; 33 source blobs match both refs; protected 801/81/8 PASS. Candidate actual GraphRank component carrier, ordered C23, separate weight scopes and relative certified prefix/normalized composition. 77-ID traceability index and targeted checks only; full clause review, E2/E3/O-REUSE/O-GRAPH OPEN. Exact new CI required; STOP before mechanization.
 
 **PD-46 (OPEN):** [model bridges](SURK-VIII-v1.0/PD46_MODEL_BRIDGES.md). PD-45 exact machine archives independently hashed and reconciled, E1 PASS 33/33, 1735 queried constants; stale design_snapshot label disclosed; protected 801/81/8 PASS. Actual general C23/C26 instances and mask/semantic transport, empty-mask progress mismatch on non-H states, relative certified transport. New exact diagnostics required; E2/E3/O-REUSE/O-GRAPH/full clause audit OPEN. STOP before mechanization.
