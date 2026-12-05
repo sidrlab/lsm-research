@@ -1,0 +1,870 @@
+snapshot	commit_not_in_main	only_distinct_tip	subject
+S02	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S02	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S02	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S02	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S02	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S02	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S02	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S02	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S02	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S02	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S02	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S02	3056526176080661cf85d4d42ff815842a0f7633	no	Extend revision 0.4: rank defect of overlapping quotients and cumulative knowledge cost
+S02	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S02	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S02	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S02	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S02	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S02	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S02	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S02	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S02	590bb0a94ff5c229951c226dfa107bc867215564	no	Зафиксировать проверку принятого корпуса и передачу SURK-VIII 0.5
+S02	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S02	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S02	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S02	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S02	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S02	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S02	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S02	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S02	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S02	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S02	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S02	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S02	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S02	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S02	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S02	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S02	d4ea1bf917225231d38071fbf8bef6ebacad0b8e	no	Развить SURK-VIII 0.5: структурное знание и рекурсивный синтез
+S02	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S02	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S02	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S02	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S02	ee8c8882503094e88f676146b4f956966e6395ad	no	Research SURK-VIII 0.4: operational synthesis, compatible factors, review response
+S02	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S02	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S03	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S03	09b8cdee4f14aa8522a90d875277db51b8fbd5b7	no	SURK-VIII PD-07: draft duality, finite synthesis and matroid basis
+S03	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S03	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S03	12966c9f7da98e8b13a9be64c37eb103ad6b94d6	no	PD-28: repair Synthesis schedule constructor after second elaboration pass
+S03	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S03	17d03970e531761e700ddcbe02c3828cede36c09	no	SURK-VIII PD-04: design chain exact sequence and labelled factor contract
+S03	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S03	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S03	1a055df7036b4f3724c21c1bedb17527c9e1521f	no	SURK-VIII PD-43: reconcile exact diagnostic evidence and audit contract/reuse gaps
+S03	1b072aca45f69748bdbf94658942f87445cb455c	no	SURK-VIII PD-00: pin accepted theory and verify protected corpus identity
+S03	1dd2a432f6df9b817f36dbf8402a7db05ee0994c	no	PD-36: instantiate actual retained-edge graph factors for C23 and C26
+S03	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S03	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S03	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S03	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S03	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S03	2935bd47fab611e4b41e29246f21051124158bea	no	PD-35: formalize candidate family-level postprocessing and total-program interfaces
+S03	2d6258bd79adfd547040d58a199a36f589b1e730	no	SURK-VIII PD-12: explicit public T37 schedulers and profile premises
+S03	2f0d01e3e6ae6984320116b87c34da24e4332935	no	PD-20: design general T31 and causal affine T36 profiles
+S03	3056526176080661cf85d4d42ff815842a0f7633	no	Extend revision 0.4: rank defect of overlapping quotients and cumulative knowledge cost
+S03	331ce2b01027c68367dd4e9e066cf7054904b053	no	SURK-VIII PD-02: design exact hidden-cost game and max-plus contract
+S03	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S03	3651dfad98ee4ec3009a84eca069d9c6ac748223	no	SURK-VIII PD-10: vertex quotient, edge packet and review regression signatures
+S03	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S03	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S03	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S03	48eb632541d01e029e378d2dde09e3a12e98af9a	no	SURK-VIII PD-13: exact history policies and residual-cost signatures
+S03	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S03	4ba66a0eb3fc38d1d2660facf5dffa95a93d8a7c	no	PD-21: design actual early countermodel bridges and record premise defects
+S03	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S03	52ac374e70be1b8ae1a0e79070b9badc0a989ec3	no	SURK-VIII PD-14: concrete Bellman cost-model signatures and terminal regression
+S03	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S03	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S03	590bb0a94ff5c229951c226dfa107bc867215564	no	Зафиксировать проверку принятого корпуса и передачу SURK-VIII 0.5
+S03	5c54eebb8298cf3b558aa695de00420e7fa46800	no	SURK-VIII PD-06: design finite games, strategic hypergraphs and layer ranks
+S03	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S03	648bcd5036c7867b4a3550b421a2adc8388884cd	no	SURK-VIII PD-44: design general graph contract and constructive partition/VI bridges
+S03	6499a5a0fdd2bf5a6c06f26ed22d5cf40f20956c	no	SURK-VIII PD-38: finite canonical belief and actual identity-factor interfaces
+S03	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S03	6a6dd804a308dd2159837fb668a165f597b0fd79	no	SURK-VIII PD-17: explicit access-loss and countable-policy countermodels
+S03	6c942694e6d41235634499dfc0f58f59799c5416	no	SURK-VIII PD-16: actual graph-chain maps and composite T38 contract
+S03	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S03	75823f0a3d00b0ef3d291408dda9d65844ad2f17	no	SURK-VIII PD-18: semantic C28 lower bounds, F/C/S/D and explicit supply
+S03	792adb9fcf3a285efe79312123aa848a03988b6b	no	SURK-VIII PD-40: repair weight pullback binder and specify concrete trace contracts
+S03	7a027722d7a5900dc47c3c086f4d6c327cbeb86e	no	PD-24: design C24/C25 dynamic and C27 erasure semantic bridges
+S03	7a9ad8d9d548ea5a5635cafb916f9a215bed1f36	no	PD-47: audit exact evidence and design component, weight and relative certificate bridges
+S03	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S03	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S03	8118ee0e4dc9cda59f1c5cd931f898ec10b9972b	no	SURK-VIII PD-09: register all 72 assertions and design review handoff
+S03	82badf93cb211426a54d980eff62169ec91f63cf	no	PD-25: expose graph and factor premises, connect C17 phase and weight
+S03	86d79ffc5134d09480b86cbc407376b62c8b12ae	no	SURK-VIII PD-05: hypergraph criteria and multivalued selection profiles
+S03	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S03	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S03	8d1863032ee94cc807eb5414bb58daa90277ee08	no	SURK-VIII PD-01: inspect formal interfaces and draft core signatures
+S03	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S03	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S03	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S03	a14946ca1613d0f8f8eaf6b335e524d5538c3405	no	SURK-VIII PD-19: consolidate priority signatures and open validation ledger
+S03	a27e6bfdd1e4b405827f0b2f93641045645b8329	no	PD-32: preserve polymorphic cost carrier and type C28 evaluation profiles
+S03	aa701e9257910bc8668c675b6072e5aa96d34a65	no	SURK-VIII PD-03: design finite F2 observability and two-stage access loss
+S03	ab274da6cfd855cb7bb12a2fc7c0d6ab54036275	no	PD-45: relative full factors, partition proof and ordered exchange design
+S03	afcbbf0c4018e2966af17f1e79fd89cc75b813d2	no	SURK-VIII PD-41: actual T18 winning-region and separate Good-horizon adapters
+S03	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S03	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S03	ba5a06d5b469b8b741958a39c4436f8b1e692c64	no	SURK-VIII PD-08: concrete model skeletons and reflexive channel construction
+S03	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S03	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S03	be69f577d83e60feb0434ff31a4efb3a79ea714a	no	SURK-VIII PD-11: remaining model signatures and source coverage update
+S03	c03e5c96f840404494797e74ffb01edcd82391f7	no	SURK-VIII PD-42: concrete C23/C26 full-contract clause coverage
+S03	c40642d93b5d3a1871fbd790ccf3415da672a545	no	SURK-VIII PD-39: repair scope and design game/cochain transfer
+S03	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S03	c77b057aa3013341c76fbffc53de2c7c64970e34	no	PD-46: actual model bridges and independent diagnostic evidence audit
+S03	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S03	d4ea1bf917225231d38071fbf8bef6ebacad0b8e	no	Развить SURK-VIII 0.5: структурное знание и рекурсивный синтез
+S03	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S03	d54407d6cac9c9de3fdb42f93303191510459d9f	no	PD-31: type model bridge and operational calibration declarations
+S03	d81d2041a57bd04cac382e2f3deb7b889640172c	no	PD-27: repair first eight Rocq draft elaboration blockers
+S03	dacf03ecb975feb7a805441ea6f5296fb8a93f5a	no	SURK-VIII PD-15: costed reflexive channel and countable chain countermodel
+S03	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S03	e1fee590be2e7d5631ec7ed92584cf560906bfdf	no	PD-23: expose hypergraph premises, repair duplicate declaration, audit protected reuse
+S03	e37c73ca5d3493620b8c684eecd013e9a893fe39	no	PD-26: record isolated Rocq diagnostics, baseline and remaining graph model bridges
+S03	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S03	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S03	ec598e630c3aceea9bff9bcf0faecb25bf51d443	no	PD-22: make logical premises explicit and repair terminal policy semantics
+S03	ee8c8882503094e88f676146b4f956966e6395ad	no	Research SURK-VIII 0.4: operational synthesis, compatible factors, review response
+S03	f39dd88031a36aec9dfb1ce5107dbf91ecee10ff	no	PD-30: disambiguate natural cardinalities and calibration types
+S03	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S03	f75bd07fa2ff93e9cae20cc3fe97fb29cd166fa1	no	PD-29: resolve downstream draft type inference and unit shadowing
+S03	f979f194b1268a9eff87d366bfff4821b23ea2a1	no	PD-33: record complete draft elaboration and scope assumption audit
+S03	fb96ddfd46570dfcc00c35492cafe24dcbc449dc	no	PD-34: reconcile machine assumption inventory and remove duplicate section premises
+S03	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S03	fe7f0fe184fb7d56653f070ad2e48f805966ca52	no	SURK-VIII PD-37: audit PD-36 and design exact belief/certificate image bridge
+S04	0298fa3539522a85a5b6d0d8c8c750b1c4e91ed2	yes	CI evidence for 916e29a (run 47005128374) [skip ci]
+S04	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S04	0936c2c680e5710500553e08e22df51fdbfc069b	yes	Diagnostic failure logs for 2370612 [skip ci]
+S04	09b1fc69c6acc5111de4a59a2eccdab48ff1abee	yes	R3 fix round 6: Set Universe Polymorphism in AccessRegression - LinearAccess is polymorphic and the Public-bridge profile ascriptions need flexible instances (C28Semantic consumes AccessRegression only inside admitted statements, so it stays compatible)
+S04	09b8cdee4f14aa8522a90d875277db51b8fbd5b7	no	SURK-VIII PD-07: draft duality, finite synthesis and matroid basis
+S04	0ba7bc66ce1cfc2ed5ba16f777281ea72fd79538	yes	Diagnostic failure logs for f2cba2c [skip ci]
+S04	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S04	0d133211898897e96e4af837efbbf0e5dec42e9c	yes	CI evidence for 710e2f4 (run 46900332260) [skip ci]
+S04	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S04	12966c9f7da98e8b13a9be64c37eb103ad6b94d6	no	PD-28: repair Synthesis schedule constructor after second elaboration pass
+S04	1763546ddea799e322b3fc655a3d12f8d42363b9	yes	Diagnostic failure logs for c3905cb [skip ci]
+S04	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S04	176e3de4e3ce9e7f1af87cdb2a31e504a2c39677	yes	PD-FINAL Block B correction: Admitted constants absorb all Section variables (CI 46896317731); revert GraphFactors/GraphRank deletions (positional consumers, 98 strengthened decls -> residual R-B2); thread commute into T38_dimensions_exist; 76 strengthened decls verified; evidence + tool semantics updated
+S04	17d03970e531761e700ddcbe02c3828cede36c09	no	SURK-VIII PD-04: design chain exact sequence and labelled factor contract
+S04	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S04	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S04	1a055df7036b4f3724c21c1bedb17527c9e1521f	no	SURK-VIII PD-43: reconcile exact diagnostic evidence and audit contract/reuse gaps
+S04	1a7c844144b1ee6fc5a30a08e771bc297f336568	yes	CI evidence for 9d4f5ce (run 46957039161) [skip ci]
+S04	1ac10ce6b2e435a9b696eb180c3e618c0a8481d6	yes	PD-FINAL-R4 (part 2): GraphFactors operational_transfer forward-only (drop false backward pullback), CBpolicy mounts once, FiniteSupport window wbd/wV oriented-boundary signs match countably-many model
+S04	1b072aca45f69748bdbf94658942f87445cb455c	no	SURK-VIII PD-00: pin accepted theory and verify protected corpus identity
+S04	1dd2a432f6df9b817f36dbf8402a7db05ee0994c	no	PD-36: instantiate actual retained-edge graph factors for C23 and C26
+S04	1eedab800038b768f407d82bc44e7c33bc2f0fd1	yes	PD-FINAL-R1: response, assumption/universe audit, review package; A-CE05/L-CE05 withdrawn (R05 primary source); E3/O-REUSE re-opened; ledger updates
+S04	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S04	237061248af1b4b77839fc99ce4dac4d1fb39be3	yes	R3 fix round 5: CBpolicy takes only the price and returns the Policy function (Policy = Frame -> option Cmd); the frame binder moves into the lambda
+S04	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S04	23bc5260c08ce6a7b09871b4fa960522826da332	yes	PD-FINAL-R2: R-B2 — delete Section-captured raw hypotheses in GraphFactors (9) and GraphRank (vertices_nd); rewrite GF/GR positional call sites in ModelBridges (432 args) and GF; ref universe graph step in universes-only mode with archived log tail
+S04	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S04	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S04	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S04	28a2791ae2149b92ae49c84231ee2c10bf7bc0a8	yes	Diagnostic failure logs for fb321f0 [skip ci]
+S04	2935bd47fab611e4b41e29246f21051124158bea	no	PD-35: formalize candidate family-level postprocessing and total-program interfaces
+S04	2d6258bd79adfd547040d58a199a36f589b1e730	no	SURK-VIII PD-12: explicit public T37 schedulers and profile premises
+S04	2f0d01e3e6ae6984320116b87c34da24e4332935	no	PD-20: design general T31 and causal affine T36 profiles
+S04	30290abc39a3eaad587a7413239c63aeba4ba8f4	yes	PD-FINAL Block E: CI evidence job (artifact zip digests vs API, script-contract checks, blob reconciliation, ref/current signature diff via annotations); reuse-verify table corrected (0 misses at e50316ac)
+S04	3056526176080661cf85d4d42ff815842a0f7633	no	Extend revision 0.4: rank defect of overlapping quotients and cumulative knowledge cost
+S04	331ce2b01027c68367dd4e9e066cf7054904b053	no	SURK-VIII PD-02: design exact hidden-cost game and max-plus contract
+S04	3610c52df1a5cc4081c63bd64f3c9161bd39e484	yes	PD-FINAL-R2: O-R1-PB (T38_packet_basis: premise-free form implies a<>0 \/ 1-a<>0; local lem), O-R1-UC (Dual: UniqueChoiceOn binders on the carriers actually used), R-A1 (T15_F, T15_finite_image: DecProp -> Prop EM, strict generalization; WLEM necessity instance); ref graph outputs moved to writable artifact root
+S04	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S04	3651dfad98ee4ec3009a84eca069d9c6ac748223	no	SURK-VIII PD-10: vertex quotient, edge packet and review regression signatures
+S04	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S04	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S04	41c3d2d44e1970e464bf0dfac5bcdbd582b45fb5	yes	PD-FINAL: design-inventory inline-Admitted fix (690 = machine self-holes); ci-evidence universe-normalized semantic diff; E-B1 closed (run 46897590647)
+S04	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S04	449308e978f51c56a397cf91cb01a3ffb651b2ef	yes	CI evidence for 46bc6ad (run 47005946073) [skip ci]
+S04	46bc6ad01178e534343b9f8d03dbbf6e395cdb26	yes	PD-FINAL-R2: final snapshot evidence (916e29a), id-matrix/inventory regenerated against it, E3 Hypergraph/GraphRank truth audit, ledger and HANDOFF
+S04	472a4f3beaafd92879e87360822102b32de09a45	yes	Diagnostic failure logs for fc278bb [skip ci]
+S04	486b452dcfeb941f7b8d286e3e6936d750d96f46	yes	CI evidence for 5f8aa07 (run 46932828227) [skip ci]
+S04	48eb632541d01e029e378d2dde09e3a12e98af9a	no	SURK-VIII PD-13: exact history policies and residual-cost signatures
+S04	49614c2939814fdf5835174a303d850c107c7e82	yes	PD-FINAL-R3 close-out: response with machine evidence (09b1fc6 runs 47034121160/47034120979), RV-PD-03 closure line, OBLIGATIONS/HANDOFF/DEPENDENCY_GRAPH/MACHINE_EVIDENCE deltas, regenerated id-matrix and inventory; remove temporary diag-failures capture
+S04	49c582f2e50c9f6bef28e8ae83059926ddfa536b	yes	PD-FINAL Block A complete (77/77) + batch fixes; Block C correction
+S04	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S04	4ba66a0eb3fc38d1d2660facf5dffa95a93d8a7c	no	PD-21: design actual early countermodel bridges and record premise defects
+S04	4d5192d7a4805a2e15fe37fb0cf57e713647fdca	yes	R3 fix round 3: drop the redundant third match branch in CBpolicy (redundant pattern is an error under the diagnostic compiler)
+S04	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S04	526477c7c32084bbc90a5fc8f31fe77ffb40f502	yes	Diagnostic failure logs for 1ac10ce [skip ci]
+S04	52766b60fd21a30f371ab3099bb19d69cc5663f3	yes	PD-FINAL Block E: session-branch isolated elaboration job (copy of diagnostic script e9fff2d, design_snapshot parameterized) + preservation/blob reconciliation + SHA256SUMS
+S04	52ac374e70be1b8ae1a0e79070b9badc0a989ec3	no	SURK-VIII PD-14: concrete Bellman cost-model signatures and terminal regression
+S04	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S04	55f35ea08fb13a5366129b5e6b45458299ddfe8a	yes	CI evidence for 49614c2 (run 47035815966) [skip ci]
+S04	56f77e88945696495e804683805f9b7d82851b17	yes	Diagnostic failure logs for c654873 [skip ci]
+S04	5731f920b58ce306b7e46d92c39a055b694eb14e	yes	PD-FINAL Block A: id-matrix.mjs (77 IDs located in frozen theory, ID-named draft declarations, CI signature join); triggers CI for evidence commit-back
+S04	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S04	590bb0a94ff5c229951c226dfa107bc867215564	no	Зафиксировать проверку принятого корпуса и передачу SURK-VIII 0.5
+S04	5a6c442831bbc667c88e69dbdf058d117ad8498a	yes	PD-FINAL: record runs 46932643756 (fail, fixed) / 46932828227 (33/33 PASS); evidence-download blockage; HANDOFF machine state
+S04	5c54eebb8298cf3b558aa695de00420e7fa46800	no	SURK-VIII PD-06: design finite games, strategic hypergraphs and layer ranks
+S04	5cb03d20d1b7d98760aec6e90c299fe67f1061d2	yes	Session-branch integration: adopt PD-47 state 7a9ad8d (formal/surk-viii-proof-design) as ancestor to continue PD-FINAL; conflicts resolved in favor of PD-47 corpus; no project branch merge
+S04	5e31d9a1db6c969f4e0beb21a77c40441af668d3	yes	PD-FINAL Blocks B/D/C/E documents, Block D instance links, ledger + HANDOFF
+S04	5f8aa07f7c6f20c542c3594aec526ad28f7c8338	yes	PD-FINAL Block D: C31 instance uses explicit Build_Hom (elaboration fix, run 46932643756)
+S04	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S04	62a0ebd2f5cf628734482b756a5938e91ec20448	yes	CI evidence for 1eedab8 (run 46958864266) [skip ci]
+S04	648bcd5036c7867b4a3550b421a2adc8388884cd	no	SURK-VIII PD-44: design general graph contract and constructive partition/VI bridges
+S04	6499a5a0fdd2bf5a6c06f26ed22d5cf40f20956c	no	SURK-VIII PD-38: finite canonical belief and actual identity-factor interfaces
+S04	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S04	6a6dd804a308dd2159837fb668a165f597b0fd79	no	SURK-VIII PD-17: explicit access-loss and countable-policy countermodels
+S04	6c942694e6d41235634499dfc0f58f59799c5416	no	SURK-VIII PD-16: actual graph-chain maps and composite T38 contract
+S04	710e2f4ec260a3ff1b8d6cc4bac0c06fb73ab296	yes	PD-FINAL Block C: reuse-continuity.mjs (FORMAL/DESIGN/SHADOWED/DOC_ONLY + dead imports + undocumented reuse, Export-transitive); reuse-verify adds SURKIII.Quotient, joint_universal; Block B: E-B1 semantic diff reconciliation 77=76 ADMITTED+1 Definition
+S04	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S04	75823f0a3d00b0ef3d291408dda9d65844ad2f17	no	SURK-VIII PD-18: semantic C28 lower bounds, F/C/S/D and explicit supply
+S04	768d1a0fc3abed027100179bf9073f22ec1af583	yes	CI evidence for eae7f4d (run 47003124876) [skip ci]
+S04	78ac906a889bc4733c05712f21a142058d992655	yes	PD-FINAL Block B: minimize Section premises in 11 templates (70 dead binders removed; dropped-premise defects in ChainFactor/Dual/EdgePackets threaded minimally); binder-audit nested-section/comment fixes; design-inventory, reuse-verify tools; evidence/BLOCK_B_PREMISES.md
+S04	792adb9fcf3a285efe79312123aa848a03988b6b	no	SURK-VIII PD-40: repair weight pullback binder and specify concrete trace contracts
+S04	7a027722d7a5900dc47c3c086f4d6c327cbeb86e	no	PD-24: design C24/C25 dynamic and C27 erasure semantic bridges
+S04	7a9ad8d9d548ea5a5635cafb916f9a215bed1f36	no	PD-47: audit exact evidence and design component, weight and relative certificate bridges
+S04	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S04	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S04	8118ee0e4dc9cda59f1c5cd931f898ec10b9972b	no	SURK-VIII PD-09: register all 72 assertions and design review handoff
+S04	8226889a7eaad07da3a0ba97e7746833b4de3f2a	yes	CI evidence for ed1ceaf (run 46999686658) [skip ci]
+S04	82badf93cb211426a54d980eff62169ec91f63cf	no	PD-25: expose graph and factor premises, connect C17 phase and weight
+S04	83a01f27cf7a399d5baf3cfc63c4866e38e704e5	yes	Diagnostic failure logs for a76cc7f [skip ci]
+S04	86d79ffc5134d09480b86cbc407376b62c8b12ae	no	SURK-VIII PD-05: hypergraph criteria and multivalued selection profiles
+S04	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S04	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S04	8d1863032ee94cc807eb5414bb58daa90277ee08	no	SURK-VIII PD-01: inspect formal interfaces and draft core signatures
+S04	910876d2185232a653e573037f9071766d29d20f	yes	PD-FINAL-R2: O-R1-UC minimal premise coordinate_system (Dual); RV-R1-01 corrections in R1 docs; PD_FINAL_R2_RESPONSE; regenerated import graph, id-matrix, inventory; ledger updates
+S04	916e29a88794f7b7f0e502186999c5a2a80fbd6f	yes	PD-FINAL-R2: missing consequences A-T20 (Dual.T20_restricted_reflection), A-T22 (Strategic.T22_minbad_arity, T22_strategy_cover), A-T26 (Layers.T26_cells); semantic-audit gap rows updated
+S04	91f965405fe032e38694fc5143ee2440c2fa956a	yes	CI evidence for 5731f92 (run 46899095567) [skip ci]
+S04	92c5b28578eebd602722801cb4d00fb9465f0537	yes	CI evidence for 9c372b9 (run 46959061253) [skip ci]
+S04	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S04	95733375ddd80d156f4fbfb8a4a7012d6bf5633b	yes	PD-FINAL-R1: EdgePackets T38_packet_exists sufficiency takes local EM (reduction to zero-decidability), necessity split premise-free; universe-audit parser handles unindented continuation lines (5398/5398 edges)
+S04	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S04	9a6eff092f0b1f814b73f5bb9f52427b74d46f31	yes	PD-FINAL Block E: evidence job commits normalized signature table + ci-evidence.json to session branch ([skip ci])
+S04	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S04	9c372b900348daa52b9c7161921e5854d8ea847d	yes	PD-FINAL-R1: record 9573337 machine evidence (run 46958135479, commit-back fa77263)
+S04	9d4f5ced6f10193e462a48b12c8d40ea13cbee0c	yes	PD-FINAL-R1: R05-02 admissibility-clause countermodel; universe-aware signature audit (constraint sets, positional instance bijection, global-graph entailment); raw universe context archived
+S04	9d7f9d71441b45dbcdb74090ba0572279e7c5b40	yes	PD-FINAL-R3 draft blocks: KVec carrier, C17 Space instances, CE05-D window adapter, Public profile embedding, C28 LinearAccess instances, graph contract justification
+S04	a14946ca1613d0f8f8eaf6b335e524d5538c3405	no	SURK-VIII PD-19: consolidate priority signatures and open validation ledger
+S04	a27e6bfdd1e4b405827f0b2f93641045645b8329	no	PD-32: preserve polymorphic cost carrier and type C28 evaluation profiles
+S04	a76cc7f9820e1802ebf91b0aa501fdf0d7bdb016	yes	R3 fix round 1: Dual namespace (no module wrapper), frame ctor arity, F2 sub on lists (not span predicates), cE0 discharged arity; CI failure-log capture step
+S04	aa701e9257910bc8668c675b6072e5aa96d34a65	no	SURK-VIII PD-03: design finite F2 observability and two-stage access loss
+S04	ab274da6cfd855cb7bb12a2fc7c0d6ab54036275	no	PD-45: relative full factors, partition proof and ordered exchange design
+S04	ab7992d98d66c72d4027319754cd211830bc93bd	yes	CI evidence for 09b1fc6 (run 47034121160) [skip ci]
+S04	afcbbf0c4018e2966af17f1e79fd89cc75b813d2	no	SURK-VIII PD-41: actual T18 winning-region and separate Good-horizon adapters
+S04	b37eb36148dffd9d336124c85f745b3a429013ce	yes	CI evidence for 910876d (run 47004007139) [skip ci]
+S04	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S04	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S04	b6aff67db1b71a1067971c40192583cfcdaca3ed	yes	CI evidence for 3610c52 (run 47002164952) [skip ci]
+S04	b9a067d290e499afacb3dd5f5e54a2b6250b6815	yes	PD-FINAL Block A: id-matrix review package (full author passages + statements + Section contexts), import-graph/kernel-bypass scan, PD_FINAL_SEMANTIC_AUDIT T01–T20 (WIP)
+S04	ba5a06d5b469b8b741958a39c4436f8b1e692c64	no	SURK-VIII PD-08: concrete model skeletons and reflexive channel construction
+S04	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S04	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S04	be69f577d83e60feb0434ff31a4efb3a79ea714a	no	SURK-VIII PD-11: remaining model signatures and source coverage update
+S04	c03e5c96f840404494797e74ffb01edcd82391f7	no	SURK-VIII PD-42: concrete C23/C26 full-contract clause coverage
+S04	c0864b7e81f4d546700b98a73a35108c04140e1f	yes	CI evidence for 5a6c442 (run 46934062881) [skip ci]
+S04	c3905cb76882f65ae269245e523a14063ed774df	yes	PD-FINAL-R4 (part 4): fix kernel-verified repro old_words_empty — induction hypothesis is IHm not IH
+S04	c40642d93b5d3a1871fbd790ccf3415da672a545	no	SURK-VIII PD-39: repair scope and design game/cochain transfer
+S04	c654873b23dfd9d5b70c4bfecaa00ff60958ae98	yes	PD-FINAL-R4 (part 1): fix C28Operational R4-01 degenerate words, R4-02 LArows/LAAccept semantics, R4-03 cut_rank honesty, add machine-checked regression section
+S04	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S04	c77b057aa3013341c76fbffc53de2c7c64970e34	no	PD-46: actual model bridges and independent diagnostic evidence audit
+S04	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S04	d4ea1bf917225231d38071fbf8bef6ebacad0b8e	no	Развить SURK-VIII 0.5: структурное знание и рекурсивный синтез
+S04	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S04	d54407d6cac9c9de3fdb42f93303191510459d9f	no	PD-31: type model bridge and operational calibration declarations
+S04	d781b67ea83bc9a07e9c1f749beb9a1498e50bc6	yes	R3 fix round 2: qualify VIII_AccessRegression.sigs from VIII_PublicBridge (sibling module, not in scope unqualified); C28Semantic failure is the downstream .vo cascade
+S04	d81d2041a57bd04cac382e2f3deb7b889640172c	no	PD-27: repair first eight Rocq draft elaboration blockers
+S04	d8472f52760c305fbdc93b8980b20ac0ee1d855e	yes	Diagnostic failure logs for d781b67 [skip ci]
+S04	dacf03ecb975feb7a805441ea6f5296fb8a93f5a	no	SURK-VIII PD-15: costed reflexive channel and countable chain countermodel
+S04	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S04	e1fee590be2e7d5631ec7ed92584cf560906bfdf	no	PD-23: expose hypergraph premises, repair duplicate declaration, audit protected reuse
+S04	e34b204fb526f2165ea75d1f32f536f4a08c7dc4	yes	CI evidence for 23bc526 (run 47001393180) [skip ci]
+S04	e37c73ca5d3493620b8c684eecd013e9a893fe39	no	PD-26: record isolated Rocq diagnostics, baseline and remaining graph model bridges
+S04	e4bcdc496a0ab9f5620aebad338b9e6fa896551e	yes	Diagnostic failure logs for 4d5192d [skip ci]
+S04	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S04	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S04	eae7f4d8e125e34ecf69552dd2fae1bed0393106	yes	PD-FINAL-R2: missing consequences A-T21 (Games.T21_win_transfer), A-T34 (Games.T34_optimal_price), A-T29 (Choice.T29_noncompact), C21 (Models.C21_price_k2); R-B2 premise-deletion check script and output
+S04	ec598e630c3aceea9bff9bcf0faecb25bf51d443	no	PD-22: make logical premises explicit and repair terminal policy semantics
+S04	ed1ceafadf1c6c82418dfb6d6309206dea053586	yes	PD-FINAL-R2: RV-R1-01 (C33 reinterpreted; R2_cost_dependent_breaks_ell; non-necessity of CostIndependent and admissibility clause; T39_goal_clause_necessary) and RV-R1-02 (entails '=' needs two opposite paths; regression tests; reference-environment universe graph and cross-graph diff)
+S04	ee8c8882503094e88f676146b4f956966e6395ad	no	Research SURK-VIII 0.4: operational synthesis, compatible factors, review response
+S04	f2cba2c3d33aa4d5d0ee24618b52136e29aff9fb	yes	PD-FINAL-R4 (part 5): make kernel-verified repro robust — drop  tactical and inversion-on-False in nC_positive/words_le_nonempty
+S04	f39dd88031a36aec9dfb1ce5107dbf91ecee10ff	no	PD-30: disambiguate natural cardinalities and calibration types
+S04	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S04	f75bd07fa2ff93e9cae20cc3fe97fb29cd166fa1	no	PD-29: resolve downstream draft type inference and unit shadowing
+S04	f979f194b1268a9eff87d366bfff4821b23ea2a1	no	PD-33: record complete draft elaboration and scope assumption audit
+S04	fa77263c09aa5164d2d8c9189e15079c81fc887f	yes	CI evidence for 9573337 (run 46958135479) [skip ci]
+S04	fb321f02a9b23837b21a32752697c8bcf304809e	yes	R3 fix round 4: ascribe CBpolicy with the universe-polymorphic VIII_LinearAccess.Policy instance (the option Cmd annotation built a rigid Set instance)
+S04	fb96ddfd46570dfcc00c35492cafe24dcbc449dc	no	PD-34: reconcile machine assumption inventory and remove duplicate section premises
+S04	fc278bb9553d7f686c004ae5790116d1cc9fc3de	yes	PD-FINAL-R4 (part 3): fix C28Operational LAAccept — inline section-local consistent/transcript_rows/signature (not in scope from LinearAccess); use only global dot/combine/map/xorb/sub/In
+S04	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S04	fe7f0fe184fb7d56653f070ad2e48f805966ca52	no	SURK-VIII PD-37: audit PD-36 and design exact belief/certificate image bridge
+S05	048158c41bd948f15cbe6cafe511d1deae9d4120	yes	R4: use explicit all-state conjunction proof and pin extracted source hashes
+S05	47e121e3dddf65eb3e4438c96a0bb10d871a0f85	yes	PD-FINAL-R4 checkpoint: semantic defects, candidate repairs, evidence boundaries and open registry
+S05	5155b6ece2ecdba6b45f69d7f73a33bbf5087560	yes	R4 regression diagnostics: expose induction goal and correct discharged offset parameter
+S05	9895b1b0023c6805dc50e20e8fca945c1536eaec	yes	R4: record parity and translator-composition obstructions; surface CI diagnostics
+S05	ae0a6d27df077f5bc303eb8324b6f6cc00321305	yes	PD-FINAL-R4 handoff: 47 kernel-verified regressions, successful CI and explicit revision-required verdict
+S05	c3bd68903f2c2fca34adc3dca40f60540a71a92d	yes	R4: repair coordinate tactic syntax; audit all independently compiled regression claims
+S05	c7363a0c6248312a169299ccca54c88f5c934351	yes	R4 regressions: collect independent failures and make reduction steps explicit
+S05	d07d07e895b99c6fd9c1762e714e709b33ad5f26	yes	R4 CI: provide reference verifier its required Node 22 executable
+S05	d5093f219fc00aa5756acfa349c2d56ed37f20a1	yes	PD-FINAL-R4: isolate pinned R3 audit and axiom-free regression candidates
+S05	e85f128ac09e4c5f1f42bfae4e25cf004b1b702d	yes	R4: record 42 axiom-free kernel-checked claims; keep adapter compile failure explicit
+S05	f8bf9123d9e2dff8ea20a21e3fdc8195f422db9a	yes	R4: make finite-cardinality induction explicit; expose CI result summaries
+S06	020b986a1736cda2c032cbc4569bb6f8a86f82d6	yes	Diagnostic PD-33: query generalized signatures and assumptions on exact snapshot
+S06	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S06	09b8cdee4f14aa8522a90d875277db51b8fbd5b7	no	SURK-VIII PD-07: draft duality, finite synthesis and matroid basis
+S06	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S06	0d356e21a72bf25687793f60284e9064114b38e2	yes	Diagnostic-only Rocq 9.3.0 elaboration sandbox for SURK-VIII drafts
+S06	0d68168f6b74951dee9fbfa0c9fb02761e96afcd	yes	Diagnostics: synchronize PD-46 and correct design provenance c77b057aa3013341c76fbffc53de2c7c64970e34
+S06	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S06	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S06	17d03970e531761e700ddcbe02c3828cede36c09	no	SURK-VIII PD-04: design chain exact sequence and labelled factor contract
+S06	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S06	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S06	1b072aca45f69748bdbf94658942f87445cb455c	no	SURK-VIII PD-00: pin accepted theory and verify protected corpus identity
+S06	1ec60f6b13fc90feae9098f738598e5e883348a9	yes	Diagnostic only: synchronize PD-41 afcbbf0c4018e2966af17f1e79fd89cc75b813d2
+S06	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S06	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S06	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S06	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S06	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S06	2d6258bd79adfd547040d58a199a36f589b1e730	no	SURK-VIII PD-12: explicit public T37 schedulers and profile premises
+S06	2f0d01e3e6ae6984320116b87c34da24e4332935	no	PD-20: design general T31 and causal affine T36 profiles
+S06	3024da48fb7340a2c604f466f4f8a394a737ab86	yes	Diagnostic PD-27: exact snapshot d81d2041a57bd04cac382e2f3deb7b889640172c
+S06	3056526176080661cf85d4d42ff815842a0f7633	no	Extend revision 0.4: rank defect of overlapping quotients and cumulative knowledge cost
+S06	315f9665bcb759d39f050d411a1bb9fe241b3ef0	yes	Diagnostic PD-34: audit cleaned theorem-local premises on exact snapshot fb96ddfd46570dfcc00c35492cafe24dcbc449dc
+S06	331ce2b01027c68367dd4e9e066cf7054904b053	no	SURK-VIII PD-02: design exact hidden-cost game and max-plus contract
+S06	36142a844b4ba8c1cedd2845b9ce69c654550016	yes	Diagnostic PD-32: exact snapshot a27e6bfdd1e4b405827f0b2f93641045645b8329
+S06	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S06	3651dfad98ee4ec3009a84eca069d9c6ac748223	no	SURK-VIII PD-10: vertex quotient, edge packet and review regression signatures
+S06	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S06	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S06	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S06	45c61194ef1405fe5f91583e45702b371676e12c	yes	Diagnostic PD-26: classify registered transitive dependencies separately from draft targets
+S06	48eb632541d01e029e378d2dde09e3a12e98af9a	no	SURK-VIII PD-13: exact history policies and residual-cost signatures
+S06	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S06	4ba66a0eb3fc38d1d2660facf5dffa95a93d8a7c	no	PD-21: design actual early countermodel bridges and record premise defects
+S06	4bcab5c1164b71fbb322a28b3d514ad88ce70338	yes	Diagnostic PD-36: elaborate concrete C23/C26 graph factors on 1dd2a432f6df9b817f36dbf8402a7db05ee0994c
+S06	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S06	52ac374e70be1b8ae1a0e79070b9badc0a989ec3	no	SURK-VIII PD-14: concrete Bellman cost-model signatures and terminal regression
+S06	5537a63302490c22f6f79ee9468ec61d59ac8e05	yes	Diagnostic PD-29: exact snapshot f75bd07fa2ff93e9cae20cc3fe97fb29cd166fa1
+S06	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S06	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S06	590bb0a94ff5c229951c226dfa107bc867215564	no	Зафиксировать проверку принятого корпуса и передачу SURK-VIII 0.5
+S06	5c54eebb8298cf3b558aa695de00420e7fa46800	no	SURK-VIII PD-06: design finite games, strategic hypergraphs and layer ranks
+S06	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S06	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S06	6874a3dc713fbddb20cfe1076dab3f43450ac8b0	yes	Diagnostic PD-35: query family-level Choice interfaces on 2935bd47fab611e4b41e29246f21051124158bea
+S06	6a6dd804a308dd2159837fb668a165f597b0fd79	no	SURK-VIII PD-17: explicit access-loss and countable-policy countermodels
+S06	6c942694e6d41235634499dfc0f58f59799c5416	no	SURK-VIII PD-16: actual graph-chain maps and composite T38 contract
+S06	6da4de66222b6200a96de509a35020ed810e6ba4	yes	Diagnostic only: synchronize exact PD-37 design snapshot fe7f0fe184fb7d56653f070ad2e48f805966ca52
+S06	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S06	726122bf7e19dd8e816fdaee862df52626919801	yes	Diagnostic only: synchronize PD-38 6499a5a0fdd2bf5a6c06f26ed22d5cf40f20956c
+S06	75823f0a3d00b0ef3d291408dda9d65844ad2f17	no	SURK-VIII PD-18: semantic C28 lower bounds, F/C/S/D and explicit supply
+S06	7a027722d7a5900dc47c3c086f4d6c327cbeb86e	no	PD-24: design C24/C25 dynamic and C27 erasure semantic bridges
+S06	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S06	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S06	7cb97850d2eea70f9f7382d9de6aa5aad2d98db3	yes	Diagnostics: synchronize PD-45 draft templates ab274da6cfd855cb7bb12a2fc7c0d6ab54036275
+S06	8118ee0e4dc9cda59f1c5cd931f898ec10b9972b	no	SURK-VIII PD-09: register all 72 assertions and design review handoff
+S06	8170ac8001191de75f15513fb241cd6130ce7cab	yes	Diagnose exact PD-44 general contract candidate
+S06	82badf93cb211426a54d980eff62169ec91f63cf	no	PD-25: expose graph and factor premises, connect C17 phase and weight
+S06	86be14eff861aa300ba93876ab1e0cac365b04f3	yes	Diagnostic PD-26: robust dependency order parsing, explicit environment and failure logs
+S06	86d79ffc5134d09480b86cbc407376b62c8b12ae	no	SURK-VIII PD-05: hypergraph criteria and multivalued selection profiles
+S06	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S06	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S06	8d1863032ee94cc807eb5414bb58daa90277ee08	no	SURK-VIII PD-01: inspect formal interfaces and draft core signatures
+S06	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S06	966b85c28d6986edd3335db4eb7a36c71a7fc219	yes	Diagnostic PD-31: exact snapshot d54407d6cac9c9de3fdb42f93303191510459d9f
+S06	97dd48296954401e445458a5bbf0aaac94ada29d	yes	Diagnostic only: synchronize PD-39 c40642d93b5d3a1871fbd790ccf3415da672a545
+S06	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S06	9a4b04a667c139c8809db89a27b7583965e72645	yes	Diagnostic PD-28: exact snapshot 12966c9f7da98e8b13a9be64c37eb103ad6b94d6
+S06	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S06	a14946ca1613d0f8f8eaf6b335e524d5538c3405	no	SURK-VIII PD-19: consolidate priority signatures and open validation ledger
+S06	a1958c83d25b4dd2b6d7062fa6233a49b0dd4a2a	yes	Diagnostic only: synchronize PD-40 792adb9fcf3a285efe79312123aa848a03988b6b
+S06	aa701e9257910bc8668c675b6072e5aa96d34a65	no	SURK-VIII PD-03: design finite F2 observability and two-stage access loss
+S06	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S06	b3da9a1b7c967b15593b4aac35b2c7e6c0de6ee8	yes	Diagnostic only: synchronize PD-42 c03e5c96f840404494797e74ffb01edcd82391f7
+S06	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S06	ba5a06d5b469b8b741958a39c4436f8b1e692c64	no	SURK-VIII PD-08: concrete model skeletons and reflexive channel construction
+S06	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S06	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S06	be69f577d83e60feb0434ff31a4efb3a79ea714a	no	SURK-VIII PD-11: remaining model signatures and source coverage update
+S06	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S06	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S06	cf02b6c771ff472c69c7c5b72936eee6483c6467	yes	Diagnostic PD-30: exact snapshot f39dd88031a36aec9dfb1ce5107dbf91ecee10ff
+S06	d4ea1bf917225231d38071fbf8bef6ebacad0b8e	no	Развить SURK-VIII 0.5: структурное знание и рекурсивный синтез
+S06	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S06	dacf03ecb975feb7a805441ea6f5296fb8a93f5a	no	SURK-VIII PD-15: costed reflexive channel and countable chain countermodel
+S06	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S06	e1fee590be2e7d5631ec7ed92584cf560906bfdf	no	PD-23: expose hypergraph premises, repair duplicate declaration, audit protected reuse
+S06	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S06	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S06	e9fff2d96e3cdf09fdab227ace14ceb818cacceb	yes	Diagnostics: synchronize exact PD-47 candidate and design snapshot
+S06	ec598e630c3aceea9bff9bcf0faecb25bf51d443	no	PD-22: make logical premises explicit and repair terminal policy semantics
+S06	ee8c8882503094e88f676146b4f956966e6395ad	no	Research SURK-VIII 0.4: operational synthesis, compatible factors, review response
+S06	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S06	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S07	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S07	09b8cdee4f14aa8522a90d875277db51b8fbd5b7	no	SURK-VIII PD-07: draft duality, finite synthesis and matroid basis
+S07	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S07	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S07	12966c9f7da98e8b13a9be64c37eb103ad6b94d6	no	PD-28: repair Synthesis schedule constructor after second elaboration pass
+S07	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S07	17d03970e531761e700ddcbe02c3828cede36c09	no	SURK-VIII PD-04: design chain exact sequence and labelled factor contract
+S07	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S07	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S07	1a055df7036b4f3724c21c1bedb17527c9e1521f	no	SURK-VIII PD-43: reconcile exact diagnostic evidence and audit contract/reuse gaps
+S07	1b072aca45f69748bdbf94658942f87445cb455c	no	SURK-VIII PD-00: pin accepted theory and verify protected corpus identity
+S07	1dd2a432f6df9b817f36dbf8402a7db05ee0994c	no	PD-36: instantiate actual retained-edge graph factors for C23 and C26
+S07	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S07	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S07	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S07	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S07	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S07	2935bd47fab611e4b41e29246f21051124158bea	no	PD-35: formalize candidate family-level postprocessing and total-program interfaces
+S07	2d6258bd79adfd547040d58a199a36f589b1e730	no	SURK-VIII PD-12: explicit public T37 schedulers and profile premises
+S07	2f0d01e3e6ae6984320116b87c34da24e4332935	no	PD-20: design general T31 and causal affine T36 profiles
+S07	3056526176080661cf85d4d42ff815842a0f7633	no	Extend revision 0.4: rank defect of overlapping quotients and cumulative knowledge cost
+S07	331ce2b01027c68367dd4e9e066cf7054904b053	no	SURK-VIII PD-02: design exact hidden-cost game and max-plus contract
+S07	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S07	3651dfad98ee4ec3009a84eca069d9c6ac748223	no	SURK-VIII PD-10: vertex quotient, edge packet and review regression signatures
+S07	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S07	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S07	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S07	48eb632541d01e029e378d2dde09e3a12e98af9a	no	SURK-VIII PD-13: exact history policies and residual-cost signatures
+S07	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S07	4ba66a0eb3fc38d1d2660facf5dffa95a93d8a7c	no	PD-21: design actual early countermodel bridges and record premise defects
+S07	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S07	52ac374e70be1b8ae1a0e79070b9badc0a989ec3	no	SURK-VIII PD-14: concrete Bellman cost-model signatures and terminal regression
+S07	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S07	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S07	590bb0a94ff5c229951c226dfa107bc867215564	no	Зафиксировать проверку принятого корпуса и передачу SURK-VIII 0.5
+S07	5c54eebb8298cf3b558aa695de00420e7fa46800	no	SURK-VIII PD-06: design finite games, strategic hypergraphs and layer ranks
+S07	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S07	648bcd5036c7867b4a3550b421a2adc8388884cd	no	SURK-VIII PD-44: design general graph contract and constructive partition/VI bridges
+S07	6499a5a0fdd2bf5a6c06f26ed22d5cf40f20956c	no	SURK-VIII PD-38: finite canonical belief and actual identity-factor interfaces
+S07	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S07	6a6dd804a308dd2159837fb668a165f597b0fd79	no	SURK-VIII PD-17: explicit access-loss and countable-policy countermodels
+S07	6c942694e6d41235634499dfc0f58f59799c5416	no	SURK-VIII PD-16: actual graph-chain maps and composite T38 contract
+S07	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S07	75823f0a3d00b0ef3d291408dda9d65844ad2f17	no	SURK-VIII PD-18: semantic C28 lower bounds, F/C/S/D and explicit supply
+S07	792adb9fcf3a285efe79312123aa848a03988b6b	no	SURK-VIII PD-40: repair weight pullback binder and specify concrete trace contracts
+S07	7a027722d7a5900dc47c3c086f4d6c327cbeb86e	no	PD-24: design C24/C25 dynamic and C27 erasure semantic bridges
+S07	7a9ad8d9d548ea5a5635cafb916f9a215bed1f36	no	PD-47: audit exact evidence and design component, weight and relative certificate bridges
+S07	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S07	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S07	8118ee0e4dc9cda59f1c5cd931f898ec10b9972b	no	SURK-VIII PD-09: register all 72 assertions and design review handoff
+S07	82badf93cb211426a54d980eff62169ec91f63cf	no	PD-25: expose graph and factor premises, connect C17 phase and weight
+S07	86d79ffc5134d09480b86cbc407376b62c8b12ae	no	SURK-VIII PD-05: hypergraph criteria and multivalued selection profiles
+S07	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S07	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S07	8d1863032ee94cc807eb5414bb58daa90277ee08	no	SURK-VIII PD-01: inspect formal interfaces and draft core signatures
+S07	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S07	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S07	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S07	a14946ca1613d0f8f8eaf6b335e524d5538c3405	no	SURK-VIII PD-19: consolidate priority signatures and open validation ledger
+S07	a27e6bfdd1e4b405827f0b2f93641045645b8329	no	PD-32: preserve polymorphic cost carrier and type C28 evaluation profiles
+S07	aa701e9257910bc8668c675b6072e5aa96d34a65	no	SURK-VIII PD-03: design finite F2 observability and two-stage access loss
+S07	ab274da6cfd855cb7bb12a2fc7c0d6ab54036275	no	PD-45: relative full factors, partition proof and ordered exchange design
+S07	afcbbf0c4018e2966af17f1e79fd89cc75b813d2	no	SURK-VIII PD-41: actual T18 winning-region and separate Good-horizon adapters
+S07	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S07	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S07	ba5a06d5b469b8b741958a39c4436f8b1e692c64	no	SURK-VIII PD-08: concrete model skeletons and reflexive channel construction
+S07	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S07	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S07	be69f577d83e60feb0434ff31a4efb3a79ea714a	no	SURK-VIII PD-11: remaining model signatures and source coverage update
+S07	c03e5c96f840404494797e74ffb01edcd82391f7	no	SURK-VIII PD-42: concrete C23/C26 full-contract clause coverage
+S07	c40642d93b5d3a1871fbd790ccf3415da672a545	no	SURK-VIII PD-39: repair scope and design game/cochain transfer
+S07	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S07	c77b057aa3013341c76fbffc53de2c7c64970e34	no	PD-46: actual model bridges and independent diagnostic evidence audit
+S07	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S07	d4ea1bf917225231d38071fbf8bef6ebacad0b8e	no	Развить SURK-VIII 0.5: структурное знание и рекурсивный синтез
+S07	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S07	d54407d6cac9c9de3fdb42f93303191510459d9f	no	PD-31: type model bridge and operational calibration declarations
+S07	d81d2041a57bd04cac382e2f3deb7b889640172c	no	PD-27: repair first eight Rocq draft elaboration blockers
+S07	dacf03ecb975feb7a805441ea6f5296fb8a93f5a	no	SURK-VIII PD-15: costed reflexive channel and countable chain countermodel
+S07	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S07	e1fee590be2e7d5631ec7ed92584cf560906bfdf	no	PD-23: expose hypergraph premises, repair duplicate declaration, audit protected reuse
+S07	e37c73ca5d3493620b8c684eecd013e9a893fe39	no	PD-26: record isolated Rocq diagnostics, baseline and remaining graph model bridges
+S07	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S07	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S07	ec598e630c3aceea9bff9bcf0faecb25bf51d443	no	PD-22: make logical premises explicit and repair terminal policy semantics
+S07	ee8c8882503094e88f676146b4f956966e6395ad	no	Research SURK-VIII 0.4: operational synthesis, compatible factors, review response
+S07	f39dd88031a36aec9dfb1ce5107dbf91ecee10ff	no	PD-30: disambiguate natural cardinalities and calibration types
+S07	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S07	f75bd07fa2ff93e9cae20cc3fe97fb29cd166fa1	no	PD-29: resolve downstream draft type inference and unit shadowing
+S07	f979f194b1268a9eff87d366bfff4821b23ea2a1	no	PD-33: record complete draft elaboration and scope assumption audit
+S07	fb96ddfd46570dfcc00c35492cafe24dcbc449dc	no	PD-34: reconcile machine assumption inventory and remove duplicate section premises
+S07	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S07	fe7f0fe184fb7d56653f070ad2e48f805966ca52	no	SURK-VIII PD-37: audit PD-36 and design exact belief/certificate image bridge
+S10	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S10	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S10	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S10	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S10	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S10	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S10	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S10	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S10	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S10	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S10	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S10	3056526176080661cf85d4d42ff815842a0f7633	no	Extend revision 0.4: rank defect of overlapping quotients and cumulative knowledge cost
+S10	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S10	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S10	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S10	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S10	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S10	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S10	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S10	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S10	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S10	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S10	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S10	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S10	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S10	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S10	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S10	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S10	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S10	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S10	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S10	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S10	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S10	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S10	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S10	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S10	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S10	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S10	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S10	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S10	ee8c8882503094e88f676146b4f956966e6395ad	no	Research SURK-VIII 0.4: operational synthesis, compatible factors, review response
+S10	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S10	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S11	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S11	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S11	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S11	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S11	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S11	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S11	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S11	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S11	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S11	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S11	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S11	3056526176080661cf85d4d42ff815842a0f7633	no	Extend revision 0.4: rank defect of overlapping quotients and cumulative knowledge cost
+S11	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S11	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S11	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S11	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S11	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S11	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S11	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S11	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S11	590bb0a94ff5c229951c226dfa107bc867215564	no	Зафиксировать проверку принятого корпуса и передачу SURK-VIII 0.5
+S11	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S11	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S11	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S11	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S11	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S11	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S11	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S11	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S11	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S11	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S11	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S11	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S11	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S11	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S11	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S11	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S11	d4ea1bf917225231d38071fbf8bef6ebacad0b8e	no	Развить SURK-VIII 0.5: структурное знание и рекурсивный синтез
+S11	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S11	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S11	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S11	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S11	ee8c8882503094e88f676146b4f956966e6395ad	no	Research SURK-VIII 0.4: operational synthesis, compatible factors, review response
+S11	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S11	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S12	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S12	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S12	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S12	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S12	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S12	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S12	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S12	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S12	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S12	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S12	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S12	3056526176080661cf85d4d42ff815842a0f7633	no	Extend revision 0.4: rank defect of overlapping quotients and cumulative knowledge cost
+S12	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S12	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S12	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S12	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S12	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S12	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S12	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S12	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S12	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S12	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S12	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S12	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S12	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S12	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S12	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S12	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S12	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S12	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S12	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S12	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S12	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S12	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S12	c69b1812656a854a4e62b62c080a5722c1fc0880	yes	Independent scientific and mathematical review of SURK-VIII 0.4
+S12	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S12	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S12	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S12	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S12	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S12	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S12	ee8c8882503094e88f676146b4f956966e6395ad	no	Research SURK-VIII 0.4: operational synthesis, compatible factors, review response
+S12	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S12	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S13	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S13	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S13	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S13	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S13	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S13	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S13	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S13	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S13	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S13	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S13	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S13	3056526176080661cf85d4d42ff815842a0f7633	no	Extend revision 0.4: rank defect of overlapping quotients and cumulative knowledge cost
+S13	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S13	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S13	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S13	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S13	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S13	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S13	4e4b32169ae5b08819f2e63e9aa4fa860f9dbd9b	yes	Independent scientific review of SURK-VIII 0.5: PASS WITH NON-BLOCKING REMARKS
+S13	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S13	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S13	590bb0a94ff5c229951c226dfa107bc867215564	no	Зафиксировать проверку принятого корпуса и передачу SURK-VIII 0.5
+S13	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S13	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S13	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S13	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S13	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S13	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S13	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S13	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S13	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S13	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S13	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S13	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S13	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S13	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S13	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S13	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S13	d4ea1bf917225231d38071fbf8bef6ebacad0b8e	no	Развить SURK-VIII 0.5: структурное знание и рекурсивный синтез
+S13	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S13	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S13	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S13	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S13	ee8c8882503094e88f676146b4f956966e6395ad	no	Research SURK-VIII 0.4: operational synthesis, compatible factors, review response
+S13	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S13	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S14	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S14	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S14	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S14	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S14	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S14	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S14	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S14	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S14	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S14	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S14	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S14	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S14	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S14	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S14	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S14	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S14	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S14	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S14	586cc620880ef30819ba046ecaf150e410244de0	yes	Add independent scientific review of SURK-VIII 0.3
+S14	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S14	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S14	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S14	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S14	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S14	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S14	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S14	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S14	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S14	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S14	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S14	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S14	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S14	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S14	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S14	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S14	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S14	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S14	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S14	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S14	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S14	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S14	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S15	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S15	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S15	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S16	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S16	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S16	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S16	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S16	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S16	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S16	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S17	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S17	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S17	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S17	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S17	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S17	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S17	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S17	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S17	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S17	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S17	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S17	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S18	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S18	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S18	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S18	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S18	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S18	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S18	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S18	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S18	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S18	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S18	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S18	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S18	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S18	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S18	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S18	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S18	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S18	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S18	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S18	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S18	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S18	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S18	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S18	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S18	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S19	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S19	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S19	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S19	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S19	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S19	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S19	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S19	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S19	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S19	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S19	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S19	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S19	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S19	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S19	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S19	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S19	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S19	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S19	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S19	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S19	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S19	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S19	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S19	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S19	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S19	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S19	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S19	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S19	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S19	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S19	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S19	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S19	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S19	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S19	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S19	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S19	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S19	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S19	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S19	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S19	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S21	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S21	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S21	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S21	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S21	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S21	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S21	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S21	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S21	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S21	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S21	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S21	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S21	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S21	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S21	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S21	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S21	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S21	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S21	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S21	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S21	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S21	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S21	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
+S22	04e4bedcbe633cdcfb6cfde8cd3e11271cedd813	no	docs: adopt hybrid research workflow for SURK-VII pilot
+S22	0c2bd09a641c8d75ab989f5ca256b16b20947b7b	no	SURK-V: эпистемическое дополнение и сохранение будущей обучаемости (до Rocq)
+S22	11b449f6f79d0d208f9239d4654dfe32fa78bdcc	no	Зафиксировать результаты проверки 70 утверждений SURK-V и повторной проверки корпуса
+S22	176c4d5bed5f400869e73dd9dd226245d3e69fd9	no	Draft versioned telemetry schema with provenance and counter semantics
+S22	1936b6321d4fbeb0169eb485ba7c1d34f0cd228d	no	Preserve standalone finite diagnostic for VIII R1-R2
+S22	19e19a17b8a29bfc1293bd18d858738daf45c016	no	Register provisional VIII research results without claiming priority or verification
+S22	210fdaaf8dea5e1aafa0862b200ebe73b0c76f39	no	Зафиксировать научную приёмку SURK-VII и итоги пилота
+S22	2395918981d1c58c9d60bd6af363e8dff26ca73c	no	Формализовать эпистемическое дополнение SURK-V и проверять шесть библиотек в CI
+S22	267de459453233f921fc50dfb6410d88cecd005d	no	Hand off integrated SURK-VIII 0.3 for scientific review and author approval
+S22	27793d3e5bc2567eae9a49d4e09650a4e29b53b3	no	Update RESEARCH_STATUS.md for integrated SURK-VIII revision 0.3
+S22	284928d01682fbc843e6eef0b1a82b7ca41bacdc	no	Добавить реестр научной новизны GSF и SURK
+S22	3056526176080661cf85d4d42ff815842a0f7633	no	Extend revision 0.4: rank defect of overlapping quotients and cumulative knowledge cost
+S22	3633deecc44133153a84196db6f1d83adc64566c	no	Consolidate countermodels and finite witnesses for VIII revision 0.3
+S22	3ab56c20da17e29cf2af3d568d274117a399ff74	no	Update OPEN_PROBLEMS.md for integrated SURK-VIII revision 0.3
+S22	3be41efcb713ab7b2b36a153fe43439ca0880d00	no	Record VIII mathematical development and telemetry handoff
+S22	437565d29b69f3f6d0a9864235195e1829802609	no	Update NOVELTY_REGISTRY.md for integrated SURK-VIII revision 0.3
+S22	4b72fa6c5eb0f5f6ef4f517ba86872d695b23a49	no	SURK-IV: структурные инварианты и критерий точного ремонта (до Rocq)
+S22	4dd09d181ff596035c47d85957e0f5576f1217cc	no	Спроектировать доказательства SURK-VII и карту научной валидации
+S22	55526fb87275febae51d373d8cc009bf2329b877	no	Доказать VI-T01–T11 и шесть контрмоделей SURK-VI в Rocq
+S22	588543a4aa0d8a1292c37e7c4c0208f15f529e66	no	SURK-VII: зафиксировать согласованный математический текст главы
+S22	61537b2485b0dae0a5eac5c8e065c2e21a5b67ea	no	Add executable finite checks for strategic coverage, adaptive sensing and layer order
+S22	662b1f4965177df76bf905eea9aecf059b92d456	no	Start SURK-VIII mathematical draft and research telemetry protocol
+S22	71a479e5f1b83f01e9df4d7cb88e57559b005244	no	Передать Sol материалы второго цикла SURK-VII и результаты аудита
+S22	7c103104211881a3a50e72b079152673dfb73f8c	no	Зафиксировать проверку 369 доказательств и границы результатов SURK-VI
+S22	7c2ea1672d45e353c6fefa6bd4ab2825fe90cb2c	no	Передать Codex Sol High точный снимок проекта доказательств SURK-VII
+S22	87a6e9b6de7c00ba502c98e57d4d864e57c08f25	no	Зафиксировать проверку SURK-VII и открытые вычислительные цели
+S22	886bda971b9bf4de507be833c98422441a016496	no	Зафиксировать проверку SURK-IV, предпосылки и границы формализации
+S22	9488d7a91e96f886df25c6a55b199f26bfeb0b9f	no	Интегрировать вычислительный слой и конструктивную границу SURK-VII
+S22	97fa98c660c79c8f77243ff40dadaf9cf8f1dca8	no	Develop SURK-VIII selection profiles, reflexive viability and bounded N01 contract
+S22	9c16f13ec50e9a755decad18d3e1b204f488466f	no	Define RST v0.2 pilot, data quality gates and cross-project evaluation
+S22	b381e8631913c3a41abae9715d8c29a06baa2162	no	Clarify horizon notation, finite progress bounds and memory assumptions in VIII
+S22	b5fbb91fe539d8b2489610a319519a12bfadab14	no	SURK-VI: совместная определимость и циклические инварианты взаимодействия
+S22	bc58078c2160f2185495c683aae590439fb8a299	no	Автоматизировать верификацию корпуса Rocq и конечных моделей
+S22	bc8be5f0bdc79d4789c7fc90967a60f5cf30820a	no	docs: link research workflow pilot to Agentica research program
+S22	c6e8cbab836edebe033d334d476160a26c9b73db	no	Формализовать факторы, семейства, пределы и контрмодели SURK-IV
+S22	cbc77168485a95434fc25f223ff688250f927508	no	Integrate SURK-VIII mathematical revision 0.3 and author-approved epistemic layer hypothesis
+S22	d4ea1bf917225231d38071fbf8bef6ebacad0b8e	no	Развить SURK-VIII 0.5: структурное знание и рекурсивный синтез
+S22	d4ef7aaa11e5eeeab91d7da045729f1278508b72	no	Record approved extension of H10 without changing its original statement
+S22	defabddb0d2976b798b0127d7f528b3d4300aab4	no	SURK-VII: доказать вычислительные цели второго цикла и точную границу C02
+S22	e50316ac87f0ae76c7fa4695bbc3b7faacf8e879	no	Зафиксировать итоговую верификацию и передачу SURK-VII
+S22	e9f0190ea2281a8c3a9c943f44fdf715e93188e8	no	Формализовать семантический профиль SURK-VII и строгость скачка
+S22	ee8c8882503094e88f676146b4f956966e6395ad	no	Research SURK-VIII 0.4: operational synthesis, compatible factors, review response
+S22	f71b30fa49b339c3ba41635a7f0c8c0afa612c41	no	Уточнить архив открытых целей SURK-VII и источник данных пилота
+S22	fc5e49ee1e865ca2fb6a4fc719687c41ebc7b5d7	no	Интегрировать автоматизацию в SURK-VI и проверять полноту корпуса
