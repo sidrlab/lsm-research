@@ -1,0 +1,202 @@
+@FiniteCarrier.FiniteCarrier.nodup_append
+     : forall (A : Type) (l r : list A),
+       List.NoDup l ->
+       List.NoDup r -> (forall x : A, List.In x l -> ~ List.In x r) -> List.NoDup (l ++ r)
+@FiniteCarrier.FiniteCarrier.nodup_map_injective
+     : forall (A B : Type) (f : A -> B) (l : list A),
+       (forall x y : A, f x = f y -> x = y) -> List.NoDup l -> List.NoDup (ListDef.map f l)
+FiniteCarrier.FiniteCarrier.at_exact
+     : forall (k : nat) (v : FiniteCarrier.FiniteCarrier.Node),
+       List.In v (FiniteCarrier.FiniteCarrier.at_depth k) <-> length v = k
+FiniteCarrier.FiniteCarrier.at_nodup
+     : forall k : nat, List.NoDup (FiniteCarrier.FiniteCarrier.at_depth k)
+FiniteCarrier.FiniteCarrier.at_card
+     : forall k : nat, length (FiniteCarrier.FiniteCarrier.at_depth k) = PeanoNat.Nat.pow 2 k
+FiniteCarrier.FiniteCarrier.below_exact
+     : forall (k : nat) (v : FiniteCarrier.FiniteCarrier.Node),
+       List.In v (FiniteCarrier.FiniteCarrier.below k) <-> length v < k
+FiniteCarrier.FiniteCarrier.below_nodup
+     : forall k : nat, List.NoDup (FiniteCarrier.FiniteCarrier.below k)
+FiniteCarrier.FiniteCarrier.below_card_plus_one
+     : forall k : nat, S (length (FiniteCarrier.FiniteCarrier.below k)) = PeanoNat.Nat.pow 2 k
+FiniteCarrier.FiniteCarrier.through_exact
+     : forall (k : nat) (v : FiniteCarrier.FiniteCarrier.Node),
+       List.In v (FiniteCarrier.FiniteCarrier.through k) <-> length v <= k
+FiniteCarrier.FiniteCarrier.through_nodup
+     : forall k : nat, List.NoDup (FiniteCarrier.FiniteCarrier.through k)
+FiniteCarrier.FiniteCarrier.through_card
+     : forall k : nat,
+       length (FiniteCarrier.FiniteCarrier.through k) = PeanoNat.Nat.pow 2 (S k) - 1
+FiniteCarrier.FiniteCarrier.small_carriers
+     : FiniteCarrier.FiniteCarrier.through 0 = (nil :: nil)%list /\
+       length (FiniteCarrier.FiniteCarrier.through 1) = 3 /\
+       length (FiniteCarrier.FiniteCarrier.through 2) = 7 /\
+       length (FiniteCarrier.FiniteCarrier.at_depth 0) = 1 /\
+       length (FiniteCarrier.FiniteCarrier.below 0) = 0
+FiniteCarrier.FiniteCarrier.index_nth
+     : forall (l : list FiniteCarrier.FiniteCarrier.Node) (v : FiniteCarrier.FiniteCarrier.Node)
+         (i : nat),
+       FiniteCarrier.FiniteCarrier.index l v = Some i -> List.nth_error l i = Some v
+FiniteCarrier.FiniteCarrier.index_exists
+     : forall (l : list FiniteCarrier.FiniteCarrier.Node) (v : FiniteCarrier.FiniteCarrier.Node),
+       List.In v l <-> exists i : nat, FiniteCarrier.FiniteCarrier.index l v = Some i
+FiniteCarrier.FiniteCarrier.index_bound
+     : forall (l : list FiniteCarrier.FiniteCarrier.Node) (v : FiniteCarrier.FiniteCarrier.Node)
+         (i : nat),
+       FiniteCarrier.FiniteCarrier.index l v = Some i -> i < length l
+FiniteCarrier.FiniteCarrier.coord_length
+     : forall (l : list FiniteCarrier.FiniteCarrier.Node) (v : FiniteCarrier.FiniteCarrier.Node),
+       length (FiniteCarrier.FiniteCarrier.coord l v) = length l
+FiniteCarrier.FiniteCarrier.enc_length
+     : forall (l : list FiniteCarrier.FiniteCarrier.Node)
+         (theta : FiniteCarrier.FiniteCarrier.Node -> bool),
+       length (FiniteCarrier.FiniteCarrier.enc l theta) = length l
+FiniteCarrier.FiniteCarrier.coord_outside
+     : forall (l : list FiniteCarrier.FiniteCarrier.Node) (v : FiniteCarrier.FiniteCarrier.Node),
+       ~ List.In v l -> FiniteCarrier.FiniteCarrier.coord l v = ListDef.repeat false (length l)
+FiniteCarrier.FiniteCarrier.dot_false_repeat
+     : forall (l : nat) (ys : list bool),
+       FiniteCarrier.FiniteCarrier.dot (ListDef.repeat false l) ys = false
+FiniteCarrier.FiniteCarrier.coord_extract
+     : forall (l : list FiniteCarrier.FiniteCarrier.Node)
+         (theta : FiniteCarrier.FiniteCarrier.Node -> bool) (v : FiniteCarrier.FiniteCarrier.Node),
+       List.NoDup l ->
+       List.In v l ->
+       FiniteCarrier.FiniteCarrier.dot (FiniteCarrier.FiniteCarrier.coord l v)
+         (FiniteCarrier.FiniteCarrier.enc l theta) =
+       theta v
+FiniteCarrier.FiniteCarrier.coord_all_states
+     : forall (k : nat) (v : FiniteCarrier.FiniteCarrier.Node),
+       length (FiniteCarrier.FiniteCarrier.coord (FiniteCarrier.FiniteCarrier.through k) v) =
+       length (FiniteCarrier.FiniteCarrier.through k)
+FiniteCarrier.FiniteCarrier.enc_extract
+     : forall (k : nat) (theta : FiniteCarrier.FiniteCarrier.Node -> bool) (v : list bool),
+       length v <= k ->
+       FiniteCarrier.FiniteCarrier.dot
+         (FiniteCarrier.FiniteCarrier.coord (FiniteCarrier.FiniteCarrier.through k) v)
+         (FiniteCarrier.FiniteCarrier.enc (FiniteCarrier.FiniteCarrier.through k) theta) =
+       theta v
+FiniteCarrier.FiniteCarrier.outside_zero
+     : FiniteCarrier.FiniteCarrier.coord (FiniteCarrier.FiniteCarrier.through 0)
+         (false :: nil)%list =
+       (false :: nil)%list
+Counterexamples.words_empty
+     : forall m : nat, Extracted.C28.words m = nil
+Counterexamples.dimension_zero
+     : forall k : nat, Extracted.C28.nC k = 0
+Counterexamples.coordinate_nonempty
+     : forall (k : nat) (v : Extracted.C28.Node), Extracted.C28.coordC k v = (true :: nil)%list
+Counterexamples.invalid_coordinate
+     : forall (k : nat) (v : Extracted.C28.Node),
+       ~ Extracted.F2.valid (Extracted.C28.nC k) (Extracted.C28.coordC k v)
+Counterexamples.not_wellformed_rows
+     : forall k : nat,
+       ~
+       (forall s : Extracted.C28.Frame,
+        Extracted.F2.valid_rows (Extracted.C28.nC k) (Extracted.C28.LAA k s))
+Counterexamples.empty_initial_signature
+     : forall (k : nat) (v : Extracted.F2.row), Counterexamples.sig k Extracted.C28.initial v = nil
+Counterexamples.no_first_mount
+     : forall (k : nat) (q : list Extracted.VIII_LinearAccess.Answer) (y : list bool)
+         (c : Extracted.C28.Evidence) (v : Extracted.F2.row),
+       Extracted.C28.LAAccept Extracted.C28.initial q y c ->
+       y = Counterexamples.sig k Extracted.C28.initial v -> False
+Counterexamples.no_mount_after_queries
+     : forall (k : nat) (s : Extracted.C28.Frame) (q : list Extracted.VIII_LinearAccess.Answer)
+         (y : list bool) (c : Extracted.C28.Evidence) (v : Extracted.F2.row),
+       Counterexamples.query_stays s ->
+       Extracted.C28.LAAccept s q y c -> y = Counterexamples.sig k s v -> False
+Counterexamples.sound_false
+     : forall k : nat, ~ Counterexamples.SourceSound k
+Counterexamples.no_complete_initial
+     : forall (k : nat) (q : list Extracted.VIII_LinearAccess.Answer) (v : Extracted.F2.row)
+         (c : Extracted.C28.Evidence),
+       ~
+       Extracted.C28.LAAccept Extracted.C28.initial q
+         (Counterexamples.sig k Extracted.C28.initial v) c
+Counterexamples.base_only_duplicate
+     : ~ List.NoDup (Counterexamples.base_only 2)
+Counterexamples.repeated_root_reads
+     : exists f g : Extracted.C28.Frame,
+         Extracted.C28.step Extracted.C28.Independent Extracted.C28.CutAfterFirst
+           (fun _ : Extracted.C28.Node => false) Extracted.C28.initial
+           (Extracted.C28.Read nil) =
+         Some f /\
+         Extracted.C28.step Extracted.C28.Independent Extracted.C28.CutAfterFirst
+           (fun _ : Extracted.C28.Node => false) f (Extracted.C28.Read nil) =
+         Some g /\ length (Extracted.C28.auth g) = 2
+Counterexamples.reversed_history
+     : Extracted.Public.state_of nil Counterexamples.append_bit (false :: true :: nil) =
+       (true :: false :: nil)%list
+Counterexamples.chronological_history_differs
+     : Extracted.Public.state_of nil Counterexamples.append_bit (false :: true :: nil) <>
+       Counterexamples.append_bit (Counterexamples.append_bit nil (false :: nil)) (true :: nil)
+Counterexamples.CBpolicy_reads_when_no_mount
+     : forall (alpha : Extracted.C Extracted.Public.CBK)
+         (f : Extracted.VIII_LinearAccess.Frame Extracted.Public.CBK),
+       Extracted.VIII_LinearAccess.completed Extracted.Public.CBK f = nil ->
+       Extracted.Public.CBpolicy alpha f =
+       Some (Extracted.VIII_LinearAccess.Read (true :: nil)%list)
+Counterexamples.CBpolicy_cannot_first_mount
+     : forall (alpha : Extracted.C Extracted.Public.CBK)
+         (f : Extracted.VIII_LinearAccess.Frame Extracted.Public.CBK) (y : list bool)
+         (c : unit),
+       Extracted.VIII_LinearAccess.completed Extracted.Public.CBK f = nil ->
+       Extracted.Public.CBpolicy alpha f <> Some (Extracted.VIII_LinearAccess.Mount y c)
+Counterexamples.parity_determined_by_coordinates
+     : forall x y : Extracted.F2.row,
+       Extracted.F2.dot (true :: false :: nil)%list x =
+       Extracted.F2.dot (true :: false :: nil)%list y ->
+       Extracted.F2.dot (false :: true :: nil)%list x =
+       Extracted.F2.dot (false :: true :: nil)%list y ->
+       Extracted.F2.dot (true :: true :: nil)%list x =
+       Extracted.F2.dot (true :: true :: nil)%list y
+Counterexamples.certificate_composition_obstruction
+     : Counterexamples.flip_link Counterexamples.even_cert Counterexamples.odd_cert /\
+       Counterexamples.flip_link Counterexamples.odd_cert Counterexamples.even_cert /\
+       ~ Counterexamples.flip_link Counterexamples.even_cert Counterexamples.even_cert
+Counterexamples.twice_flip_not_once
+     : negb (negb false) <> negb false
+AdapterCore.AdapterCore.all_state_wellformed
+     : forall k : nat,
+       (forall s : AdapterCore.AdapterCore.Physical,
+        ListDef.Forall
+          (fun a : list bool => length a = length (FiniteCarrier.FiniteCarrier.through k))
+          (AdapterCore.AdapterCore.access k s)) /\
+       (forall s : AdapterCore.AdapterCore.Physical,
+        ListDef.Forall
+          (fun a : list bool => length a = length (FiniteCarrier.FiniteCarrier.through k))
+          (AdapterCore.AdapterCore.rows k s)) /\
+       (forall s : AdapterCore.AdapterCore.Physical,
+        length (AdapterCore.AdapterCore.offset s) = length (AdapterCore.AdapterCore.rows k s))
+AdapterCore.AdapterCore.transcript_sound
+     : forall (k : nat) (s : AdapterCore.AdapterCore.Physical)
+         (q : list AdapterCore.AdapterCore.Answer) (y : list bool) (c : unit)
+         (v : list bool),
+       AdapterCore.AdapterCore.consistent v q ->
+       AdapterCore.AdapterCore.accept k s q y c -> y = AdapterCore.AdapterCore.signature k s v
+AdapterCore.AdapterCore.direct_complete
+     : forall (k : nat) (s : AdapterCore.AdapterCore.Physical)
+         (q : list AdapterCore.AdapterCore.Answer) (v : list bool),
+       AdapterCore.AdapterCore.consistent v q ->
+       List.In
+         (AdapterCore.AdapterCore.target k s,
+          FiniteCarrier.FiniteCarrier.dot (AdapterCore.AdapterCore.target k s) v)
+         q ->
+       AdapterCore.AdapterCore.accept k s q (AdapterCore.AdapterCore.signature k s v) tt
+AdapterCore.AdapterCore.target_world_agreement
+     : forall (k : nat) (s : AdapterCore.AdapterCore.Physical)
+         (theta : FiniteCarrier.FiniteCarrier.Node -> bool),
+       length (AdapterCore.AdapterCore.current s) <= k ->
+       AdapterCore.AdapterCore.signature k s
+         (FiniteCarrier.FiniteCarrier.enc (FiniteCarrier.FiniteCarrier.through k) theta) =
+       (theta (AdapterCore.AdapterCore.current s) :: nil)%list
+AdapterCore.AdapterCore.first_install_possible
+     : forall (k : nat) (b : bool),
+       AdapterCore.AdapterCore.accept k
+         {| AdapterCore.AdapterCore.current := nil; AdapterCore.AdapterCore.installed := nil |}
+         ((AdapterCore.AdapterCore.target k
+             {| AdapterCore.AdapterCore.current := nil; AdapterCore.AdapterCore.installed := nil |},
+           b)
+          :: nil)
+         (b :: nil) tt
