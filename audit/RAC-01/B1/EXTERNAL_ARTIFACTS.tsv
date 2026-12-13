@@ -520,3 +520,4 @@ GitHub REST	pulls-1-comments	1	—	pulls-1-comments	записей 0	sha256:4f53
 GitHub REST	pulls-1-reviews	1	—	pulls-1-reviews	записей 0	sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945	изменяемый ответ API	локальный ответ gh api --paginate
 GitHub REST	pulls-1	1	6ea698278477d47b71040ea9e2d4108edce23891	pulls-1	closed	sha256:b364c31f9d6f1372b95e119fb5f52372ca451b51ca1de35599e9b86a0291ab53	изменяемый ответ API	локальный ответ gh api --paginate
 GitHub REST	releases	—	—	releases	записей 0	sha256:4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945	изменяемый ответ API	локальный ответ gh api --paginate
+Actions run после публикации	49065112637	1	2f3352446391c7949169aa44c25187a7576b4c51	Research verification	completed/failure	—	отсутствуют шаги и ZIP	аннотация job 150925489941: оплата или лимит аккаунта
