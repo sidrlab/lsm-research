@@ -1,5 +1,7 @@
 # Машинная верификация
 
+13.12.2026. На `2b7788426e9033b7f08194c781bbf3f486ee5e4e` успешна вторая попытка GitHub Actions. Локальный results.json, отчёт CI и повтор при организационной консолидации совпали побайтно. SHA-256 — `fdd4190358096de22a7ba44df712724dc734aa8591bda88afbe23bd2a3c00ecd`. [Запуск](https://github.com/sidrlab/lsm-research/actions/runs/49131337405/attempts/2) · [Область проверки](audit/RAC-01/FINAL_AUDIT_REPORT.md)
+
 13.12.2026. RAC-01B2. Локально на 55f35ea элаборированы 33/33 шаблона с пробелами. На f2cba2c — 31/33, с ошибкой C28Operational.v:404 и зависимым отказом C28Semantic.v:5. Проверка ядром 47 изолированных регрессий ae0a6d2 успешна. На входе B2 воспроизведены обе генерируемые секции защищённого корпуса. [Хеши, журналы и границы](audit/RAC-01/B2/MACHINE_EVIDENCE.md)
 
 13.12.2026. На восстановленных e50316ac, 7a9ad8d и 293f03a прошли сборка 81 модуля, rocq check, Print Assumptions, восемь сценариев и fixtures. В профиле CI полные results.json совпали побайтно. [Хеши и команды RAC-01B1](audit/RAC-01/B1/CORPUS_INTEGRITY.md)
