@@ -1,0 +1,34 @@
+id	объект	статус	результат_и_границы	свидетельство
+A01	Исторические ветки	CONFIRMED	16 исходных SHA совпадают с текущей рекламой; 17-й ref — audit/rac-01	REMOTE_REFS.tsv; recount.py
+A02	Исходное состояние локального клона RAC-01A	NOT REPRODUCED	Начальные 2 локальных и 11 tracking refs, чистота и прежнее отсутствие audit не выводятся из текущего графа	BRANCH_SCOPE отражает выбранные снимки
+A03	Достижимость	CONFIRMED	202 исторических commit, 231 пара; все базы и разности предков совпали	recount.py
+A04	Инвентарь вершин	CONFIRMED	533 пути, 670 вариантов path/mode/kind/OID; точные членства и A/M/D относительно двух баз	recount.py
+A05	Исторические версии	CONFIRMED	600 дополнительных вариантов, каждый проверен в указанном example_commit	recount.py
+A06	Уникальные научные материалы	PARTIALLY CONFIRMED	Членства и документированные версии воспроизведены; класс по пути не определяет статус результата	INDEPENDENT_REVIEW.md; EXPERIMENTAL_LINEAGES.md
+A07	Теги и PR	PARTIALLY CONFIRMED	0 тегов, PR #1 закрыт и слит; историческое отсутствие удалённых ранее refs недоказуемо текущим API	REMOTE_REFS.tsv; EXTERNAL_ARTIFACTS.tsv
+A08	Исторический CI	CONFIRMED	Run ID, head SHA, заключения десяти избранных записей подтверждены текущим API	EXTERNAL_ARTIFACTS.tsv; ../CI_RUNS.tsv
+B01	Исходники и лицензия	CONFIRMED	91 защищённая запись с путём и режимом; 11 замороженных файлов VIII на исходных путях	recount.py; ../PROTECTED_SOURCES.tsv
+B02	Константы и предпосылки	CONFIRMED	801 proof, 466 definition, 1267 замкнутых глобальных контекстов; rocq check PASS	CORPUS_INTEGRITY.md
+B03	Печатные типы	CONFIRMED	801 строка; повторная компиляция и независимый интерактивный запрос на каждом из трёх SHA	crosscheck.py
+B04	Сборка, зависимости и fixtures	CONFIRMED	81 модуль, 8 библиотек, 141 ребро, 8 штатных сценариев, fixtures PASS на трёх SHA	CORPUS_INTEGRITY.md
+B05	Локальный результат и CI	CONFIRMED	3/3 results.json побайтно совпали в точном профиле; дополнительный профиль отличается метаданными Node	CORPUS_INTEGRITY.md
+B06	Диагностический CI PD-47	CONFIRMED	33 шаблона; 1818 запросов; 846 closed, 690 с собственным именем, 282 иных	check-evidence.py; ZIP 15572319403
+B07	Диагностики JS VIII	PARTIALLY CONFIRMED	R1 87808, R2 2016/1600; четыре поля Mismatches в R2, включая независимость	CORPUS_INTEGRITY.md
+C01	Восстановление Git	CONFIRMED	Самодостаточный bundle, 41 ref, 2181 OID, fsck и повторный перенос прошли	ARCHIVE_MANIFEST.tsv; RESTORE_REPORT.md
+C02	Внешние свидетельства	PARTIALLY CONFIRMED	275 записей ZIP, 241 запуск, шесть ZIP проверены по байтам. Прочие ZIP и все старые сырые логи целиком не скачивались	EXTERNAL_ARTIFACTS.tsv
+E01	Происхождение S04/S05	CONFIRMED	S04 содержит PD-47; S05 поверх main; 55f35ea — целевой снимок из S04	EXPERIMENTAL_LINEAGES.md
+E02	Регрессии R4	CONFIRMED	47/47 закрытых контекстов и rocq check PASS локально и по exact-SHA CI; счётчики 23+19+5	R4_CLAIMS.tsv; ZIP 15782448987
+E03	PASS полного ремонта на S04	REJECTED	f2cba2c: C28Operational.v:404, зависимый C28Semantic.v:5; 0ba7bc6 фиксирует журналы	EXPERIMENTAL_LINEAGES.md; ZIP 15794195484
+RAC-F01	Инфраструктурное наблюдение	CONFIRMED	В графе S08/S21 принятый коммит отсутствует среди предков main. На main отсутствует акт VII.	DEFECT_VALIDATION.md
+RAC-F02	Инфраструктурное наблюдение	CONFIRMED	Рецензия S13 относится к заморозке S11. В PD47_SEMANTIC_AUDIT и OBLIGATIONS сохраняются E2/E3 и вопросы о покрытии.	DEFECT_VALIDATION.md
+RAC-F03	Инфраструктурное наблюдение	CONFIRMED	ZIP 15794195484, modules/C28Operational.log, строка 404, ошибка Not an inductive definition. C28Semantic требует отсутствующий C28Operational. Run 47244086726 в тот же момент проверяет базу.	DEFECT_VALIDATION.md
+RAC-F04	Инфраструктурное наблюдение	CONFIRMED	На e9fff2d заголовок diagnostics/SURK_VIII_ELABORATION.md содержит 648bcd5, scope.txt ZIP 15572319403 указывает 7a9ad8d.	DEFECT_VALIDATION.md
+RAC-F05	Инфраструктурное наблюдение	CONFIRMED	У S04 и S05 215 и 29 уникальных конечных версий. В истории 600 дополнительных вариантов.	DEFECT_VALIDATION.md
+RAC-F06	Инфраструктурное наблюдение	REJECTED	`git show 7a9ad8d:AGENTS.md`, раздел проверки, прямо описывает генерацию Print Assumptions, дополнительные сценарии и три исключения по среде. На этом SHA требование ограничиться четырьмя сценариями или ручным Audit.v отсутствует.	DEFECT_VALIDATION.md
+RAC-F07	Инфраструктурное наблюдение	CONFIRMED	В базовом PATH Rocq 9.1.1. Switch lsm имеет 9.3.0, в его user-contrib отсутствует Stdlib. Подключение частичной внешней сборки привело к ошибке Extension.v:2, отсутствует Arith.Cantor. Workflow использует тег образа, major Node и Actions @v4.	DEFECT_VALIDATION.md
+RAC-F08	Инфраструктурное наблюдение	PARTIALLY CONFIRMED	Пример docs/docs и отсутствующие PD-документы подтверждаются деревом. Реестр содержит 162 наблюдения path и ноль anchor. Markdown-эвристика не доказывает корректность всех якорей.	DEFECT_VALIDATION.md
+RAC-F09	Инфраструктурное наблюдение	CONFIRMED	В рекламе refs имеется refs/heads/research. Git запрещает одновременное хранение ссылки и её потомка.	DEFECT_VALIDATION.md
+RAC-F10	Инфраструктурное наблюдение	CONFIRMED	Воспроизведена запись маркера и results.json в произвольный дочерний каталог. Проверка inside(output,root) сравнивает обратное направление.	DEFECT_VALIDATION.md
+RAC-F11	Инфраструктурное наблюдение	CONFIRMED	У всех 801 записей proof в трёх штатных CI JSON есть name и assumptions. Полей с печатным типом и его digest нет.	DEFECT_VALIDATION.md
+RAC-F12	Инфраструктурное наблюдение	CONFIRMED	compile.log штатного прогона содержит предупреждения для MachineModel.v, Jump.v и Resources.v.	DEFECT_VALIDATION.md
+RAC-F13	Инфраструктурное наблюдение	CONFIRMED	Поиск проверяющего сценария ограничен checks/*.mjs. Диагностики VIII лежат в diagnostics и отсутствуют в перечне восьми результатов.	DEFECT_VALIDATION.md

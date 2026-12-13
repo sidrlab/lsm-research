@@ -1,5 +1,7 @@
 # Передача исследования ChatGPT
 
+RAC-01B1 завершён с вердиктом **PASS WITH NON-BLOCKING REMARKS**. Восстановлены все 2181 объект обследованного архива. В точном окружении три отчёта совпали с CI, включая сводку предпосылок. Подтверждены 801 печатный тип и 47 изолированных регрессий R4. Состояние VIII — OPEN. [Передача B1](audit/RAC-01/B1/HANDOFF.md)
+
 Передача RAC-01A для PD-47 `7a9ad8d9d548ea5a5635cafb916f9a215bed1f36` содержит проверенные результаты, ошибки, воспроизведение и границы аудита. Математический этап VIII сохраняет статус OPEN. [Передача аудитору](audit/RAC-01/HANDOFF.md)
 
 **PD-47 (OPEN):** [semantic audit](SURK-VIII-v1.0/PD47_SEMANTIC_AUDIT.md). Exact PD-46 canonical/diagnostic archives independently hashed; E1 33/33, 1796 queried constants, 677 admitted, 275 dependent-only, 844 closed-reported; 33 source blobs match both refs; protected 801/81/8 PASS. Candidate actual GraphRank component carrier, ordered C23, separate weight scopes and relative certified prefix/normalized composition. 77-ID traceability index and targeted checks only; full clause review, E2/E3/O-REUSE/O-GRAPH OPEN. Exact new CI required; STOP before mechanization.
