@@ -1,0 +1,717 @@
+R · AccessRegression/type-73.out
+AccessRegression.VIII_PublicBridge.run_projection@{Audit.319 Audit.320
+                                                 Audit.321 Audit.322
+                                                 Audit.323 Audit.324
+                                                 Audit.325 Audit.326
+                                                 Audit.327 Audit.328
+                                                 Audit.329 Audit.330}
+     : forall (n : nat) (K : Cost.VIII_Cost.Cost@{Audit.321}),
+       Cost.VIII_Cost.dec_order@{Audit.321} K ->
+       forall (State : Type@{Audit.319}) (Cert : Type@{Audit.320})
+         (root : State) (A rows : State -> list F2.VIII_F2.row)
+         (offset : State -> list bool) (phi : State -> list bool -> State)
+         (alpha : Cost.VIII_Cost.C@{Audit.321} K)
+         (install_cost : State -> list bool -> Cost.VIII_Cost.C@{Audit.321} K)
+         (Accept : State ->
+                   list
+                     LinearAccess.VIII_LinearAccess.Answer
+                     @{Audit.322 Audit.323 Audit.324} ->
+                   list bool -> Cert -> Prop),
+       (State ->
+        list
+          LinearAccess.VIII_LinearAccess.Answer@{Audit.325 Audit.326
+                                                 Audit.327} ->
+        list bool -> Cert) ->
+       forall
+         (P : @LinearAccess.VIII_LinearAccess.Policy
+                @{Audit.321 Audit.319 Audit.320} K State Cert)
+         (v : F2.VIII_F2.row)
+         (f : @LinearAccess.VIII_LinearAccess.Frame
+                @{Audit.321 Audit.319 Audit.320} K State Cert),
+       @AccessRegression.VIII_PublicBridge.one_bit
+         @{Audit.319 Audit.320 Audit.321 Audit.322 Audit.323 Audit.324
+           Audit.325 Audit.326 Audit.327}
+         State rows offset ->
+       F2.VIII_F2.valid n v ->
+       @LinearAccess.VIII_LinearAccess.Sound@{Audit.322 Audit.323 Audit.324}
+         n State Cert rows offset Accept ->
+       @AccessRegression.VIII_PublicBridge.mount_determined
+         @{Audit.319 Audit.320 Audit.321 Audit.322 Audit.323 Audit.324
+           Audit.325 Audit.326 Audit.327}
+         n K State Cert root A rows offset phi alpha install_cost Accept P ->
+       @AccessRegression.VIII_PublicBridge.LArun@{Audit.319 Audit.320
+                                                 Audit.321 Audit.322
+                                                 Audit.323 Audit.324
+                                                 Audit.325 Audit.326
+                                                 Audit.327}
+         n K State Cert root A rows offset phi alpha install_cost Accept v P
+         f ->
+       exists
+         Pp : @AccessRegression.VIII_AccessRegression.Policy
+                @{Set Set} F2.VIII_F2.row,
+         @AccessRegression.VIII_AccessRegression.run
+           @{Set Set} F2.VIII_F2.row F2.VIII_F2.row
+           (AccessRegression.VIII_PublicBridge.pub_valid
+            @{Audit.319 Audit.320 Audit.321 Audit.322 Audit.323 Audit.324
+              Audit.325 Audit.326 Audit.327} n)
+           AccessRegression.VIII_PublicBridge.pub_answer
+           @{Audit.319 Audit.320 Audit.321 Audit.322 Audit.323 Audit.324
+             Audit.325 Audit.326 Audit.327}
+           (@AccessRegression.VIII_PublicBridge.pub_access
+              @{Audit.319 Audit.320 Audit.321 Audit.322 Audit.323 Audit.324
+                Audit.325 Audit.326 Audit.327}
+              n State root A phi)
+           (@AccessRegression.VIII_PublicBridge.pub_target
+              @{Audit.319 Audit.320 Audit.321 Audit.322 Audit.323 Audit.324
+                Audit.325 Audit.326 Audit.327 Audit.328 Audit.329}
+              State root rows offset phi)
+           v Pp
+           AccessRegression.VIII_PublicBridge.pub_initial
+           @{Audit.319 Audit.320 Audit.321 Audit.322 Audit.323 Audit.324
+             Audit.325 Audit.326 Audit.327 Set}
+           (@AccessRegression.VIII_PublicBridge.pub_frame_of
+              @{Audit.319 Audit.320 Audit.321 Audit.322 Audit.323 Audit.324
+                Audit.325 Audit.326 Audit.327 Set}
+              K State Cert f) /\
+         Pp
+           (@AccessRegression.VIII_PublicBridge.pub_frame_of
+              @{Audit.319 Audit.320 Audit.321 Audit.322 Audit.323 Audit.324
+                Audit.325 Audit.326 Audit.327 Set}
+              K State Cert f) =
+         @None
+           (@AccessRegression.VIII_AccessRegression.Cmd
+              @{Set Set} F2.VIII_F2.row) /\
+         @length bool
+           (@AccessRegression.VIII_AccessRegression.sigs
+              @{Audit.330 Set} F2.VIII_F2.row
+              (@AccessRegression.VIII_PublicBridge.pub_frame_of
+                 @{Audit.319 Audit.320 Audit.321 Audit.322 Audit.323
+                   Audit.324 Audit.325 Audit.326 Audit.327 Audit.330}
+                 K State Cert f)) =
+         @length
+           (@LinearAccess.VIII_LinearAccess.Snapshot
+              @{Audit.321 Audit.319 Audit.320} State)
+           (@LinearAccess.VIII_LinearAccess.completed
+              @{Audit.321 Audit.319 Audit.320} K State Cert f)
+(* {Audit.330 Audit.329 Audit.328 Audit.327 Audit.326 Audit.325 Audit.324
+    Audit.323 Audit.322 Audit.321 Audit.320 Audit.319} |
+     Audit.319 <= List.Lists.u0
+     Audit.319 <= ListDef.Map.u0
+     Audit.319 <= length.u0
+     Audit.319 <= app.u0
+     Audit.319 <= Audit.323
+     Audit.320 <= app.u0
+     Audit.320 <= Audit.324
+Minimized universes:
+ Audit.324 := Audit.320
+ Audit.323 := Audit.319
+Normalized constraints:
+ {Audit.330 Audit.329 Audit.328 Audit.327 Audit.326 Audit.325 Audit.322
+  Audit.321 Audit.320 Audit.319} |
+   Audit.319 <= List.Lists.u0
+   Audit.319 <= ListDef.Map.u0
+   Audit.319 <= length.u0
+   Audit.319 <= app.u0
+   Audit.320 <= app.u0 *)
+R · GraphFactors/type-223.out
+@GraphFactors.VIII_GraphFactors.relative_contract_operational_transfer
+     : forall (V : Type@{GraphFactors.VIII_GraphFactors.Finite.u0})
+         (E : Type@{GraphFactors.VIII_GraphFactors.Finite.u1})
+         (P : Type@{GraphFactors.VIII_GraphFactors.Finite.u2})
+         (Act : Type@{GraphFactors.VIII_GraphFactors.Finite.u3})
+         (Obs : Type@{GraphFactors.VIII_GraphFactors.Finite.u4})
+         (Meta : Type@{GraphFactors.VIII_GraphFactors.Finite.u5})
+         (eqV : forall x y : V, {x = y} + {x <> y})
+         (vs : list V) (vs_all : forall v : V, @List.In V v vs)
+         (es : list E) (M : list P) (ends : E -> V * V)
+         (pair : P -> V * V) (side : V -> bool) (Rel : list V -> Prop)
+         (meta : V -> Meta) (enabled : V -> Act -> Prop)
+         (step : V -> Act -> Obs -> V -> Prop)
+         (K : Linear.VIII_Linear.Field@{GraphFactors.VIII_GraphFactors.Finite.u6}),
+       list Act ->
+       list Obs ->
+       forall (enabledb : V -> Act -> bool)
+         (stepb : V -> Act -> Obs -> V -> bool) (hm : Meta -> bool)
+         (gm sm pm : Meta -> Act -> bool)
+         (Term : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u0})
+         (Cert : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u1})
+         (terminal : Meta -> Term),
+       (Meta ->
+        @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        Act -> Cert -> Prop) ->
+       forall
+         CertQ : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u2},
+       (@GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        @GraphFactors.VIII_GraphFactors.B1 V vs -> Act -> Cert -> Prop) ->
+       (forall X : list P,
+        @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs vs_all
+          es M ends pair side Rel meta enabled step K X ->
+        Act -> CertQ -> Prop) ->
+       (@GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        Act -> Cert -> CertQ) ->
+       (@GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        Act -> CertQ -> Cert) ->
+       forall X Y : list P,
+       @GraphFactors.VIII_GraphFactors.RCc_surj V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K X Y ->
+       @GraphFactors.VIII_GraphFactors.RCc_enabled V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_step V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_next V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb stepb X
+         Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_trace V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb stepb X
+         Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_good V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb gm X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_safe V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb sm X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_progress V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb pm X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_terminal V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K Term terminal X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_H V E P Act Obs Meta eqV vs vs_all
+         es M ends pair side Rel meta enabled step K hm X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_horizon V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb stepb hm
+         gm X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_win V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb stepb hm
+         sm pm X Y <->
+       (forall (k : nat)
+          (D : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                 vs_all es M ends pair side Rel meta enabled step K X),
+        @GraphFactors.VIII_GraphFactors.horizon2 V E P Act Obs Meta eqV vs
+          vs_all es M ends pair side Rel meta enabled step K enabledb stepb
+          hm gm X k D ->
+        @GraphFactors.VIII_GraphFactors.horizon2 V E P Act Obs Meta eqV vs
+          vs_all es M ends pair side Rel meta enabled step K enabledb stepb
+          hm gm Y k
+          (@GraphFactors.VIII_GraphFactors.betweenB V E P Act Obs Meta eqV vs
+             vs_all es M ends pair side Rel meta enabled step K X Y D)) /\
+       (forall
+          D : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                vs_all es M ends pair side Rel meta enabled step K X,
+        @GraphFactors.VIII_GraphFactors.win2 V E P Act Obs Meta eqV vs vs_all
+          es M ends pair side Rel meta enabled step K enabledb stepb hm sm pm
+          X D ->
+        @GraphFactors.VIII_GraphFactors.win2 V E P Act Obs Meta eqV vs vs_all
+          es M ends pair side Rel meta enabled step K enabledb stepb hm sm pm
+          Y
+          (@GraphFactors.VIII_GraphFactors.betweenB V E P Act Obs Meta eqV vs
+             vs_all es M ends pair side Rel meta enabled step K X Y D)) /\
+       (forall (k : nat)
+          (D : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                 vs_all es M ends pair side Rel meta enabled step K Y),
+        @GraphFactors.VIII_GraphFactors.horizon2 V E P Act Obs Meta eqV vs
+          vs_all es M ends pair side Rel meta enabled step K enabledb stepb
+          hm gm Y k D ->
+        exists
+          D' : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                 vs_all es M ends pair side Rel meta enabled step K X,
+          @GraphFactors.VIII_GraphFactors.horizon2 V E P Act Obs Meta eqV vs
+            vs_all es M ends pair side Rel meta enabled step K enabledb stepb
+            hm gm X k D' /\
+          @GraphFactors.VIII_GraphFactors.betweenB V E P Act Obs Meta eqV vs
+            vs_all es M ends pair side Rel meta enabled step K X Y D' =
+          D) /\
+       (forall
+          D : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                vs_all es M ends pair side Rel meta enabled step K Y,
+        @GraphFactors.VIII_GraphFactors.win2 V E P Act Obs Meta eqV vs vs_all
+          es M ends pair side Rel meta enabled step K enabledb stepb hm sm pm
+          Y D ->
+        exists
+          D' : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                 vs_all es M ends pair side Rel meta enabled step K X,
+          @GraphFactors.VIII_GraphFactors.win2 V E P Act Obs Meta eqV vs
+            vs_all es M ends pair side Rel meta enabled step K enabledb stepb
+            hm sm pm X D' /\
+          @GraphFactors.VIII_GraphFactors.betweenB V E P Act Obs Meta eqV vs
+            vs_all es M ends pair side Rel meta enabled step K X Y D' =
+          D)
+R · GraphFactors/type-222.out
+@GraphFactors.VIII_GraphFactors.relative_certified_transitive
+     : forall (V : Type@{GraphFactors.VIII_GraphFactors.Finite.u0})
+         (E : Type@{GraphFactors.VIII_GraphFactors.Finite.u1})
+         (P : Type@{GraphFactors.VIII_GraphFactors.Finite.u2})
+         (Act : Type@{GraphFactors.VIII_GraphFactors.Finite.u3})
+         (Obs : Type@{GraphFactors.VIII_GraphFactors.Finite.u4})
+         (Meta : Type@{GraphFactors.VIII_GraphFactors.Finite.u5})
+         (eqV : forall x y : V, {x = y} + {x <> y})
+         (vs : list V) (vs_all : forall v : V, @List.In V v vs)
+         (es : list E) (M : list P) (ends : E -> V * V)
+         (pair : P -> V * V) (side : V -> bool) (Rel : list V -> Prop)
+         (meta : V -> Meta) (enabled : V -> Act -> Prop)
+         (step : V -> Act -> Obs -> V -> Prop)
+         (K : Linear.VIII_Linear.Field@{GraphFactors.VIII_GraphFactors.Finite.u6}),
+       list Act ->
+       list Obs ->
+       forall (enabledb : V -> Act -> bool)
+         (stepb : V -> Act -> Obs -> V -> bool) (hm : Meta -> bool)
+         (gm sm pm : Meta -> Act -> bool)
+         (Term : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u0})
+         (Cert : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u1})
+         (terminal : Meta -> Term)
+         (acceptm : Meta ->
+                    @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+                    Act -> Cert -> Prop)
+         (CertQ : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u2}),
+       (@GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        @GraphFactors.VIII_GraphFactors.B1 V vs -> Act -> Cert -> Prop) ->
+       forall
+         (acceptT : forall X : list P,
+                    @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+                    @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV
+                      vs vs_all es M ends pair side Rel meta enabled step K X ->
+                    Act -> CertQ -> Prop)
+         (toCert : @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+                   Act -> Cert -> CertQ)
+         (fromCert : @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+                     Act -> CertQ -> Cert)
+         (X Y Z : list P),
+       @GraphFactors.VIII_GraphFactors.coarser V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side X Y ->
+       @GraphFactors.VIII_GraphFactors.coarser V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Y Z ->
+       @GraphFactors.VIII_GraphFactors.relative_contract V E P Act Obs Meta
+         eqV vs vs_all es M ends pair side Rel meta enabled step K enabledb
+         stepb hm gm sm pm Term Cert terminal acceptm X Y ->
+       @GraphFactors.VIII_GraphFactors.relative_contract V E P Act Obs Meta
+         eqV vs vs_all es M ends pair side Rel meta enabled step K enabledb
+         stepb hm gm sm pm Term Cert terminal acceptm Y Z ->
+       @GraphFactors.VIII_GraphFactors.relative_certificate_exact V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         Cert CertQ acceptT toCert fromCert X Y ->
+       @GraphFactors.VIII_GraphFactors.relative_certificate_exact V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         Cert CertQ acceptT toCert fromCert Y Z ->
+       @GraphFactors.VIII_GraphFactors.relative_translated_protocol V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         enabledb stepb Cert CertQ acceptT toCert fromCert X Y ->
+       @GraphFactors.VIII_GraphFactors.relative_translated_protocol V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         enabledb stepb Cert CertQ acceptT toCert fromCert Y Z ->
+       @GraphFactors.VIII_GraphFactors.relative_contract V E P Act Obs Meta
+         eqV vs vs_all es M ends pair side Rel meta enabled step K enabledb
+         stepb hm gm sm pm Term Cert terminal acceptm X Z /\
+       @GraphFactors.VIII_GraphFactors.relative_certificate_exact V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         Cert CertQ acceptT toCert fromCert X Z /\
+       @GraphFactors.VIII_GraphFactors.relative_translated_protocol V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         enabledb stepb Cert CertQ acceptT toCert fromCert X Z
+R · FiniteSupport/type-91.out
+FiniteSupport.VIII_ReviewDWindow.w_commute
+     : forall
+         (K : Linear.VIII_Linear.Field@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0})
+         (x : Linear.VIII_KVec.kvec@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                     FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                     FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0}
+                K 4),
+       @Linear.VIII_Linear.app@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0}
+         K (FiniteSupport.VIII_ReviewDWindow.WC1 K)
+         (FiniteSupport.VIII_ReviewDWindow.WV2 K)
+         (FiniteSupport.VIII_ReviewDWindow.wbd1H K)
+         (@Linear.VIII_Linear.app@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                   FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                   FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0}
+            K (FiniteSupport.VIII_ReviewDWindow.WC4 K)
+            (FiniteSupport.VIII_ReviewDWindow.WC1 K)
+            (FiniteSupport.VIII_ReviewDWindow.wEH K) x) =
+       @Linear.VIII_Linear.app@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0}
+         K (FiniteSupport.VIII_ReviewDWindow.WV4 K)
+         (FiniteSupport.VIII_ReviewDWindow.WV2 K)
+         (FiniteSupport.VIII_ReviewDWindow.wVH K)
+         (@Linear.VIII_Linear.app@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                   FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                   FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0}
+            K (FiniteSupport.VIII_ReviewDWindow.WC4 K)
+            (FiniteSupport.VIII_ReviewDWindow.WV4 K)
+            (FiniteSupport.VIII_ReviewDWindow.wbdH K) x)
+S · projection.out
+AccessRegression.VIII_PublicBridge.run_projection@{Query.21 Query.22 Query.23
+                                                 Query.24 Query.25 Query.26
+                                                 Query.27 Query.28 Query.29
+                                                 Query.30 Query.31 Query.32}
+     : forall (n : nat) (K : Cost.VIII_Cost.Cost@{Query.23}),
+       Cost.VIII_Cost.dec_order@{Query.23} K ->
+       forall (State : Type@{Query.21}) (Cert : Type@{Query.22})
+         (root : State) (A rows : State -> list F2.VIII_F2.row)
+         (offset : State -> list bool) (phi : State -> list bool -> State)
+         (alpha : Cost.VIII_Cost.C@{Query.23} K)
+         (install_cost : State -> list bool -> Cost.VIII_Cost.C@{Query.23} K)
+         (Accept : State ->
+                   list
+                     LinearAccess.VIII_LinearAccess.Answer
+                     @{Query.24 Query.25 Query.26} ->
+                   list bool -> Cert -> Prop),
+       (State ->
+        list
+          LinearAccess.VIII_LinearAccess.Answer@{Query.27 Query.28 Query.29} ->
+        list bool -> Cert) ->
+       forall
+         (P : @LinearAccess.VIII_LinearAccess.Policy
+                @{Query.23 Query.21 Query.22} K State Cert)
+         (v : F2.VIII_F2.row)
+         (f : @LinearAccess.VIII_LinearAccess.Frame
+                @{Query.23 Query.21 Query.22} K State Cert),
+       @AccessRegression.VIII_PublicBridge.one_bit
+         @{Query.21 Query.22 Query.23 Query.24 Query.25 Query.26 Query.27
+           Query.28 Query.29}
+         State rows offset ->
+       F2.VIII_F2.valid n v ->
+       @LinearAccess.VIII_LinearAccess.Sound@{Query.24 Query.25 Query.26} n
+         State Cert rows offset Accept ->
+       @AccessRegression.VIII_PublicBridge.mount_determined
+         @{Query.21 Query.22 Query.23 Query.24 Query.25 Query.26 Query.27
+           Query.28 Query.29}
+         n K State Cert root A rows offset phi alpha install_cost Accept P ->
+       @AccessRegression.VIII_PublicBridge.LArun@{Query.21 Query.22 Query.23
+                                                 Query.24 Query.25 Query.26
+                                                 Query.27 Query.28 Query.29}
+         n K State Cert root A rows offset phi alpha install_cost Accept v P
+         f ->
+       exists
+         Pp : @AccessRegression.VIII_AccessRegression.Policy
+                @{Set Set} F2.VIII_F2.row,
+         @AccessRegression.VIII_AccessRegression.run
+           @{Set Set} F2.VIII_F2.row F2.VIII_F2.row
+           (AccessRegression.VIII_PublicBridge.pub_valid
+            @{Query.21 Query.22 Query.23 Query.24 Query.25 Query.26 Query.27
+              Query.28 Query.29} n)
+           AccessRegression.VIII_PublicBridge.pub_answer
+           @{Query.21 Query.22 Query.23 Query.24 Query.25 Query.26 Query.27
+             Query.28 Query.29}
+           (@AccessRegression.VIII_PublicBridge.pub_access
+              @{Query.21 Query.22 Query.23 Query.24 Query.25 Query.26
+                Query.27 Query.28 Query.29}
+              n State root A phi)
+           (@AccessRegression.VIII_PublicBridge.pub_target
+              @{Query.21 Query.22 Query.23 Query.24 Query.25 Query.26
+                Query.27 Query.28 Query.29 Query.30 Query.31}
+              State root rows offset phi)
+           v Pp
+           AccessRegression.VIII_PublicBridge.pub_initial
+           @{Query.21 Query.22 Query.23 Query.24 Query.25 Query.26 Query.27
+             Query.28 Query.29 Set}
+           (@AccessRegression.VIII_PublicBridge.pub_frame_of
+              @{Query.21 Query.22 Query.23 Query.24 Query.25 Query.26
+                Query.27 Query.28 Query.29 Set}
+              K State Cert f) /\
+         Pp
+           (@AccessRegression.VIII_PublicBridge.pub_frame_of
+              @{Query.21 Query.22 Query.23 Query.24 Query.25 Query.26
+                Query.27 Query.28 Query.29 Set}
+              K State Cert f) =
+         @None
+           (@AccessRegression.VIII_AccessRegression.Cmd
+              @{Set Set} F2.VIII_F2.row) /\
+         @length bool
+           (@AccessRegression.VIII_AccessRegression.sigs
+              @{Query.32 Set} F2.VIII_F2.row
+              (@AccessRegression.VIII_PublicBridge.pub_frame_of
+                 @{Query.21 Query.22 Query.23 Query.24 Query.25 Query.26
+                   Query.27 Query.28 Query.29 Query.32}
+                 K State Cert f)) =
+         @length
+           (@LinearAccess.VIII_LinearAccess.Snapshot
+              @{Query.23 Query.21 Query.22} State)
+           (@LinearAccess.VIII_LinearAccess.completed
+              @{Query.23 Query.21 Query.22} K State Cert f)
+(* {Query.32 Query.31 Query.30 Query.29 Query.28 Query.27 Query.26 Query.25
+    Query.24 Query.23 Query.22 Query.21} |
+     Query.21 <= List.Lists.u0
+     Query.21 <= ListDef.Map.u0
+     Query.21 <= Query.25
+     Query.21 <= length.u0
+     Query.21 <= app.u0
+     Query.22 <= Query.26
+     Query.22 <= app.u0
+Minimized universes:
+ Query.26 := Query.22
+ Query.25 := Query.21
+Normalized constraints:
+ {Query.32 Query.31 Query.30 Query.29 Query.28 Query.27 Query.24 Query.23
+  Query.22 Query.21} |
+   Query.21 <= List.Lists.u0
+   Query.21 <= ListDef.Map.u0
+   Query.21 <= length.u0
+   Query.21 <= app.u0
+   Query.22 <= app.u0 *)
+S · transfer.out
+@GraphFactors.VIII_GraphFactors.relative_contract_operational_transfer
+     : forall (V : Type@{GraphFactors.VIII_GraphFactors.Finite.u0})
+         (E : Type@{GraphFactors.VIII_GraphFactors.Finite.u1})
+         (P : Type@{GraphFactors.VIII_GraphFactors.Finite.u2})
+         (Act : Type@{GraphFactors.VIII_GraphFactors.Finite.u3})
+         (Obs : Type@{GraphFactors.VIII_GraphFactors.Finite.u4})
+         (Meta : Type@{GraphFactors.VIII_GraphFactors.Finite.u5})
+         (eqV : forall x y : V, {x = y} + {x <> y})
+         (vs : list V) (vs_all : forall v : V, @List.In V v vs)
+         (es : list E) (M : list P) (ends : E -> V * V)
+         (pair : P -> V * V) (side : V -> bool) (Rel : list V -> Prop)
+         (meta : V -> Meta) (enabled : V -> Act -> Prop)
+         (step : V -> Act -> Obs -> V -> Prop)
+         (K : Linear.VIII_Linear.Field@{GraphFactors.VIII_GraphFactors.Finite.u6}),
+       list Act ->
+       list Obs ->
+       forall (enabledb : V -> Act -> bool)
+         (stepb : V -> Act -> Obs -> V -> bool) (hm : Meta -> bool)
+         (gm sm pm : Meta -> Act -> bool)
+         (Term : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u0})
+         (Cert : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u1})
+         (terminal : Meta -> Term),
+       (Meta ->
+        @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        Act -> Cert -> Prop) ->
+       forall
+         CertQ : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u2},
+       (@GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        @GraphFactors.VIII_GraphFactors.B1 V vs -> Act -> Cert -> Prop) ->
+       (forall X : list P,
+        @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs vs_all
+          es M ends pair side Rel meta enabled step K X ->
+        Act -> CertQ -> Prop) ->
+       (@GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        Act -> Cert -> CertQ) ->
+       (@GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        Act -> CertQ -> Cert) ->
+       forall X Y : list P,
+       @GraphFactors.VIII_GraphFactors.RCc_enabled V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_step V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_next V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb stepb X
+         Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_trace V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb stepb X
+         Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_good V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb gm X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_safe V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb sm X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_progress V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb pm X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_terminal V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K Term terminal X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_H V E P Act Obs Meta eqV vs vs_all
+         es M ends pair side Rel meta enabled step K hm X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_horizon V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb stepb hm
+         gm X Y /\
+       @GraphFactors.VIII_GraphFactors.RCc_win V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb stepb hm
+         sm pm X Y <->
+       (forall (k : nat)
+          (D : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                 vs_all es M ends pair side Rel meta enabled step K X),
+        @GraphFactors.VIII_GraphFactors.horizon2 V E P Act Obs Meta eqV vs
+          vs_all es M ends pair side Rel meta enabled step K enabledb stepb
+          hm gm X k D ->
+        @GraphFactors.VIII_GraphFactors.horizon2 V E P Act Obs Meta eqV vs
+          vs_all es M ends pair side Rel meta enabled step K enabledb stepb
+          hm gm Y k
+          (@GraphFactors.VIII_GraphFactors.betweenB V E P Act Obs Meta eqV vs
+             vs_all es M ends pair side Rel meta enabled step K X Y D)) /\
+       (forall
+          D : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                vs_all es M ends pair side Rel meta enabled step K X,
+        @GraphFactors.VIII_GraphFactors.win2 V E P Act Obs Meta eqV vs vs_all
+          es M ends pair side Rel meta enabled step K enabledb stepb hm sm pm
+          X D ->
+        @GraphFactors.VIII_GraphFactors.win2 V E P Act Obs Meta eqV vs vs_all
+          es M ends pair side Rel meta enabled step K enabledb stepb hm sm pm
+          Y
+          (@GraphFactors.VIII_GraphFactors.betweenB V E P Act Obs Meta eqV vs
+             vs_all es M ends pair side Rel meta enabled step K X Y D))
+S · pullback.out
+@GraphFactors.VIII_GraphFactors.relative_contract_operational_pullback
+     : forall (V : Type@{GraphFactors.VIII_GraphFactors.Finite.u0})
+         (E : Type@{GraphFactors.VIII_GraphFactors.Finite.u1})
+         (P : Type@{GraphFactors.VIII_GraphFactors.Finite.u2})
+         (Act : Type@{GraphFactors.VIII_GraphFactors.Finite.u3})
+         (Obs : Type@{GraphFactors.VIII_GraphFactors.Finite.u4})
+         (Meta : Type@{GraphFactors.VIII_GraphFactors.Finite.u5})
+         (eqV : forall x y : V, {x = y} + {x <> y})
+         (vs : list V) (vs_all : forall v : V, @List.In V v vs)
+         (es : list E) (M : list P) (ends : E -> V * V)
+         (pair : P -> V * V) (side : V -> bool) (Rel : list V -> Prop)
+         (meta : V -> Meta) (enabled : V -> Act -> Prop)
+         (step : V -> Act -> Obs -> V -> Prop)
+         (K : Linear.VIII_Linear.Field@{GraphFactors.VIII_GraphFactors.Finite.u6}),
+       list Act ->
+       list Obs ->
+       forall (enabledb : V -> Act -> bool)
+         (stepb : V -> Act -> Obs -> V -> bool) (hm : Meta -> bool)
+         (gm sm pm : Meta -> Act -> bool)
+         (Term : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u0})
+         (Cert : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u1}),
+       (Meta -> Term) ->
+       (Meta ->
+        @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        Act -> Cert -> Prop) ->
+       forall
+         CertQ : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u2},
+       (@GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        @GraphFactors.VIII_GraphFactors.B1 V vs -> Act -> Cert -> Prop) ->
+       (forall X : list P,
+        @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs vs_all
+          es M ends pair side Rel meta enabled step K X ->
+        Act -> CertQ -> Prop) ->
+       (@GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        Act -> Cert -> CertQ) ->
+       (@GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        Act -> CertQ -> Cert) ->
+       forall X Y : list P,
+       @GraphFactors.VIII_GraphFactors.RCc_surj V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K X Y ->
+       @GraphFactors.VIII_GraphFactors.RCc_horizon V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb stepb hm
+         gm X Y ->
+       @GraphFactors.VIII_GraphFactors.RCc_win V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Rel meta enabled step K enabledb stepb hm
+         sm pm X Y ->
+       (forall (k : nat)
+          (D : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                 vs_all es M ends pair side Rel meta enabled step K Y),
+        @GraphFactors.VIII_GraphFactors.horizon2 V E P Act Obs Meta eqV vs
+          vs_all es M ends pair side Rel meta enabled step K enabledb stepb
+          hm gm Y k D ->
+        exists
+          D' : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                 vs_all es M ends pair side Rel meta enabled step K X,
+          @GraphFactors.VIII_GraphFactors.horizon2 V E P Act Obs Meta eqV vs
+            vs_all es M ends pair side Rel meta enabled step K enabledb stepb
+            hm gm X k D' /\
+          @GraphFactors.VIII_GraphFactors.betweenB V E P Act Obs Meta eqV vs
+            vs_all es M ends pair side Rel meta enabled step K X Y D' =
+          D) /\
+       (forall
+          D : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                vs_all es M ends pair side Rel meta enabled step K Y,
+        @GraphFactors.VIII_GraphFactors.win2 V E P Act Obs Meta eqV vs vs_all
+          es M ends pair side Rel meta enabled step K enabledb stepb hm sm pm
+          Y D ->
+        exists
+          D' : @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV vs
+                 vs_all es M ends pair side Rel meta enabled step K X,
+          @GraphFactors.VIII_GraphFactors.win2 V E P Act Obs Meta eqV vs
+            vs_all es M ends pair side Rel meta enabled step K enabledb stepb
+            hm sm pm X D' /\
+          @GraphFactors.VIII_GraphFactors.betweenB V E P Act Obs Meta eqV vs
+            vs_all es M ends pair side Rel meta enabled step K X Y D' =
+          D)
+S · certified.out
+@GraphFactors.VIII_GraphFactors.relative_certified_transitive
+     : forall (V : Type@{GraphFactors.VIII_GraphFactors.Finite.u0})
+         (E : Type@{GraphFactors.VIII_GraphFactors.Finite.u1})
+         (P : Type@{GraphFactors.VIII_GraphFactors.Finite.u2})
+         (Act : Type@{GraphFactors.VIII_GraphFactors.Finite.u3})
+         (Obs : Type@{GraphFactors.VIII_GraphFactors.Finite.u4})
+         (Meta : Type@{GraphFactors.VIII_GraphFactors.Finite.u5})
+         (eqV : forall x y : V, {x = y} + {x <> y})
+         (vs : list V) (vs_all : forall v : V, @List.In V v vs)
+         (es : list E) (M : list P) (ends : E -> V * V)
+         (pair : P -> V * V) (side : V -> bool) (Rel : list V -> Prop)
+         (meta : V -> Meta) (enabled : V -> Act -> Prop)
+         (step : V -> Act -> Obs -> V -> Prop)
+         (K : Linear.VIII_Linear.Field@{GraphFactors.VIII_GraphFactors.Finite.u6}),
+       list Act ->
+       list Obs ->
+       forall (enabledb : V -> Act -> bool)
+         (stepb : V -> Act -> Obs -> V -> bool) (hm : Meta -> bool)
+         (gm sm pm : Meta -> Act -> bool)
+         (Term : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u0})
+         (Cert : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u1})
+         (terminal : Meta -> Term)
+         (acceptm : Meta ->
+                    @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+                    Act -> Cert -> Prop)
+         (CertQ : Type@{GraphFactors.VIII_GraphFactors.Finite.GeneralContract.u2}),
+       (@GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+        @GraphFactors.VIII_GraphFactors.B1 V vs -> Act -> Cert -> Prop) ->
+       forall
+         (acceptT : forall X : list P,
+                    @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+                    @GraphFactors.VIII_GraphFactors.B2 V E P Act Obs Meta eqV
+                      vs vs_all es M ends pair side Rel meta enabled step K X ->
+                    Act -> CertQ -> Prop)
+         (toCert : @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+                   Act -> Cert -> CertQ)
+         (fromCert : @GraphFactors.VIII_GraphFactors.PublicHist Act Obs ->
+                     Act -> CertQ -> Cert)
+         (X Y Z : list P),
+       @GraphFactors.VIII_GraphFactors.coarser V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side X Y ->
+       @GraphFactors.VIII_GraphFactors.coarser V E P Act Obs Meta eqV vs
+         vs_all es M ends pair side Y Z ->
+       @GraphFactors.VIII_GraphFactors.relative_contract V E P Act Obs Meta
+         eqV vs vs_all es M ends pair side Rel meta enabled step K enabledb
+         stepb hm gm sm pm Term Cert terminal acceptm X Y ->
+       @GraphFactors.VIII_GraphFactors.relative_contract V E P Act Obs Meta
+         eqV vs vs_all es M ends pair side Rel meta enabled step K enabledb
+         stepb hm gm sm pm Term Cert terminal acceptm Y Z ->
+       @GraphFactors.VIII_GraphFactors.relative_certificate_exact V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         Cert CertQ acceptT toCert fromCert X Y ->
+       @GraphFactors.VIII_GraphFactors.relative_certificate_exact V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         Cert CertQ acceptT toCert fromCert Y Z ->
+       @GraphFactors.VIII_GraphFactors.relative_translated_protocol V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         enabledb stepb Cert CertQ acceptT toCert fromCert X Y ->
+       @GraphFactors.VIII_GraphFactors.relative_translated_protocol V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         enabledb stepb Cert CertQ acceptT toCert fromCert Y Z ->
+       @GraphFactors.VIII_GraphFactors.relative_contract V E P Act Obs Meta
+         eqV vs vs_all es M ends pair side Rel meta enabled step K enabledb
+         stepb hm gm sm pm Term Cert terminal acceptm X Z /\
+       @GraphFactors.VIII_GraphFactors.relative_certificate_exact V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         Cert CertQ acceptT toCert fromCert X Z /\
+       @GraphFactors.VIII_GraphFactors.relative_translated_protocol V E P Act
+         Obs Meta eqV vs vs_all es M ends pair side Rel meta enabled step K
+         enabledb stepb Cert CertQ acceptT toCert fromCert X Z
+S · window.out
+FiniteSupport.VIII_ReviewDWindow.w_commute
+     : forall
+         (K : Linear.VIII_Linear.Field@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0})
+         (x : Linear.VIII_KVec.kvec@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                     FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                     FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0}
+                K 4),
+       @Linear.VIII_Linear.app@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0}
+         K (FiniteSupport.VIII_ReviewDWindow.WC1 K)
+         (FiniteSupport.VIII_ReviewDWindow.WV2 K)
+         (FiniteSupport.VIII_ReviewDWindow.wbd1H K)
+         (@Linear.VIII_Linear.app@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                   FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                   FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0}
+            K (FiniteSupport.VIII_ReviewDWindow.WC4 K)
+            (FiniteSupport.VIII_ReviewDWindow.WC1 K)
+            (FiniteSupport.VIII_ReviewDWindow.wEH K) x) =
+       @Linear.VIII_Linear.app@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0}
+         K (FiniteSupport.VIII_ReviewDWindow.WV4 K)
+         (FiniteSupport.VIII_ReviewDWindow.WV2 K)
+         (FiniteSupport.VIII_ReviewDWindow.wVH K)
+         (@Linear.VIII_Linear.app@{FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                   FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0
+                                   FiniteSupport.VIII_ReviewDWindow.FieldModelW.u0}
+            K (FiniteSupport.VIII_ReviewDWindow.WC4 K)
+            (FiniteSupport.VIII_ReviewDWindow.WV4 K)
+            (FiniteSupport.VIII_ReviewDWindow.wbdH K) x)
