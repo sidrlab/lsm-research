@@ -1,6 +1,7 @@
 name: Research verification
 
-on: [push, pull_request, workflow_dispatch]
+# Основная проверка выполняется локально. Запуск здесь только вручную.
+on: workflow_dispatch
 
 permissions:
   contents: read
@@ -17,6 +18,9 @@ jobs:
           node-version: '22'
       - name: Verify the corpus and run regression fixtures
         shell: bash
+        env:
+          # Бывший тег 9.3.0-ocaml-5.4.1-flambda, удалён из Docker Hub.
+          ROCQ_IMAGE: rocq/rocq-prover@sha256:422fe43e02a45cd88d0830bc49d79e43fa83f862f7d376cb487727d8a457f69f
         run: |
           artifacts="$RUNNER_TEMP/verification"
           mkdir "$artifacts"
@@ -27,7 +31,7 @@ jobs:
             --volume "$(command -v node):/usr/local/bin/node:ro" \
             --volume "$artifacts:/artifacts" \
             --env GITHUB_SHA \
-            rocq/rocq-prover:9.3.0-ocaml-5.4.1-flambda \
+            "$ROCQ_IMAGE" \
             bash -c '
               status=0
               bash /src/verification/check-rocq.sh --output=/artifacts/corpus || status=1
