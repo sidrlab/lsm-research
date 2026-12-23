@@ -1,0 +1,94 @@
+{
+ "n9": {
+  "10": {
+   "layoutsWithGain": 4,
+   "gain": 14,
+   "gainWithoutTotalParity": 0,
+   "gapLayouts": 21
+  },
+  "13": {
+   "layoutsWithGain": 5,
+   "gain": 30,
+   "gainWithoutTotalParity": 0,
+   "gapLayouts": 43
+  },
+  "17": {
+   "layoutsWithGain": 6,
+   "gain": 43,
+   "gainWithoutTotalParity": 0,
+   "gapLayouts": 78
+  }
+ },
+ "n5": {
+  "3": {
+   "layoutsWithGain": 12,
+   "gain": 108,
+   "gainWithoutTotalParity": 0,
+   "gapLayouts": 12,
+   "N": {
+    "zero": [
+     1840,
+     1840
+    ],
+    "positive": [
+     0,
+     0
+    ],
+    "S2positive": [
+     444,
+     448
+    ],
+    "histogram": {
+     "0": 1840
+    }
+   }
+  },
+  "4": {
+   "layoutsWithGain": 156,
+   "gain": 892,
+   "gainWithoutTotalParity": 0,
+   "gapLayouts": 211,
+   "N": {
+    "zero": [
+     5960,
+     5960
+    ],
+    "positive": [
+     0,
+     0
+    ],
+    "S2positive": [
+     544,
+     560
+    ],
+    "histogram": {
+     "0": 5960
+    }
+   }
+  },
+  "5": {
+   "layoutsWithGain": 636,
+   "gain": 2756,
+   "gainWithoutTotalParity": 0,
+   "gapLayouts": 1068,
+   "N": {
+    "zero": [
+     12820,
+     12820
+    ],
+    "positive": [
+     0,
+     0
+    ],
+    "S2positive": [
+     432,
+     448
+    ],
+    "histogram": {
+     "0": 12820
+    }
+   }
+  }
+ },
+ "bootstrapVerdictShare": 0.99
+}
