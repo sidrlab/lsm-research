@@ -1,0 +1,132 @@
+{
+ "result": "совпадение",
+ "node": "v26.15.0",
+ "blocks": [
+  {
+   "name": "3×4, все раскладки, все одиночные старты",
+   "total": false,
+   "cases": 24576,
+   "nontrivial": 0,
+   "determined": 0,
+   "comparedN": 0,
+   "maxN": 0
+  },
+  {
+   "name": "3×4, все раскладки, все одиночные старты",
+   "total": true,
+   "cases": 24576,
+   "nontrivial": 0,
+   "determined": 0,
+   "comparedN": 0,
+   "maxN": 0
+  },
+  {
+   "name": "3×3, все раскладки, все начальные множества",
+   "total": false,
+   "cases": 19683,
+   "nontrivial": 8514,
+   "determined": 25762,
+   "comparedN": 25762,
+   "maxN": 3
+  },
+  {
+   "name": "3×3, все раскладки, все начальные множества",
+   "total": true,
+   "cases": 19683,
+   "nontrivial": 9602,
+   "determined": 33010,
+   "comparedN": 33010,
+   "maxN": 2
+  },
+  {
+   "name": "4×4, случайные раскладки и множества",
+   "total": false,
+   "cases": 1500,
+   "nontrivial": 513,
+   "determined": 1724,
+   "comparedN": 1724,
+   "maxN": 4
+  },
+  {
+   "name": "4×4, случайные раскладки и множества",
+   "total": true,
+   "cases": 1500,
+   "nontrivial": 544,
+   "determined": 1949,
+   "comparedN": 1949,
+   "maxN": 4
+  },
+  {
+   "name": "5×5, случайные раскладки и множества, часть 1",
+   "total": false,
+   "cases": 10,
+   "nontrivial": 9,
+   "determined": 51,
+   "comparedN": 15,
+   "maxN": 1
+  },
+  {
+   "name": "5×5, случайные раскладки и множества, часть 1",
+   "total": true,
+   "cases": 10,
+   "nontrivial": 10,
+   "determined": 73,
+   "comparedN": 25,
+   "maxN": 0
+  },
+  {
+   "name": "5×5, случайные раскладки и множества, часть 2",
+   "total": false,
+   "cases": 10,
+   "nontrivial": 9,
+   "determined": 53,
+   "comparedN": 18,
+   "maxN": 1
+  },
+  {
+   "name": "5×5, случайные раскладки и множества, часть 2",
+   "total": true,
+   "cases": 10,
+   "nontrivial": 9,
+   "determined": 71,
+   "comparedN": 15,
+   "maxN": 3
+  },
+  {
+   "name": "5×5, случайные раскладки и множества, часть 3",
+   "total": false,
+   "cases": 10,
+   "nontrivial": 10,
+   "determined": 92,
+   "comparedN": 32,
+   "maxN": 2
+  },
+  {
+   "name": "5×5, случайные раскладки и множества, часть 3",
+   "total": true,
+   "cases": 10,
+   "nontrivial": 9,
+   "determined": 57,
+   "comparedN": 13,
+   "maxN": 2
+  },
+  {
+   "name": "5×5, случайные раскладки и множества, часть 4",
+   "total": false,
+   "cases": 10,
+   "nontrivial": 10,
+   "determined": 66,
+   "comparedN": 12,
+   "maxN": 0
+  },
+  {
+   "name": "5×5, случайные раскладки и множества, часть 4",
+   "total": true,
+   "cases": 10,
+   "nontrivial": 9,
+   "determined": 84,
+   "comparedN": 36,
+   "maxN": 4
+  }
+ ]
+}
