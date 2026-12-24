@@ -95,5 +95,9 @@
     "Limit.v",
     "Assembly.v",
     "C02.v"
+  ],
+  "SURK-VIII-v1.0/formal/_CoqProject": [
+    "C28.v",
+    "C28Checks.v"
   ]
 }
