@@ -1,0 +1,390 @@
+{
+  "allDevices": {
+    "twoValues": {
+      "families": 3840,
+      "growth": 1588,
+      "known": 1442,
+      "blind": 0,
+      "viaGrowth": 840,
+      "deviceKernelWrong": 456
+    },
+    "threeValues": {
+      "families": 98415,
+      "growth": 59868,
+      "known": 58962,
+      "blind": 216,
+      "viaGrowth": 30888,
+      "deviceKernelWrong": 23544
+    }
+  },
+  "separation": {
+    "inputs3": {
+      "families": 19,
+      "viaGrowth": 12,
+      "inseparable": 6
+    },
+    "inputs4": {
+      "families": 293,
+      "viaGrowth": 248,
+      "inseparable": 120
+    },
+    "inputs5": {
+      "families": 4696,
+      "viaGrowth": 4390,
+      "inseparable": 2040
+    }
+  },
+  "smallModel": {
+    "wire": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": true,
+      "placeDiffers": true,
+      "commonNewQuestion": false,
+      "usableBeforeTest": false,
+      "valuesVisible": {
+        "blind": false,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": true,
+        "known": true
+      }
+    },
+    "nothing": {
+      "growthAtEachB": false,
+      "deviceKernelDiffers": false,
+      "placeDiffers": false,
+      "commonNewQuestion": false,
+      "usableBeforeTest": false,
+      "valuesVisible": {
+        "blind": false,
+        "change": false,
+        "known": false
+      },
+      "ciphered": {
+        "blind": false,
+        "change": false,
+        "known": false
+      }
+    },
+    "alreadySeen": {
+      "growthAtEachB": false,
+      "deviceKernelDiffers": true,
+      "placeDiffers": false,
+      "commonNewQuestion": false,
+      "usableBeforeTest": false,
+      "valuesVisible": {
+        "blind": false,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": false,
+        "known": false
+      }
+    },
+    "fixedPlace": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": false,
+      "placeDiffers": false,
+      "commonNewQuestion": true,
+      "usableBeforeTest": true,
+      "valuesVisible": {
+        "blind": false,
+        "change": false,
+        "known": false
+      },
+      "ciphered": {
+        "blind": false,
+        "change": false,
+        "known": false
+      }
+    },
+    "polarity": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": false,
+      "placeDiffers": false,
+      "commonNewQuestion": true,
+      "usableBeforeTest": false,
+      "valuesVisible": {
+        "blind": false,
+        "change": false,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": false,
+        "known": false
+      }
+    },
+    "port": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": false,
+      "placeDiffers": false,
+      "commonNewQuestion": true,
+      "usableBeforeTest": true,
+      "valuesVisible": {
+        "blind": true,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": false,
+        "known": false
+      }
+    },
+    "seenPolarity": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": true,
+      "placeDiffers": false,
+      "commonNewQuestion": true,
+      "usableBeforeTest": true,
+      "valuesVisible": {
+        "blind": false,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": false,
+        "known": false
+      }
+    },
+    "trial": {
+      "growthAtEachB": false,
+      "deviceKernelDiffers": true,
+      "placeDiffers": true,
+      "commonNewQuestion": false,
+      "usableBeforeTest": false,
+      "valuesVisible": {
+        "blind": false,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": true,
+        "known": true
+      }
+    },
+    "button": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": true,
+      "placeDiffers": true,
+      "commonNewQuestion": true,
+      "usableBeforeTest": true,
+      "valuesVisible": {
+        "blind": false,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": true,
+        "known": true
+      }
+    },
+    "line": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": false,
+      "placeDiffers": false,
+      "commonNewQuestion": true,
+      "usableBeforeTest": true,
+      "valuesVisible": {
+        "blind": false,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": false,
+        "known": false
+      }
+    },
+    "andOr": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": true,
+      "placeDiffers": true,
+      "commonNewQuestion": false,
+      "usableBeforeTest": false,
+      "valuesVisible": {
+        "blind": false,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": false,
+        "known": true
+      }
+    },
+    "switchSeen": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": true,
+      "placeDiffers": false,
+      "commonNewQuestion": true,
+      "usableBeforeTest": true,
+      "valuesVisible": {
+        "blind": false,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": false,
+        "known": false
+      }
+    },
+    "switchHidden": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": true,
+      "placeDiffers": true,
+      "commonNewQuestion": false,
+      "usableBeforeTest": false,
+      "valuesVisible": {
+        "blind": false,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": false,
+        "known": true
+      }
+    },
+    "secretInput": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": true,
+      "placeDiffers": true,
+      "commonNewQuestion": false,
+      "usableBeforeTest": false,
+      "valuesVisible": {
+        "blind": false,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": true,
+        "known": true
+      }
+    },
+    "wireComparisonSeen": {
+      "growthAtEachB": true,
+      "deviceKernelDiffers": true,
+      "placeDiffers": false,
+      "commonNewQuestion": true,
+      "usableBeforeTest": true,
+      "valuesVisible": {
+        "blind": false,
+        "change": true,
+        "known": true
+      },
+      "ciphered": {
+        "blind": false,
+        "change": false,
+        "known": false
+      }
+    }
+  },
+  "c28": {
+    "wirings": 128,
+    "turnsChecked": 256,
+    "placeDependsOnNextBit": false
+  },
+  "withoutHolding": {
+    "readings": 4,
+    "learnable": false
+  },
+  "strategies": {
+    "total": 1024,
+    "wireByValues": 192,
+    "wireViaGrowth": 16,
+    "polarityByValues": 256,
+    "polarityViaGrowth": 0,
+    "polarityFoolsAblation": 96
+  },
+  "chain": {
+    "depth": 3,
+    "interventions": {
+      "wire": {
+        "valuesVisible": 3,
+        "ciphered": 3
+      },
+      "nothing": {
+        "valuesVisible": 1,
+        "ciphered": 1
+      },
+      "fixedPlace": {
+        "valuesVisible": 1,
+        "ciphered": 1
+      },
+      "polarity": {
+        "valuesVisible": 3,
+        "ciphered": 1
+      },
+      "port": {
+        "valuesVisible": 3,
+        "ciphered": 1
+      }
+    },
+    "unknownInput": {
+      "wire": 1,
+      "nothing": 1,
+      "fixedPlace": 1,
+      "polarity": 1,
+      "port": 3
+    },
+    "onlyChangesKnown": 3,
+    "controlSetsByMounts": {
+      "1": 16,
+      "2": 21,
+      "3": 27
+    },
+    "reference": {
+      "mounts": 3,
+      "worlds": 65536,
+      "readings": 4
+    },
+    "turns": {
+      "wirings": 128,
+      "turnsChecked": 384
+    }
+  },
+  "prices": [
+    {
+      "ends": 2,
+      "valuesVisible": 1,
+      "ciphered": 2
+    },
+    {
+      "ends": 3,
+      "valuesVisible": 2,
+      "ciphered": 3
+    },
+    {
+      "ends": 4,
+      "valuesVisible": 2,
+      "ciphered": 3
+    },
+    {
+      "ends": 5,
+      "valuesVisible": 3,
+      "ciphered": 4
+    },
+    {
+      "ends": 6,
+      "valuesVisible": 3,
+      "ciphered": 4
+    },
+    {
+      "ends": 7,
+      "valuesVisible": 3,
+      "ciphered": 4
+    }
+  ]
+}
