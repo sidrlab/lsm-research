@@ -1,0 +1,202 @@
+(* UNVERIFIED. C28 and the part of T37 it uses, statements only.
+   Source: REFLEXIVE_TRANSITION.md, section 7, edition 0.6
+   (6bc7b5f9608e261176fc828e5ae227ed8293df3a). Author table: C28_TYPES.md.
+   Admitted marks an open goal of this template, not a verified result. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat.
+From SURKVII Require Import Semantics.
+Import ListNotations.
+Module C28.
+
+(* ---- Substrate. theta is the hidden wiring, x the independent input. ---- *)
+Definition Node := list bool.
+Definition Theta := Node -> bool.
+Definition Eval := Node -> bool.
+Definition Head := (Node * bool)%type.          (* site, chosen socket *)
+
+(* Evaluation output of a mounted head. A wrong socket gives constant 0. *)
+Definition out (theta : Theta) (h : Head) (x : Eval) : bool :=
+  if Bool.eqb (snd h) (theta (fst h)) then x (fst h) else false.
+Definition correct (theta : Theta) (h : Head) : Prop :=
+  forall x, out theta h x = x (fst h).
+
+(* Calibration contacts: the root line and the second output of each head. *)
+Inductive Contact := Root | Cal (h : Head).
+Definition node (c : Contact) : Node :=
+  match c with Root => [] | Cal h => fst h ++ [snd h] end.
+Definition wired (theta : Theta) (c : Contact) : bool :=
+  match c with Root => true | Cal h => Bool.eqb (snd h) (theta (fst h)) end.
+(* n: tree depth, sites are the words shorter than n.
+   on d: calibration of the sites of depth d works. When it is switched
+   off the contact stays readable and shows a constant. *)
+Definition signal (n : nat) (on : nat -> bool) (theta : Theta) (c : Contact) : bool :=
+  if wired theta c && on (length (node c)) && (length (node c) <? n)
+  then theta (node c) else false.
+
+(* ---- Public history. It contains neither theta nor x. ---- *)
+Inductive Event := Answer (c : Contact) (b : bool) | Built (h : Head).
+Definition History := list Event.
+Definition heads (t : History) : list Head :=
+  flat_map (fun e => match e with Built h => [h] | Answer _ _ => [] end) t.
+Definition log (t : History) : list (Contact * bool) :=
+  flat_map (fun e => match e with Answer c b => [(c, b)] | Built _ => [] end) t.
+Definition newest (t : History) : Contact :=
+  match rev (heads t) with [] => Root | h :: _ => Cal h end.
+Definition site (t : History) : Node := node (newest t).
+
+Definition head_dec : forall a b : Head, {a = b} + {a <> b}.
+Proof. repeat decide equality. Defined.
+Definition contact_dec : forall a b : Contact, {a = b} + {a <> b}.
+Proof. decide equality; apply head_dec. Defined.
+Definition accessible (t : History) (c : Contact) : bool :=
+  match c with Root => true
+  | Cal h => if in_dec head_dec h (heads t) then true else false end.
+
+Inductive Cmd := Read (c : Contact) | Mount (p : bool).
+Definition Policy := History -> option Cmd.
+Definition Gate := History -> bool -> bool.     (* check before mounting *)
+
+(* theta enters a step only through the answer to Read. *)
+Definition step (n : nat) (on : nat -> bool) (V : Gate) (theta : Theta)
+    (t : History) (a : Cmd) : option History :=
+  match a with
+  | Read c => if accessible t c
+              then Some (t ++ [Answer c (signal n on theta c)]) else None
+  | Mount p => if V t p && (length (site t) <? n)
+               then Some (t ++ [Built (site t, p)]) else None
+  end.
+Inductive reach (n : nat) (on : nat -> bool) (V : Gate) (theta : Theta)
+    (P : Policy) : History -> Prop :=
+| reach_start : reach n on V theta P []
+| reach_next t a u : reach n on V theta P t -> P t = Some a ->
+    step n on V theta t a = Some u -> reach n on V theta P u.
+
+(* ---- Knowledge: one code for every wiring that fits the answers. ---- *)
+Definition consistent n on (theta : Theta) (t : History) : Prop :=
+  forall c b, In (c, b) (log t) -> signal n on theta c = b.
+Definition known n on (t : History) (p : bool) : Prop :=
+  forall theta, consistent n on theta t -> theta (site t) = p.
+(* Concrete checker: an authentic recorded answer of the current contact. *)
+Definition checker (on : nat -> bool) : Gate := fun t p =>
+  on (length (site t)) &&
+  existsb (fun e => if contact_dec (fst e) (newest t)
+                    then Bool.eqb (snd e) p else false) (log t).
+Definition no_gate : Gate := fun _ _ => true.
+
+(* ---- Contract. The policy is chosen before theta. ---- *)
+Definition done n on V theta P k (t : History) : Prop :=
+  reach n on V theta P t /\ P t = None /\
+  length (heads t) = k /\ Forall (correct theta) (heads t).
+Definition guaranteed n on V k (P : Policy) : Prop :=
+  forall theta, exists t, done n on V theta P k t.
+Definition live : nat -> bool := fun _ => true.
+(* Only the calibration output of the first mounted head is replaced. *)
+Definition cut_first : nat -> bool := fun d => negb (d =? 1).
+
+(* Reference policy: read the current contact, mount, stop after k. *)
+Definition builder (k : nat) : Policy := fun t =>
+  if k <=? length (heads t) then None else
+  match find (fun e => if contact_dec (fst e) (newest t) then true else false)
+             (log t) with
+  | Some e => Some (Mount (snd e))
+  | None => Some (Read (newest t))
+  end.
+
+(* ---- Distinguishability at fixed theta, in the terms of SURK-VII. ---- *)
+Definition obs (theta : Theta) (hs : list Head) : Obs Eval :=
+  fun x i => nth i (map (fun h => out theta h x) hs) false.
+Definition finer (theta : Theta) (old new : list Head) : Prop :=
+  (forall x y, eqs (obs theta new x) (obs theta new y) ->
+               eqs (obs theta old x) (obs theta old y)) /\
+  exists x y, eqs (obs theta old x) (obs theta old y) /\
+              ~ eqs (obs theta new x) (obs theta new y).
+Definition grows (H : Obs Eval -> Pred Eval -> Prop) (a b : Obs Eval)
+    (q : Pred Eval) : Prop :=
+  (forall Q, H a Q -> H b Q) /\ H b q /\ ~ H a q.
+
+(* One turn: t before reading, u after mounting. *)
+Definition turn n on V theta (P : Policy) (t u : History) : Prop :=
+  (~ exists p, known n on t p) /\
+  exists p m,
+    P t = Some (Read (newest t)) /\
+    step n on V theta t (Read (newest t)) = Some m /\
+    known n on m p /\
+    P m = Some (Mount p) /\ step n on V theta m (Mount p) = Some u /\
+    correct theta (site t, p) /\
+    finer theta (heads t) (heads u) /\
+    accessible m (newest u) = false.
+
+(* ==== A. The device ==== *)
+Theorem C28_contract theta v p : correct theta (v, p) <-> p = theta v.
+Proof. Admitted.
+
+Theorem C28_fresh n on V theta P t : reach n on V theta P t ->
+  NoDup (map fst (heads t)) /\ ~ In (site t) (map fst (heads t)).
+Proof. Admitted.
+
+Theorem C28_growth theta hs v p :
+  ~ In v (map fst hs) -> correct theta (v, p) ->
+  let a := obs theta hs in
+  let b := obs theta (hs ++ [(v, p)]) in
+  let q := fun x : Eval => x v = true in
+  (forall x i, i < length hs -> b x i = a x i) /\
+  finer theta hs (hs ++ [(v, p)]) /\
+  grows (@FiniteQ Eval) a b q /\ grows (@LocalQ Eval) a b q /\
+  grows (@StableQ Eval) a b q /\ grows (@DetQ Eval) a b q.
+Proof. Admitted.
+
+Theorem C28_profiles theta hs :
+  NoDup (map fst hs) -> Forall (correct theta) hs ->
+  forall w, length w = length hs ->
+  exists x, map (fun h => out theta h x) hs = w.
+Proof. Admitted.
+
+(* ==== B. The part of T37 used by C28, in its coordinates ==== *)
+Theorem C28_posterior n on V theta theta' P t :
+  reach n on V theta P t ->
+  (reach n on V theta' P t <-> consistent n on theta' t).
+Proof. Admitted.
+
+Theorem C28_signature n on theta P t p :
+  reach n on (checker on) theta P t -> length (site t) < n ->
+  (known n on t p <-> checker on t p = true).
+Proof. Admitted.
+
+Theorem C28_knowledge n on V k P theta t p :
+  guaranteed n on V k P -> reach n on V theta P t ->
+  P t = Some (Mount p) -> known n on t p.
+Proof. Admitted.
+
+Theorem C28_access n on k :
+  ((exists P, guaranteed n on (checker on) k P) <->
+   k <= n /\ forall d, d < k -> on d = true) /\
+  (forall V P, guaranteed n on V k P ->
+   k <= n /\ forall d, d < k -> on d = true).
+Proof. Admitted.
+
+Theorem C28_reads n on V k P theta t :
+  guaranteed n on V k P -> reach n on V theta P t ->
+  length (heads t) <= length (log t).
+Proof. Admitted.
+
+(* ==== C. The cycle and its cause ==== *)
+Theorem C28_cycle n :
+  exists P : Policy, forall theta : Theta, exists s : nat -> History,
+    s 0 = [] /\
+    (forall i, i < n -> turn n live (checker live) theta P (s i) (s (S i))) /\
+    P (s n) = None /\ length (log (s n)) = n.
+Proof. Admitted.
+
+Theorem C28_cut n : 2 <= n ->
+  (* the first mount and its growth are the same with and without the cut *)
+  (exists P : Policy, forall theta, exists t,
+     done n live (checker live) theta P 1 t /\
+     done n cut_first (checker cut_first) theta P 1 t /\
+     finer theta [] (heads t)) /\
+  (* with the calibration output two mounts are guaranteed *)
+  (exists P, guaranteed n live (checker live) 2 P) /\
+  (* without it no policy guarantees them, whatever the gate accepts *)
+  (forall V, ~ exists P, guaranteed n cut_first V 2 P) /\
+  (* sockets and permissions remain: for each theta a lucky policy exists *)
+  (forall theta, exists P t, done n cut_first no_gate theta P 2 t).
+Proof. Admitted.
+End C28.
