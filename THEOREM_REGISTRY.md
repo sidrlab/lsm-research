@@ -1,5 +1,7 @@
 # Реестр теорем
 
+24.12.2026 · C28. Добавлены 73 доказательства в `SURK-VIII-v1.0/formal`: 11 [утверждённых автором теорем](SURK-VIII-v1.0/C28_TYPES.md) `C28_*`, 10 проверок на вырожденность и вспомогательные леммы. Всего 874. Прежние 801 не изменились. T37 проверена только в координатах C28, для общей теоремы и C29–C33 статус остаётся ручным.
+
 23.12.2026 · эксперимент по T37. Формулировка и ручной статус T37 не изменены. [Эксперимент](SURK-VIII-v1.0/experiment-t37/RESULT.md) проверял её пользу при нарушенных условиях, а не истинность. Реестр 801 принятого доказательства не расширялся.
 
 23.12.2026 · SURK-VIII 0.6. Номера T01–T39 и C01–C33 сохранены, статус — ручные результаты без проверки Rocq. В T31 исправлено доказательство, формулировка и цена прежние. Для T34 вывод о переносе из приближённой игры сужен до [условий П0–П3](SURK-VIII-v1.0/LSM-N04.md). Уточнены T05, T17, T19, T22, T37, T38, T39 и D04–D05. Реестр 801 принятого доказательства не расширялся.
@@ -25,7 +27,7 @@ RAC-01A сверил полные имена и SHA-256 отпечатков н�
 | VIII-T37 | Осуществимость по доступным направлениям, точный ранг на префиксах, цена двух установок при утрате доступа и минимальный линейный фактор трассы с сохранением рангового оптимума при заявленном условии. [Доказательство](SURK-VIII-v1.0/REFLEXIVE_TRANSITION.md) | Ручное, NX. |
 | VIII-T38 | Два дефекта для согласованных склеек рёбер и вершин, точная динамика, матроидный выбор рёбер при фиксированном V и композиция. [Доказательство](SURK-VIII-v1.0/LSM-N01.md) | Ручное, NX для совместного профиля. |
 | VIII-T39 | Точная minimax цена при скрытом расходе и меняющихся операциях. [Доказательство](SURK-VIII-v1.0/LSM-N04.md) | Ручное, специализация. |
-| VIII-C28–C33 | Рост D с обратной связью, закрытие доступа, частичное структурное знание, пакет с промежуточным дефектом, цена дешёвого монтажа для горизонта и связь расхода с миром. [Модели](SURK-VIII-v1.0/COUNTERMODELS.md) | Ручные модели и контрмодели. |
+| VIII-C28–C33 | Рост D с обратной связью, закрытие доступа, частичное структурное знание, пакет с промежуточным дефектом, цена дешёвого монтажа для горизонта и связь расхода с миром. [Модели](SURK-VIII-v1.0/COUNTERMODELS.md) | Ручные модели и контрмодели. C28 с 24.12.2026 частично проверена в Rocq. |
 
 ## SURK-VIII 0.4 — ручные утверждения вне машинного реестра
 
@@ -965,5 +967,78 @@ VI-T01–T11 и C01–C06 имеют доказательства в корпу�
 | `SURKVII.Substitution.embed_stable` | [SURK-VII-v1.0/formal/Substitution.v:28](SURK-VII-v1.0/formal/Substitution.v#L28) | проверено |
 | `SURKVII.Substitution.t07_joint_preserves` | [SURK-VII-v1.0/formal/Substitution.v:35](SURK-VII-v1.0/formal/Substitution.v#L35) | проверено |
 | `SURKVII.Substitution.joint_implies_saturated` | [SURK-VII-v1.0/formal/Substitution.v:44](SURK-VII-v1.0/formal/Substitution.v#L44) | проверено |
+| `SURKVIII.C28.head_dec` | [SURK-VIII-v1.0/formal/C28.v:48](SURK-VIII-v1.0/formal/C28.v#L48) | проверено |
+| `SURKVIII.C28.contact_dec` | [SURK-VIII-v1.0/formal/C28.v:50](SURK-VIII-v1.0/formal/C28.v#L50) | проверено |
+| `SURKVIII.C28.heads_app` | [SURK-VIII-v1.0/formal/C28.v:131](SURK-VIII-v1.0/formal/C28.v#L131) | проверено |
+| `SURKVIII.C28.log_app` | [SURK-VIII-v1.0/formal/C28.v:133](SURK-VIII-v1.0/formal/C28.v#L133) | проверено |
+| `SURKVIII.C28.heads_answer` | [SURK-VIII-v1.0/formal/C28.v:135](SURK-VIII-v1.0/formal/C28.v#L135) | проверено |
+| `SURKVIII.C28.log_built` | [SURK-VIII-v1.0/formal/C28.v:137](SURK-VIII-v1.0/formal/C28.v#L137) | проверено |
+| `SURKVIII.C28.newest_answer` | [SURK-VIII-v1.0/formal/C28.v:139](SURK-VIII-v1.0/formal/C28.v#L139) | проверено |
+| `SURKVIII.C28.site_answer` | [SURK-VIII-v1.0/formal/C28.v:141](SURK-VIII-v1.0/formal/C28.v#L141) | проверено |
+| `SURKVIII.C28.newest_built` | [SURK-VIII-v1.0/formal/C28.v:143](SURK-VIII-v1.0/formal/C28.v#L143) | проверено |
+| `SURKVIII.C28.site_built` | [SURK-VIII-v1.0/formal/C28.v:145](SURK-VIII-v1.0/formal/C28.v#L145) | проверено |
+| `SURKVIII.C28.accessible_cal` | [SURK-VIII-v1.0/formal/C28.v:147](SURK-VIII-v1.0/formal/C28.v#L147) | проверено |
+| `SURKVIII.C28.newest_accessible` | [SURK-VIII-v1.0/formal/C28.v:149](SURK-VIII-v1.0/formal/C28.v#L149) | проверено |
+| `SURKVIII.C28.accessible_app` | [SURK-VIII-v1.0/formal/C28.v:154](SURK-VIII-v1.0/formal/C28.v#L154) | проверено |
+| `SURKVIII.C28.step_shape` | [SURK-VIII-v1.0/formal/C28.v:163](SURK-VIII-v1.0/formal/C28.v#L163) | проверено |
+| `SURKVIII.C28.reach_depth` | [SURK-VIII-v1.0/formal/C28.v:172](SURK-VIII-v1.0/formal/C28.v#L172) | проверено |
+| `SURKVIII.C28.head_depth` | [SURK-VIII-v1.0/formal/C28.v:186](SURK-VIII-v1.0/formal/C28.v#L186) | проверено |
+| `SURKVIII.C28.newest_unique` | [SURK-VIII-v1.0/formal/C28.v:193](SURK-VIII-v1.0/formal/C28.v#L193) | проверено |
+| `SURKVIII.C28.log_accessible` | [SURK-VIII-v1.0/formal/C28.v:208](SURK-VIII-v1.0/formal/C28.v#L208) | проверено |
+| `SURKVIII.C28.reach_consistent` | [SURK-VIII-v1.0/formal/C28.v:217](SURK-VIII-v1.0/formal/C28.v#L217) | проверено |
+| `SURKVIII.C28.transfer` | [SURK-VIII-v1.0/formal/C28.v:225](SURK-VIII-v1.0/formal/C28.v#L225) | проверено |
+| `SURKVIII.C28.nested` | [SURK-VIII-v1.0/formal/C28.v:238](SURK-VIII-v1.0/formal/C28.v#L238) | проверено |
+| `SURKVIII.C28.stop_last` | [SURK-VIII-v1.0/formal/C28.v:254](SURK-VIII-v1.0/formal/C28.v#L254) | проверено |
+| `SURKVIII.C28.advance` | [SURK-VIII-v1.0/formal/C28.v:263](SURK-VIII-v1.0/formal/C28.v#L263) | проверено |
+| `SURKVIII.C28.flip_at` | [SURK-VIII-v1.0/formal/C28.v:281](SURK-VIII-v1.0/formal/C28.v#L281) | проверено |
+| `SURKVIII.C28.flip_off` | [SURK-VIII-v1.0/formal/C28.v:283](SURK-VIII-v1.0/formal/C28.v#L283) | проверено |
+| `SURKVIII.C28.signal_flip` | [SURK-VIII-v1.0/formal/C28.v:285](SURK-VIII-v1.0/formal/C28.v#L285) | проверено |
+| `SURKVIII.C28.known_logged` | [SURK-VIII-v1.0/formal/C28.v:299](SURK-VIII-v1.0/formal/C28.v#L299) | проверено |
+| `SURKVIII.C28.C28_contract` | [SURK-VIII-v1.0/formal/C28.v:322](SURK-VIII-v1.0/formal/C28.v#L322) | проверено |
+| `SURKVIII.C28.C28_fresh` | [SURK-VIII-v1.0/formal/C28.v:330](SURK-VIII-v1.0/formal/C28.v#L330) | проверено |
+| `SURKVIII.C28.old_bit` | [SURK-VIII-v1.0/formal/C28.v:348](SURK-VIII-v1.0/formal/C28.v#L348) | проверено |
+| `SURKVIII.C28.no_bit` | [SURK-VIII-v1.0/formal/C28.v:350](SURK-VIII-v1.0/formal/C28.v#L350) | проверено |
+| `SURKVIII.C28.new_bit` | [SURK-VIII-v1.0/formal/C28.v:352](SURK-VIII-v1.0/formal/C28.v#L352) | проверено |
+| `SURKVIII.C28.new_to_old` | [SURK-VIII-v1.0/formal/C28.v:357](SURK-VIII-v1.0/formal/C28.v#L357) | проверено |
+| `SURKVIII.C28.new_to_old_all` | [SURK-VIII-v1.0/formal/C28.v:363](SURK-VIII-v1.0/formal/C28.v#L363) | проверено |
+| `SURKVIII.C28.keep_eval` | [SURK-VIII-v1.0/formal/C28.v:366](SURK-VIII-v1.0/formal/C28.v#L366) | проверено |
+| `SURKVIII.C28.spot_at` | [SURK-VIII-v1.0/formal/C28.v:372](SURK-VIII-v1.0/formal/C28.v#L372) | проверено |
+| `SURKVIII.C28.spot_old` | [SURK-VIII-v1.0/formal/C28.v:374](SURK-VIII-v1.0/formal/C28.v#L374) | проверено |
+| `SURKVIII.C28.q_not_old` | [SURK-VIII-v1.0/formal/C28.v:381](SURK-VIII-v1.0/formal/C28.v#L381) | проверено |
+| `SURKVIII.C28.q_new` | [SURK-VIII-v1.0/formal/C28.v:386](SURK-VIII-v1.0/formal/C28.v#L386) | проверено |
+| `SURKVIII.C28.finite_stable` | [SURK-VIII-v1.0/formal/C28.v:388](SURK-VIII-v1.0/formal/C28.v#L388) | проверено |
+| `SURKVIII.C28.local_det` | [SURK-VIII-v1.0/formal/C28.v:390](SURK-VIII-v1.0/formal/C28.v#L390) | проверено |
+| `SURKVIII.C28.growth_all` | [SURK-VIII-v1.0/formal/C28.v:392](SURK-VIII-v1.0/formal/C28.v#L392) | проверено |
+| `SURKVIII.C28.C28_growth` | [SURK-VIII-v1.0/formal/C28.v:417](SURK-VIII-v1.0/formal/C28.v#L417) | проверено |
+| `SURKVIII.C28.C28_profiles` | [SURK-VIII-v1.0/formal/C28.v:428](SURK-VIII-v1.0/formal/C28.v#L428) | проверено |
+| `SURKVIII.C28.C28_posterior` | [SURK-VIII-v1.0/formal/C28.v:446](SURK-VIII-v1.0/formal/C28.v#L446) | проверено |
+| `SURKVIII.C28.checker_spec` | [SURK-VIII-v1.0/formal/C28.v:451](SURK-VIII-v1.0/formal/C28.v#L451) | проверено |
+| `SURKVIII.C28.signal_true` | [SURK-VIII-v1.0/formal/C28.v:460](SURK-VIII-v1.0/formal/C28.v#L460) | проверено |
+| `SURKVIII.C28.checked_wired` | [SURK-VIII-v1.0/formal/C28.v:463](SURK-VIII-v1.0/formal/C28.v#L463) | проверено |
+| `SURKVIII.C28.checker_sound` | [SURK-VIII-v1.0/formal/C28.v:479](SURK-VIII-v1.0/formal/C28.v#L479) | проверено |
+| `SURKVIII.C28.C28_signature` | [SURK-VIII-v1.0/formal/C28.v:486](SURK-VIII-v1.0/formal/C28.v#L486) | проверено |
+| `SURKVIII.C28.C28_knowledge` | [SURK-VIII-v1.0/formal/C28.v:499](SURK-VIII-v1.0/formal/C28.v#L499) | проверено |
+| `SURKVIII.C28.guaranteed_access` | [SURK-VIII-v1.0/formal/C28.v:516](SURK-VIII-v1.0/formal/C28.v#L516) | проверено |
+| `SURKVIII.C28.trail_facts` | [SURK-VIII-v1.0/formal/C28.v:534](SURK-VIII-v1.0/formal/C28.v#L534) | проверено |
+| `SURKVIII.C28.find_none` | [SURK-VIII-v1.0/formal/C28.v:549](SURK-VIII-v1.0/formal/C28.v#L549) | проверено |
+| `SURKVIII.C28.find_last` | [SURK-VIII-v1.0/formal/C28.v:556](SURK-VIII-v1.0/formal/C28.v#L556) | проверено |
+| `SURKVIII.C28.trail_turn` | [SURK-VIII-v1.0/formal/C28.v:562](SURK-VIII-v1.0/formal/C28.v#L562) | проверено |
+| `SURKVIII.C28.trail_reach` | [SURK-VIII-v1.0/formal/C28.v:588](SURK-VIII-v1.0/formal/C28.v#L588) | проверено |
+| `SURKVIII.C28.trail_stop` | [SURK-VIII-v1.0/formal/C28.v:595](SURK-VIII-v1.0/formal/C28.v#L595) | проверено |
+| `SURKVIII.C28.trail_done` | [SURK-VIII-v1.0/formal/C28.v:599](SURK-VIII-v1.0/formal/C28.v#L599) | проверено |
+| `SURKVIII.C28.C28_access` | [SURK-VIII-v1.0/formal/C28.v:606](SURK-VIII-v1.0/formal/C28.v#L606) | проверено |
+| `SURKVIII.C28.C28_reads` | [SURK-VIII-v1.0/formal/C28.v:620](SURK-VIII-v1.0/formal/C28.v#L620) | проверено |
+| `SURKVIII.C28.C28_cycle` | [SURK-VIII-v1.0/formal/C28.v:646](SURK-VIII-v1.0/formal/C28.v#L646) | проверено |
+| `SURKVIII.C28.C28_cut` | [SURK-VIII-v1.0/formal/C28.v:676](SURK-VIII-v1.0/formal/C28.v#L676) | проверено |
+| `SURKVIII.C28Checks.reference_policy_all_wirings` | [SURK-VIII-v1.0/formal/C28Checks.v:22](SURK-VIII-v1.0/formal/C28Checks.v#L22) | проверено |
+| `SURKVIII.C28Checks.too_deep_horizon_fails` | [SURK-VIII-v1.0/formal/C28Checks.v:24](SURK-VIII-v1.0/formal/C28Checks.v#L24) | проверено |
+| `SURKVIII.C28Checks.one_mount_after_cut` | [SURK-VIII-v1.0/formal/C28Checks.v:25](SURK-VIII-v1.0/formal/C28Checks.v#L25) | проверено |
+| `SURKVIII.C28Checks.two_mounts_after_cut_fail` | [SURK-VIII-v1.0/formal/C28Checks.v:26](SURK-VIII-v1.0/formal/C28Checks.v#L26) | проверено |
+| `SURKVIII.C28Checks.two_mounts_without_gate_fail` | [SURK-VIII-v1.0/formal/C28Checks.v:27](SURK-VIII-v1.0/formal/C28Checks.v#L27) | проверено |
+| `SURKVIII.C28Checks.unread_mount_refused` | [SURK-VIII-v1.0/formal/C28Checks.v:29](SURK-VIII-v1.0/formal/C28Checks.v#L29) | проверено |
+| `SURKVIII.C28Checks.first_mount_guaranteed` | [SURK-VIII-v1.0/formal/C28Checks.v:31](SURK-VIII-v1.0/formal/C28Checks.v#L31) | проверено |
+| `SURKVIII.C28Checks.nothing_known_before_reading` | [SURK-VIII-v1.0/formal/C28Checks.v:43](SURK-VIII-v1.0/formal/C28Checks.v#L43) | проверено |
+| `SURKVIII.C28Checks.answer_gives_one_code` | [SURK-VIII-v1.0/formal/C28Checks.v:46](SURK-VIII-v1.0/formal/C28Checks.v#L46) | проверено |
+| `SURKVIII.C28Checks.wrong_socket_breaks_contract` | [SURK-VIII-v1.0/formal/C28Checks.v:49](SURK-VIII-v1.0/formal/C28Checks.v#L49) | проверено |
 
 <!-- END GENERATED VERIFICATION -->

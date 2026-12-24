@@ -1,5 +1,7 @@
 # OBLIGATIONS — open ledger
 
+**24.12.2026.** O-C28 is VERIFIED only for the 11 statements of [C28_TYPES.md](C28_TYPES.md) at `ac765abcc8cb39652309b4f18bc506f575cd06db`. H1, dependent bits, the countable tree, the catalogue and prices of O-C28 and all of general O-T37 stay OPEN.
+
 Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf917225231d38071fbf8bef6ebacad0b8e; review 4e4b32169ae5b08819f2e63e9aa4fa860f9dbd9b; protected baseline e50316ac87f0ae76c7fa4695bbc3b7faacf8e879. Rocq 9.3.0 only.
 
 **Status: OPEN — PARTIAL DESIGN.** No new statement is kernel-checked. No claim of full semantic coverage or approval for mechanization. English technical documents preserve canonical Russian mathematical sources by stable ID; no source changes.

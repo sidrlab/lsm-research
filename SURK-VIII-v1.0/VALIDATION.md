@@ -1,5 +1,7 @@
 # VALIDATION — source-to-formal traceability
 
+**24.12.2026.** C28 and the part of T37 it uses are kernel-checked in [formal/C28.v](formal/C28.v), see [C28_TYPES.md](C28_TYPES.md) for the clause map and limits. Everything below describes the 0.5 templates and stays open.
+
 Source freeze: theory 590bb0a94ff5c229951c226dfa107bc867215564; math d4ea1bf917225231d38071fbf8bef6ebacad0b8e; review 4e4b32169ae5b08819f2e63e9aa4fa860f9dbd9b; protected baseline e50316ac87f0ae76c7fa4695bbc3b7faacf8e879. Rocq 9.3.0 only.
 
 **Status: OPEN — PARTIAL DESIGN.** No new statement is kernel-checked. No claim of full semantic coverage or approval for mechanization. English technical documents preserve canonical Russian mathematical sources by stable ID; no source changes.
