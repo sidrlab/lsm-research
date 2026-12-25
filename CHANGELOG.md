@@ -1,5 +1,7 @@
 # История изменений
 
+25.12.2026 · SURK-VIII. Записана [научная приёмка З1](SURK-VIII-v1.0/DECISION.md#научная-приёмка-з1--25122026).
+
 25.12.2026 · SURK-VIII. В Rocq доказаны [13 утверждений З1](SURK-VIII-v1.0/Z1_TYPES.md): добавлены [Z1.v](SURK-VIII-v1.0/formal/Z1.v) и [Z1Checks.v](SURK-VIII-v1.0/formal/Z1Checks.v), обновлён `corpus.json`. Черновик `Z1Proofs.v.in` удалён, его содержание перешло в `Z1.v`.
 
 25.12.2026 · SURK-VIII. Записано [утверждение типов З1](SURK-VIII-v1.0/DECISION.md#утверждение-типов-з1--25122026), добавлен [черновик доказательств](https://github.com/sidrlab/lsm-research/blob/29fa0e7572d990aafbd6e2b576b9191b6f146649/SURK-VIII-v1.0/drafts/Z1Proofs.v.in), [задание новой сессии](SURK-VIII-v1.0/NEXT_SESSION.md) заменено.
