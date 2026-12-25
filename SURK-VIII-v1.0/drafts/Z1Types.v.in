@@ -1,0 +1,289 @@
+(* UNVERIFIED. Question Z1, statements only.
+   Source: z1/README.md, commit 96e876e, accepted by the author in 74a88aa.
+   Meaning and limits of every statement: Z1_TYPES.md.
+   Admitted marks an open goal of this template, not a verified result.
+   C28.v is used as it is and is not changed. *)
+From Stdlib Require Import Lists.List Bool.Bool Arith.PeanoNat.
+From SURKVIII Require C28.
+Import ListNotations.
+Module Z1.
+
+(* ==== 1. Growth and its place ==== *)
+(* X inputs, E readings of the old devices, Y readings of the new one.
+   e must contain every switch the system sets itself, see with_switch. *)
+Definition place {X E Y} (e : X -> E) (g : X -> Y) (x y : X) : Prop :=
+  e x = e y /\ g x <> g y.
+Definition same_place {X E Y} (e : X -> E) (g h : X -> Y) : Prop :=
+  forall x y, place e g x y <-> place e h x y.
+Definition grew {X E Y} (e : X -> E) (g : X -> Y) : Prop :=
+  exists x y, place e g x y.
+
+(* B hidden values, code b the right next code. *)
+Definition through_growth {X E Y B C} (e : X -> E) (f : B -> X -> Y)
+    (code : B -> C) : Prop :=
+  (forall b, grew e (f b)) /\
+  (forall b b', same_place e (f b) (f b') -> code b = code b').
+
+(* A cipher may depend on the old reading, not on the input itself.
+   It is always chosen after b, so it may depend on b as well. *)
+Definition cipher {E Y} (k : E -> Y -> Y) : Prop :=
+  forall o y y', k o y = k o y' -> y = y'.
+
+(* The system's own switch S is a part of the old reading. *)
+Definition with_switch {S X E} (e : X -> E) : S * X -> S * E :=
+  fun p => (fst p, e (snd p)).
+(* A port behind a switch: the hidden value in one mode, the input in the other. *)
+Definition switched {X Y} (g : X -> Y) (port : Y) : bool * X -> Y :=
+  fun p => if fst p then port else g (snd p).
+
+(* ==== 2. Strategies: a function of the public history ==== *)
+Inductive Move (Q C : Type) := Ask (q : Q) | Say (c : C).
+Arguments Ask {Q C} q. Arguments Say {Q C} c.
+Definition Strategy (Q A C : Type) := list (Q * A) -> Move Q C.
+Fixpoint run {Q A C} (m : nat) (s : Strategy Q A C) (world : nat -> Q -> A)
+    (t : list (Q * A)) : option C :=
+  match s t with
+  | Say c => Some c
+  | Ask q => match m with
+             | 0 => None
+             | S m' => run m' s world (t ++ [(q, world (length t) q)])
+             end
+  end.
+Definition finds {Q A C} (s : Strategy Q A C) (world : nat -> Q -> A) (c : C) :=
+  exists m, run m s world [] = Some c.
+Definition asks_only {X A C} (Pi : list X) (s : Strategy X A C) : Prop :=
+  forall t x, s t = Ask x -> In x Pi.
+(* One reading: the old devices and the ciphered new one. *)
+Definition reading {X E Y} (e : X -> E) (k : E -> Y -> Y) (g : X -> Y) (x : X) :=
+  (e x, k (e x) (g x)).
+Definition plain {E Y} : E -> Y -> Y := fun _ y => y.
+
+Definition Dec (T : Type) := forall a b : T, {a = b} + {a <> b}.
+
+Theorem Z1_cipher {X E Y} (dE : Dec E) (dY : Dec Y) (e : X -> E)
+    (g h : X -> Y) (Pi : list X) :
+  (exists k k', cipher k /\ cipher k' /\
+     forall x, In x Pi -> reading e k g x = reading e k' h x) <->
+  (forall x y, In x Pi -> In y Pi -> (place e g x y <-> place e h x y)).
+Proof. Admitted.
+
+Theorem Z1_criterion {X E Y B C} (dE : Dec E) (dY : Dec Y) (dC : Dec C)
+    (e : X -> E) (f : B -> X -> Y) (code : B -> C)
+    (Pi : list X) (Bs : list B) (b0 : B) : (forall b, In b Bs) ->
+  (exists s, asks_only Pi s /\
+     forall b k, cipher k -> finds s (fun _ => reading e k (f b)) (code b)) <->
+  (forall b b', code b <> code b' -> exists x y, In x Pi /\ In y Pi /\
+     (place e (f b) x y /\ f b' x = f b' y \/
+      place e (f b') x y /\ f b x = f b y)).
+Proof. Admitted.
+
+(* When the probes represent every input, the test is the definition itself. *)
+Theorem Z1_definition {X E Y B C} (dE : Dec E) (dY : Dec Y) (dC : Dec C)
+    (e : X -> E) (f : B -> X -> Y) (code : B -> C)
+    (Pi : list X) (Bs : list B) (b0 : B) : (forall b, In b Bs) ->
+  (forall x, exists y, In y Pi /\ e x = e y /\ forall b, f b x = f b y) ->
+  (through_growth e f code <->
+   (forall b, grew e (f b)) /\
+   exists s, asks_only Pi s /\
+     forall b k, cipher k -> finds s (fun _ => reading e k (f b)) (code b)).
+Proof. Admitted.
+
+Theorem Z1_switch {X E Y} (e : X -> E) (g : X -> Y) (port port' : Y) :
+  same_place (with_switch e) (switched g port) (switched g port').
+Proof. Admitted.
+
+(* The environment chooses every input from Om, the system only watches. *)
+Theorem Z1_unknown {X E Y B C} (dE : Dec E) (dY : Dec Y)
+    (e : X -> E) (f : B -> X -> Y) (code : B -> C)
+    (Om : list X) (Bs : list B) (x0 : X) : In x0 Om -> (forall b, In b Bs) ->
+  (exists b b', code b <> code b') ->
+  (~ exists s : Strategy unit (E * Y) C, forall b k env, cipher k ->
+       (forall i, In (env i) Om) ->
+       finds s (fun i _ => reading e k (f b) (env i)) (code b)) /\
+  ((exists s : Strategy unit (E * Y) C, forall b env,
+       (forall i, In (env i) Om) ->
+       finds s (fun i _ => reading e plain (f b) (env i)) (code b)) <->
+   (forall b b' x x', In x Om -> In x' Om ->
+       e x = e x' -> f b x = f b' x' -> code b = code b')).
+Proof. Admitted.
+
+(* ==== 3. C28 in its own terms ==== *)
+(* All readings of the mounted heads hs: the root line, then both outputs. *)
+Definition c28_old n on theta (hs : list C28.Head) (x : C28.Eval) :=
+  (C28.signal n on theta C28.Root,
+   map (fun h => (C28.out theta h x, C28.signal n on theta (C28.Cal h))) hs).
+Definition c28_new n on theta (h : C28.Head) (x : C28.Eval) :=
+  (C28.out theta h x, C28.signal n on theta (C28.Cal h)).
+
+Theorem Z1_C28 n on V theta P t hs h :
+  C28.reach n on V theta P t -> C28.heads t = hs ++ [h] ->
+  let theta' := C28.flip theta (C28.site t) in
+  theta' (C28.site t) <> theta (C28.site t) /\
+  (forall x, c28_old n on theta' hs x = c28_old n on theta hs x) /\
+  same_place (c28_old n on theta hs) (c28_new n on theta h) (c28_new n on theta' h).
+Proof. Admitted.
+
+(* ==== 4. The chain: one output, no calibration ==== *)
+Definition Node := C28.Node.
+Definition Theta := C28.Theta.
+Definition Eval := C28.Eval.
+(* The wire of site v leads to v ++ [theta v]. Right sites follow the wires. *)
+Fixpoint path (theta : Theta) (d : nat) : Node :=
+  match d with 0 => [] | S m => path theta m ++ [theta (path theta m)] end.
+Definition right (theta : Theta) (v : Node) : Prop := v = path theta (length v).
+Definition node_dec : Dec Node := list_eq_dec bool_dec.
+
+(* What a live head passes. A head on a wrong site is dead and shows false. *)
+Definition Law := Theta -> Node -> Eval -> bool.
+Definition wire : Law := fun theta v x => x (v ++ [theta v]).
+Definition nothing : Law := fun _ _ _ => false.
+Definition fixed : Law := fun _ v x => x (v ++ [false]).
+Definition out (L : Law) (theta : Theta) (v : Node) (x : Eval) : bool :=
+  if node_dec v (path theta (length v)) then L theta v x else false.
+Definition outs (L : Law) theta (hs : list Node) (x : Eval) : list bool :=
+  map (fun v => out L theta v x) hs.
+
+(* Hidden from the system: wiring, unknown input, ciphers of the heads.
+   A cipher sees the site and the readings of the older heads. *)
+Record World := { wires : Theta; base : Eval;
+                  key : Node -> list bool -> bool -> bool }.
+(* Known: the law, which inputs the system can change, whether it sets
+   their values (exact) or only flips them, whether readings are ciphered. *)
+Record Rules := { law : Law; ctl : Node -> bool; exact : bool; masked : bool }.
+Definition allowed (R : Rules) (w : World) : Prop :=
+  if masked R then forall v, cipher (key w v) else forall v o y, key w v o y = y.
+
+(* Inputs out of control keep the unknown value base during the whole run. *)
+Definition input (R : Rules) (w : World) (s : Eval) : Eval := fun v =>
+  if ctl R v then (if exact R then s v else xorb (base w v) (s v)) else base w v.
+Fixpoint shown (R : Rules) (w : World) (old : list bool) (hs : list Node)
+    (x : Eval) : list bool :=
+  match hs with
+  | [] => []
+  | v :: r => let y := out (law R) (wires w) v x in
+              key w v old y :: shown R w (old ++ [y]) r x
+  end.
+
+(* ---- Public history: own commands and readings only. ---- *)
+Inductive Event := Shown (s : Eval) (ys : list bool) | Built (v : Node).
+Definition History := list Event.
+Definition sites (t : History) : list Node :=
+  flat_map (fun a => match a with Built v => [v] | Shown _ _ => [] end) t.
+Definition probes (t : History) : nat :=
+  length (flat_map (fun a => match a with Shown _ _ => [tt] | Built _ => [] end) t).
+Definition site (t : History) : Node := last (sites t) [].
+(* First the root, then either end of the newest site. *)
+Definition open (t : History) (v : Node) : bool :=
+  match sites t with
+  | [] => if node_dec v [] then true else false
+  | _ => if in_dec node_dec v [site t ++ [false]; site t ++ [true]]
+         then true else false
+  end.
+Inductive Cmd := Probe (s : Eval) | Mount (v : Node).
+Definition Policy := History -> option Cmd.
+(* A mount never tells whether the site is right. *)
+Definition step (R : Rules) (w : World) (t : History) (a : Cmd) : option History :=
+  match a with
+  | Probe s => Some (t ++ [Shown s (shown R w [] (sites t) (input R w s))])
+  | Mount v => if open t v then Some (t ++ [Built v]) else None
+  end.
+Inductive reach (R : Rules) (w : World) (P : Policy) : History -> Prop :=
+| reach_start : reach R w P []
+| reach_next t a u : reach R w P t -> P t = Some a ->
+    step R w t a = Some u -> reach R w P u.
+
+(* ---- Knowledge: one code in every world that fits the readings. ---- *)
+Definition fits (R : Rules) (w : World) (t : History) : Prop :=
+  forall t1 s ys t2, t = t1 ++ Shown s ys :: t2 ->
+    ys = shown R w [] (sites t1) (input R w s).
+Definition known (R : Rules) (t : History) (p : bool) : Prop :=
+  forall w, allowed R w -> fits R w t -> wires w (site t) = p.
+
+(* ---- Contract. The policy is chosen before the world. ---- *)
+Definition done R w P n (t : History) : Prop :=
+  reach R w P t /\ P t = None /\ length (sites t) = n /\
+  Forall (right (wires w)) (sites t).
+Definition guaranteed R n (P : Policy) : Prop :=
+  forall w, allowed R w -> exists t, done R w P n t.
+
+(* One turn: t after a mount, u after the next one. *)
+Definition turn R w (P : Policy) (t u : History) : Prop :=
+  (~ exists p, known R t p) /\
+  exists s1 s2 t1 m p,
+    P t = Some (Probe s1) /\ step R w t (Probe s1) = Some t1 /\
+    P t1 = Some (Probe s2) /\ step R w t1 (Probe s2) = Some m /\
+    known R m p /\
+    P m = Some (Mount (site t ++ [p])) /\
+    step R w m (Mount (site t ++ [p])) = Some u /\
+    right (wires w) (site t ++ [p]) /\
+    grew (outs (law R) (wires w) (sites t)) (out (law R) (wires w) (site t ++ [p])).
+
+(* Weakest right that is enough: at every site where a code is needed
+   the system can change one of the two inputs. *)
+Definition covers (c : Node -> bool) (n : nat) : Prop :=
+  forall v, length v + 2 <= n -> c (v ++ [false]) = true \/ c (v ++ [true]) = true.
+Definition weakest (c : Node -> bool) : Rules :=
+  {| law := wire; ctl := c; exact := false; masked := true |}.
+Definition rewire (theta : Theta) (v : Node) (b : bool) : Theta :=
+  fun u => if node_dec u v then b else theta u.
+
+Theorem Z1_device theta v :
+  ((forall x, out wire theta v x = x (v ++ [theta v])) <-> right theta v) /\
+  (~ right theta v -> forall L x, out L theta v x = false) /\
+  (forall R w hs x, exists y,
+     shown R w [] (hs ++ [v]) x = shown R w [] hs x ++ [y]).
+Proof. Admitted.
+
+(* The definition of section 1 holds at every turn of the chain. *)
+Theorem Z1_wire theta v hs :
+  right theta v -> Forall (fun u => length u < length v) hs ->
+  let f := fun b => out wire (rewire theta v b) v in
+  (forall b x, outs wire (rewire theta v b) hs x = outs wire theta hs x) /\
+  through_growth (outs wire theta hs) f (fun b => v ++ [b]).
+Proof. Admitted.
+
+Theorem Z1_posterior R w w' P t : reach R w P t ->
+  (reach R w' P t <-> fits R w' t).
+Proof. Admitted.
+
+Theorem Z1_knowledge R n P w t v :
+  guaranteed R n P -> allowed R w -> reach R w P t -> sites t <> [] ->
+  P t = Some (Mount v) -> exists p, v = site t ++ [p] /\ known R t p.
+Proof. Admitted.
+
+Theorem Z1_cycle c n : 1 <= n -> covers c n ->
+  exists P : Policy, forall w, allowed (weakest c) w -> exists h : nat -> History,
+    P [] = Some (Mount []) /\ h 1 = [Built []] /\
+    grew (outs wire (wires w) []) (out wire (wires w) []) /\
+    (forall i, 1 <= i < n -> turn (weakest c) w P (h i) (h (S i))) /\
+    done (weakest c) w P n (h n) /\ probes (h n) = 2 * (n - 1).
+Proof. Admitted.
+
+Theorem Z1_access c n :
+  ((exists P, guaranteed (weakest c) n P) <-> covers c n) /\
+  (forall e m P,
+     guaranteed {| law := wire; ctl := c; exact := e; masked := m |} n P ->
+     covers c n).
+Proof. Admitted.
+
+(* ==== 5. Control interventions ==== *)
+Theorem Z1_controls n : 2 <= n ->
+  (* nothing changed *)
+  (exists P, guaranteed (weakest (fun _ => true)) n P) /\
+  (* growth removed *)
+  ((forall theta hs v, ~ grew (outs nothing theta hs) (out nothing theta v)) /\
+   forall c e m P,
+     ~ guaranteed {| law := nothing; ctl := c; exact := e; masked := m |} n P) /\
+  (* growth kept, its place fixed *)
+  ((forall theta hs v, right theta v -> Forall (fun u => length u < length v) hs ->
+      grew (outs fixed theta hs) (out fixed theta v)) /\
+   forall c e m P,
+     ~ guaranteed {| law := fixed; ctl := c; exact := e; masked := m |} n P) /\
+  (* growth kept, input unknown *)
+  (forall e m P,
+     ~ guaranteed {| law := wire; ctl := fun _ => false; exact := e; masked := m |} n P) /\
+  (* with the order of quantifiers reversed there is always a lucky policy *)
+  (forall R theta, exists P, forall w, (forall v, wires w v = theta v) ->
+     exists t, done R w P n t /\ probes t = 0).
+Proof. Admitted.
+End Z1.
