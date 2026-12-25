@@ -98,6 +98,8 @@
   ],
   "SURK-VIII-v1.0/formal/_CoqProject": [
     "C28.v",
-    "C28Checks.v"
+    "C28Checks.v",
+    "Z1.v",
+    "Z1Checks.v"
   ]
 }
