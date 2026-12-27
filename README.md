@@ -31,7 +31,9 @@ LSM Research — независимый исследовательский ре�
 | SURK-VI | [Структурная взаимодополняемость](SURK-VI-v1.0/FOUNDATIONS.md) | [formal](SURK-VI-v1.0/formal/) |
 | SURK-VII | [Границы познания и расширение выразительности](SURK-VII-v1.0/FOUNDATIONS.md) | [formal](SURK-VII-v1.0/formal/) |
 
-Авторские гипотезы собраны в [реестре гипотез](SURK-III-v1.0/docs/03_hypothesis_registry.md). Для SURK-IV в архиве есть [постановка задачи о структурных инвариантах](SURK-III-v1.0/docs/16_SURK_IV_next.md).
+Исходные авторские гипотезы собраны в [реестре GSF-03](SURK-III-v1.0/docs/03_hypothesis_registry.md). Гипотеза [«Восстановление целого по части»](research/hypotheses/RECONSTRUCTION.md) развивает SURK-H02, SURK-H03 и RIO-H01. В ней рассматривается, когда знания малой части вещи и её внешних проявлений достаточно для восстановления внутренней структуры.
+
+Для SURK-IV в архиве есть [постановка задачи о структурных инвариантах](SURK-III-v1.0/docs/16_SURK_IV_next.md).
 
 ## Учёт исследования
 
