@@ -121,3 +121,66 @@ assert.deepEqual([a.best,inspect(W0,2).best,b.best,c.best],
 console.log(a.best, b.best, c.best)
 JS
 ~~~
+
+## 3.03. Устойчивость к погрешности одной пробы
+
+28.12.2026 · [Критерий и итог группы А](FOUNDATIONS.md#303-устойчивость-к-погрешности-одной-пробы) · [Контрмодели](COUNTERMODELS.md#303-общие-записи-на-границе) · [Сравнение с литературой](../NOVELTY_REGISTRY.md#surk-ix--303)
+
+Каждый опыт сохраняет одну точную пробу. Из 15 пар тел $W_0$ сравниваем те, в которых эта проба совпадает. В последнем столбце указаны все пары строк и их общие записи в порядке «масса, плотность образца» при первом пересечении интервалов.
+
+| Проба с ошибкой | Совпадает | Число пар | Расстояния по изменяемой пробе | Условие гарантии | Первые совпадения |
+|---|---|---:|---|---|---|
+| Масса | $P$ | 6 | 8 у четырёх пар, 16 у двух | $\varepsilon_M<4$ | 1 и 3 при $(28,4)$, 3 и 6 при $(36,4)$, 7 и 9 при $(36,6)$, 9 и 12 при $(44,6)$ |
+| Плотность образца | $M$ | 2 | 2 у обеих пар | $\varepsilon_P<1$ | 3 и 7 при $(32,5)$, 6 и 9 при $(40,5)$ |
+
+Для каждого порога отдельно проверены пересечение замкнутых интервалов и отбор всех тел по каждой общей записи. В $W_1$ при нулевой ошибке воспроизведены обе неоднозначные записи 3.01. Критерий для всех вещественных допусков и пример с непрерывной плотностью доказаны вручную. Научный статус N0. Группа А выполнена в границах 3.01–3.03. Формализация и научная приёмка IX открыты.
+
+### Сверка границ
+
+Из корня на Node.js 22.23.5. Интервалы сравниваются по концам без округления показаний или перебора сетки ошибок. В каждой паре учитывается совпадение точной пробы.
+
+~~~bash
+node --input-type=module <<'JS'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const table = readFileSync('SURK-IX-v1.0/CONCEPT.md', 'utf8').split('## 2.04.')[1].split('## 2.05.')[0]
+const rows = table.split('\n').filter(line => /^\| \d+ \|/.test(line)).map(line => {
+  const [id,a,b,c,M,P] = line.match(/\d+/g).map(Number)
+  assert.deepEqual([M,P,line.includes('| да |')], [4*(a+b+c),a,b === c])
+  return {id, M, P, small: b === c, answer: [a,b,c].join(',')}
+})
+const W0 = rows.filter(w => w.small)
+assert.equal(rows.length, 12)
+assert.deepEqual(W0.map(w => w.id), [1,3,6,7,9,12])
+assert.equal(new Set(rows.map(w => w.answer)).size, 12)
+
+function compare(worlds, q, r, eps) {
+  const gaps = [], shared = []
+  for (const [i,w] of worlds.entries()) for (const v of worlds.slice(i+1)) {
+    if (w[r] !== v[r] || w.answer === v.answer) continue
+    gaps.push(Math.abs(w[q]-v[q]))
+    const left = Math.max(w[q]-eps, v[q]-eps)
+    const right = Math.min(w[q]+eps, v[q]+eps)
+    if (left > right) continue
+    // При первом пересечении допустима ровно одна общая запись.
+    assert.equal(left, right)
+    const record = {[q]: left, [r]: w[r]}
+    const compatible = worlds.filter(t => t[r] === record[r] && Math.abs(t[q]-record[q]) <= eps)
+    assert.deepEqual(compatible.map(t => t.id), [w.id, v.id])
+    shared.push([w.id,v.id,record.M,record.P])
+  }
+  return {gaps: gaps.sort((a,b) => a-b), shared}
+}
+for (const [q,r,limit,gaps,shared] of [
+  ['M','P',4,[8,8,8,8,16,16],[[1,3,28,4],[3,6,36,4],[7,9,36,6],[9,12,44,6]]],
+  ['P','M',1,[2,2],[[3,7,32,5],[6,9,40,5]]]
+]) {
+  const exact = compare(W0,q,r,0)
+  assert.deepEqual(exact, {gaps, shared: []})
+  assert.equal(exact.gaps[0]/2, limit)
+  assert.deepEqual(compare(W0,q,r,limit), {gaps, shared})
+  assert.deepEqual(compare(rows,q,r,0).shared, [[3,4,32,4],[9,10,40,6]])
+  console.log(q, limit, shared)
+}
+JS
+~~~
