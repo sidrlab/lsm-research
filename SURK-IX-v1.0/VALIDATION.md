@@ -184,3 +184,71 @@ for (const [q,r,limit,gaps,shared] of [
 }
 JS
 ~~~
+
+## 3.04. Что определяет внешний отклик при известном окружении
+
+28.12.2026 · [Доказательство](FOUNDATIONS.md#304-что-определяет-внешний-отклик-при-известном-окружении) · [Контрмодели](COUNTERMODELS.md#304-разные-тела-с-одним-внешним-полем) · [Сравнение с литературой](../NOVELTY_REGISTRY.md#surk-ix--304)
+
+Группируем строки [2.04](CONCEPT.md#204-когда-массы-и-образца-достаточно) только по массе. Номера строк служат для сверки. Прочерк означает несовместимость показания с классом. В последнем столбце перечислены все возможные значения разности в $W_1$.
+
+| Масса $M$ | Строки $W_0$ | Строки $W_1$ | $\rho_2-\rho_3$ в $W_1$ |
+|---:|---|---|---|
+| 24 | 1 | 1 | 0 |
+| 28 | — | 2 | 1 |
+| 32 | 3, 7 | 3, 4, 7 | 0, 2 |
+| 36 | — | 5, 8 | 1 |
+| 40 | 6, 9 | 6, 9, 10 | 0, 2 |
+| 44 | — | 11 | 1 |
+| 48 | 12 | 12 | 0 |
+
+В $W_0$ единственную тройку дают две массы из четырёх, в $W_1$ четыре из семи. Число неразличимых пар равно 2 и 7 соответственно, как для набора $\{M\}$ в [3.02](#302-самый-дешёвый-достаточный-набор-проб). Для всех двоичных свойств проверено совпадение ответов в каждой такой паре. Условие выполняется для 16 из 64 свойств на $W_0$ и для 128 из 4096 на $W_1$.
+
+Переход от поля к массе проверен вручную по теореме о сферических оболочках. Критерий 3.01 применён при $I=\varnothing$. Условия на коэффициенты линейных комбинаций следуют из разностей троек строк 7 и 3, затем 4 и 3. Их достаточность и признак нечётности доказаны в 3.04. Научный статус N0. Для IX формализация и научная приёмка открыты.
+
+### Сверка по одной внешней пробе
+
+Из корня на Node.js 22.23.5. Перебор назначает один бит каждой строке класса и сравнивает ответы на парах равной массы. Отдельно сверяются состав групп и возможные разности плотностей с таблицей выше.
+
+~~~bash
+node --input-type=module <<'JS'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const section = (file, start, end) => readFileSync('SURK-IX-v1.0/'+file, 'utf8')
+  .split(start)[1].split(end)[0].split('\n').filter(s => /^\| \d+ \|/.test(s))
+const rows = section('CONCEPT.md','## 2.04.','## 2.05.').map(line => {
+  const [id,a,b,c,M] = line.match(/\d+/g).map(Number)
+  assert.equal(M, 4*(a+b+c))
+  assert.equal(b-c === 1, M/4 % 2 === 1)
+  return {id, M, gap: b-c, densities: [a,b,c]}
+})
+const W0 = rows.filter(w => w.gap === 0)
+const expected = section('VALIDATION.md','## 3.04.','### Сверка').map(line => {
+  const [,m,...cells] = line.split('|')
+  return [Number(m), ...cells.slice(0,3).map(s => (s.match(/\d+/g) ?? []).map(Number))]
+})
+const ids = (worlds,m) => worlds.filter(w => w.M === m).map(w => w.id)
+const masses = [...new Set(rows.map(w => w.M))].sort((a,b) => a-b)
+assert.deepEqual(masses.map(m => [m, ids(W0,m), ids(rows,m),
+  [...new Set(rows.filter(w => w.M === m).map(w => w.gap))].sort()]), expected)
+
+for (const worlds of [W0,rows]) {
+  const pairs = []
+  for (let i=0; i<worlds.length; i++) for (let j=0; j<i; j++)
+    if (worlds[i].M === worlds[j].M) pairs.push([i,j])
+  const invariant = f => pairs.every(([i,j]) => f(i) === f(j))
+  for (const k of [0,1,2]) assert.ok(!invariant(i => worlds[i].densities[k]))
+  assert.ok(invariant(i => worlds[i].gap === 1))
+  assert.equal(invariant(i => worlds[i].gap === 0), worlds === W0)
+  const total = 2 ** worlds.length
+  let count = 0
+  for (let mask=0; mask<total; mask++)
+    if (invariant(i => (mask >> i) & 1)) count++
+  const groups = new Set(worlds.map(w => w.M)).size
+  assert.equal(count, 2 ** groups)
+  const unique = masses.filter(m => ids(worlds,m).length === 1)
+  const result = [groups,unique,pairs.length,count,total]
+  assert.deepEqual(result, worlds === W0 ? [4,[24,48],2,16,64] : [7,[24,28,44,48],7,128,4096])
+  console.log(result)
+}
+JS
+~~~
