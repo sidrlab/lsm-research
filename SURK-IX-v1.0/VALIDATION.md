@@ -252,3 +252,120 @@ for (const worlds of [W0,rows]) {
 }
 JS
 ~~~
+
+## 3.05. Внутренняя проба и неизвестное окружение
+
+28.12.2026 · [Доказательство и итог группы Б](FOUNDATIONS.md#305-внутренняя-проба-и-неизвестное-окружение) · [Контрмодели](COUNTERMODELS.md#305-одна-запись-при-разных-массах) · [Оценка новизны](../NOVELTY_REGISTRY.md#surk-ix--305)
+
+Для каждого класса тел из [2.04](CONCEPT.md#204-когда-массы-и-образца-достаточно) проверены три режима на одних и тех же мирах $X_i\times D$. Среда даёт вклад $b\mathbf u$, поэтому $z=M+b$ передаёт весь вектор. Известному окружению после вычитания его вклада соответствует $D=\{0\}$.
+
+В трёх средних столбцах посчитаны **пары разных тел**, для которых возможна хотя бы одна общая запись указанного вида. Пару считаем один раз при любом числе таких записей. Всего пар 15 в $X_0$ и 66 в $X_1$. В последнем столбце считаем сами совместные записи.
+
+| Тела | $D$ | Только $z$ | Только $P$ | $(z,P)$ | Записей с одной тройкой из всех реализуемых |
+|---|---|---:|---:|---:|---:|
+| $X_0$ | $\{0\}$ | 2 | 6 | 0 | 6 из 6 |
+| $X_0$ | $\{0,8\}$ | 10 | 6 | 4 | 4 из 8 |
+| $X_0$ | $\{0,16\}$ | 6 | 6 | 2 | 8 из 10 |
+| $X_0$ | $\{0,24\}$ | 3 | 6 | 0 | 12 из 12 |
+| $X_1$ | $\{0\}$ | 7 | 30 | 2 | 8 из 10 |
+| $X_1$ | $\{0,8\}$ | 26 | 30 | 12 | 8 из 14 |
+| $X_1$ | $\{0,16\}$ | 14 | 30 | 4 | 12 из 18 |
+| $X_1$ | $\{0,24\}$ | 8 | 30 | 2 | 16 из 20 |
+
+В известной среде образец дополнительно разделяет 2 пары в $X_0$ и 5 в $X_1$. Поле после учёта образца разделяет соответственно 6 и 28 пар. Это сравнение сведений, порядок опыта прежний. При $D=\{0,8\}$ в $X_0$ обе пробы оставляют пары 1 и 3, 3 и 6, 7 и 9, 9 и 12. При $D=\{0,24\}$ среди тел разной массы поле совпадает только у строк 1 и 12. Его снимает образец. Число записей может вырасти за счёт различий среды без улучшения различимости тел.
+
+При $D=\{0,8\}$ в $X_0$ из 64 двоичных свойств тела на всех записях определимы 2 по полю, 4 по образцу и те же 4 по обеим пробам. При этом совместная запись даёт единственную тройку в четырёх случаях из восьми. По одному образцу таких записей нет.
+
+Дополнительно перебраны все 511 непустых подмножеств девяти вкладов из списка ниже, включая отрицательные и дробные. В 77 случаях обе пробы достаточны для $X_0$, и на каждом входе проверена формула восстановления. Для $X_1$ подходящих наборов нет. Эти числа относятся только к выбранному списку.
+
+**Основания.** В [VI-T01–T02](../SURK-VI-v1.0/FOUNDATIONS.md#2-определимость) берём $a=\mathbf Z$, $s=P$, $t=T$, область — допустимые пары тела и окружения. Вручную сверены [единственность на образе](../SURK-VI-v1.0/formal/Profiles.v#L13) и [достаточность двух свидетелей при совместной определимости](../SURK-VI-v1.0/formal/Profiles.v#L50). Свидетели предъявлены явно. Суперпозиция, пример с точечным источником и граница применения закона Гаусса проверены вручную. Научный статус N0. Подстановка для IX и критерий для произвольного $D$ в Rocq не проверялись. Научная приёмка IX открыта.
+
+### Сверка трёх режимов
+
+Из корня на Node.js 22.23.5. Группируем миры по видимым данным, затем сравниваем полученные пары с прямой проверкой разностей на телах. Номер строки обозначает уникальную тройку и в показания не входит.
+
+~~~bash
+node --input-type=module <<'JS'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const lines = (file, start, end) => readFileSync('SURK-IX-v1.0/'+file,'utf8')
+  .split(start)[1].split(end)[0].split('\n')
+const numbers = line => line.match(/\d+/g).map(Number)
+const rows = lines('CONCEPT.md','## 2.04.','## 2.05.').filter(s => /^\| \d+ \|/.test(s))
+  .map(s => {
+    const [id,a,b,c,M,P] = numbers(s)
+    assert.deepEqual([M,P,s.includes('| да |')], [4*(a+b+c),a,b === c])
+    return {id,M,P,small:b === c,answer:[a,b,c].join(',')}
+  })
+const classes = [rows.filter(x => x.small),rows]
+assert.deepEqual(classes.map(xs => new Set(xs.map(x => x.answer)).size), [6,12])
+assert.deepEqual(rows.map(x => x.id), Array.from({length:12}, (_,i) => i+1))
+
+function compare(xs,D) {
+  const worlds = xs.flatMap(x => D.map(b => ({...x,z:x.M+b})))
+  const field = w => w.z, sample = w => w.P, both = w => [w.z,w.P].join(',')
+  const groups = Map.groupBy(worlds,both)
+  const unique = [...groups.values()].filter(g => new Set(g.map(w => w.id)).size === 1)
+  const pairs = [field,sample,both].map(key => {
+    const missed = new Set()
+    for (const group of Map.groupBy(worlds,key).values())
+      for (const x of group) for (const y of group)
+        if (x.id < y.id) missed.add([x.id,y.id].join(','))
+    return missed
+  })
+  const delta = new Set(D.flatMap(b => D.map(c => Math.abs(b-c))))
+  for (const x of xs) for (const y of xs) if (x.id < y.id) {
+    const common = delta.has(Math.abs(x.M-y.M)), same = x.P === y.P
+    assert.deepEqual(pairs.map(s => s.has([x.id,y.id].join(','))),
+      [common, same, common && same])
+  }
+  if (xs === classes[0])
+    assert.equal(unique.length === groups.size, !delta.has(8) && !delta.has(16))
+  else assert.ok(pairs[2].has('3,4'))
+  return {groups, pairs, counts:[...pairs.map(s => s.size),unique.length,groups.size]}
+}
+
+const table = lines('VALIDATION.md','## 3.05.','### Сверка').filter(s => s.startsWith('| $X_'))
+const actual = []
+for (const [i,xs] of classes.entries()) for (const D of [[0],[0,8],[0,16],[0,24]]) {
+  const {counts,groups,pairs} = compare(xs,D)
+  actual.push([i,...D,...counts])
+  if (i === 0 && D[1] === 8) {
+    assert.deepEqual(pairs[2],new Set(['1,3','3,6','7,9','9,12']))
+    assert.deepEqual(groups.get('32,4').map(w => w.id),[1,3])
+    assert.deepEqual(groups.get('24,4').map(w => w.id),[1])
+    const ids = xs.map(x => x.id)
+    const masks = Array.from({length:2**ids.length}, (_,k) => k)
+    const properties = pairs.map(set => masks.filter(mask => {
+      const bit = id => (mask >> ids.indexOf(id)) & 1
+      return [...set].every(pair => {
+        const [a,b] = numbers(pair)
+        return bit(a) === bit(b)
+      })
+    }))
+    assert.deepEqual(properties,[[0,63],[0,7,56,63],[0,7,56,63]])
+  }
+  if (i === 0 && D[1] === 24) {
+    assert.deepEqual(groups.get('48,4').map(w => w.id),[1])
+    assert.deepEqual(groups.get('48,6').map(w => w.id),[12])
+  }
+}
+assert.deepEqual(actual,table.map(numbers))
+console.log(actual)
+
+const values = [-16,-8,-0.5,0,4,7.5,8,16,24]
+let sufficient = 0
+for (let mask=1; mask<2**values.length; mask++) {
+  const D = values.filter((_,k) => (mask >> k) & 1)
+  compare(classes[1],D)
+  const {groups,pairs} = compare(classes[0],D)
+  if (pairs[2].size) continue
+  sufficient++
+  for (const group of groups.values()) for (const {z,P,answer} of group) {
+    const valid = [1,2,3].filter(t => D.includes(z-4*P-8*t))
+    assert.deepEqual(valid.map(t => [P,t,t].join(',')),[answer])
+  }
+}
+assert.equal(sufficient,77)
+JS
+~~~
