@@ -54,3 +54,70 @@ for (const worlds of [small, rows]) {
 }
 JS
 ~~~
+
+## 3.02. Самый дешёвый достаточный набор проб
+
+28.12.2026 · [Доказательство](FOUNDATIONS.md#302-самый-дешёвый-достаточный-набор-проб) · [Контрмодели](COUNTERMODELS.md#302-минимальность-и-цена) · [Сравнение с литературой](../NOVELTY_REGISTRY.md#surk-ix--302)
+
+Для каждого набора посчитаны неупорядоченные пары разных ответов с одинаковыми показаниями. Ноль означает достаточность. Последний столбец относится к отдельному классу из двух строк.
+
+| Набор | Цена | Доля объёма | Пропущено в $W_0$ из 15 | В $W_1$ из 66 | На строках 1 и 7 из 1 |
+|---|---:|---:|---:|---:|---:|
+| $\varnothing$ | 0 | 0 | 15 | 66 | 1 |
+| $\{M\}$ | 1 | 0 | 2 | 7 | 0 |
+| $\{P\}$ | 2 | $1/12$ | 6 | 30 | 0 |
+| $\{M,P\}$ | 3 | $1/12$ | 0 | 2 | 0 |
+
+На всех шести телах $W_0$ минимум равен 3, при бюджете 2 решения нет. В $W_1$ решения нет даже без ограничения цены. На строках 1 и 7 минимум равен 1, оба одноэлементных набора минимальны по включению. Общий довод о покрытии пар и положительных ценах проверен вручную. Научный статус N0. Для IX проверки в Rocq и научной приёмки пока нет.
+
+### Перебор наборов
+
+Из корня на Node.js 22.23.5. В каждой строке 2.04 тройка уникальна, поэтому число различных записей должно совпасть с числом строк ровно при отсутствии пропущенных пар. Номер строки служит только для сверки свидетелей.
+
+~~~bash
+node --input-type=module <<'JS'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const table = readFileSync('SURK-IX-v1.0/CONCEPT.md', 'utf8').split('## 2.04.')[1].split('## 2.05.')[0]
+const rows = table.split('\n').filter(line => /^\| \d+ \|/.test(line)).map(line => {
+  const [id,a,b,c,M,P] = line.match(/\d+/g).map(Number)
+  assert.deepEqual([M,P,line.includes('| да |')], [4*(a+b+c),a,b === c])
+  return {id, M, P, small: b === c, answer: [a,b,c].join(',')}
+})
+assert.equal(new Set(rows.map(r => r.answer)).size, rows.length)
+const W0 = rows.filter(r => r.small)
+const two = rows.filter(r => [1,7].includes(r.id))
+assert.deepEqual([W0.length,rows.length,two.length], [6,12,2])
+
+function inspect(worlds, budget) {
+  const sets = [{name: '', cost: 0}]
+  for (const [q,k] of [['M',1],['P',2]])
+    sets.push(...sets.map(s => ({name: s.name+q, cost: s.cost+k})))
+  const missed = sets.map(({name}) => {
+    const probes = [...name]
+    const pairs = []
+    for (const [i,w] of worlds.entries()) for (const v of worlds.slice(i+1))
+      if (w.answer !== v.answer && probes.every(q => w[q] === v[q])) pairs.push([w.id,v.id])
+    const records = new Set(worlds.map(w => probes.map(q => w[q]).join(',')))
+    assert.equal(pairs.length === 0, records.size === worlds.length)
+    return pairs
+  })
+  const good = sets.filter(({name,cost},i) =>
+    cost <= budget && (name.includes('P') ? 1/12 : 0) <= 1/10 && !missed[i].length)
+  const minimal = good.filter(s => !good.some(t =>
+    t !== s && [...t.name].every(q => s.name.includes(q))))
+  const best = good.filter(s => good.every(t => s.cost <= t.cost))
+  return {missed, minimal: minimal.map(s => s.name), best}
+}
+const a = inspect(W0,3), b = inspect(rows,Infinity), c = inspect(two,3)
+assert.deepEqual([a,b,c].map(r => r.missed.map(p => p.length)),
+  [[15,2,6,0],[66,7,30,2],[1,0,0,0]])
+assert.deepEqual(a.missed[1], [[3,7],[6,9]])
+assert.ok(a.missed[2].some(([i,j]) => i === 1 && j === 3))
+assert.deepEqual(b.missed[3], [[3,4],[9,10]])
+assert.deepEqual([a.minimal,b.minimal,c.minimal], [['MP'],[],['M','P']])
+assert.deepEqual([a.best,inspect(W0,2).best,b.best,c.best],
+  [[{name:'MP',cost:3}],[],[],[{name:'M',cost:1}]])
+console.log(a.best, b.best, c.best)
+JS
+~~~
