@@ -369,3 +369,89 @@ for (let mask=1; mask<2**values.length; mask++) {
 assert.equal(sufficient,77)
 JS
 ~~~
+
+## 3.06. Законы и тройки по одной истории
+
+28.12.2026 · [Доказательство](FOUNDATIONS.md#306-что-остаётся-неизвестным-о-законе-при-известных-параметрах-тела) · [Контрмодели](COUNTERMODELS.md#306-одно-тело-при-двух-законах) · [Сравнение с литературой](../NOVELTY_REGISTRY.md#surk-ix--306)
+
+Начинаем с 18 пар [2.05](CONCEPT.md#205-неизвестный-закон-и-пересмотр-вывода). На каждой записи отдельно собираем законы и тройки, убирая повторы. В столбцах троек указаны номера строк 2.04. Прочерк означает, что оба множества пусты.
+
+| $M$ | Законы по $M$ | Тройки по $M$ | Законы по $(M,4)$ | Тройки по $(M,4)$ | Законы по $(M,6)$ | Тройки по $(M,6)$ |
+|---:|---|---|---|---|---|---|
+| 24 | $L_0,L_1$ | 1 | $L_0,L_1$ | 1 | — | — |
+| 28 | $L_1$ | 2 | $L_1$ | 2 | — | — |
+| 32 | $L_0,L_1$ | 3, 4, 7 | $L_0,L_1$ | 3, 4 | $L_0,L_1$ | 7 |
+| 36 | $L_1$ | 5, 8 | $L_1$ | 5 | $L_1$ | 8 |
+| 40 | $L_0,L_1$ | 6, 9, 10 | $L_0,L_1$ | 6 | $L_0,L_1$ | 9, 10 |
+| 44 | $L_1$ | 11 | — | — | $L_1$ | 11 |
+| 48 | $L_0,L_1$ | 12 | — | — | $L_0,L_1$ | 12 |
+
+Из 14 пар показаний четыре невозможны. Из десяти реализуемых четыре определяют и закон, и тройку, четыре определяют только тройку, две оставляют по два закона и по две тройки. В каждом из последних двух случаев остаются **три** допустимые пары закона и тела. Образец уточняет множество троек при массах 32, 36 и 40. На всех десяти записях множество законов совпадает с полученным по одной массе.
+
+**Основания.** Для фиксированного набора проб в [V-T09](../SURK-V-v1.0/FOUNDATIONS.md#2-основные-результаты) берём миры $(L_i,w)$, наблюдение по $w$ и две целевые функции $L_i$ и $T(w)$. [Критерий единственности на образе](../SURK-V-v1.0/formal/Revision.v#L55) относится ко всем реализуемым записям. В таблице единственность проверяется отдельно для каждой записи. При ложном свидетельстве из контрмодели применены [невозможность возврата пересечением и снятие свидетельства](../SURK-V-v1.0/formal/Revision.v#L33). Включение классов и расчёт по чётности доказаны вручную. Научный статус N0. Для IX выполнен конечный тест, формализация и научная приёмка открыты.
+
+### Сверка законов и троек
+
+Из корня на Node.js 22.23.5. Из строк 2.04 строим пары, фильтруем по показаниям одного тела и сверяем обе проекции с таблицей. Отдельно проверяем состав пар в контрмоделях и пересмотр вывода. Для проверки включения классов перебираем все 4096 подмножеств строк как общие ограничения на тело, включая пустое. Не каждое из них достижимо двумя пробами.
+
+~~~bash
+node --input-type=module <<'JS'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const table = (file, start, end) => readFileSync('SURK-IX-v1.0/'+file, 'utf8')
+  .split(start)[1].split(end)[0].split('\n').filter(line => /^\| \d+ \|/.test(line))
+const numbers = s => (s.match(/\d+/g) ?? []).map(Number)
+const rows = table('CONCEPT.md','## 2.04.','## 2.05.').map(line => {
+  const [id,a,b,c,M,P] = numbers(line)
+  assert.deepEqual([M,P,line.includes('| да |')], [4*(a+b+c),a,b === c])
+  return {id, M, P, equal:b === c, triple:[a,b,c].join(',')}
+})
+assert.equal(new Set(rows.map(r => r.triple)).size, 12)
+const pairs = rows.flatMap(r => (r.equal ? [0,1] : [1]).map(law => ({law,...r})))
+assert.equal(pairs.length, 18)
+const unique = values => [...new Set(values)].sort((a,b) => a-b)
+const project = xs => [unique(xs.map(x => x.law)), unique(xs.map(x => x.id))]
+const select = (base,M,P) => base.filter(x => x.M === M && (P === undefined || x.P === P))
+const expected = table('VALIDATION.md','## 3.06.','### Сверка')
+  .map(line => line.split('|').slice(1,-1).map(numbers))
+const actual = [], counts = {}
+for (const M of unique(rows.map(r => r.M))) {
+  const mass = project(select(pairs,M))
+  assert.deepEqual(mass[0], M/4 % 2 ? [1] : [0,1])
+  const row = [[M],...mass]
+  for (const P of [4,6]) {
+    const xs = select(pairs,M,P)
+    const [laws,ids] = project(xs)
+    row.push(laws,ids)
+    const key = [laws.length,ids.length,xs.length].join(',')
+    counts[key] = (counts[key] ?? 0)+1
+    if (!xs.length) continue
+    assert.deepEqual(laws,mass[0])
+    assert.equal(ids.length, M/4-P === 4 ? 2 : 1)
+    const narrow = xs.filter(x => x.law === 0)
+    if (narrow.length) {
+      assert.equal(narrow.length,1)
+      assert.equal(ids.length === 1, xs.every(x => x.equal))
+    }
+  }
+  actual.push(row)
+}
+assert.deepEqual(actual,expected)
+assert.deepEqual(counts,{'0,0,0':4,'1,1,1':4,'2,1,2':4,'2,2,3':2})
+const labels = xs => xs.map(x => [x.law,x.id])
+assert.deepEqual(labels(select(pairs,32,6)),[[0,7],[1,7]])
+const restricted = select(pairs.filter(x => x.equal),32,4)
+assert.deepEqual(labels(restricted),[[0,3],[1,3]])
+assert.deepEqual(labels(select(pairs,32,4)),[[0,3],[1,3],[1,4]])
+for (let mask=0; mask<2**rows.length; mask++) {
+  const allowed = x => (mask >> (x.id-1)) & 1
+  const bodies = rows.filter(allowed)
+  const small = bodies.filter(x => x.equal)
+  const [laws,ids] = project(pairs.filter(allowed))
+  assert.deepEqual(ids,bodies.map(x => x.id))
+  assert.deepEqual(laws,small.length ? [0,1] : bodies.length ? [1] : [])
+  if (small.length === 1) assert.equal(ids.length === 1,bodies.every(x => x.equal))
+}
+console.log(counts)
+JS
+~~~
