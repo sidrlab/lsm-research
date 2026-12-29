@@ -1175,3 +1175,112 @@ console.log(yes.length,no.length,peak(oldCosts),peak(ruleCosts))
 JS
 } | node --input-type=module
 ~~~
+
+## 3.13. Сверка без доступа к записи
+
+30.12.2026 · [Доказательство и итог группы Д](FOUNDATIONS.md#313-потеря-доступа-к-записи-между-пробами) · [Примеры](COUNTERMODELS.md#313-один-образец-при-разных-массах) · [Новизна](../NOVELTY_REGISTRY.md#surk-ix--313)
+
+По [таблице 2.04](CONCEPT.md#204-когда-массы-и-образца-достаточно) получаем требуемые списки в порядке строк. В двух последних столбцах даны номера строк второго ответа у двух вариантов программы без доступа к $S$. Вариант А выдаёт $(P,1,1)$, вариант Б всегда выдаёт пустой список. Для каждого варианта проверены оба формата записи. Первый ответ везде совпал с эталоном.
+
+**Десять реализуемых пар.** При фиксированном $P$ вход второй стадии одинаков для всех пяти масс. В эталоне на эти пять случаев приходятся пять разных непустых списков.
+
+| $P$ | $M$ | Первый ответ | Требуется после пробы | А | Б |
+|---:|---:|---|---|---|---|
+| 4 | 24 | 1 | 1 | 1 | отказ |
+| 4 | 28 | 2 | 2 | 1 | отказ |
+| 4 | 32 | 3, 4, 7 | 3, 4 | 1 | отказ |
+| 4 | 36 | 5, 8 | 5 | 1 | отказ |
+| 4 | 40 | 6, 9, 10 | 6 | 1 | отказ |
+| 6 | 32 | 3, 4, 7 | 7 | 7 | отказ |
+| 6 | 36 | 5, 8 | 8 | 7 | отказ |
+| 6 | 40 | 6, 9, 10 | 9, 10 | 7 | отказ |
+| 6 | 44 | 11 | 11 | 7 | отказ |
+| 6 | 48 | 12 | 12 | 7 | отказ |
+
+**Четыре отказа.** Вариант Б верен во всех четырёх случаях, вариант А ошибается во всех четырёх. Эти пары в оценку по Д не входят.
+
+| $P$ | $M$ | Первый ответ | Требуется после пробы | А | Б |
+|---:|---:|---|---|---|---|
+| 4 | 44 | 11 | отказ | 1 | отказ |
+| 4 | 48 | 12 | отказ | 1 | отказ |
+| 6 | 24 | 1 | отказ | 7 | отказ |
+| 6 | 28 | 2 | отказ | 7 | отказ |
+
+### Воспроизведение
+
+Максимумы $(a,d,u,v,t)$ за весь опыт на десяти парах для варианта А равны $(96,672,1232,0,1343)$ у $F$ и $(97,784,1328,0,1445)$ у $R$. Для Б соответственно $(96,624,1184,0,1287)$ и $(97,736,1280,0,1389)$.
+
+Из корня на Node.js 22.23.5. Берём из 3.11 и 3.12 тексты программ до сборки. В исполнителе проверяем обнуление регистров при входе на второй запрос и запрещаем обращения к записи с этого момента. Исходные $F,R$ после приёма $p$ пытаются прочесть метку. Остановку на запрещённом чтении проверяем отдельно, её нельзя засчитать за выдачу отказа.
+
+Для вариантов А и Б оставляем построение и первый перебор. Убираем установку режима и проверку фильтра, переносим приём $p$ в конец программы. Оба варианта используют общий завершитель. Проверяем адрес входа, сохранность недоступных битов, порядок и код выхода, включая завершитель, и весь бюджет $B_R$. Статус N0. Довод для произвольной программы ручной. В Rocq для IX утверждений нет.
+
+~~~bash
+{
+awk '/^## 3\.11\./ {section=1}
+     section && /^import assert / {js=1}
+     /^const theory =/ {js=0}
+     /^const F = assemble/ {js=1}
+     /^assert.deepEqual\(\[F.length/ {exit}
+     js {
+       if (/^const [RF] = assemble/) sub(/assemble/, "")
+       if (/^    let count =/) print "    if (phases.length === 2) assert(r.every(x => x === 0))"
+       if (/^        used = Math.max/) print "        assert(phases.length < 2, \"S unavailable\")"
+       print
+     }' SURK-IX-v1.0/VALIDATION.md
+cat <<'JS'
+function variant(source, emit) {
+  const first = source.replace(/first: SET 0 2\nEQ 0 0 start\nask: IN 0 1\nstart:/, 'first:')
+    .replace(/outer: EQ 0 4 use\nNE 3 0 next\nuse:/, 'outer:')
+  const answer = emit ? 'OUT 0 1\nSET 2 5\nOUT 2 4\n' : ''
+  return assemble(first + '\nask: IN 0 1\n' + answer + 'EQ 0 0 end')
+}
+const B = [97,784,2048,0,2215], yes = [], no = []
+const ids = list => list.map(row => row[0])
+const published = read('VALIDATION').split('## 3.13.')[1].split('### Воспроизведение')[0]
+  .split('**Четыре отказа.**').map(part => part.split('\n')
+    .filter(line => /^\| \d+ \|/.test(line))
+    .map(line => line.split('|').slice(1,-1).map(numbers)))
+for (const P of [4,6]) {
+  const targets = new Set()
+  for (let M=24; M<=48; M+=4) {
+    const first = bodies.filter(row => row[4] === M)
+    const second = first.filter(row => row[5] === P)
+    const guess = bodies.filter(([,a,b,c]) => a === P && b === 1 && c === 1)
+    if (second.length) targets.add(encode(second))
+    const group = second.length ? yes : no
+    group.push([[P],[M],ids(first),ids(second),ids(guess),[]])
+  }
+  assert.equal(targets.size,5)
+}
+assert.deepEqual([yes.length,no.length],[10,4])
+assert.deepEqual([yes,no],published)
+for (const [source,size] of [[F,5],[R,6]]) {
+  const original = assemble(source)
+  assert.throws(() => run(original,size,0,0), {message:'S unavailable'})
+  for (const emit of [true,false]) {
+    const code = variant(source,emit), peak = B.map(() => 0), hits = [0,0]
+    const ask = code.length - (emit ? 5 : 2)
+    assert.equal(code.length,original.length - (emit ? 0 : 3))
+    for (const [[P],[M],before,after,a,b] of [...yes,...no]) {
+      const m = M/4-6, p = (P-4)/2, j = Number(m >= 5)
+      const record = size === 5 ? 2+4*m : 1+4*(m+2-2*j)+32*j
+      const {phases,cost,u,t} = run(code,size,m,p)
+      assert(phases.every(step => step.S === record))
+      assert.deepEqual(phases.slice(1).map(step => step.pc),[ask,ask])
+      const words = ns => encode(ns.map(i => bodies[i-1]))
+      assert.deepEqual(phases.map(step => step.out),['',words(before),words(emit ? a : b)])
+      const budget = [cost[1],cost[3],u,cost[5],t]
+      assert(budget.every((v,i) => v <= B[i]))
+      if (after.length) budget.forEach((v,i) => peak[i] = Math.max(peak[i],v))
+      if (phases[2].out === words(after)) hits[after.length ? 0 : 1]++
+    }
+    assert.deepEqual(hits,emit ? [2,0] : [0,4])
+    const expected = size === 5 ? [96,672,1232,0,1343] : [97,784,1328,0,1445]
+    if (!emit) { expected[1] -= 48; expected[2] -= 48; expected[4] -= 56 }
+    assert.deepEqual(peak,expected)
+    console.log(size,emit,hits,peak)
+  }
+}
+JS
+} | node --input-type=module
+~~~
