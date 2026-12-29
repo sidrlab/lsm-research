@@ -1049,3 +1049,129 @@ assert.equal(yes.filter(row=>row[7]<row[5]).length,8)
 console.log(yes.length,no.length,maxima,thresholds)
 JS
 ~~~
+
+## 3.12. Проверка пересчёта
+
+30.12.2026 · [Доказательство](FOUNDATIONS.md#312-пересчёт-по-сохранённой-массе) · [Контрпример](COUNTERMODELS.md#312-когда-список-не-помещается) · [Новизна](../NOVELTY_REGISTRY.md#surk-ix--312)
+
+Проверяем на машине 3.11 общий предел $B_R=(97,784,2048,0,2215)$. До и после пробы указаны номера строк [2.04](CONCEPT.md#204-когда-массы-и-образца-достаточно). Программы выдают сами тройки. У $F$ на каждом входе заняты 96 бит активного поля и 672 бита долгой памяти, $v=0$. В последних столбцах приведены чтения и такты за весь опыт.
+
+**Десять реализуемых пар.** Порядок и биты обоих ответов совпали с прямым отбором. Больше всего чтений и тактов потребовала пара $(40,6)$.
+
+| $M$ | $P$ | До пробы | После пробы | $u_F$ | $t_F$ |
+|---:|---:|---|---|---:|---:|
+| 24 | 4 | 1 | 1 | 1744 | 1877 |
+| 28 | 4 | 2 | 2 | 1728 | 1860 |
+| 32 | 4 | 3, 4, 7 | 3, 4 | 1904 | 2062 |
+| 32 | 6 | 3, 4, 7 | 7 | 1840 | 1989 |
+| 36 | 4 | 5, 8 | 5 | 1808 | 1950 |
+| 36 | 6 | 5, 8 | 8 | 1792 | 1933 |
+| 40 | 4 | 6, 9, 10 | 6 | 1872 | 2023 |
+| 40 | 6 | 6, 9, 10 | 9, 10 | 1920 | 2079 |
+| 44 | 6 | 11 | 11 | 1360 | 1469 |
+| 48 | 6 | 12 | 12 | 1360 | 1469 |
+
+**Четыре отказа.** Первый ответ сохранён. Во втором выдано одно слово `00000`. В максимумы эти входы не входят.
+
+| $M$ | $P$ | До пробы | После пробы | $u_F$ | $t_F$ |
+|---:|---:|---|---|---:|---:|
+| 24 | 6 | 1 | отказ | 1712 | 1838 |
+| 28 | 6 | 2 | отказ | 1680 | 1804 |
+| 44 | 4 | 11 | отказ | 1008 | 1090 |
+| 48 | 4 | 12 | отказ | 1008 | 1090 |
+
+### Программа и воспроизведение
+
+Из корня на Node.js 22.23.5. Берём из [3.11](#311-сверка-расходов) сборщик, программы, таблицу, кодирование и исполнителя вплоть до конца `run`. Проверяем $S$ при каждом сбросе, выходные слова, разницу по стадиям и все пять ограничений. По десяти входам отдельно сравниваем максимумы. Статус N0, ручной довод с конечной проверкой. В Rocq для IX утверждений нет.
+
+~~~bash
+{
+awk '/^## 3\.11\./ {section=1}
+     section && /^import assert / {js=1}
+     js && /^const theory =/ {exit}
+     js {print}' SURK-IX-v1.0/VALIDATION.md
+cat <<'JS'
+const F = assemble(`IN 0 3
+SET 1 2
+PUT 1 2 2
+PUT 0 1 3
+RESET first
+first: SET 0 2
+EQ 0 0 start
+ask: IN 0 1
+start: GET 2 1 2
+SET 4 2
+NE 2 4 end
+GET 2 4 3
+SET 5 5
+LT 2 5 small
+SET 3 1
+EQ 0 0 ready
+small: INC 2 2
+ready: SET 7 4
+outer: EQ 0 4 use
+NE 3 0 next
+use: SET 5 1
+inner: SHR 6 2 0
+SUB 6 5
+EQ 6 1 skip
+LT 5 6 skip
+OUT 3 1
+OUT 5 2
+OUT 6 2
+skip: INC 5 1
+LT 5 7 inner
+next: INC 3 1
+SUB 2 4
+LT 3 4 outer
+` + finish)
+
+assert.deepEqual([F.length,R.length],[36,43])
+const B = [97,784,2048,0,2215]
+const fits = cost => cost.every((x,i) => x <= B[i])
+const budget = ({cost,u,t}) => [cost[1],cost[3],u,cost[5],t]
+const peak = runs => B.map((_,i) => Math.max(...runs.map(row => row[i])))
+const ids = list => list.map(row => row[0])
+const yes = [], no = [], oldCosts = [], ruleCosts = []
+for (let m=0; m<7; m++) for (const p of [0,1]) {
+  const M = 4*(m+6), P = 4+2*p
+  const first = bodies.filter(row => row[4] === M)
+  const second = first.filter(row => row[5] === P)
+  const expected = ['',encode(first),encode(second)]
+  const f = run(F,5,m,p), r = run(R,6,m,p)
+  assert.equal(f.used,5)
+  assert(f.phases.every(step => step.S === 2+4*m))
+  assert.deepEqual(f.phases.map(step => step.pc),[5,7,7])
+  for (const result of [f,r]) {
+    assert.deepEqual(result.phases.map(step => step.out),expected)
+    assert(fits(budget(result)))
+  }
+  const j = Number(m >= 5)
+  assert.equal(f.phases[0].count,5)
+  assert.deepEqual(r.phases.map((step,i) => step.count-f.phases[i].count),
+                   [4+2*j,2-j,2-j])
+  assert.deepEqual([r.u-f.u,r.t-f.t],[128,136])
+  const N = f.phases.reduce((sum,step) => sum+step.count,0)
+  assert.deepEqual([f.u,f.t],[16*N,17*N+4+expected.join('').length])
+  const record = [[M],[P],ids(first),ids(second),[f.u],[f.t]]
+  if (!second.length) {
+    assert.equal(f.phases[2].out,'00000')
+    no.push(record)
+    continue
+  }
+  yes.push(record)
+  oldCosts.push(budget(f))
+  ruleCosts.push(budget(r))
+}
+assert.deepEqual([yes.length,no.length],[10,4])
+const published = read('VALIDATION').split('## 3.12.')[1].split('### Программа')[0]
+  .split('**Четыре отказа.**').map(part => part.split('\n')
+    .filter(line => /^\| \d+ \|/.test(line))
+    .map(line => line.split('|').slice(1,-1).map(numbers)))
+assert.deepEqual([yes,no],published)
+assert.deepEqual(peak(ruleCosts),B)
+assert.deepEqual(peak(oldCosts),[96,672,1920,0,2079])
+console.log(yes.length,no.length,peak(oldCosts),peak(ruleCosts))
+JS
+} | node --input-type=module
+~~~
