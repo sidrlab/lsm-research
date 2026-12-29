@@ -628,3 +628,167 @@ for (const mode of ['first','choice']) {
 }
 JS
 ~~~
+
+## 3.09. Восстановление списков
+
+30.12.2026 · [Правило 3.09](FOUNDATIONS.md#309-правило-и-остаточные-данные) проверено на всех семи массах. В таблице указаны номера строк для удобства сверки. Сравниваем сами тройки, включая порядок и число повторений.
+
+| $M$ | $k$ | $z$ | До образца | При $P=4$ | При $P=6$ |
+|---|---|---|---|---|---|
+| 24 | 2 | 4 | 1 | 1 | — |
+| 28 | 3 | 4 | 2 | 2 | — |
+| 32 | 4 | 4 | 3, 4, 7 | 3, 4 | 7 |
+| 36 | 5 | 4 | 5, 8 | 5 | 8 |
+| 40 | 6 | 4 | 6, 9, 10 | 6 | 9, 10 |
+| 44 | 5 | 6 | 11 | — | 11 |
+| 48 | 6 | 6 | 12 | — | 12 |
+
+Десять реализуемых пар дали восемь одиночных ответов и два списка по две тройки. Отдельно проверены отказы для $(24,6),(28,6),(44,4),(48,4)$. Если стереть $z$, совпадут записи масс 36 и 44, а также 40 и 48. В обеих парах [общая проба 6](COUNTERMODELS.md#309-одно-правило-при-двух-массах) требует разных ответов. Научный статус N0. Доказательство ручное, оценка расходов открыта.
+
+### Сверка с исходными тройками
+
+Из корня на Node.js 22.23.5. Команда перебора получает только $k,z,H$. Таблица 2.04 служит независимым эталоном. Для каждой массы дополнительно сверяем параметры и номера строк из таблицы выше.
+
+~~~bash
+node --input-type=module <<'JS'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const table = (file,start,end) => readFileSync('SURK-IX-v1.0/'+file+'.md','utf8')
+  .split(start)[1].split(end)[0].split('\n').filter(s => /^\| \d+ \|/.test(s))
+const numbers = s => (s.match(/\d+/g) ?? []).map(Number)
+const rows = table('CONCEPT','## 2.04.','## 2.05.').map((line,i) => {
+  const [id,a,b,c,M,P] = numbers(line)
+  assert.deepEqual([id,M,P],[i+1,4*(a+b+c),a])
+  return {id,M,P,t:[a,b,c]}
+})
+assert.equal(rows.length,12)
+const prepare = M => {
+  const z = M/4 <= 10 ? 4 : 6
+  return {k:M/4-z,z}
+}
+function run({k,z},H) {
+  const out = []
+  for (const a of [4,6]) {
+    if (a < z || !H.includes(a)) continue
+    for (let b=1; b<=3; b++) {
+      const c = k-(a-z)-b
+      if (1 <= c && c <= b) out.push([a,b,c])
+    }
+  }
+  return out
+}
+const masses = [24,28,32,36,40,44,48]
+const published = table('VALIDATION','## 3.09.','### Сверка')
+  .map(line => line.split('|').slice(1,-1).map(numbers))
+const computed = [], sizes = [], refused = [], collisions = []
+for (const M of masses) {
+  const record = prepare(M)
+  const {k,z} = record
+  const check = H => {
+    const direct = rows.filter(x => x.M === M && H.includes(x.P))
+    assert.deepEqual(run(record,H),direct.map(x => x.t))
+    return direct.map(x => x.id)
+  }
+  const first = check([4,6])
+  assert.equal(z,rows[first[0]-1].P)
+  assert.equal(4*(k+z),M)
+  const second = [4,6].map(P => {
+    const ids = check([P])
+    if (ids.length) sizes.push(ids.length)
+    else refused.push([M,P])
+    return ids
+  })
+  computed.push([[M],[k],[z],first,...second])
+  for (const N of masses) if (M < N && k === prepare(N).k) {
+    const left = run(record,[6]), right = run(prepare(N),[6])
+    assert(left.length && right.length)
+    assert.notDeepEqual(left,right)
+    collisions.push([M,N])
+  }
+}
+assert.deepEqual(computed,published)
+assert.deepEqual(sizes.sort(),[1,1,1,1,1,1,1,1,2,2])
+assert.deepEqual(refused,[[24,6],[28,6],[44,4],[48,4]])
+assert.deepEqual(collisions,[[36,44],[40,48]])
+console.log(computed.length,sizes.length,refused,collisions)
+JS
+~~~
+
+## 3.10. Сохранение ответа при продолжении
+
+30.12.2026 · В [2.06](CONCEPT.md#206-сравнение-представлений-при-ограниченной-памяти) проверены все четыре подмножества показаний первой зоны для каждой массы. Сравниваем прямой отбор по столбцу $P$ с отбором по первой координате восстановленных троек. Все 28 сравнений совпали, включая пустое ограничение.
+
+**Отдельное продолжение 3.10.** В десяти непустых ячейках двух последних столбцов таблицы 3.09 проверены оба сообщения $Q$. По исходному столбцу принадлежности к $W_0$ получены 12 одиночных ответов и восемь отказов. При $(32,4)$ сообщение выбирает между строками 3 и 4, при $(40,6)$ между 9 и 10. При четырёх невозможных парах опыт прекращается до сообщения.
+
+Для каждой массы проверено, может ли одно сообщение после разных реализуемых показаний образца потребовать разных ответов. [Все три совпадения](COUNTERMODELS.md#310-потеря-уже-полученного-показания) воспроизведены. Довод [3.10](FOUNDATIONS.md#310-что-сохранить-до-будущего-наблюдения) ручной, статус N0. В Rocq проверены общие [V-T07 и V-T08](../SURK-V-v1.0/formal/Epistemic.v#L72). Формализация и приёмка IX открыты.
+
+### Сверка продолжений
+
+Из корня на Node.js 22.23.5. Используем записи из проверенной таблицы 3.09. Независимо строим строки по диапазонам плотностей в порядке 2.04. Для получения последнего ответа передаём запись с сохранённым выбором только там, где он нужен. Предыдущие ответы в эту функцию не поступают.
+
+~~~bash
+node --input-type=module <<'JS'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const table = (file,start,end) => readFileSync('SURK-IX-v1.0/'+file+'.md','utf8')
+  .split(start)[1].split(end)[0].split('\n').filter(s => /^\| \d+ \|/.test(s))
+const numbers = s => (s.match(/\d+/g) ?? []).map(Number)
+const rows = table('CONCEPT','## 2.04.','## 2.05.').map(line => {
+  const [id,a,b,c,M,P] = numbers(line)
+  const Q = Number(line.includes('| да |'))
+  assert.equal(Q,Number(b === c))
+  return {id,M,P,Q,t:[a,b,c]}
+})
+const records = table('VALIDATION','## 3.09.','### Сверка').map(numbers)
+assert.deepEqual(records.map(r => r[0]),[24,28,32,36,40,44,48])
+function enumerate({k,z}) {
+  const ts = []
+  for (const a of [4,6]) for (let b=1; b<=3; b++) for (let c=1; c<=b; c++) {
+    if (a >= z && b+c === k-(a-z)) ts.push([a,b,c])
+  }
+  return ts
+}
+function remember({k,z},P) {
+  return z === 4 && k >= 4 ? {k,z,P} : {k,z}
+}
+function resume(record,Q) {
+  const p = record.P ?? record.z
+  return enumerate(record).filter(([a,b,c]) => a === p && Number(b === c) === Q)
+}
+let tests = 0, histories = 0, single = 0, refused = 0
+const witnesses = []
+for (const [M,k,z] of records) {
+  const base = rows.filter(x => x.M === M)
+  const record = {k,z}
+  for (const H of [[],[4],[6],[4,6]]) {
+    const expected = base.filter(x => H.includes(x.P)).map(x => x.t)
+    assert.deepEqual(enumerate(record).filter(t => H.includes(t[0])),expected)
+    tests++
+  }
+  for (const P of [4,6]) {
+    const possible = base.filter(x => x.P === P)
+    if (!possible.length) continue
+    histories++
+    const next = remember(record,P)
+    assert.equal('P' in next,new Set(base.map(x => x.P)).size === 2)
+    for (const Q of [0,1]) {
+      const direct = possible.filter(x => x.Q === Q).map(x => x.t)
+      assert.deepEqual(resume(next,Q),direct)
+      if (direct.length) { assert.equal(direct.length,1); single++ }
+      else refused++
+    }
+  }
+  for (const Q of [0,1]) {
+    const ids = P => base.filter(x => x.P === P && x.Q === Q).map(x => x.id)
+    const left = ids(4), right = ids(6)
+    if (!left.length || !right.length) continue
+    assert.notDeepEqual(left,right)
+    witnesses.push([M,Q,...left,...right])
+  }
+}
+assert.deepEqual([tests,histories,single,refused],[28,10,12,8])
+assert.deepEqual(witnesses,[[32,1,3,7],[36,0,5,8],[40,1,6,9]])
+assert.deepEqual(witnesses,table('COUNTERMODELS','## 3.10.','При массе 32').map(numbers))
+console.log(tests,histories,single,refused,witnesses)
+JS
+~~~
