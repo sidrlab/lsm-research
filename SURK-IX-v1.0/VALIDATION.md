@@ -455,3 +455,176 @@ for (let mask=0; mask<2**rows.length; mask++) {
 console.log(counts)
 JS
 ~~~
+
+## 3.07. Выбор пробы по массе
+
+29.12.2026 · [Доказательство](FOUNDATIONS.md#307-выбор-следующей-пробы-по-истории) · [Фиксированная зона](COUNTERMODELS.md#307-почему-одной-фиксированной-зоны-мало) · [Оценка новизны](../NOVELTY_REGISTRY.md#surk-ix--307)
+
+В исходном опыте для цели «закон» достаточно остановиться после массы. Ниже приведены все реализуемые листья **отдельного** дерева с выбором зоны. Прочерк в первых двух столбцах после массы означает остановку без отбора. Остальные столбцы перечисляют номера строк [2.04](CONCEPT.md#204-когда-массы-и-образца-достаточно). Каждое вхождение номера под законом обозначает одну пару из $S_h$.
+
+| $M$ | Зона | Показание | При $L_0$ | При $L_1$ |
+|---:|---:|---:|---|---|
+| 24 | — | — | 1 | 1 |
+| 28 | — | — | — | 2 |
+| 32 | 2 | 1 | 7 | 7 |
+| 32 | 2 | 2 | 3 | 3 |
+| 32 | 2 | 3 | — | 4 |
+| 36 | — | — | — | 5, 8 |
+| 40 | 3 | 1 | — | 10 |
+| 40 | 3 | 2 | 9 | 9 |
+| 40 | 3 | 3 | 6 | 6 |
+| 44 | — | — | — | 11 |
+| 48 | — | — | 12 | 12 |
+
+**Сравнение.** Считаем тела, для которых по записи однозначно определяется закон. По одной массе их 4. С фиксированной зоной 1, 2 или 3 получаем соответственно 4, 5 и 5. С выбором по массе получаем 6. При 36 один лист содержит две пары с одним законом, поэтому число таких тел и число листьев с одним законом различны.
+
+Всего есть $4^7$ правил — после каждой из семи масс остановиться или выбрать одну из трёх зон. Из них 1024 выделяют закон на шести телах. Действия при 32 и 40 у них совпадают, при остальных пяти массах произвольны. Ровно одно из этих правил берёт образец только при двух массах. Это дерево 3.07. Доказательство предела для произвольных продолжений истории и точного сброса ручное. Научный статус N0. Утверждения IX в Rocq не проверялись.
+
+### Сверка дерева и перебор правил
+
+Из корня на Node.js 22.23.5. Правило получает только $M$. Для всех 18 пар воспроизводим путь до остановки. Сверяем состав листьев, сопоставляем решение с полным знанием тела и проверяем свидетелей для каждой фиксированной зоны.
+
+~~~bash
+node --input-type=module <<'JS'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const numbers = s => (s.match(/\d+/g) ?? []).map(Number)
+const table = (file, start, end) => readFileSync('SURK-IX-v1.0/'+file+'.md','utf8')
+  .split(start)[1].split(end)[0].split('\n').filter(s => /^\| \d+ \|/.test(s))
+const rows = table('CONCEPT','## 2.04.','## 2.05.').map(line => {
+  const [id,a,b,c,M] = numbers(line)
+  return {id,M,p:[null,a,b,c],equal:b === c}
+})
+const pairs = rows.flatMap(r => (r.equal ? [0,1] : [1]).map(law => ({...r,law})))
+assert.equal(pairs.length,18)
+const masses = [...new Set(rows.map(r => r.M))].sort((a,b) => a-b)
+assert.deepEqual(masses,[24,28,32,36,40,44,48])
+const choose = M => M === 32 ? 2 : M === 40 ? 3 : 0
+const leaves = new Map()
+for (const x of pairs) {
+  const j = choose(x.M)
+  const path = [[x.M],j ? [j] : [],j ? [x.p[j]] : []]
+  const key = JSON.stringify(path)
+  if (!leaves.has(key)) leaves.set(key,[...path,[],[]])
+  leaves.get(key)[3+x.law].push(x.id)
+}
+const expected = table('VALIDATION','## 3.07.','### Сверка')
+  .map(line => line.split('|').slice(1,-1).map(numbers))
+const actual = [...leaves.values()].sort((a,b) => a[0][0]-b[0][0] || (a[2][0] ?? 0)-(b[2][0] ?? 0))
+assert.deepEqual(actual,expected)
+for (const [, , ,small,large] of actual) {
+  for (const id of large) assert.equal(small.length > 0,rows[id-1].equal)
+}
+for (const [j,i,k,M,y] of [[1,3,4,32,4],[2,6,10,40,3],[3,7,4,32,1]]) {
+  const a = rows[i-1], b = rows[k-1]
+  assert.deepEqual([a.equal,b.equal,a.M,b.M,a.p[j],b.p[j]],[true,false,M,M,y,y])
+}
+const score = policy => rows.filter(x => {
+  const j = policy(x.M)
+  return !rows.some(w => w.equal && w.M === x.M && w.p[j] === x.p[j])
+}).length
+assert.deepEqual([0,1,2,3].map(j => score(() => j)),[4,4,5,5])
+assert.equal(score(choose),6)
+const counts = {}, shortest = []
+for (let n=0; n<4**masses.length; n++) {
+  const rule = masses.map((_,i) => Math.floor(n/4**i)%4)
+  const policy = M => rule[masses.indexOf(M)]
+  const k = score(policy)
+  counts[k] = (counts[k] ?? 0)+1
+  assert.equal(k === 6,policy(32) === 2 && policy(40) === 3)
+  if (k === 6 && rule.filter(Boolean).length <= 2) shortest.push(rule)
+}
+assert.deepEqual(counts,{4:9216,5:6144,6:1024})
+assert.deepEqual(shortest,[masses.map(choose)])
+console.log(leaves.size,counts,shortest)
+JS
+~~~
+
+## 3.08. Сверка прогнозов с отложенными показаниями
+
+29.12.2026 · [Правило и прогнозы](FOUNDATIONS.md#308-проверка-по-отложенному-показанию) · [Контрмодели](COUNTERMODELS.md#308-подтверждение-и-опровержение-при-одной-массе) · [Оценка новизны](../NOVELTY_REGISTRY.md#surk-ix--308)
+
+Прогнозы для девяти опытов зафиксированы до запуска сверки в [§ 3.08 снимка ff7c358](https://github.com/sidrlab/lsm-research/blob/ff7c358f99236108660cf500aae86c27f2d9016d/SURK-IX-v1.0/FOUNDATIONS.md#308-проверка-по-отложенному-показанию). Отложено показание **конкретного** тела. Возможные тройки известны при составлении прогноза. Это проверка на конечной модели, независимых физических измерений здесь нет.
+
+Считаем записи $(M,j,y)$ по одному разу. Для первой зоны проверяем оба значения из $\{4,6\}$ при каждой массе, для двух выбранных ветвей — все значения из $\{1,2,3\}$. В третьем столбце единственный закон известен уже по массе. В четвёртом именно образец исключает $L_0$.
+
+| Опыт | Остались оба | Только $L_1$ уже по массе | Только $L_1$ благодаря образцу | Отказ |
+|---|---:|---:|---:|---:|
+| $P_1$, семь масс | 6 | 4 | 0 | 4 |
+| $P_2$ при 32 и $P_3$ при 40 | 4 | 0 | 2 | 0 |
+
+При проверке по парам закона и тела получаем 18 прогонов для первой зоны и ещё 10 для двух выбранных ветвей. Фактический закон сохранился во всех 28 прогонах. Четыре невозможные записи из 2.06 проверены отдельно. Статус N0. Следствие из определения $S_h$ доказано вручную. Формализация и научная приёмка IX открыты.
+
+### Сверка отложенных показаний
+
+Из корня на Node.js 22.23.5. Читаем опубликованные прогнозы, строим тела прямо из диапазонов 2.04. Сначала по массе и протоколу выбираем зону, проверяемую гипотезу и оба прогноза. Затем раскрываем показание. Для проверки полноты сравниваем список законов с прямым отбором по двум показаниям, включая невозможные сочетания.
+
+~~~bash
+node --input-type=module <<'JS'
+import { readFileSync } from 'node:fs'
+import assert from 'node:assert/strict'
+const section = readFileSync('SURK-IX-v1.0/FOUNDATIONS.md','utf8')
+  .split('## 3.08.')[1].split('**Правило проверки.**')[0]
+const forecasts = new Map()
+for (const line of section.split('\n').filter(s => /^\| \d+ \|/.test(s))) {
+  const [[M],[j],R0,R1] = line.split('|').slice(1,-1)
+    .map(s => (s.match(/\d+/g) ?? []).map(Number))
+  const key = [M,j].join()
+  assert(!forecasts.has(key))
+  forecasts.set(key,[R0,R1])
+}
+assert.equal(forecasts.size,9)
+const pairs = []
+for (const a of [4,6]) for (let b=1; b<=3; b++) for (let c=1; c<=b; c++) {
+  for (const law of [0,1]) {
+    if (law === 0 && b !== c) continue
+    pairs.push({law,M:4*(a+b+c),p:[a,b,c]})
+  }
+}
+assert.equal(pairs.length,18)
+const prepare = (M,mode) => {
+  const j = mode === 'first' ? 1 : M === 32 ? 2 : M === 40 ? 3 : 0
+  if (!j) return null
+  const R = forecasts.get([M,j].join())
+  const prior = pairs.filter(x => x.M === M)
+  const test = prior.some(x => x.law === 0) ? 0 : 1
+  for (const i of [0,1]) {
+    const possible = prior.filter(x => x.law === i).map(x => x.p[j-1])
+    assert.deepEqual(R[i],[...new Set(possible)].sort((a,b) => a-b))
+  }
+  assert(R[test].length > 0)
+  return {j,test,after:y => [0,1].filter(i => R[i].includes(y))}
+}
+for (const mode of ['first','choice']) {
+  const counts = [0,0,0,0], refused = [], excluded = []
+  let runs = 0
+  for (const M of [24,28,32,36,40,44,48]) {
+    const plan = prepare(M,mode)
+    if (!plan) continue
+    const {j,test,after} = plan
+    for (const y of (j === 1 ? [4,6] : [1,2,3])) {
+      const laws = after(y)
+      const direct = pairs.filter(x => x.M === M && x.p[j-1] === y)
+      assert.deepEqual(laws,[0,1].filter(i => direct.some(x => x.law === i)))
+      if (laws.length === 2) counts[0]++
+      else if (!laws.length) { counts[3]++; refused.push([M,j,y]) }
+      else {
+        assert.deepEqual(laws,[1])
+        if (test === 1) counts[1]++
+        else { counts[2]++; excluded.push([M,j,y]) }
+      }
+    }
+    for (const x of pairs.filter(x => x.M === M)) {
+      const y = x.p[j-1]
+      assert(after(y).includes(x.law))
+      runs++
+    }
+  }
+  const first = mode === 'first'
+  assert.deepEqual([counts,runs],first ? [[6,4,0,4],18] : [[4,0,2,0],10])
+  assert.deepEqual(refused,first ? [[24,1,6],[28,1,6],[44,1,4],[48,1,4]] : [])
+  assert.deepEqual(excluded,first ? [] : [[32,2,3],[40,3,1]])
+  console.log(mode,counts,runs)
+}
+JS
+~~~
