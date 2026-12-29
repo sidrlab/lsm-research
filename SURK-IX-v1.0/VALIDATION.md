@@ -792,3 +792,260 @@ assert.deepEqual(witnesses,table('COUNTERMODELS','## 3.10.','При массе 3
 console.log(tests,histories,single,refused,witnesses)
 JS
 ~~~
+
+## 3.11. Сверка расходов
+
+30.12.2026 · [Расчёт 3.11](FOUNDATIONS.md#311-цена-списка-и-правила) · [Контрпример](COUNTERMODELS.md#311-короткая-запись-и-время-выдачи) · [Сопоставление с литературой](../NOVELTY_REGISTRY.md#surk-ix--311)
+
+В таблицах $n,w$ — длины ответов в тройках, $u$ — число битовых чтений из долгой памяти, $t$ — такты за весь опыт. Пики активной и долгой памяти одинаковы на всех входах каждой программы, соответственно 110 и 656 бит для списка, 97 и 784 для правила. Записей в долгую память нет.
+
+**Десять реализуемых пар.** На каждом входе обе программы выдали в точности два требуемых списка, включая порядок и завершители. Формулы числа команд совпали с исполнением по всем трём стадиям.
+
+| $M$ | $P$ | $n$ | $w$ | $u_L$ | $t_L$ | $u_R$ | $t_R$ |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 4 | 1 | 1 | 1792 | 1922 | 1872 | 2013 |
+| 28 | 4 | 1 | 1 | 1792 | 1922 | 1856 | 1996 |
+| 32 | 4 | 3 | 2 | 2320 | 2498 | 2032 | 2198 |
+| 32 | 6 | 3 | 1 | 2304 | 2476 | 1968 | 2125 |
+| 36 | 4 | 2 | 1 | 2048 | 2199 | 1936 | 2086 |
+| 36 | 6 | 2 | 1 | 2048 | 2199 | 1920 | 2069 |
+| 40 | 4 | 3 | 1 | 2304 | 2476 | 2000 | 2159 |
+| 40 | 6 | 3 | 2 | 2320 | 2498 | 2048 | 2215 |
+| 44 | 6 | 1 | 1 | 1792 | 1922 | 1488 | 1605 |
+| 48 | 6 | 1 | 1 | 1792 | 1922 | 1488 | 1605 |
+
+**Четыре отказа.** Первый ответ сохраняется, во втором выходит только нулевое слово. Эти строки не участвуют в сравнении максимумов и окупаемости.
+
+| $M$ | $P$ | $n$ | $w$ | $u_L$ | $t_L$ | $u_R$ | $t_R$ |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 24 | 6 | 1 | 0 | 1776 | 1900 | 1840 | 1974 |
+| 28 | 6 | 1 | 0 | 1776 | 1900 | 1808 | 1940 |
+| 44 | 4 | 1 | 0 | 1776 | 1900 | 1136 | 1226 |
+| 48 | 4 | 1 | 0 | 1776 | 1900 | 1136 | 1226 |
+
+### Программы и воспроизведение
+
+Номер операции — позиция в `ops` от нуля. В слове `op,x,y,d` поля идут от старших битов к младшим. В тексте программ опускаем неиспользуемые поля, в коде они нулевые. Регистры нумеруем от 0 до 7, работаем с беззнаковыми байтами по модулю 256.
+
+- `SET x d` и `INC x d` присваивают и прибавляют константу. `SUB x y` вычитает из регистра $x$ содержимое $y$. `SHR x y d` записывает в $x$ результат сдвига $y$ вправо на $d$.
+- `GET x y d` читает в $x$ поле из $d$ бит записи с позиции, указанной в $y$. `PUT x y d` переносит туда младшие $d$ бит из $x$. `LOAD x y` читает в $x$ байт таблицы по индексу из $y$.
+- `EQ`, `NE` и `LT` сравнивают регистры $x,y$ и при выполнении условия переходят на команду $d$. По умолчанию исполняется следующая команда.
+- `IN x d` принимает $d$ бит в $x$, `OUT x d` выдаёт младшие $d$ бит $x$, начиная со старшего из них. `RESET d` обнуляет регистры, включая команду и счётчик тактов, и передаёт управление на $d$. На границе `ask` программа ждёт запроса. В опыте поступает один запрос после первого ответа.
+
+Из корня на Node.js 22.23.5. Программы собираем в 16-битные слова до выбора входа. Модель считает такты по исполненным инструкциям и длинам передач. Трасса и прямой отбор по 2.04 доступны только проверяющей стороне. Контрольные значения берём из таблиц рукописи. Научный статус N0. Обоснование ручное с конечной проверкой, в Rocq для IX утверждений нет.
+
+~~~bash
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+const ops = 'SET INC SUB SHR GET PUT LOAD EQ NE LT IN OUT RESET'.split(' ')
+function assemble(source) {
+  const labels = new Map(), lines = []
+  for (const line of source.trim().split('\n')) {
+    const parts = line.trim().split(/\s+/)
+    if (parts[0].endsWith(':')) labels.set(parts.shift().slice(0,-1),lines.length)
+    lines.push(parts)
+  }
+  assert(lines.length <= 64)
+  return lines.map(([op,...args]) => {
+    const code = ops.indexOf(op)
+    const [x,y,d] = (op === 'RESET' ? [0,0,...args] :
+      ['SUB','LOAD'].includes(op) ? [...args,0] :
+      args.length === 2 ? [args[0],0,args[1]] : args).map(s => labels.get(s) ?? Number(s))
+    assert(code >= 0 && x >= 0 && x < 8 && y >= 0 && y < 8 && d >= 0 && d < 64)
+    return code<<12 | x<<9 | y<<6 | d
+  })
+}
+const dispatch = tag => `RESET first
+first: SET 0 2
+EQ 0 0 start
+ask: IN 0 1
+start: GET 2 1 2
+SET 3 ` + tag + `
+NE 2 3 end`
+const finish = `end: SET 1 0
+OUT 1 5
+RESET ask`
+const L = assemble(`IN 0 3
+SET 1 4
+SET 2 12
+scan: LOAD 3 4
+SHR 5 3 5
+NE 5 0 next
+PUT 3 1 5
+INC 1 5
+INC 6 1
+next: INC 4 1
+LT 4 2 scan
+SET 1 2
+PUT 6 1 2
+` + dispatch(0) + `
+SET 1 2
+GET 2 1 2
+SET 1 4
+SET 3 2
+loop: GET 4 1 5
+EQ 0 3 emit
+SHR 5 4 4
+NE 5 0 skip
+emit: OUT 4 5
+skip: INC 1 5
+INC 6 1
+LT 6 2 loop
+` + finish)
+const R = assemble(`IN 0 3
+SET 2 1
+PUT 2 1 2
+SET 3 5
+LT 0 3 small
+SET 1 5
+PUT 2 1 1
+EQ 0 0 save
+small: INC 0 2
+save: SET 1 2
+PUT 0 1 3
+` + dispatch(1) + `
+SET 1 2
+GET 2 1 3
+SET 1 5
+GET 3 1 1
+SET 1 0
+SET 4 2
+SET 7 4
+outer: EQ 0 4 use
+NE 3 0 next
+use: SET 5 1
+inner: SHR 6 2 0
+SUB 6 5
+EQ 6 1 skip
+LT 5 6 skip
+OUT 3 1
+OUT 5 2
+OUT 6 2
+skip: INC 5 1
+LT 5 7 inner
+next: INC 3 1
+SUB 2 4
+LT 3 4 outer
+` + finish)
+
+const read = file => readFileSync('SURK-IX-v1.0/'+file+'.md','utf8')
+const numbers = line => (line.match(/\d+/g) ?? []).map(Number)
+const rows = section => section.split('\n').filter(s => /^\| \d+ \|/.test(s)).map(numbers)
+const bodies = rows(read('CONCEPT').split('## 2.04.')[1].split('## 2.05.')[0])
+assert.equal(bodies.length,12)
+const table = bodies.map(([,a,b,c,M]) => (M/4-6)*32 + (a-4)*8 + 4*b+c)
+const bits = (x,d) => x.toString(2).padStart(d,'0').slice(-d)
+const encode = ts => ts.map(([,a,b,c]) => bits((a-4)/2,1)+bits(b,2)+bits(c,2)).join('')+'00000'
+
+function run(code,size,m,p) {
+  const r = new Uint8Array(8), phases = []
+  let pc = 0, S = 0, used = 0, u = 0, t = 0
+  for (const input of [[m,3],null,[p,1]]) {
+    let count = 0, out = '', taken = false
+    const start = t
+    for (;;) {
+      assert(pc < code.length && t < 9000)
+      const word = code[pc++], op = ops[word>>12], x = word>>9&7, y = word>>6&7, d = word&63
+      const pos = r[y]
+      count++
+      u += 16
+      t += 17
+      if (op === 'RESET') {
+        r.fill(0)
+        pc = d
+        break
+      }
+      if (op === 'GET' || op === 'PUT') {
+        assert(d > 0 && d <= 8 && pos+d <= size)
+        used = Math.max(used,pos+d)
+      }
+      switch (op) {
+        case 'SET': r[x] = d; break
+        case 'INC': r[x] += d; break
+        case 'SUB': r[x] -= r[y]; break
+        case 'SHR': r[x] = r[y] >> d; break
+        case 'GET': r[x] = S>>pos & (2**d-1); break
+        case 'PUT': {
+          const mask = 2**d-1
+          S = (S & ~(mask<<pos)) | ((r[x]&mask)<<pos)
+          break
+        }
+        case 'LOAD':
+          assert(pos < table.length)
+          r[x] = table[pos]
+          u += 8
+          t += 8
+          break
+        case 'EQ': if (r[x] === r[y]) pc = d; break
+        case 'NE': if (r[x] !== r[y]) pc = d; break
+        case 'LT': if (r[x] < r[y]) pc = d; break
+        case 'IN':
+          assert(input && !taken && input[1] === d)
+          taken = true
+          r[x] = input[0]
+          t += d
+          break
+        case 'OUT': out += bits(r[x],d); t += d; break
+        default: assert.fail(op)
+      }
+    }
+    assert.equal(taken,!!input)
+    phases.push({S,pc,count,out,time:t-start})
+  }
+  assert.equal(phases[1].pc,phases[2].pc)
+  const a = 8*r.length+6+16+5+size, d = 8*table.length+16*code.length
+  assert(a <= 110 && d <= 1120 && u <= 8192 && t <= 9000)
+  return {phases,u,t,used,cost:[size,a,code.length,d,u,0,...phases.map(f=>f.time),t]}
+}
+
+const theory = read('FOUNDATIONS').split('## 3.11.')[1]
+const [possible,impossible] = read('VALIDATION').split('## 3.11.')[1]
+  .split('### Программы')[0].split('**Четыре отказа.**').map(rows)
+const yes = [], no = [], thresholds = [], maxima = [[],[]]
+for (let M=24; M<=48; M+=4) {
+  const m = M/4-6, first = bodies.filter(row => row[4] === M), n = first.length
+  const z = first[0][1], j = (z-4)/2, k = M/4-z, g = 2-j
+  const list = first.reduce((v,[,a,b,c],i) => v + ((a-4)*8+4*b+c)*2**(4+5*i),4*n)
+  const rule = 1+4*k+32*j
+  const zero = s => Number(1 <= s && s <= 3)
+  const e1 = zero(k)+(1-j)*zero(k-2)
+  const gaps = []
+  let F
+  for (const P of [4,6]) {
+    const p = (P-4)/2, q = Number(p>=j), e2 = q*zero(k-2*(p-j))
+    const second = first.filter(row => row[5] === P), w = second.length
+    const l = run(L,19,m,p), r = run(R,6,m,p)
+    for (const [i,result] of [l,r].entries()) {
+      const {phases,cost,u,t} = result
+      const counts = i ? [9+2*j,15+23*g-e1+3*n,14+5*g+19*q-e2+3*w] :
+                         [66+3*n,12+6*n,11+7*n+w]
+      assert.deepEqual(phases.map(f=>f.count),counts)
+      assert.equal(result.used,i ? 6 : 4+5*n)
+      assert(phases.every(f=>f.S === (i ? rule : list)))
+      assert.deepEqual(phases.map(f=>f.out),['',encode(first),encode(second)])
+      const N = counts.reduce((a,b)=>a+b)
+      assert.deepEqual([u,t],[16*N+(i?0:96),u+N+4+5*(n+w+2)])
+      if (w) maxima[i] = cost.map((v,k) => Math.max(v,maxima[i][k] ?? 0))
+    }
+    const group = w ? yes : no
+    group.push([M,P,n,w,l.u,l.t,r.u,r.t])
+    if (!w) continue
+    const B = r.phases[2].time-l.phases[2].time
+    F ??= l.t-r.t+B
+    assert(F > 0 && B > 0 && F-B === l.t-r.t)
+    gaps.push(B)
+  }
+  const h = Math.ceil(F/Math.min(...gaps))
+  assert((h-1)*Math.max(...gaps) < F && F < h*Math.min(...gaps))
+  thresholds.push([M,F,...gaps,h])
+}
+assert.deepEqual([yes.length,no.length],[10,4])
+assert.deepEqual([yes,no],[possible,impossible])
+assert.deepEqual(thresholds,rows(theory))
+const costs = theory.split('| Расход за опыт')[1].split('\n\n')[0].split('\n').slice(2)
+assert.deepEqual(maxima,[0,1].map(i => costs.map(line=>numbers(line).slice(-2)[i])))
+assert.equal(yes.filter(row=>row[7]<row[5]).length,8)
+console.log(yes.length,no.length,maxima,thresholds)
+JS
+~~~
