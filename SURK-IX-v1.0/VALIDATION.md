@@ -1351,4 +1351,148 @@ JS
 
 **Итог.** Все первые и вторые списки для десяти пар и четырёх отказов совпали с опубликованными. По каждому образцу пять списков дают по одному успеху, пустой даёт оба отказа, остальные 4090 не дают совпадений. Из всех функций 25 достигают двух успехов, больше двух нет. Только постоянный пустой ответ покрывает все четыре отказа и даёт ноль успехов на десяти парах. Для достижимости в обоих классах достаточно уже проверенного в бюджете $B_R$ варианта А с совпадениями на $(24,4)$ и $(32,6)$, для четырёх отказов — Б. Расхождений с 3.13 нет. Перебор проверяет границу по ответам, переход от машины к функциям обоснован вручную. Статус N0, без формализации IX.
 
-**Осталось в 3.14.** По одному выводу за сессию проверить 3.12 и 3.11 (расходы), 3.10 и 3.09 (сохранение данных), 3.08–3.06 (прогнозы, выбор пробы и закона), 3.05–3.04 (окружение), 3.03–3.01 (погрешность, цена и однозначность).
+### Сравнение расходов 3.12
+
+30.12.2026 · Научный аудит [пересчёта по массе](FOUNDATIONS.md#312-пересчёт-по-сохранённой-массе) при доступной записи. Сравниваем только программы $F$ и $R$ на [машине 3.11](FOUNDATIONS.md#общий-код-и-исполнитель). Эталон строим по [2.04](CONCEPT.md#204-когда-массы-и-образца-достаточно) перебором всех троек. Из потока битов каждой программы восстанавливаем тройки и сверяем с эталоном в исходном порядке. Проверяем также оба завершителя, пустой выход при подготовке и содержимое записи на каждом сбросе.
+
+**Независимый подсчёт.** Из 3.11 и 3.12 берём только тексты команд с метками. Обходим их напрямую без сборщика, функции `run` и формул числа проходов. На каждой стадии заводим нулевые регистры. Записываем адреса команд в порядке исполнения и считаем биты ввода и вывода. Каждая загрузка команды требует 16 чтений. Добавляем один такт на исполнение команды и по одному на каждый бит ввода и вывода. В обоих текстах нет `LOAD`, а `PUT` меняет только активную запись. Поэтому все чтения приходятся на команды и $v=0$. Хранение оплачиваем по числу всех команд и 12 байтам таблицы. К регистрам и управлению добавляем резерв записи по формату и проверяем границы обращений к нему.
+
+**Команда из корня на Node.js 22.** Таблицы расходов используем только после исполнения для сверки строк.
+
+~~~bash
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const doc = readFileSync('SURK-IX-v1.0/VALIDATION.md','utf8')
+const section = id => doc.split('## '+id+'.')[1].split('\n## ')[0]
+const rule = section('3.11'), fact = section('3.12')
+const finish = rule.split('const finish = `')[1].split('`')[0]
+const dispatch = rule.split('const dispatch = tag => `')[1].split('`\nconst finish')[0]
+  .replace('` + tag + `','1')
+function listing(source, name) {
+  const body = source.split('const '+name+' = assemble(`')[1].split('` + finish)')[0]
+  const labels = new Map()
+  const lines = (body.replace('` + dispatch(1) + `',dispatch)+finish).split('\n')
+  const code = lines.map((line,i) => {
+    const fields = line.split(' ')
+    if (fields[0].endsWith(':')) labels.set(fields.shift().slice(0,-1),i)
+    return fields
+  })
+  assert(code.length <= 64 && !code.some(([op])=>op==='LOAD'))
+  return {code,labels}
+}
+const F = listing(fact,'F'), R = listing(rule,'R')
+const bodies = []
+for (const a of [4,6]) for (const b of [1,2,3]) for (const c of [1,2,3])
+  if (c<=b) bodies.push([a,b,c])
+assert.deepEqual([bodies.length,F.code.length,R.code.length],[12,36,43])
+
+function decode(bits) {
+  assert(bits.length % 5 === 0 && bits.endsWith('00000'))
+  return bits.slice(0,-5).match(/.{5}/g)?.map(word =>
+    [4+2*Number(word[0]),parseInt(word.slice(1,3),2),parseInt(word.slice(3),2)]) ?? []
+}
+function inspect({code,labels},size,m,p,record,before,after) {
+  const S = Array(size).fill(0), visits = [], counts = []
+  let pc = 0, io = 0
+  for (const [input,expected,next] of [[[m,3],null,'first'],[null,before,'ask'],[[p,1],after,'ask']]) {
+    const r = Array(8).fill(0), start = visits.length
+    let taken = false, out = ''
+    for (;;) {
+      assert(pc < code.length && visits.length < 512)
+      visits.push(pc)
+      const [op,a,b,c] = code[pc++]
+      const x = Number(a), y = Number(b), n = Number(c)
+      if (op==='RESET') {
+        assert.equal(a,next)
+        pc = labels.get(a)
+        break
+      }
+      if (op==='IN') {
+        assert(input && !taken && y===input[1])
+        r[x] = input[0]
+        taken = true
+        io += y
+      } else if (op==='OUT') {
+        for (let i=y-1; i>=0; i--) out += (r[x]>>i)&1
+      } else if (op==='PUT' || op==='GET') {
+        const pos = r[y]
+        assert(pos+n<=size && n>0)
+        if (op==='PUT') {
+          assert(next==='first')
+          for (let i=0; i<n; i++) S[pos+i] = (r[x]>>i)&1
+        } else r[x] = S.slice(pos,pos+n).reduceRight((v,bit)=>2*v+bit,0)
+      } else if (op==='SET') r[x] = y
+      else if (op==='INC') r[x] = (r[x]+y)%256
+      else if (op==='SUB') r[x] = (256+r[x]-r[y])%256
+      else if (op==='SHR') r[x] = r[y]>>n
+      else {
+        assert(['EQ','NE','LT'].includes(op) && labels.has(c))
+        const take = {LT:r[x]<r[y], EQ:r[x]===r[y], NE:r[x]!==r[y]}
+        if (take[op]) pc = labels.get(c)
+      }
+    }
+    assert.equal(taken,!!input)
+    assert.equal(S.reduceRight((v,bit)=>2*v+bit,0),record)
+    if (expected===null) assert.equal(out,'')
+    else assert.deepEqual(decode(out),expected)
+    io += out.length
+    counts.push(visits.length-start)
+  }
+  const word = 4+3+3+6, u = word*visits.length
+  const a = 8*8+6+word+5+size, d = bodies.length*8+word*code.length
+  return {counts,cost:[a,d,u,0,u+visits.length+io]}
+}
+
+const yes = [], no = []
+const diff = (r,f) => r.map((v,i)=>v-f[i])
+for (let M=24; M<=48; M+=4) for (const P of [4,6]) {
+  const before = bodies.filter(([a,b,c])=>4*(a+b+c)===M)
+  const after = before.filter(([a])=>a===P)
+  const m = M/4-6, p = (P-4)/2, z = before[0][0]
+  const f = inspect(F,5,m,p,2+4*m,before,after)
+  const r = inspect(R,6,m,p,1+4*(M/4-z)+32*((z-4)/2),before,after)
+  assert.deepEqual(diff(r.counts,f.counts),z===4 ? [4,2,2] : [6,1,1])
+  assert.deepEqual(diff(r.cost,f.cost),[1,112,128,0,136])
+  const group = after.length ? yes : no
+  group.push({M,P,before,after,F:f.cost,R:r.cost})
+}
+assert.deepEqual([yes.length,no.length],[10,4])
+const ids = list => list.map(t=>bodies.indexOf(t)+1).join(', ') || 'отказ'
+const published = source => source.split('### Программ')[0].split('**Четыре отказа.**')
+  .map(part=>part.split('\n').filter(line=>/^\| \d+ \|/.test(line))
+    .map(line=>line.split('|').slice(1,-1).map(s=>s.trim())))
+const groups = [yes,no]
+assert.deepEqual(groups.map(rows=>rows.map(({M,P,before,after,F})=>
+  [M,P,ids(before),ids(after),F[2],F[4]].map(String))),published(fact))
+assert.deepEqual(groups.map(rows=>rows.map(({M,P,before,after,R})=>
+  [M,P,before.length,after.length,R[2],R[4]].map(String))),
+  published(rule).map(rows=>rows.map(row=>row.slice(0,4).concat(row.slice(-2)))))
+const peak = (rows,key) => rows[0][key].map((_,i)=>Math.max(...rows.map(row=>row[key][i])))
+const BF = peak(yes,'F'), BR = peak(yes,'R')
+assert.deepEqual(BF,[96,672,1920,0,2079])
+assert.deepEqual(BR,[97,784,2048,0,2215])
+assert.deepEqual(peak(no,'F'),[96,672,1712,0,1838])
+assert.deepEqual(peak(no,'R'),[97,784,1840,0,1974])
+const misses = (key,B) => yes.filter(row=>row[key].some((v,i)=>v>B[i])).map(({M,P})=>[M,P])
+const tight = [...BR.slice(0,4),BR[4]-1]
+assert.deepEqual(misses('R',tight),[[40,6]])
+assert.deepEqual(misses('F',tight),[])
+for (const rows of groups) console.log(rows.length,peak(rows,'F'),peak(rows,'R'))
+JS
+~~~
+
+**Итог.** Оба ответа совпали с прямым отбором во всех 28 запусках. На четырёх невозможных парах вторая выдача состояла ровно из пяти нулевых битов. Расходы совпали с обеими таблицами. Ниже приведены покомпонентные максимумы $(a,d,u,v,t)$ за целый опыт.
+
+| Входы | Пересчёт $F$ | Правило $R$ |
+|---|---|---|
+| Десять реализуемых пар | $(96,672,1920,0,2079)$ | $(97,784,2048,0,2215)$ |
+| Четыре отказа отдельно | $(96,672,1712,0,1838)$ | $(97,784,1840,0,1974)$ |
+
+На массах 24–40 разность числа команд $R-F$ по стадиям равна $(4,2,2)$, на массах 44 и 48 равна $(6,1,1)$. На каждой паре разность расходов равна $(1,112,128,0,136)$. Поэтому при любом бюджете, достаточном $R$ на десяти парах, одна и та же прежняя программа $F$ даёт оба ответа на всех десяти. Для этого вывода четыре отказа не нужны.
+
+**Отрицательный случай.** Обратное включение бюджетов неверно. При $(97,784,2048,0,2214)$ программа $F$ проходит все десять пар, а $R$ на $(40,6)$ требует 2215 тактов. Последний сброс входит в опыт, даже если все слова уже выданы. Остальные девять пар проходят у обеих программ.
+
+Расхождений с 3.12 нет. Статус N0. Проверка конечная, переход от сравнения расходов ко всем бюджетам ручной. Оптимальность $F$ и возможность выигрыша другого правила при иных ограничениях остаются открытыми. Формализации IX в Rocq нет.
+
+**Осталось в 3.14.** По одному выводу за сессию проверить 3.11 (расходы списка и правила), 3.10 и 3.09 (сохранение данных), 3.08–3.06 (прогнозы, выбор пробы и закона), 3.05–3.04 (окружение), 3.03–3.01 (погрешность, цена и однозначность).
