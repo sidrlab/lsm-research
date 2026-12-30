@@ -1495,4 +1495,198 @@ JS
 
 Расхождений с 3.12 нет. Статус N0. Проверка конечная, переход от сравнения расходов ко всем бюджетам ручной. Оптимальность $F$ и возможность выигрыша другого правила при иных ограничениях остаются открытыми. Формализации IX в Rocq нет.
 
-**Осталось в 3.14.** По одному выводу за сессию проверить 3.11 (расходы списка и правила), 3.10 и 3.09 (сохранение данных), 3.08–3.06 (прогнозы, выбор пробы и закона), 3.05–3.04 (окружение), 3.03–3.01 (погрешность, цена и однозначность).
+### Окупаемость списка 3.11
+
+30.12.2026 · Научный аудит [порога 3.11](FOUNDATIONS.md#когда-окупается-построение). Считаем разность полных затрат $\Delta=t_L-t_R$ в тактах. При $\Delta\le0$ список окупился. В [опыте 2.06](CONCEPT.md#206-сравнение-представлений-при-ограниченной-памяти) после первой выдачи ровно один запрос. Для проверки повторного использования сохраняем массу и базу неизменными. Каждый фильтр относится ко всему первому списку. Повторения разрешены, дополнительных физических проб нет.
+
+**Способ проверки.** Из [3.11](#311-сверка-расходов) берём сборщик и тексты двух программ. Отдельный исполнитель разбирает двоичные слова и ведёт журнал тактов. В нём отмечены чтения команд и таблицы, исполнение, ввод и вывод. Входную таблицу строим перебором троек по [2.04](CONCEPT.md#204-когда-массы-и-образца-достаточно). Эталон получаем прямым отбором по массе и первой координате. Проверяем запись при каждом сбросе, декодируем все ответы вплоть до завершителей.
+
+Для каждой массы начинаем с пустой серии и дописываем к каждой серии все фильтры с непустым эталоном. Исполняем обе программы от приёма массы до последнего сброса с одним построением на серию. Останавливаемся при первом изменении знака хотя бы на одной ветви и проверяем, что на этой глубине список уже строго быстрее на **всех** ветвях. Формулы числа команд, порог и экономию из рукописи для остановки не используем.
+
+**Команда из корня на Node.js 22.** Таблицы чисел читаем для сравнения после перебора.
+
+~~~bash
+{
+  awk '/^## 3[.]11[.]/ {source=1}
+       source && /^const ops = / {copy=1}
+       copy && /^const read = / {exit}
+       copy' SURK-IX-v1.0/VALIDATION.md
+  cat <<'JS'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const triples = []
+for (const a of [4,6]) for (let b=1; b<=3; b++) for (let c=1; c<=b; c++)
+  triples.push([a,b,c])
+const mass = ([a,b,c]) => 4*(a+b+c)
+const binary = (x,n) => x.toString(2).padStart(n,'0').slice(-n)
+const word = ([a,b,c]) => binary((a-4)/2,1)+binary(b,2)+binary(c,2)
+const table = triples.map(t=>binary(mass(t)/4-6,3)+word(t))
+assert.deepEqual([table.length,L.length,R.length],[12,35,43])
+
+function trace(code,M,filters) {
+  const first = triples.filter(t=>mass(t)===M), z = first[0][0]
+  const size = code===L ? 19 : 6
+  const record = code===L ? first.toReversed().map(word).join('')+binary(first.length,2)+'00'
+    : binary((z-4)/2,1)+binary(M/4-z,3)+'01'
+  const S = Array(size).fill('0'), stages = [], ticks = []
+  let pc = 0, used = 0
+  function read(bits) {
+    for (const bit of bits) ticks.push('read')
+    return parseInt(bits,2)
+  }
+  for (const P of ['build','all',...filters]) {
+    const start = ticks.length, reg = new Uint8Array(8)
+    let input = P==='build' ? binary(M/4-6,3) : P==='all' ? '' : binary((P-4)/2,1)
+    let output = ''
+    for (;;) {
+      assert(pc<code.length && ticks.length<9000)
+      const bits = binary(code[pc++],16)
+      read(bits)
+      const op = parseInt(bits.slice(0,4),2), x = parseInt(bits.slice(4,7),2)
+      const y = parseInt(bits.slice(7,10),2), d = parseInt(bits.slice(10),2)
+      const pos = reg[y]
+      ticks.push('execute')
+      if (op===12) { pc=d; break }
+      if (op===4 || op===5) {
+        used = Math.max(used,pos+d)
+        assert(d>0 && d<=8 && used<=size)
+      }
+      switch (op) {
+        case 0: reg[x]=d; break
+        case 1: reg[x]+=d; break
+        case 2: reg[x]-=reg[y]; break
+        case 3: reg[x]=pos>>d; break
+        case 4: reg[x]=parseInt(S.slice(pos,pos+d).reverse().join(''),2); break
+        case 5:
+          assert.equal(P,'build')
+          S.splice(pos,d,...binary(reg[x],d).split('').reverse())
+          break
+        case 6: reg[x]=read(table[pos]); break
+        case 7: if (reg[x]===pos) pc=d; break
+        case 8: if (reg[x]!==pos) pc=d; break
+        case 9: if (reg[x]<pos) pc=d; break
+        case 10:
+          assert(d>0 && d===input.length)
+          for (const bit of input) ticks.push('in')
+          reg[x]=parseInt(input,2)
+          input=''
+          break
+        case 11:
+          for (const bit of binary(reg[x],d)) { ticks.push('out'); output+=bit }
+          break
+        default: assert.fail(op)
+      }
+    }
+    assert.equal(input,'')
+    if (P!=='build') assert.equal(used,record.length)
+    assert.equal(S.toReversed().join(''),record.padStart(size,'0'))
+    if (P==='build') assert.equal(output,'')
+    else {
+      assert(output.endsWith('00000') && output.length%5===0)
+      const answer = []
+      for (let i=0; i<output.length-5; i+=5) {
+        const v = parseInt(output.slice(i,i+5),2)
+        answer.push([4+2*(v>>4),v>>2&3,v&3])
+      }
+      assert.deepEqual(answer,first.filter(([a])=>P==='all' || a===P))
+    }
+    stages.push(ticks.length-start)
+    const [firstPC,askPC] = code===L ? [14,16] : [12,14]
+    assert.equal(pc,P==='build' ? firstPC : askPC)
+  }
+  const u = ticks.filter(t=>t==='read').length, t = ticks.length
+  return {stages,u,t,cost:[size,64+6+16+5+size,code.length,
+    16*code.length+8*table.length,u,0,...stages,t]}
+}
+
+const yes = [], no = [], thresholds = [], limits = [], costs = []
+let series = 0
+for (let M=24; M<=48; M+=4) {
+  const first = triples.filter(t=>mass(t)===M)
+  const valid = [], savings = [], query = new Map()
+  const initial = [L,R].map(code=>trace(code,M,[]))
+  const F = initial[0].t-initial[1].t
+  assert(F>0)
+  for (const P of [4,6]) {
+    const w = first.filter(([a])=>a===P).length
+    const l = trace(L,M,[P]), r = trace(R,M,[P])
+    const group = w ? yes : no
+    group.push([M,P,first.length,w,l.u,l.t,r.u,r.t])
+    query.set(P,[l.stages[2],r.stages[2]])
+    if (w) {
+      valid.push(P)
+      costs.push([l.cost,r.cost])
+      assert(l.stages[2]<r.stages[2])
+      savings.push(r.stages[2]-l.stages[2])
+    } else savings.push('—')
+  }
+  let level = [[]], prev
+  for (;;) {
+    const h = level[0].length
+    const gaps = level.map(seq=>{
+      const [l,r] = [L,R].map((code,i)=>{
+        const run = trace(code,M,seq)
+        assert.deepEqual(run.stages,[...initial[i].stages,...seq.map(P=>query.get(P)[i])])
+        return run.t
+      })
+      series++
+      return l-r
+    })
+    if (Math.min(...gaps)<=0) {
+      assert(prev>0 && Math.max(...gaps)<0)
+      thresholds.push([M,F,...savings,h])
+      limits.push([M,h,prev,Math.max(...gaps)])
+      break
+    }
+    prev = Math.min(...gaps)
+    level = level.flatMap(seq=>valid.map(P=>[...seq,P]))
+  }
+}
+// Отдельная проверка за границей допустимых серий.
+const gap = seq => trace(L,44,seq).t-trace(R,44,seq).t
+assert.deepEqual([gap([6]),gap([6,6]),gap([6,4])],[317,-57,300])
+const doc = file => readFileSync('SURK-IX-v1.0/'+file+'.md','utf8')
+const section = file => doc(file).split('## 3.11.')[1].split('\n## ')[0]
+const rows = text => text.split('\n').filter(line=>/^\| \d+ \|/.test(line))
+  .map(line=>line.split('|').slice(1,-1).map(s=>s.trim()==='—'?'—':Number(s.replace('−','-'))))
+const theory = section('FOUNDATIONS')
+const bodies = doc('CONCEPT').split('## 2.04.')[1].split('## 2.05.')[0]
+  .split('\n').filter(line=>/^\| \d+ \|/.test(line)).map(line=>line.match(/\d+/g).map(Number))
+assert.deepEqual(bodies,triples.map((t,i)=>[i+1,...t,mass(t),t[0]]))
+assert.deepEqual([yes,no],section('VALIDATION').split('### Программы')[0]
+  .split('**Четыре отказа.**').map(rows))
+assert.deepEqual(thresholds,rows(theory))
+const peaks = theory.split('| Расход за опыт')[1].split('\n\n')[0].split('\n').slice(2)
+  .map(line=>line.split('|').slice(-3,-1).map(Number))
+assert.deepEqual(costs[0][0].map((_,i)=>[0,1].map(k=>Math.max(...costs.map(c=>c[k][i])))),peaks)
+assert.deepEqual([yes.length,no.length,yes.filter(row=>row[7]<row[5]).length],[10,4,8])
+const result = doc('VALIDATION').split('\n### Окупаемость списка 3.11')[1]
+  .split('\n~~~\n')[1].split('\n##')[0]
+assert.equal(series,47)
+assert.deepEqual(limits,rows(result))
+console.log(series,limits)
+JS
+} | node --input-type=module
+~~~
+
+**Результат.** На десяти реализуемых парах и отдельно на четырёх отказах совпали оба ответа и все строки расходов 3.11. У отказов второй ответ состоит из одного нулевого слова. В опыте 2.06 правило быстрее на восьми парах, список быстрее на $(24,4)$ и $(28,4)$ на 91 и 74 такта соответственно.
+
+Для повторного использования проверены 47 серий, включая семь пустых. В таблице приведены наименьшее отставание списка за один запрос до порога и наибольшая разность на самом пороге. Оба столбца учитывают построение и первую выдачу.
+
+| Масса $M$ | Порог $h$ | $\min\Delta$ при $h-1$ | $\max\Delta$ при $h$ |
+|---:|---:|---:|---:|
+| 24 | 1 | 351 | −91 |
+| 28 | 1 | 368 | −74 |
+| 32 | 3 | 45 | −57 |
+| 36 | 2 | 113 | −193 |
+| 40 | 3 | 28 | −125 |
+| 44 | 2 | 317 | −57 |
+| 48 | 2 | 317 | −57 |
+
+При $M=32$ даже два фильтра $4,4$ оставляют списку 45 тактов отставания. Уже три наименее выгодных фильтра $6,6,6$ дают ему 57 тактов выигрыша. Во всех строках до порога список строго дороже, на пороге строго дешевле. После сброса адрес входа в запрос фиксирован, регистры обнулены, запись и база неизменны. Поэтому каждый следующий допустимый фильтр стоит столько же, сколько при отдельном запуске с той же записью. На всех десяти парах такой запрос к списку дешевле. Следовательно, разность и дальше строго убывает. Порог не зависит от выбора и порядка допустимых фильтров.
+
+**Отрицательный случай.** Если включить отказы, порог уже нельзя переносить на все серии. При массе 44 два запроса $6,6$ дают $\Delta=-57$. Заменим второй фильтр на невозможный при этой массе $4$. Обе программы верно откажут, но на запросе с отказом список сэкономит всего 17 тактов. Теперь $\Delta=691-374-17=300$, и двух запросов для окупаемости мало.
+
+Расхождений с 3.11 нет. Оценка N0 сохраняется. Сверка конечная, вывод о дальнейших запросах ручной. Сравнение относится к тактам двух данных программ. Формализации IX в Rocq нет.
+
+**Осталось в 3.14.** По одному выводу за сессию проверить 3.10 и 3.09 (сохранение данных), 3.08–3.06 (прогнозы, выбор пробы и закона), 3.05–3.04 (окружение), 3.03–3.01 (погрешность, цена и однозначность).
