@@ -1810,4 +1810,88 @@ JS
 
 Расхождений с 3.10 нет. Вывод относится к неизменной записи и заданному сообщению. Минимальная стоимость произвольного формата отсюда не следует. Статус N0, обоснование ручное с конечной проверкой. Формализации IX в Rocq нет.
 
-**Осталось в 3.14.** По одному выводу за сессию проверить 3.09 (правило и остаток), 3.08–3.06 (прогнозы, выбор пробы и закона), 3.05–3.04 (окружение), 3.03–3.01 (погрешность, цена и однозначность).
+### Восстановление списков 3.09
+
+30.12.2026 · Независимая проверка [правила 3.09](FOUNDATIONS.md#309-правило-и-остаточные-данные). Строим класс из диапазонов плотностей [2.04](CONCEPT.md#204-когда-массы-и-образца-достаточно) и сверяем его построчно с таблицей. Эталон получаем прямым отбором по массе и показанию. Для независимого исполнения правила находим границы второй плотности при заданной внешней сумме $u=k+z-a$. Из $1\le u-b\le b\le3$ получаем
+
+$$
+\lceil u/2\rceil\le b\le\min(3,u-1).
+$$
+
+Все целые $b$ в этом интервале годятся. Перечисляем их по возрастанию внутри каждой группы $a$. Исполнитель получает только запись и фильтр. Списки сравниваем целиком до любой сортировки или удаления повторов.
+
+**Что теряется без $z$.** Для каждой из 21 пары масс проверяем оба показания. В таблице все случаи общей команды и общего допустимого показания. Числа в двух последних столбцах — номера строк 2.04.
+
+| Массы | Команда | $P$ | Ответ при меньшей массе | Ответ при большей массе |
+|---|---|---|---|---|
+| 36 и 44 | $r_5$ | 6 | 8 | 11 |
+| 40 и 48 | $r_6$ | 6 | 9, 10 | 12 |
+
+Во второй паре теряется даже длина списка. При $P=4$ в каждой паре большая масса требует отказа, так что общего допустимого показания 4 здесь нет.
+
+Из корня на Node.js 22.23.5.
+
+~~~bash
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const samples = [4,6], rows = []
+for (const a of samples) for (let b=1; b<=3; b++) for (let c=1; c<=b; c++)
+  rows.push([rows.length+1,a,b,c,4*(a+b+c),a])
+const section = readFileSync('SURK-IX-v1.0/CONCEPT.md','utf8')
+  .split('## 2.04.')[1].split('## 2.05.')[0]
+assert.deepEqual(section.split('\n').filter(line => /^\| \d+ \|/.test(line))
+  .map(line => line.match(/\d+/g).map(Number)),rows)
+
+function decode({k,z},H) {
+  const list = []
+  for (const a of H) if (a >= z) {
+    const u = k+z-a
+    for (let b=Math.ceil(u/2); b<=Math.min(3,u-1); b++)
+      list.push([a,b,u-b])
+  }
+  return list.length ? list : null
+}
+
+const records = [], refusals = [], shared = []
+let successes = 0, pairs = 0
+for (let M=24; M<=48; M+=4) {
+  const z = M <= 40 ? 4 : 6, k = M/4-z
+  function check(H) {
+    const direct = rows.filter(r => r[4] === M && H.includes(r[5]))
+    const result = decode({k,z},H)
+    assert.deepEqual(result,direct.length ? direct.map(r => r.slice(1,4)) : null)
+    if (result) assert.equal(new Set(result.map(String)).size,result.length)
+    return direct.map(r => r[0])
+  }
+  const first = check(samples)
+  assert(first.length > 0)
+  assert.equal(rows[first[0]-1][1],z)
+  const second = new Map()
+  for (const P of samples) {
+    const ids = check([P])
+    if (ids.length) { second.set(P,ids); successes++ }
+    else refusals.push([M,P])
+  }
+  for (const prev of records) {
+    pairs++
+    assert(!first.some(id => prev.first.includes(id)))
+    assert.notDeepEqual([prev.k,prev.z],[k,z])
+    for (const P of samples) {
+      if (prev.k !== k || !prev.second.has(P) || !second.has(P)) continue
+      assert.notDeepEqual(prev.second.get(P),second.get(P))
+      shared.push([prev.M,M,k,P,prev.second.get(P),second.get(P)])
+    }
+  }
+  records.push({M,k,z,first,second})
+}
+assert.deepEqual([records.length,successes,pairs],[7,10,21])
+assert.deepEqual(refusals,[[24,6],[28,6],[44,4],[48,4]])
+assert.deepEqual(shared,[[36,44,5,6,[8],[11]],[40,48,6,6,[9,10],[12]]])
+console.log(JSON.stringify({first:records.length,successes,refusals,pairs,shared}))
+JS
+~~~
+
+**Итог.** Совпали семь первых списков и десять вторых, включая порядок. Повторов нет. Отказы получены ровно для $(24,6),(28,6),(44,4),(48,4)$. Первые списки непусты и попарно не пересекаются. При общей базе детерминированному исполнителю нужны семь различимых записей. Удаление $z$ при сохранении только команды нарушает это условие. Хранить именно $z$ необязательно, поскольку по массе восстанавливаются оба параметра. Оптимальность формата не установлена. Расхождений с 3.09 нет. Статус N0, ручной вывод с конечной проверкой, без формализации IX в Rocq.
+
+**Осталось в 3.14.** По одному выводу за сессию проверить 3.08–3.06 (прогнозы, выбор пробы и закона), 3.05–3.04 (окружение), 3.03–3.01 (погрешность, цена и однозначность).
