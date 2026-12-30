@@ -2349,3 +2349,112 @@ JS
 **Итог.** Для всех 4160 двоичных свойств двух классов наличие таблицы ответов по массе совпало с постоянством при равной массе. Расхождений с 3.04 нет. Переход от поля к массе и вывод для вещественных коэффициентов обоснованы вручную. Проверка ограничена статическим полем в известном окружении.
 
 **Осталось в 3.14.** По одному выводу за сессию проверить 3.03–3.01 (погрешность, цена и однозначность).
+
+### Границы погрешности одной пробы 3.03
+
+31.12.2026 · [Условия опыта](FOUNDATIONS.md#303-устойчивость-к-погрешности-одной-пробы) · [Контрпримеры на границе](COUNTERMODELS.md#303-общие-записи-на-границе) · [Исходная сверка](#303-устойчивость-к-погрешности-одной-пробы)
+
+**Независимое восстановление.** В $W_0$ тройка имеет вид $(P,t,t)$, где $P\in\{4,6\}$, $t\in\{1,2,3\}$ и $M=4P+8t$. Рассмотрим два отдельных опыта. Одна проба точна, для другой допустимы все вещественные показания в замкнутом интервале заданной погрешности. Требуется точная тройка для каждой реализуемой записи.
+
+- При точном $P$ число $(\widehat M-4P)/8$ отличается от целого $t$ не более чем на $\varepsilon_M/8$. Если $\varepsilon_M<4$, ближайшее целое единственно и равно $t$.
+- При точном $M$ число $(\widehat P-4)/2$ отличается от бита $(P-4)/2$ не более чем на $\varepsilon_P/2$. Если $\varepsilon_P<1$, ближайшее целое восстанавливает этот бит. Получаем $P$, затем $t=(M-4P)/8$.
+
+**Почему неравенства строгие.** При $\varepsilon_M=4$ запись $(28,4)$ оставляет $t=1$ и $t=2$. При $\varepsilon_P=1$ запись $(32,5)$ оставляет $(4,2,2)$ и $(6,1,1)$. Показание 5 разрешено, хотя истинная плотность образца не бывает равна 5. При любом большем допуске те же записи остаются возможными. В то же время $(24,4)$ в $W_0$ остаётся однозначной на обеих границах. В $W_1$ уже при нулевой ошибке неоднозначны $(32,4)$ и $(40,6)$.
+
+**Прямая проверка по показаниям.** Зафиксируем точное показание. Для каждого тела отметим начало и конец интервала второй пробы. В каждой отмеченной точке и между соседними точками отберём все допустимые тела. На открытом промежутке состав ответов постоянен, вне крайних точек он пуст. Концы включены, поэтому проверяем и совпадение в единственной точке. Для каждого допуска берём наибольшее число разных троек на одной записи.
+
+| Класс | Проба с ошибкой | Допуски, начиная с нуля | Максимум троек соответственно |
+|---|---|---|---|
+| $W_0$ | $M$ | 0, 4, 8 | 1, 2, 3 |
+| $W_0$ | $P$ | 0, 1 | 1, 2 |
+| $W_1$ | $M$ | 0, 2, 4, 6, 8 | 2, 3, 4, 5, 6 |
+| $W_1$ | $P$ | 0, 1 | 2, 3 |
+
+Между указанными допусками действует значение у левого конца, после последнего — последнее значение. Действительно, порядок концов может измениться только при встрече правого конца одного интервала с левым концом другого. Это происходит при половине расстояния между их центрами. В момент встречи общая точка уже допустима и при дальнейшем расширении сохраняется. При нулевом допуске отдельно учитываются совпадающие центры.
+
+**Воспроизведение из корня на Node.js 22.23.4.** Строим тела в порядке [2.04](CONCEPT.md#204-когда-массы-и-образца-достаточно). В каждом опыте проверяем все значения допуска из таблицы, по одному представителю каждого промежутка и одно значение выше последней границы. Сверяем все первые совпадения из 3.03 и знаки ошибок в обеих контрмоделях. В вычислениях используются только целые числа и точно представимые двоичные дроби.
+
+~~~bash
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict'
+import {readFileSync} from 'node:fs'
+const text = readFileSync('SURK-IX-v1.0/VALIDATION.md','utf8')
+const bodies = []
+for (const P of [4,6]) for (let b=1;b<=3;b++) for (let c=1;c<=b;c++)
+  bodies.push({id:bodies.length+1,M:4*(P+b+c),P,small:b===c})
+const classes = [bodies.filter(x => x.small),bodies]
+const unique = xs => [...new Set(xs)].sort((a,b) => a-b)
+const cells = xs => xs.flatMap((x,i) => i ? [(xs[i-1]+x)/2,x] : [x])
+function scan(groups,q,e) {
+  const shared = []
+  let max = 0
+  for (const [r,group] of groups) {
+    const ends = unique(group.flatMap(x => [x[q]-e,x[q]+e]))
+    for (const z of cells(ends)) {
+      const ids = group.filter(x => Math.abs(x[q]-z)<=e).map(x => x.id)
+      max = Math.max(max,ids.length)
+      if (ids.length>1) shared.push([ids,q==='M' ? [z,r] : [r,z]])
+    }
+  }
+  return {max,shared}
+}
+const original = text.split('\n## 3.03.')[1].split('\n### ')[0]
+const published = original.split('\n').filter(s => /^\| (Масса|Плотность образца) \|/.test(s))
+assert.equal(published.length,2)
+const examples = readFileSync('SURK-IX-v1.0/COUNTERMODELS.md','utf8')
+  .split('\n## 3.03.')[1].split('\n## 3.04.')[0].split('\n')
+  .filter(line => line.startsWith('| Точн')).map(line => line.split('|').map(s => s.trim()))
+assert.equal(examples.length,4)
+const summary = []
+for (const [i,xs] of classes.entries()) for (const q of ['M','P']) {
+  const exact = q==='M' ? 'P' : 'M'
+  const groups = Map.groupBy(xs,x => x[exact])
+  const cuts = unique([...groups.values()].flatMap(g =>
+    g.flatMap(x => g.map(y => Math.abs(x[q]-y[q])/2))))
+  const maxima = cuts.map(e => scan(groups,q,e).max)
+  summary.push(['$W_'+i+'$','$'+q+'$',cuts.join(', '),maxima.join(', ')])
+  const limit = cuts[maxima.findIndex(n => n>1)]
+  for (const e of [...cells(cuts),cuts.at(-1)+1]) {
+    const {max} = scan(groups,q,e)
+    assert.equal(max,maxima[cuts.findLastIndex(t => t<=e)])
+    assert.equal(max===1,i===0 && e<(q==='M' ? 4 : 1))
+  }
+  const hits = scan(groups,q,limit).shared.sort(([a],[b]) => a[0]-b[0])
+  if (i===1) {
+    assert.equal(limit,0)
+    assert.deepEqual(hits,[[[3,4],[32,4]],[[9,10],[40,6]]])
+    continue
+  }
+  const row = published[q==='M' ? 0 : 1].split('|').map(s => s.trim())
+  assert.equal(row[2],'$'+exact+'$')
+  assert.equal(row[5],'$\\varepsilon_'+q+'<'+limit+'$')
+  assert.equal(row[6],hits.map(([ids,pair]) =>
+    ids.join(' и ')+' при $('+pair.join(',')+')$').join(', '))
+  const label = q==='M' ? 'Точный образец' : 'Точная масса'
+  const witnesses = examples.filter(row => row[1]===label)
+  assert.deepEqual(witnesses.map(row => +row[2]),hits[0][0])
+  for (const [, ,id,triple,truth,error,observed] of witnesses) {
+    const x = xs.find(w => w.id===+id)
+    const t = (x.M-4*x.P)/8
+    assert.equal(triple,'$('+[x.P,t,t].join(',')+')$')
+    assert.equal(truth,'$('+[x.M,x.P].join(',')+')$')
+    const delta = hits[0][1][q==='M' ? 0 : 1]-x[q]
+    assert.equal(Math.abs(delta),limit)
+    assert.equal(error,'$'+(delta>0 ? '+' : '')+delta+'$ по '+(q==='M' ? 'массе' : 'плотности'))
+    assert.equal(observed,'$('+hits[0][1].join(',')+')$')
+  }
+  const record = {M:24,P:4}
+  const candidates = groups.get(record[exact]).filter(x => Math.abs(x[q]-record[q])<=limit)
+  assert.deepEqual(candidates.map(x => x.id),[1])
+}
+const section = text.split('\n### Границы погрешности одной пробы 3.03')[1].split('\n~~~bash')[0]
+const table = section.split('\n').filter(line => line.startsWith('| $W_'))
+  .map(line => line.split('|').slice(1,-1).map(s => s.trim()))
+assert.deepEqual(summary,table)
+console.log(summary)
+JS
+~~~
+
+**Итог.** Расхождений с 3.03 нет. В $W_0$ на границе ошибки массы получены четыре общие записи, на границе ошибки образца — две. Пороги относятся к раздельным опытам на конечных классах. Одновременные ошибки не рассмотрены. Обоснование для вещественных допусков ручное.
+
+**Осталось в 3.14.** По одному выводу за сессию проверить 3.02 (цена и достаточность набора) и 3.01 (однозначность восстановления).
