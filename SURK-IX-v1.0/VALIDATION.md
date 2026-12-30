@@ -1690,3 +1690,124 @@ JS
 Расхождений с 3.11 нет. Оценка N0 сохраняется. Сверка конечная, вывод о дальнейших запросах ручной. Сравнение относится к тактам двух данных программ. Формализации IX в Rocq нет.
 
 **Осталось в 3.14.** По одному выводу за сессию проверить 3.10 и 3.09 (сохранение данных), 3.08–3.06 (прогнозы, выбор пробы и закона), 3.05–3.04 (окружение), 3.03–3.01 (погрешность, цена и однозначность).
+
+### Сохранение показания 3.10
+
+30.12.2026 · В [продолжении 3.10](FOUNDATIONS.md#310-что-сохранить-до-будущего-наблюдения) при неизменной записи $(r_k,z)$ нужно помнить выбор $P$ ровно при массах **32, 36 и 40**. В [опыте 2.06](CONCEPT.md#206-сравнение-представлений-при-ограниченной-памяти) образец поступает ко второму ответу и на этом опыт заканчивается. Здесь после него приходит ещё одно сообщение о теле до отбора образца. Оно сообщает, равны ли внешние плотности. Перечитать прежние входы и ответы нельзя.
+
+**Прямой отбор.** Строим все тройки [2.04](CONCEPT.md#204-когда-массы-и-образца-достаточно) по диапазонам плотностей. Для каждой тройки вычисляем массу, показание первой зоны и признак равенства двух внешних плотностей. В таблице стоят номера отобранных строк. Прочерк означает отказ после получения сообщения.
+
+| Масса | $P$ | $Q=0$ | $Q=1$ |
+|---:|---:|---:|---:|
+| 24 | 4 | — | 1 |
+| 28 | 4 | 2 | — |
+| 32 | 4 | 4 | 3 |
+| 32 | 6 | — | 7 |
+| 36 | 4 | 5 | — |
+| 36 | 6 | 8 | — |
+| 40 | 4 | — | 6 |
+| 40 | 6 | 10 | 9 |
+| 44 | 6 | 11 | — |
+| 48 | 6 | — | 12 |
+
+У десяти историй проверены оба продолжения. В 12 случаях остаётся одна тройка, в восьми требуется отказ. На парах $(24,6),(28,6),(44,4),(48,4)$ отказ наступает раньше, до $Q$.
+
+**Проверка необходимости.** Перебираем все $2^7$ подмножеств масс, для которых сохраняем выбор $P$. Вне выбранного подмножества остаётся только $(r_k,z)$. Проверяем, совпадают ли в каждой группе с одинаковой записью оба столбца ответов, включая отказы. Это необходимо для детерминированной выдачи и достаточно для однозначного выбора ответа по записи и $Q$. Подходят 16 подмножеств. Их пересечение $\{32,36,40\}$ само подходит. Для него отдельно проверяем исполнение правила с одним битом выбора на этих трёх массах и без него на остальных четырёх.
+
+**Отрицательный случай.** При массе 36 запись $(r_5,4)$ одна и та же. При $Q=1$ в обеих историях следует отказ, так что проверка только этого столбца пропустила бы потерю $P$. При $Q=0$ нужны разные одиночные ответы, строка 5 для $P=4$ и строка 8 для $P=6$. Выдача обеих строк ошибочна в каждой истории. При 32 и 40 общее допустимое сообщение $Q=1$ также требует разных строк. Все три пары совпали с [контрпримерами](COUNTERMODELS.md#310-потеря-уже-полученного-показания).
+
+Из корня на Node.js 22.23.5 выполняем блок отдельно от [сверки 3.10](#сверка-продолжений). Эталон и допустимые подмножества строим до чтения таблиц.
+
+~~~bash
+node --input-type=module <<'JS'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+const masses = [24,28,32,36,40,44,48]
+const bodies = []
+for (const a of [4,6]) for (const b of [1,2,3]) for (const c of [1,2,3]) {
+  if (b >= c) bodies.push({id:bodies.length+1,t:[a,b,c],M:4*(a+b+c),P:a,Q:+(b===c)})
+}
+const direct = [], early = [], common = [], records = []
+for (const M of masses) {
+  const base = bodies.filter(w => w.M === M)
+  const z = Math.min(...base.map(w => w.P)), k = M/4-z
+  records.push([M,k,z])
+  const histories = []
+  for (const P of [4,6]) {
+    const rows = base.filter(w => w.P === P)
+    if (!rows.length) { early.push([M,P]); continue }
+    const answers = [0,1].map(Q => rows.filter(w => w.Q === Q))
+    histories.push(answers)
+    direct.push({M,k,z,P,answers})
+  }
+  if (histories.length === 2) for (const Q of [0,1]) {
+    const [left,right] = histories.map(h => h[Q].map(w => w.id))
+    if (left.length && right.length) {
+      assert.notDeepEqual(left,right)
+      common.push([M,Q,...left,...right])
+    }
+  }
+}
+assert.deepEqual(early,[[24,6],[28,6],[44,4],[48,4]])
+const sizes = direct.flatMap(h => h.answers.map(a => a.length))
+assert.deepEqual([direct.length,sizes.filter(n=>n===1).length,sizes.filter(n=>n===0).length],
+                 [10,12,8])
+
+// Одна запись допускает только одну пару ответов при Q=0 и Q=1.
+function consistent(keep) {
+  const seen = new Map()
+  for (const {M,k,z,P,answers} of direct) {
+    const key = JSON.stringify([k,z,keep.includes(M) ? P : null])
+    const value = JSON.stringify(answers.map(rows => rows.map(w => w.id)))
+    if (seen.has(key) && seen.get(key) !== value) return false
+    seen.set(key,value)
+  }
+  return true
+}
+const valid = []
+for (let mask=0; mask<2**masses.length; mask++) {
+  const keep = masses.filter((M,i) => mask & (1<<i))
+  if (consistent(keep)) valid.push(keep)
+}
+const necessary = masses.filter(M => valid.every(s => s.includes(M)))
+assert.ok(consistent(necessary))
+assert.equal(valid.length,2**(masses.length-necessary.length))
+assert.deepEqual(necessary,[32,36,40])
+
+// Восстановление по записи и новому сообщению без доступа к истории.
+function resume({k,z,bit},Q) {
+  const a = bit === undefined ? z : 4+2*bit
+  const out = []
+  for (let b=1; b<=3; b++) {
+    const c = k-(a-z)-b
+    if (1<=c && c<=b && +(b===c)===Q) out.push([a,b,c])
+  }
+  return out
+}
+for (const {M,k,z,P,answers} of direct) {
+  const record = {k,z}
+  if (z===4 && k>=4) record.bit = (P-4)/2
+  assert.equal('bit' in record,necessary.includes(M))
+  for (const Q of [0,1]) assert.deepEqual(resume(record,Q),answers[Q].map(w => w.t))
+}
+
+// Опубликованные данные используем только после расчёта.
+function table(file,heading) {
+  return readFileSync('SURK-IX-v1.0/'+file+'.md','utf8')
+    .split('\n'+heading)[1].split('\n\n').find(s => s.startsWith('| '))
+    .split('\n').slice(2).map(s => s.split('|').slice(1,-1).map(x => x.trim()))
+}
+assert.deepEqual(table('CONCEPT','## 2.04.'),
+  bodies.map(({id,t,M,P,Q}) => [String(id),'$('+t+')$',Q?'да':'нет',String(M),String(P)]))
+assert.deepEqual(table('VALIDATION','## 3.09.').map(r => r.slice(0,3).map(Number)),records)
+assert.deepEqual(table('COUNTERMODELS','## 3.10.').map(r => r.map(Number)),common)
+assert.deepEqual(table('VALIDATION','### Сохранение показания 3.10'),
+  direct.map(({M,P,answers}) => [String(M),String(P),
+    ...answers.map(rows => rows.map(w => w.id).join(', ') || '—')]))
+console.log({early,common,necessary,valid:valid.length})
+JS
+~~~
+
+Расхождений с 3.10 нет. Вывод относится к неизменной записи и заданному сообщению. Минимальная стоимость произвольного формата отсюда не следует. Статус N0, обоснование ручное с конечной проверкой. Формализации IX в Rocq нет.
+
+**Осталось в 3.14.** По одному выводу за сессию проверить 3.09 (правило и остаток), 3.08–3.06 (прогнозы, выбор пробы и закона), 3.05–3.04 (окружение), 3.03–3.01 (погрешность, цена и однозначность).
