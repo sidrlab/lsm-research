@@ -2,7 +2,7 @@
 
 [Текущее задание](research/plan/NEXT.md) · [Пошаговый план от приёмки SURK-VIII до спецификации LSM-S](research/plan/README.md)
 
-**Состояние исследования.** Приняты GSF–VII. 27.12.2026 автор [принял SURK-VIII 0.6](SURK-VIII-v1.0/ACCEPTANCE.md) как теоретический результат. 28.12.2026 автор [согласовал пять вопросов SURK-IX и способ сравнения представлений](research/plan/02-concept.md#решение-автора). Обе ветки arena имеют архивный статус. [Карта исследования](audit/RAC-01/RESEARCH_ARCHITECTURE.md) · [Итоги RAC-01](audit/RAC-01/FINAL_AUDIT_REPORT.md)
+**Состояние исследования.** Приняты GSF–VII. 27.12.2026 автор [принял SURK-VIII 0.6](SURK-VIII-v1.0/ACCEPTANCE.md) как теоретический результат. 28.12.2026 автор [согласовал пять вопросов SURK-IX и способ сравнения представлений](research/plan/02-concept.md#решение-автора). 01.01.2027 автор [принял SURK-IX](SURK-IX-v1.0/ACCEPTANCE.md). Идёт [сквозной аудит GSF–IX](audit/GSF-IX/MAP.md). Обе ветки arena имеют архивный статус. [Карта исследования](audit/RAC-01/RESEARCH_ARCHITECTURE.md) · [Итоги RAC-01](audit/RAC-01/FINAL_AUDIT_REPORT.md)
 
 ## SURK-VII · границы познания и расширение выразительности
 
