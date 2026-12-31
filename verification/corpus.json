@@ -101,5 +101,9 @@
     "C28Checks.v",
     "Z1.v",
     "Z1Checks.v"
+  ],
+  "SURK-IX-v1.0/formal/_CoqProject": [
+    "Laws.v",
+    "Bodies.v"
   ]
 }
