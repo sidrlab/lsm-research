@@ -2775,3 +2775,179 @@ toggle_history
 ~~~
 
 </details>
+
+### II. Сохранение будущих ответов
+
+**Интерфейс.** История имеет тип H, продолжение C, требуемый ответ A. Допустимая область задана предикатом legal на H × C. Для ограничений на будущее это может быть вся область, включая случаи, требующие отказа. В профиле 3.13 оцениваются только десять реализуемых входов. Исполнитель d получает пару (mem h, c). Память M содержит весь доступный след прошлого. Наблюдатель заранее выбирает общую программу и неизменяемую базу. Представление меняет функция encode из M в N.
+
+| Цель | Формальные результаты | Что проверять в LSM-S |
+|---|---|---|
+| II.1 · 3.10 | [Memory](formal/Memory.v), future_profile. [Reset](formal/Reset.v), future_sample, sample_list, answer_projection | Для произвольных множеств миров после двух историй V-T08 применяется ко всем предикатам на значении пробы. В таблице цель — исходная тройка, проба — первая плотность. Фильтр равенства образцу даёт в точности элементы второго списка, совпадающие с проекцией пар направления I. |
+| II.1 · порядок | ordered_filter, order_matters | Совпадение принадлежности даёт равные списки при фильтрации одной таблицы по значениям. Даже два разных порядка одних и тех же двух значений уже опровергают перенос без такой конвенции. |
+| II.2 | agreement_iff, correct_sufficient, must_distinguish, lost_bit | Если общее допустимое продолжение требует разных ответов, стирание различия несовместимо с правильной выдачей. Хранение одного забытого бита в управлении меняет mem. |
+| II.3 | unique_answers, merge_criterion, transport_decoder, irreversible_safe | Сравнить прежние ответы на каждой паре, которую объединит преобразование. Обратимость на достижимых записях достаточна для переноса старого декодера. Если ответ зависит только от продолжения, допустимо необратимо стереть всё прошлое. |
+| II.3 · получение ответа | finite_decoder_iff, search_exact | При точном конечном перечислении допустимых входов, разрешимом равенстве ключей и запасном значении можно построить новый декодер поиском по списку. Требования на ответ вне образа этим не задаются. |
+| II.4 | state_bound | В списке без повторов каждая пара либо равна, либо имеет свидетельство различия. Для различных историй достаточно своего общего продолжения на каждую пару. Отсюда NoDup списка состояний и нижняя граница длины любого его покрытия. |
+| II.5 · 3.10 | keep_sample | При массах 32, 36, 40 различаются истории с образцами 4 и 6. Общее сообщение о равенстве внешних плотностей соответственно истинно, ложно, истинно. Это отдельное продолжение. Реализация с одним полем и её цена остаются в ручном профиле. |
+| II.5 · 3.13 | ten_inputs, membership, distinct_answers, five_masses, common_sample, five_states | Из 12 троек получены десять разных пар. Любая тройка непустого ответа восстанавливает вход. При каждом P из 4 и 6 допустимы пять масс. Успех на всех входах требует пяти различимых состояний до поступления P. Не доказана достаточность пяти состояний для иных требований. |
+| II.5 · 3.13 | reset_bound, two_of_ten | При единственном доступном состоянии успешные входы инъективно проецируются на P. Список таких входов без повторов имеет длину не более двух. Первый ответ дополнительно ограничивает успех, поэтому оценка сохраняется для двух правильных выдач. |
+
+**Что именно даёт сжатие.** Информационная достаточность — функциональность цели по ключу на допустимой области. unique_answers даёт единственное значение в Prop для каждого достижимого ключа. Это слабее предоставления функции в Type. В конечном профиле существование функции в Prop доказано отдельно от определения search в Type. В общем профиле [V, image_decoder_iff](../SURK-V-v1.0/formal/Revision.v) требует дополнительный оператор описания для декодера на образе, а [VI, representative_decoder_exact](../SURK-VI-v1.0/formal/Profiles.v) использует предоставленного представителя. Глобальный выбор не вводился. Вычисление search требует исполнимых данных, сравнения, функций памяти и цели. Конечный список для поиска должен быть общим для всех входов. Стоимость его подготовки, доступа и перебора не оценена. При ограничении ресурсов нужен отдельный анализ.
+
+**Граница сброса.** В two_of_ten отношение output имеет только аргументы P и второй список. Оно однозначно там, где определено. Сведения о массе не поступают через запись или её остаток, часы, длительность вычисления, остатки бюджета, регистры, управляющее состояние, адрес возврата, журнал, изменяемую базу, выбор участка, повторный вход, длину или содержание прежнего вывода. Исчерпание ресурсов может сорвать исполнение без сигнала, меняющего ответ. Из этих условий и детерминизма в [3.13](FOUNDATIONS.md#313-потеря-доступа-к-записи-между-пробами) вручную следует однозначность output. Это граница между семантикой машины и теоремой. Если доступен хотя бы прежний список, его первый элемент возвращает массу. Тогда можно вычислить required для всех десяти пар. Достижимость двух успехов с конкретными тактами, включая контроль расходов, остаётся в прежней проверке. Доля совпадений не задаёт вероятность.
+
+**Контроль соответствия.** Сценарий [finite.mjs](checks/finite.mjs) строит 18 пар закона и тела, проверяет пять свидетельств первой сессии, десять входов, по пять непустых различных списков для двух образцов и три конфликта для Q. Рукопись, контрмодели и все 26 прежних блоков сохранены без повторения аудита 3.14.
+
+<details>
+<summary>Полные типы Rocq · Memory и Reset · Check @ без сокращения параметров секций</summary>
+
+~~~text
+@future_profile
+     : forall (H W T F : Type) (after : H -> W -> Prop) (target : W -> T)
+         (probe : W -> F) (h k : H),
+       Epistemic.same (Epistemic.image (Epistemic.joint target probe) (after h))
+         (Epistemic.image (Epistemic.joint target probe) (after k)) <->
+       (forall test : F -> Prop,
+        Epistemic.same (answers after target probe h test) (answers after target probe k test))
+@ordered_filter
+     : forall (T : Type) (table : list T) (f g : T -> bool),
+       (forall t : T, List.In t (List.filter f table) <-> List.In t (List.filter g table)) ->
+       List.filter f table = List.filter g table
+order_matters
+     : (forall b : bool, List.In b (true :: false :: nil) <-> List.In b (false :: true :: nil)) /\
+       (true :: false :: nil)%list <> (false :: true :: nil)%list
+@agreement_iff
+     : forall (H C A M : Type) (legal : H * C -> Prop) (goal : H * C -> A) (mem : H -> M),
+       sufficient legal goal mem <->
+       (forall (h k : H) (c : C),
+        legal (h, c) -> legal (k, c) -> mem h = mem k -> goal (h, c) = goal (k, c))
+@correct_sufficient
+     : forall (H C A M : Type) (legal : H * C -> Prop) (goal : H * C -> A)
+         (mem : H -> M) (d : M * C -> A),
+       correct legal goal mem d -> sufficient legal goal mem
+@unique_answers
+     : forall (H C A M : Type) (legal : H * C -> Prop) (goal : H * C -> A) (mem : H -> M),
+       sufficient legal goal mem <->
+       (forall z : M * C,
+        Profiles.observed (past mem) snd legal z ->
+        exists ! a : A, Joint.graph (past mem) snd goal legal z a)
+@must_distinguish
+     : forall (H C A M : Type) (legal : H * C -> Prop) (goal : H * C -> A)
+         (mem : H -> M) (d : M * C -> A) (h k : H),
+       correct legal goal mem d -> separates legal goal h k -> mem h <> mem k
+@state_bound
+     : forall (H C A M : Type) (legal : H * C -> Prop) (goal : H * C -> A)
+         (mem : H -> M) (d : M * C -> A) (hs : list H),
+       correct legal goal mem d ->
+       List.NoDup hs ->
+       (forall h k : H, List.In h hs -> List.In k hs -> h = k \/ separates legal goal h k) ->
+       List.NoDup (ListDef.map mem hs) /\
+       (forall states : list M,
+        List.incl (ListDef.map mem hs) states -> length hs <= length states)
+@search_exact
+     : forall (H C A M : Type) (legal : H * C -> Prop) (goal : H * C -> A)
+         (mem : H -> M) (eqkey : forall x y : M * C, {x = y} + {x <> y})
+         (fallback : A) (xs : list (H * C)),
+       (forall x : H * C, List.In x xs <-> legal x) ->
+       sufficient legal goal mem -> correct legal goal mem (search goal mem eqkey fallback xs)
+@finite_decoder_iff
+     : forall (H C A M : Type) (legal : H * C -> Prop) (goal : H * C -> A) (mem : H -> M),
+       (forall x y : M * C, {x = y} + {x <> y}) ->
+       A ->
+       forall xs : list (H * C),
+       (forall x : H * C, List.In x xs <-> legal x) ->
+       sufficient legal goal mem <-> exists d : M * C -> A, correct legal goal mem d
+@transport_decoder
+     : forall (H C A M N : Type) (legal : H * C -> Prop) (goal : H * C -> A)
+         (mem : H -> M) (encode : M -> N) (recover : N -> M) (d : M * C -> A),
+       (forall (h : H) (c : C), legal (h, c) -> recover (transformed mem encode h) = mem h) ->
+       correct legal goal mem d ->
+       correct legal goal (transformed mem encode)
+         (fun z : N * C => d (recover (fst z), snd z))
+@merge_criterion
+     : forall (H C A M N : Type) (legal : H * C -> Prop) (goal : H * C -> A)
+         (mem : H -> M) (encode : M -> N) (d : M * C -> A),
+       correct legal goal mem d ->
+       sufficient legal goal (transformed mem encode) <->
+       (forall (h k : H) (c : C),
+        legal (h, c) ->
+        legal (k, c) ->
+        transformed mem encode h = transformed mem encode k -> d (mem h, c) = d (mem k, c))
+@reset_bound
+     : forall (H C A : Type) (goal : H * C -> A) (output : C -> A -> Prop)
+         (successes : list (H * C)) (continuations : list C),
+       List.NoDup successes ->
+       List.incl (ListDef.map snd successes) continuations ->
+       (forall (c : C) (a b : A), output c a -> output c b -> a = b) ->
+       (forall x : H * C, List.In x successes -> output (snd x) (goal x)) ->
+       (forall x y : H * C,
+        List.In x successes ->
+        List.In y successes -> snd x = snd y -> goal x = goal y -> x = y) ->
+       length successes <= length continuations
+lost_bit
+     : let D := fun _ : bool * unit => True in
+       let g := fst in
+       ~ (exists d : unit * unit -> bool, correct D g (fun _ : bool => tt) d) /\
+       correct D g (fun h : bool => h) fst
+irreversible_safe
+     : correct (fun _ : bool * bool => True) snd (fun _ : bool => tt) snd /\
+       ~ exists recover : unit -> bool, forall b : bool, recover tt = b
+input_eq
+     : forall x y : nat * nat, {x = y} + {x <> y}
+ten_inputs
+     : List.NoDup trials /\
+       trials =
+       ((24, 4)
+        :: (28, 4)
+           :: (32, 4)
+              :: (36, 4)
+                 :: (40, 4) :: (32, 6) :: (36, 6) :: (40, 6) :: (44, 6) :: (48, 6) :: nil)%list
+membership
+     : forall (w : Bodies.Body) (x : nat * nat),
+       List.In w (required x) <-> List.In w Bodies.bodies /\ input w = x
+answer_projection
+     : forall (m p : nat) (w : Bodies.Body),
+       List.In w (required (m, p)) <->
+       Epistemic.image snd (Bodies.survivors (Bodies.recordMP m p)) w
+distinct_answers
+     : forall x y : nat * nat, valid x -> required x = required y -> x = y
+five_masses
+     : forall p : nat, List.In p (4 :: 6 :: nil) -> length (masses p) = 5
+common_sample
+     : forall m p : nat, List.In m (masses p) -> valid (m, p)
+@five_states
+     : forall (M : Type) (mem : nat -> M) (d : M * nat -> list Bodies.Body) (p : nat),
+       List.In p (4 :: 6 :: nil) ->
+       correct valid required mem d ->
+       List.NoDup (ListDef.map mem (masses p)) /\
+       (forall states : list M,
+        List.incl (ListDef.map mem (masses p)) states -> 5 <= length states)
+two_of_ten
+     : forall (output : nat -> list Bodies.Body -> Prop) (successes : list (nat * nat)),
+       List.NoDup successes ->
+       List.incl successes trials ->
+       (forall (p : nat) (a b : list Bodies.Body), output p a -> output p b -> a = b) ->
+       (forall x : nat * nat, List.In x successes -> output (snd x) (required x)) ->
+       length successes <= 2
+@keep_sample
+     : forall (M : Type) (mem : nat * nat -> M) (d : M * bool -> list (nat * nat * nat))
+         (m : nat),
+       correct possible_extra extra mem d ->
+       List.In m (32 :: 36 :: 40 :: nil) -> mem (m, 4) <> mem (m, 6)
+future_sample
+     : forall m n : nat,
+       Epistemic.same
+         (Epistemic.image (Epistemic.joint (fun w : Bodies.Body => w) Bodies.sample)
+            (after_mass m))
+         (Epistemic.image (Epistemic.joint (fun w : Bodies.Body => w) Bodies.sample)
+            (after_mass n)) <->
+       (forall test : nat -> Prop,
+        Epistemic.same (answers after_mass (fun w : Bodies.Body => w) Bodies.sample m test)
+          (answers after_mass (fun w : Bodies.Body => w) Bodies.sample n test))
+sample_list
+     : forall (m p : nat) (w : Bodies.Body),
+       answers after_mass (fun v : Bodies.Body => v) Bodies.sample m (fun y : nat => y = p) w <->
+       List.In w (required (m, p))
+~~~
+
+</details>

@@ -1,5 +1,7 @@
 # Реестр теорем
 
+01.01.2027 · **SURK-IX · II.** [Типы II.1–II.5](SURK-IX-v1.0/VALIDATION.md#ii-сохранение-будущих-ответов). В Memory установлены критерий слияния, достаточные условия декодирования и нижняя граница для различимых историй. В Reset доказана связь упорядоченного ответа с проекцией пар, необходимость различения образцов при дополнительном сообщении и обе границы 3.13. В этой сессии добавлены 27 доказательств, включая разрешимость равенства входов input_eq (Defined). Всего в IX их 50.
+
 01.01.2027 · **SURK-IX · I.** [I.1–I.6 и полные типы](SURK-IX-v1.0/VALIDATION.md#i-отбор-и-предел-различения). В Laws доказаны отбор по общей траектории, исключение по прогнозу, предел адаптивного различения и условия содержательного ответа. В Bodies проверены обе независимости целей и отказ. 23 доказательства в Rocq на `212c428`.
 
 31.12.2026 · [SURK-IX · 3.15](SURK-IX-v1.0/CONCLUSION.md) сводит 3.01–3.13 без новых теорем. Для возможной механизации предложены отбор пар закона и тела по общей истории и условия сохранения различий между наблюдениями. Ни одна цель IX пока не доказана в Rocq.
@@ -384,6 +386,33 @@ VI-T01–T11 и C01–C06 имеют доказательства в корпу�
 | `SURKIX.Laws.alternatives_exclusive` | [SURK-IX-v1.0/formal/Laws.v:151](SURK-IX-v1.0/formal/Laws.v#L151) | проверено |
 | `SURKIX.Laws.finite_cases` | [SURK-IX-v1.0/formal/Laws.v:163](SURK-IX-v1.0/formal/Laws.v#L163) | проверено |
 | `SURKIX.Laws.resolved_iff` | [SURK-IX-v1.0/formal/Laws.v:177](SURK-IX-v1.0/formal/Laws.v#L177) | проверено |
+| `SURKIX.Memory.future_profile` | [SURK-IX-v1.0/formal/Memory.v:14](SURK-IX-v1.0/formal/Memory.v#L14) | проверено |
+| `SURKIX.Memory.ordered_filter` | [SURK-IX-v1.0/formal/Memory.v:20](SURK-IX-v1.0/formal/Memory.v#L20) | проверено |
+| `SURKIX.Memory.order_matters` | [SURK-IX-v1.0/formal/Memory.v:28](SURK-IX-v1.0/formal/Memory.v#L28) | проверено |
+| `SURKIX.Memory.agreement_iff` | [SURK-IX-v1.0/formal/Memory.v:42](SURK-IX-v1.0/formal/Memory.v#L42) | проверено |
+| `SURKIX.Memory.correct_sufficient` | [SURK-IX-v1.0/formal/Memory.v:53](SURK-IX-v1.0/formal/Memory.v#L53) | проверено |
+| `SURKIX.Memory.unique_answers` | [SURK-IX-v1.0/formal/Memory.v:56](SURK-IX-v1.0/formal/Memory.v#L56) | проверено |
+| `SURKIX.Memory.must_distinguish` | [SURK-IX-v1.0/formal/Memory.v:63](SURK-IX-v1.0/formal/Memory.v#L63) | проверено |
+| `SURKIX.Memory.state_bound` | [SURK-IX-v1.0/formal/Memory.v:70](SURK-IX-v1.0/formal/Memory.v#L70) | проверено |
+| `SURKIX.Memory.search_exact` | [SURK-IX-v1.0/formal/Memory.v:90](SURK-IX-v1.0/formal/Memory.v#L90) | проверено |
+| `SURKIX.Memory.finite_decoder_iff` | [SURK-IX-v1.0/formal/Memory.v:94](SURK-IX-v1.0/formal/Memory.v#L94) | проверено |
+| `SURKIX.Memory.transport_decoder` | [SURK-IX-v1.0/formal/Memory.v:111](SURK-IX-v1.0/formal/Memory.v#L111) | проверено |
+| `SURKIX.Memory.merge_criterion` | [SURK-IX-v1.0/formal/Memory.v:122](SURK-IX-v1.0/formal/Memory.v#L122) | проверено |
+| `SURKIX.Memory.reset_bound` | [SURK-IX-v1.0/formal/Memory.v:138](SURK-IX-v1.0/formal/Memory.v#L138) | проверено |
+| `SURKIX.Memory.lost_bit` | [SURK-IX-v1.0/formal/Memory.v:156](SURK-IX-v1.0/formal/Memory.v#L156) | проверено |
+| `SURKIX.Memory.irreversible_safe` | [SURK-IX-v1.0/formal/Memory.v:168](SURK-IX-v1.0/formal/Memory.v#L168) | проверено |
+| `SURKIX.Reset.input_eq` | [SURK-IX-v1.0/formal/Reset.v:8](SURK-IX-v1.0/formal/Reset.v#L8) | проверено |
+| `SURKIX.Reset.ten_inputs` | [SURK-IX-v1.0/formal/Reset.v:15](SURK-IX-v1.0/formal/Reset.v#L15) | проверено |
+| `SURKIX.Reset.membership` | [SURK-IX-v1.0/formal/Reset.v:20](SURK-IX-v1.0/formal/Reset.v#L20) | проверено |
+| `SURKIX.Reset.answer_projection` | [SURK-IX-v1.0/formal/Reset.v:25](SURK-IX-v1.0/formal/Reset.v#L25) | проверено |
+| `SURKIX.Reset.distinct_answers` | [SURK-IX-v1.0/formal/Reset.v:35](SURK-IX-v1.0/formal/Reset.v#L35) | проверено |
+| `SURKIX.Reset.five_masses` | [SURK-IX-v1.0/formal/Reset.v:46](SURK-IX-v1.0/formal/Reset.v#L46) | проверено |
+| `SURKIX.Reset.common_sample` | [SURK-IX-v1.0/formal/Reset.v:49](SURK-IX-v1.0/formal/Reset.v#L49) | проверено |
+| `SURKIX.Reset.five_states` | [SURK-IX-v1.0/formal/Reset.v:56](SURK-IX-v1.0/formal/Reset.v#L56) | проверено |
+| `SURKIX.Reset.two_of_ten` | [SURK-IX-v1.0/formal/Reset.v:70](SURK-IX-v1.0/formal/Reset.v#L70) | проверено |
+| `SURKIX.Reset.keep_sample` | [SURK-IX-v1.0/formal/Reset.v:89](SURK-IX-v1.0/formal/Reset.v#L89) | проверено |
+| `SURKIX.Reset.future_sample` | [SURK-IX-v1.0/formal/Reset.v:101](SURK-IX-v1.0/formal/Reset.v#L101) | проверено |
+| `SURKIX.Reset.sample_list` | [SURK-IX-v1.0/formal/Reset.v:108](SURK-IX-v1.0/formal/Reset.v#L108) | проверено |
 | `SURKV.Certificates.minimal_private_criterion` | [SURK-V-v1.0/formal/Certificates.v:17](SURK-V-v1.0/formal/Certificates.v#L17) | проверено |
 | `SURKV.Certificates.accepts_dec` | [SURK-V-v1.0/formal/Certificates.v:43](SURK-V-v1.0/formal/Certificates.v#L43) | проверено |
 | `SURKV.Certificates.no_uncovered_covers` | [SURK-V-v1.0/formal/Certificates.v:55](SURK-V-v1.0/formal/Certificates.v#L55) | проверено |

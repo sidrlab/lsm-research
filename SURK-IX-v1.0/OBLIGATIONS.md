@@ -7,7 +7,9 @@
 | I | I.1–3, I.6 · Laws.v · траектория, обновление, прогноз, разбор решений | I, V | VERIFIED · I |
 | I | I.5 · Laws.v · совпадение выводов стратегии | VIII, модель шага | VERIFIED · I |
 | I | I.4, I.6 · Bodies.v · две проекции и отказ | Laws, 2.04 | VERIFIED · I |
-| II | II.1–4 · Memory.v · проекции, декодер, различение | V, VI | OPEN |
-| II | II.5 · Reset.v · пять состояний и два успеха | Bodies, Memory | OPEN |
+| II | II.1–4 · Memory.v · проекции, декодер, различение | V, VI | VERIFIED · II |
+| II | II.5 · Reset.v · пять состояний и два успеха | Bodies, Memory | VERIFIED · II |
 
 **I · 212c428be4f0e6156a05d1bd13aab98e2c5a2b80.** [Точные сигнатуры](VALIDATION.md#i-отбор-и-предел-различения) получены через Check @. Локально Rocq 9.3.0, ix-laws, 23 доказательства IX, 20 определений, все замкнуты. Блокировок нет. Следующая цель — определимость по паре доступного состояния и продолжения.
+
+**II · 8871935f58099e39d6936c66e9848a613339c92f.** [Точные сигнатуры](VALIDATION.md#ii-сохранение-будущих-ответов) получены через Check @. Локально Rocq 9.3.0, ix-memory, ещё 27 доказательств и 16 определений. [CI I](https://github.com/sidrlab/lsm-research/actions/runs/53043230063) и [CI II](https://github.com/sidrlab/lsm-research/actions/runs/53043667423) успешны. Открытых формальных целей выбранного профиля нет. [Следующий шаг](../research/plan/NEXT.md) — научная приёмка автором.
