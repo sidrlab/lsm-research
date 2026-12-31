@@ -1,3 +1,5 @@
 -Q . SURKIX
 Laws.v
 Bodies.v
+Memory.v
+Reset.v

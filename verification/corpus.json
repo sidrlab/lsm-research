@@ -104,6 +104,8 @@
   ],
   "SURK-IX-v1.0/formal/_CoqProject": [
     "Laws.v",
-    "Bodies.v"
+    "Bodies.v",
+    "Memory.v",
+    "Reset.v"
   ]
 }
