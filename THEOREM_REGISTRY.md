@@ -1,5 +1,7 @@
 # Реестр теорем
 
+01.01.2027 · **SURK-IX · I.** [I.1–I.6 и полные типы](SURK-IX-v1.0/VALIDATION.md#i-отбор-и-предел-различения). В Laws доказаны отбор по общей траектории, исключение по прогнозу, предел адаптивного различения и условия содержательного ответа. В Bodies проверены обе независимости целей и отказ. 23 доказательства в Rocq на `212c428`.
+
 31.12.2026 · [SURK-IX · 3.15](SURK-IX-v1.0/CONCLUSION.md) сводит 3.01–3.13 без новых теорем. Для возможной механизации предложены отбор пар закона и тела по общей истории и условия сохранения различий между наблюдениями. Ни одна цель IX пока не доказана в Rocq.
 
 31.12.2026 · [Аудит 3.02](SURK-IX-v1.0/VALIDATION.md#минимальная-цена-набора-проб-302). В $W_0$ единственный достаточный набор состоит из массы и образца, стоит 3 и обследует долю $1/12$. В $W_1$ нет достаточного набора из этих проб. На строках 1 и 7 обе одиночные пробы минимальны по включению, минимум цены 1 даёт только масса.
@@ -359,6 +361,29 @@ VI-T01–T11 и C01–C06 имеют доказательства в корпу�
 | `SURKIV.Limits.stabilized_limit_equal` | [SURK-IV-v1.0/formal/Limits.v:48](SURK-IV-v1.0/formal/Limits.v#L48) | проверено |
 | `SURKIV.Limits.finite_limit_equal` | [SURK-IV-v1.0/formal/Limits.v:59](SURK-IV-v1.0/formal/Limits.v#L59) | проверено |
 | `SURKIV.Limits.finite_limit_classical` | [SURK-IV-v1.0/formal/Limits.v:80](SURK-IV-v1.0/formal/Limits.v#L80) | проверено |
+| `SURKIX.Bodies.fits_record` | [SURK-IX-v1.0/formal/Bodies.v:28](SURK-IX-v1.0/formal/Bodies.v#L28) | проверено |
+| `SURKIX.Bodies.object_without_law` | [SURK-IX-v1.0/formal/Bodies.v:40](SURK-IX-v1.0/formal/Bodies.v#L40) | проверено |
+| `SURKIX.Bodies.mass_only` | [SURK-IX-v1.0/formal/Bodies.v:58](SURK-IX-v1.0/formal/Bodies.v#L58) | проверено |
+| `SURKIX.Bodies.law_without_object` | [SURK-IX-v1.0/formal/Bodies.v:62](SURK-IX-v1.0/formal/Bodies.v#L62) | проверено |
+| `SURKIX.Bodies.single_explanation` | [SURK-IX-v1.0/formal/Bodies.v:83](SURK-IX-v1.0/formal/Bodies.v#L83) | проверено |
+| `SURKIX.Bodies.incompatible_readings` | [SURK-IX-v1.0/formal/Bodies.v:94](SURK-IX-v1.0/formal/Bodies.v#L94) | проверено |
+| `SURKIX.Bodies.held_out_second` | [SURK-IX-v1.0/formal/Bodies.v:108](SURK-IX-v1.0/formal/Bodies.v#L108) | проверено |
+| `SURKIX.Bodies.toggle_history` | [SURK-IX-v1.0/formal/Bodies.v:121](SURK-IX-v1.0/formal/Bodies.v#L121) | проверено |
+| `SURKIX.Laws.initial_candidates` | [SURK-IX-v1.0/formal/Laws.v:33](SURK-IX-v1.0/formal/Laws.v#L33) | проверено |
+| `SURKIX.Laws.one_trajectory` | [SURK-IX-v1.0/formal/Laws.v:36](SURK-IX-v1.0/formal/Laws.v#L36) | проверено |
+| `SURKIX.Laws.conditions_next` | [SURK-IX-v1.0/formal/Laws.v:49](SURK-IX-v1.0/formal/Laws.v#L49) | проверено |
+| `SURKIX.Laws.next_candidates` | [SURK-IX-v1.0/formal/Laws.v:56](SURK-IX-v1.0/formal/Laws.v#L56) | проверено |
+| `SURKIX.Laws.retain_actual` | [SURK-IX-v1.0/formal/Laws.v:65](SURK-IX-v1.0/formal/Laws.v#L65) | проверено |
+| `SURKIX.Laws.predicted_iff` | [SURK-IX-v1.0/formal/Laws.v:79](SURK-IX-v1.0/formal/Laws.v#L79) | проверено |
+| `SURKIX.Laws.exclusion_iff` | [SURK-IX-v1.0/formal/Laws.v:87](SURK-IX-v1.0/formal/Laws.v#L87) | проверено |
+| `SURKIX.Laws.informative_rejection` | [SURK-IX-v1.0/formal/Laws.v:91](SURK-IX-v1.0/formal/Laws.v#L91) | проверено |
+| `SURKIX.Laws.sole_law` | [SURK-IX-v1.0/formal/Laws.v:103](SURK-IX-v1.0/formal/Laws.v#L103) | проверено |
+| `SURKIX.Laws.adaptive_agreement` | [SURK-IX-v1.0/formal/Laws.v:122](SURK-IX-v1.0/formal/Laws.v#L122) | проверено |
+| `SURKIX.Laws.no_identification` | [SURK-IX-v1.0/formal/Laws.v:133](SURK-IX-v1.0/formal/Laws.v#L133) | проверено |
+| `SURKIX.Laws.no_empty_answer` | [SURK-IX-v1.0/formal/Laws.v:147](SURK-IX-v1.0/formal/Laws.v#L147) | проверено |
+| `SURKIX.Laws.alternatives_exclusive` | [SURK-IX-v1.0/formal/Laws.v:151](SURK-IX-v1.0/formal/Laws.v#L151) | проверено |
+| `SURKIX.Laws.finite_cases` | [SURK-IX-v1.0/formal/Laws.v:163](SURK-IX-v1.0/formal/Laws.v#L163) | проверено |
+| `SURKIX.Laws.resolved_iff` | [SURK-IX-v1.0/formal/Laws.v:177](SURK-IX-v1.0/formal/Laws.v#L177) | проверено |
 | `SURKV.Certificates.minimal_private_criterion` | [SURK-V-v1.0/formal/Certificates.v:17](SURK-V-v1.0/formal/Certificates.v#L17) | проверено |
 | `SURKV.Certificates.accepts_dec` | [SURK-V-v1.0/formal/Certificates.v:43](SURK-V-v1.0/formal/Certificates.v#L43) | проверено |
 | `SURKV.Certificates.no_uncovered_covers` | [SURK-V-v1.0/formal/Certificates.v:55](SURK-V-v1.0/formal/Certificates.v#L55) | проверено |

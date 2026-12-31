@@ -2632,3 +2632,146 @@ JS
 [Таблица 2.04 в Bodies.v](formal/Bodies.v) перечислена в порядке рукописи. Статические функции описывают показания **до** изъятия. При (32,6) остаётся одна тройка при двух законах (object_without_law), при 36 один закон при двух тройках (law_without_object). При (36,4) остаётся единственная пара (single_explanation). Для (28,6) оба показания по отдельности допускают L₁, вместе — пустота (incompatible_readings). При 32 и показании 3 во второй зоне остаётся только (L₁, строка 4) (held_out_second). В toggle_history инверсия состояния после шага исключает повтор прежнего бита. [Сценарий](checks/finite.mjs) строит тела из диапазонов независимо от литерала Rocq.
 
 Без истинности сообщения применима [контрмодель c02](../SURK-V-v1.0/formal/Countermodels.v). При исключении фактической пары самим B её не вернёт никакая фильтрация. Если проба на общем теле возвращает сам закон, оба закона различаются за шаг. При одинаковом первом ответе, но переходе в состояние с меткой закона, различение возможно на втором шаге. Это ручные границы I.5, формализация оптимального дерева не заявляется.
+
+<details>
+<summary>Полные типы Rocq · Laws и Bodies · Check @ без сокращения параметров секций</summary>
+
+~~~text
+@initial_candidates
+     : forall (E S Q Y : Type) (allowed : E -> S -> Q -> Prop) (readout : E -> S -> Q -> Y)
+         (step : E -> S -> Q -> S) (B : E -> Prop) (x : E -> S),
+       Epistemic.same (candidates allowed readout step B x nil) B
+@one_trajectory
+     : forall (E S Q Y : Type) (allowed : E -> S -> Q -> Prop) (readout : E -> S -> Q -> Y)
+         (step : E -> S -> Q -> S) (B : E -> Prop) (x : E -> S) (h : list (Q * Y))
+         (e : E),
+       candidates allowed readout step B x h e <-> B e /\ path allowed readout step e (x e) h
+@conditions_next
+     : forall (E S Q Y : Type) (allowed : E -> S -> Q -> Prop) (readout : E -> S -> Q -> Y)
+         (step : E -> S -> Q -> S) (x : E -> S) (h : list (Q * Y))
+         (q : Q) (y : Y),
+       conditions allowed readout step x (h ++ (q, y) :: nil) =
+       (conditions allowed readout step x h ++
+        test allowed readout (current step x h) q y :: nil)%list
+@next_candidates
+     : forall (E S Q Y : Type) (allowed : E -> S -> Q -> Prop) (readout : E -> S -> Q -> Y)
+         (step : E -> S -> Q -> S) (B : E -> Prop) (x : E -> S) (h : list (Q * Y))
+         (q : Q) (y : Y),
+       Epistemic.same (candidates allowed readout step B x (h ++ (q, y) :: nil))
+         (Epistemic.upd (candidates allowed readout step B x h)
+            (test allowed readout (current step x h) q y))
+@retain_actual
+     : forall (E S Q Y : Type) (allowed : E -> S -> Q -> Prop) (readout : E -> S -> Q -> Y)
+         (step : E -> S -> Q -> S) (B : E -> Prop) (x : E -> S) (h : list (Q * Y))
+         (q : Q) (y : Y) (e : E),
+       B e ->
+       path allowed readout step e (x e) h ->
+       allowed e (current step x h e) q ->
+       readout e (current step x h e) q = y ->
+       candidates allowed readout step B x (h ++ (q, y) :: nil) e
+@predicted_iff
+     : forall (E S Q Y : Type) (allowed : E -> S -> Q -> Prop) (readout : E -> S -> Q -> Y)
+         (step : E -> S -> Q -> S) (B : E -> Prop) (L : Type) (law : E -> L)
+         (x : E -> S) (h : list (Q * Y)) (q : Q) (y : Y) (l : L),
+       Epistemic.image law (candidates allowed readout step B x (h ++ (q, y) :: nil)) l <->
+       forecast allowed readout step B law x h q l y
+@exclusion_iff
+     : forall (E S Q Y : Type) (allowed : E -> S -> Q -> Prop) (readout : E -> S -> Q -> Y)
+         (step : E -> S -> Q -> S) (B : E -> Prop) (L : Type) (law : E -> L)
+         (x : E -> S) (h : list (Q * Y)) (q : Q) (y : Y) (l : L),
+       ~ Epistemic.image law (candidates allowed readout step B x (h ++ (q, y) :: nil)) l <->
+       ~ forecast allowed readout step B law x h q l y
+@informative_rejection
+     : forall (E S Q Y : Type) (allowed : E -> S -> Q -> Prop) (readout : E -> S -> Q -> Y)
+         (step : E -> S -> Q -> S) (B : E -> Prop) (L : Type) (law : E -> L)
+         (x : E -> S) (h : list (Q * Y)) (q : Q) (y : Y) (l : L) (e : E),
+       Epistemic.image law (candidates allowed readout step B x h) l ->
+       ~ forecast allowed readout step B law x h q l y ->
+       candidates allowed readout step B x (h ++ (q, y) :: nil) e ->
+       exists P : L -> Prop,
+         Epistemic.knows law (candidates allowed readout step B x (h ++ (q, y) :: nil)) P /\
+         ~ Epistemic.knows law (candidates allowed readout step B x h) P /\ P (law e)
+@sole_law
+     : forall (E S Q Y : Type) (allowed : E -> S -> Q -> Prop) (readout : E -> S -> Q -> Y)
+         (step : E -> S -> Q -> S) (B : E -> Prop) (L : Type) (law : E -> L)
+         (x : E -> S) (h : list (Q * Y)) (q : Q) (y : Y) (l : L),
+       unique (Epistemic.image law (candidates allowed readout step B x (h ++ (q, y) :: nil)))
+         l <->
+       forecast allowed readout step B law x h q l y /\
+       (forall k : L, forecast allowed readout step B law x h q k y -> l = k)
+@adaptive_agreement
+     : forall (E S Q Y : Type) (allowed : E -> S -> Q -> Prop) (readout : E -> S -> Q -> Y)
+         (step : E -> S -> Q -> S) (L : Type) (policy : Z1.Strategy Q Y L)
+         (a b : E) (R : S -> S -> Prop),
+       (forall (s t : S) (q : Q),
+        R s t ->
+        allowed a s q ->
+        allowed b t q -> readout a s q = readout b t q /\ R (step a s q) (step b t q)) ->
+       forall (s t : S) (h : list (Q * Y)) (l k : L),
+       R s t ->
+       concludes allowed readout step policy a s h l ->
+       concludes allowed readout step policy b t h k -> l = k
+@no_identification
+     : forall (E S Q Y : Type) (allowed : E -> S -> Q -> Prop) (readout : E -> S -> Q -> Y)
+         (step : E -> S -> Q -> S) (L : Type) (law : E -> L) (policy : Z1.Strategy Q Y L)
+         (a b : E) (R : S -> S -> Prop),
+       (forall (s t : S) (q : Q),
+        R s t ->
+        allowed a s q ->
+        allowed b t q -> readout a s q = readout b t q /\ R (step a s q) (step b t q)) ->
+       forall (s t : S) (h : list (Q * Y)),
+       R s t ->
+       law a <> law b ->
+       ~
+       (concludes allowed readout step policy a s h (law a) /\
+        concludes allowed readout step policy b t h (law b))
+@no_empty_answer
+     : forall (E : Type) (D : E -> Prop) (T : Type) (target : E -> T),
+       empty_case D -> ~ resolves D target
+@alternatives_exclusive
+     : forall (E : Type) (D : E -> Prop),
+       (empty_case D -> ~ (exists ! e : E, D e) /\ ~ several D) /\
+       ((exists ! e : E, D e) -> ~ several D)
+@finite_cases
+     : forall (E : Type) (D : E -> Prop) (xs : list E),
+       (forall e : E, D e -> List.In e xs) ->
+       (forall e : E, D e \/ ~ D e) ->
+       (forall e f : E, e = f \/ e <> f) -> empty_case D \/ (exists ! e : E, D e) \/ several D
+@resolved_iff
+     : forall (E : Type) (D : E -> Prop) (T : Type) (target : E -> T),
+       resolves D target <->
+       (exists e : E, D e) /\ (forall a b : E, D a -> D b -> target a = target b)
+fits_record
+     : forall (l : Law) (w : Body) (m p : nat),
+       survivors (recordMP m p) (l, w) <-> prior (l, w) /\ mass w = m /\ sample w = p
+object_without_law
+     : let D := survivors (recordMP 32 6) in
+       unique (Epistemic.image snd D) (6, 1, 1) /\
+       several (Epistemic.image fst D) /\ ~ resolves D fst
+mass_only
+     : forall (l : Law) (w : Body) (m : nat),
+       survivors ((Weigh, m) :: nil) (l, w) <-> prior (l, w) /\ mass w = m
+law_without_object
+     : let D := survivors ((Weigh, 36) :: nil) in
+       unique (Epistemic.image fst D) L1 /\
+       several (Epistemic.image snd D) /\ ~ resolves D snd
+single_explanation
+     : unique (survivors (recordMP 36 4)) (L1, (4, 3, 2))
+incompatible_readings
+     : Epistemic.image fst (survivors ((Weigh, 28) :: nil)) L1 /\
+       Epistemic.image fst (survivors ((First, 6) :: nil)) L1 /\
+       empty_case (survivors (recordMP 28 6))
+held_out_second
+     : unique (survivors ((Weigh, 32) :: (Second, 3) :: nil)) (L1, (4, 3, 1))
+toggle_history
+     : let D :=
+         candidates (fun (_ : unit) (_ : bool) (_ : unit) => True)
+           (fun (_ : unit) (s : bool) (_ : unit) => s)
+           (fun (_ : unit) (s : bool) (_ : unit) => negb s) (fun _ : unit => True)
+           (fun _ : unit => false)
+         in
+       D ((tt, false) :: (tt, true) :: nil)%list tt /\
+       ~ D ((tt, false) :: (tt, false) :: nil)%list tt
+~~~
+
+</details>

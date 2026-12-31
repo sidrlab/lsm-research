@@ -1,5 +1,7 @@
 # Машинная верификация
 
+01.01.2027 · **SURK-IX · I.** В B2 на `2df3cec33b4741fb5bbfdb5eff6ed884173317db` получены 85 модулей, 990 доказательств, 592 определения и 8 сценариев. На `212c428be4f0e6156a05d1bd13aab98e2c5a2b80` получены 87, 1013, 612 и 9 соответственно. Все прежние SHA-256 модулей и списки имён с видами и строками совпали. Оба прогона успешны, Print Assumptions замкнут, rocq check без небезопасных условий. Регрессионные фикстуры прошли. Временные ошибки типизации исправлены до включения в корпус (Laws.v, next_candidates — явное применение replay_append к паре, Bodies.v, recordMP — тип nat). Математических расхождений нет.
+
 31.12.2026 · [SURK-IX · 3.15](SURK-IX-v1.0/CONCLUSION.md) — документальный итог по снимку `8402cf07527d4da08a5cc9a6430978efe42957e7`. Новых прогонов нет. Конечные сверки 3.14 относятся к IX, а приведённые ниже результаты Rocq 9.3.0 — к предыдущему корпусу. Генерируемый раздел сохранён.
 
 31.12.2026 · Завершение [SURK-IX, 3.14](SURK-IX-v1.0/VALIDATION.md#314-независимая-проверка-на-малой-модели). На снимке `5f096a3a214084dd8fc08e04f1646d8619a1b8c0` дважды прошли все 26 блоков VALIDATION.md на Node.js 22.23.4, вывод совпал.
@@ -390,7 +392,7 @@ Node v22.22.2. Во всех четырёх сценариях ноль расх
 
 Rocq 9.3.0. Итог запуска — успех.
 
-Полнота корпуса подтверждена. Обязательных библиотек — 9, обнаруженных — 9, зарегистрированных исходников — 85.
+Полнота корпуса подтверждена. Обязательных библиотек — 10, обнаруженных — 10, зарегистрированных исходников — 87.
 
 Проверка ядра подтвердила отсутствие аксиом, type-in-type, небезопасной рекурсии и допущенной позитивности.
 
@@ -401,6 +403,7 @@ Rocq 9.3.0. Итог запуска — успех.
 | SURK-III-v1.0/formal/surk2/_CoqProject | 5 | 16 | проверено |
 | SURK-III-v1.0/formal/surk3/_CoqProject | 5 | 17 | проверено |
 | SURK-IV-v1.0/formal/_CoqProject | 6 | 58 | проверено |
+| SURK-IX-v1.0/formal/_CoqProject | 2 | 23 | проверено |
 | SURK-V-v1.0/formal/_CoqProject | 8 | 70 | проверено |
 | SURK-VI-v1.0/formal/_CoqProject | 15 | 168 | проверено |
 | SURK-VII-v1.0/formal/_CoqProject | 30 | 432 | проверено |
@@ -413,6 +416,7 @@ Rocq 9.3.0. Итог запуска — успех.
 | SURK-III-v1.0/checks/surk-ii.mjs | SURK-III-v1.0/checks/surk-ii-results.json | совпадает |
 | SURK-III-v1.0/checks/surk-iii.mjs | SURK-III-v1.0/checks/surk-iii-results.json | совпадает |
 | SURK-IV-v1.0/checks/finite.mjs | SURK-IV-v1.0/checks/results.json | совпадает |
+| SURK-IX-v1.0/checks/finite.mjs | SURK-IX-v1.0/checks/results.json | совпадает |
 | SURK-V-v1.0/checks/finite.mjs | SURK-V-v1.0/checks/results.json | совпадает |
 | SURK-VI-v1.0/checks/finite.mjs | SURK-VI-v1.0/checks/results.json | совпадает |
 | SURK-VII-v1.0/checks/finite.mjs | SURK-VII-v1.0/checks/results.json | совпадает |
