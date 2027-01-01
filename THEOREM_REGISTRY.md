@@ -1,5 +1,7 @@
 # Реестр теорем
 
+01.01.2027 · **[Аудит GSF–IX · 4.05](audit/GSF-IX/MAP.md#405-смена-представления).** В IV `signature_saturation` и `signature_repair` задают границу точности отношений, `family_repair_order` сравнивает два уточнения. Для тотальной операции применены `operation_cl` и `descended_operation`, для множества исходов — `T04_exact` и `T04_unique` из GSF. Переход к точным информационным состояниям VIII-C17 и проверка ядра и коядра по VIII-T38 выполнены вручную с [конечными проверками](audit/GSF-IX/REPRESENTATION.md). Состав теорем Rocq сохранён.
+
 01.01.2027 · **[Аудит GSF–IX · 4.04](audit/GSF-IX/MAP.md#404-перенос-по-аналогии).** В III `robust_transfer` применяет `ep_transfer` к выбранной допустимой цели. Для бескванторного фрагмента с отрицанием `qf_transfer` использует вложение. В IX `predicted_iff` даёт `exclusion_iff` по одному объяснению всей истории, `adaptive_agreement` даёт `no_identification` для пары разных законов. Сопоставление через граф показаний ручное, с [конечной проверкой](audit/GSF-IX/ANALOGY.md). Формальный корпус сохранён.
 
 01.01.2027 · **Аудит GSF–IX · 4.02 и 4.03.** [Проверка переходов](audit/GSF-IX/MAP.md#402-динамика-и-наблюдаемость) связывает `equiv_step` и `equiv_output` с `T04_exact`, а `joint_kernel` с `invariant_value` и [IX-А](audit/GSF-IX/MAP.md#403-определимость-ответа). Для одной записи `resolved_iff` использует `invariant_value` на подтипе совместимых объяснений. Сопоставление профилей ручное. [Подсчёт ложных переходов](audit/GSF-IX/OBSERVATIONS.md) проверен конечным перебором. Состав теорем Rocq сохранён.
